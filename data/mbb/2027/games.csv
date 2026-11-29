@@ -1594,7 +1594,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401917905,2026-11-29,1:00 PM,Final,True,True,Regular,False,False,2,2908,South Carolina Upstate,6,True,82,2698,West Georgia,30,True,72,G.B. Hodge Center,
 2027,401917984,2026-11-29,1:00 PM,Final,True,True,Regular,False,False,2,2655,Tulane,62,True,88,2433,UL Monroe,27,True,68,Avron B. Fogelman Arena in the Devlin Fieldhouse,
 2027,401920869,2026-11-29,1:00 PM,Final,True,True,Regular,False,False,3,2529,Sacred Heart,13,True,108,2885,NJIT,1,True,103,William H. Pitt Center,
-2027,401921098,2026-11-29,1:00 PM,In Progress,False,True,Regular,False,False,,2032,Arkansas State,27,True,,242,Rice,62,True,,First National Bank Arena,
+2027,401921098,2026-11-29,1:00 PM,Final,True,True,Regular,False,False,5,2032,Arkansas State,27,True,118,242,Rice,62,True,115,First National Bank Arena,
 2027,401921288,2026-11-29,1:00 PM,Final,True,True,Regular,False,False,2,107,Holy Cross,22,True,64,160,New Hampshire,1,True,70,Hart Center Arena,
 2027,401923263,2026-11-29,1:00 PM,Final,True,True,Regular,False,False,2,2226,Florida Atlantic,62,True,72,2166,Davidson,3,True,78,Abessinio Court at Eleanor R. Baldwin Arena,
 2027,401924745,2026-11-29,1:00 PM,Final,True,True,Regular,False,False,2,43,Yale,12,True,63,2514,Quinnipiac,13,True,56,John J. Lee Amphitheater,
@@ -1607,30 +1607,30 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401919788,2026-11-29,1:30 PM,Final,True,True,Regular,False,False,2,322,Lafayette,22,True,75,2330,Le Moyne,19,True,64,Kirby Sports Center,Lafayette Classic
 2027,401924823,2026-11-29,1:30 PM,Final,True,True,Regular,False,False,2,2275,Hofstra,10,True,82,261,Vermont,1,True,64,David S. Mack Sports and Exhibition Complex,The Island Invitational
 2027,401926869,2026-11-29,1:30 PM,Final,True,True,Regular,False,False,3,204,Oregon State,21,True,85,270,Milwaukee,45,True,76,Gill Coliseum,
-2027,401919043,2026-11-29,2:00 PM,In Progress,False,True,Regular,False,False,,197,Oklahoma State,8,True,,2634,Tennessee State,20,True,,Gallagher-Iba Arena,
-2027,401920722,2026-11-29,2:00 PM,In Progress,False,True,Regular,False,False,,2751,Wyoming,44,True,,331,Eastern Washington,5,True,,Arena-Auditorium,
-2027,401922049,2026-11-29,2:00 PM,In Progress,False,True,Regular,False,False,,2344,Longwood,6,True,,2379,Maryland Eastern Shore,16,True,,Joan Perry Brock Center,
-2027,401922254,2026-11-29,2:00 PM,In Progress,False,True,Regular,True,False,,52,Florida State,2,True,,2697,West Florida,46,True,,Pensacola Bay Center,Battle at the Bay
+2027,401919043,2026-11-29,2:00 PM,Final,True,True,Regular,False,False,2,197,Oklahoma State,8,True,85,2634,Tennessee State,20,True,71,Gallagher-Iba Arena,
+2027,401920722,2026-11-29,2:00 PM,Final,True,True,Regular,False,False,2,2751,Wyoming,44,True,88,331,Eastern Washington,5,True,45,Arena-Auditorium,
+2027,401922049,2026-11-29,2:00 PM,Final,True,True,Regular,False,False,2,2344,Longwood,6,True,86,2379,Maryland Eastern Shore,16,True,68,Joan Perry Brock Center,
+2027,401922254,2026-11-29,2:00 PM,Final,True,True,Regular,True,False,2,52,Florida State,2,True,93,2697,West Florida,46,True,72,Pensacola Bay Center,Battle at the Bay
 2027,401925821,2026-11-29,2:00 PM,Final,True,True,Regular,False,False,2,2429,Charlotte,62,True,84,2717,Western Carolina,24,True,77,Halton Arena,
-2027,401928842,2026-11-29,2:45 PM,In Progress,False,True,Regular,False,False,,2309,Kent State,14,True,,556,Malone,,False,,M.A.C. Center,
-2027,401911255,2026-11-29,3:00 PM,Halftime,False,True,Regular,True,False,,139,Saint Louis,3,True,,58,South Florida,62,True,,Nationwide Arena,A10/American Showcase
-2027,401912215,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,44,American University,22,True,,2261,Hampton,10,True,,Bender Arena,Capital Thanksgiving Classic
-2027,401917552,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,24,Stanford,2,True,,2501,Portland,29,True,,Maples Pavilion,
-2027,401918456,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,256,James Madison,27,True,,2729,William & Mary,10,True,,Atlantic Union Bank Center,
-2027,401920965,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,2193,East Tennessee State,24,True,,2413,Morehead State,20,True,,Freedom Hall (TN),ETSU MTE
-2027,401921192,2026-11-29,3:00 PM,In Progress,False,True,Regular,False,False,,2803,Bryant,1,True,,314,Iona,13,True,,Chace Athletic Center,
-2027,401922232,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,248,Houston,8,True,,2511,Queens University,46,True,,Fertitta Center,
+2027,401928842,2026-11-29,2:45 PM,Final,True,True,Regular,False,False,2,2309,Kent State,14,True,93,556,Malone,,False,51,M.A.C. Center,
+2027,401911255,2026-11-29,3:00 PM,In Progress,False,True,Regular,True,False,,139,Saint Louis,3,True,,58,South Florida,62,True,,Nationwide Arena,A10/American Showcase
+2027,401912215,2026-11-29,3:00 PM,Final,True,True,Regular,False,False,2,44,American University,22,True,78,2261,Hampton,10,True,61,Bender Arena,Capital Thanksgiving Classic
+2027,401917552,2026-11-29,3:00 PM,Final,True,True,Regular,False,False,2,24,Stanford,2,True,81,2501,Portland,29,True,60,Maples Pavilion,
+2027,401918456,2026-11-29,3:00 PM,In Progress,False,True,Regular,False,False,,256,James Madison,27,True,,2729,William & Mary,10,True,,Atlantic Union Bank Center,
+2027,401920965,2026-11-29,3:00 PM,In Progress,False,True,Regular,False,False,,2193,East Tennessee State,24,True,,2413,Morehead State,20,True,,Freedom Hall (TN),ETSU MTE
+2027,401921192,2026-11-29,3:00 PM,Final,True,True,Regular,False,False,2,2803,Bryant,1,True,83,314,Iona,13,True,72,Chace Athletic Center,
+2027,401922232,2026-11-29,3:00 PM,Final,True,True,Regular,False,False,2,248,Houston,8,True,95,2511,Queens University,46,True,60,Fertitta Center,
 2027,401925831,2026-11-29,3:00 PM,In Progress,False,True,Regular,True,False,,68,Boise State,21,True,,2449,North Dakota State,49,True,,Mountain America Center,Snake River Invitational
-2027,401926145,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,2565,SIU Edwardsville,20,True,,2636,UTSA,62,True,,First Community Arena,
-2027,401928390,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,2572,Southern Miss,27,True,,2755,Grambling,26,True,,Reed Green Coliseum,
-2027,401929368,2026-11-29,3:00 PM,Halftime,False,True,Regular,False,False,,2640,Texas Southern,26,True,,2627,Tarleton State,30,True,,H&PE Arena,
-2027,401922213,2026-11-29,4:00 PM,Scheduled,False,True,Regular,False,False,,2443,LSU New Orleans,25,True,,526,Florida Gulf Coast,46,True,,Lakefront Arena,
-2027,401925067,2026-11-29,4:00 PM,Scheduled,False,True,Regular,False,False,,326,Texas State,21,True,,2447,Nicholls,25,True,,Strahan Arena at the University Events Center,
+2027,401926145,2026-11-29,3:00 PM,In Progress,False,True,Regular,False,False,,2565,SIU Edwardsville,20,True,,2636,UTSA,62,True,,First Community Arena,
+2027,401928390,2026-11-29,3:00 PM,In Progress,False,True,Regular,False,False,,2572,Southern Miss,27,True,,2755,Grambling,26,True,,Reed Green Coliseum,
+2027,401929368,2026-11-29,3:00 PM,In Progress,False,True,Regular,False,False,,2640,Texas Southern,26,True,,2627,Tarleton State,30,True,,H&PE Arena,
+2027,401922213,2026-11-29,4:00 PM,Halftime,False,True,Regular,False,False,,2443,LSU New Orleans,25,True,,526,Florida Gulf Coast,46,True,,Lakefront Arena,
+2027,401925067,2026-11-29,4:00 PM,Halftime,False,True,Regular,False,False,,326,Texas State,21,True,,2447,Nicholls,25,True,,Strahan Arena at the University Events Center,
 2027,401925665,2026-11-29,4:00 PM,In Progress,False,True,Regular,False,False,,2011,Alabama State,26,True,,2028,Arkansas Monticello,,False,,Dunn-Oliver Acadome,
-2027,401926754,2026-11-29,4:00 PM,Scheduled,False,True,Regular,False,False,,2535,Samford,24,True,,2932,Point,,False,,Pete Hanna Center,
-2027,401916320,2026-11-29,4:30 PM,Scheduled,False,True,Regular,False,False,,194,Ohio State,7,True,,288,Lipscomb,46,True,,Schottenstein Center,
+2027,401926754,2026-11-29,4:00 PM,Halftime,False,True,Regular,False,False,,2535,Samford,24,True,,2932,Point,,False,,Pete Hanna Center,
+2027,401916320,2026-11-29,4:30 PM,In Progress,False,True,Regular,False,False,,194,Ohio State,7,True,,288,Lipscomb,46,True,,Schottenstein Center,
 2027,401929182,2026-11-29,5:00 PM,Scheduled,False,True,Regular,True,False,,278,Fresno State,21,True,,2571,South Dakota State,49,True,,Convocation Center (LA),Second Line Showcase
-2027,401925830,2026-11-29,5:30 PM,Scheduled,False,True,Regular,True,False,,249,North Texas,62,True,,2181,Drake,18,True,,Mountain America Center,Snake River Invitational
+2027,401925830,2026-11-29,5:30 PM,Scheduled,False,True,Regular,True,False,,2181,Drake,18,True,,249,North Texas,62,True,,Mountain America Center,Snake River Invitational
 2027,401925898,2026-11-29,6:30 PM,Scheduled,False,True,Regular,False,False,,264,Washington,7,True,,2450,Norfolk State,16,True,,Alaska Airlines Arena,
 2027,401911348,2026-11-29,7:00 PM,Scheduled,False,True,Regular,False,False,,2253,Grand Canyon,44,True,,2916,Incarnate Word,25,True,,Global Credit Union Arena,
 2027,401925100,2026-11-30,11:00 AM,Scheduled,False,True,Regular,False,False,,357,Texas A&M-Corpus Christi,25,True,,2903,Southwestern Adventist,,False,,Hilliard Center,
