@@ -1650,14 +1650,13 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401921735,2026-11-30,8:00 PM,Final,True,True,Regular,False,False,2,9,Arizona State,8,True,72,149,Montana,5,True,57,Desert Financial Arena,
 2027,401917906,2026-12-01,10:00 AM,Final,True,True,Regular,False,False,2,2698,West Georgia,30,True,84,88,Southern Indiana,20,True,68,The Coliseum,
 2027,401928361,2026-12-01,11:00 AM,Final,True,True,Regular,False,False,2,2582,Southern,26,True,109,3134,Champion Christian,,False,57,F.G. Clark Activity Center,
-2027,401921159,2026-12-01,3:00 PM,Scheduled,False,True,Regular,False,False,,2448,North Carolina A&T,10,True,,50024,Washington Adventist,,False,,Ellis Corbett Sports Center,
+2027,401921159,2026-12-01,3:00 PM,In Progress,False,True,Regular,False,False,,2448,North Carolina A&T,10,True,,50024,Washington Adventist,,False,,Ellis Corbett Sports Center,
 2027,401906785,2026-12-01,4:00 PM,Scheduled,False,True,Regular,False,False,,61,Georgia,23,True,,103,Boston College,2,True,,Stegeman Coliseum,SEC/ACC Men's Challenge
 2027,401911819,2026-12-01,5:00 PM,Scheduled,False,True,Regular,False,True,,2678,VMI,24,True,,2430,UNC Greensboro,24,True,,Cameron Hall,
 2027,401923307,2026-12-01,5:00 PM,Scheduled,False,True,Regular,False,False,,311,Maine,1,True,,126890,Maine Augusta,,False,,Skip Chappelle Court in Memorial Gymnasium,
 2027,401929615,2026-12-01,5:00 PM,Scheduled,False,True,Regular,False,False,,2803,Bryant,1,True,,185,Vassar,,False,,Chace Athletic Center,
 2027,401920683,2026-12-01,5:30 PM,Scheduled,False,True,Regular,False,False,,2599,St. John's,4,True,,171,Columbia,12,True,,Carnesecca Arena,
 2027,401921778,2026-12-01,5:30 PM,Scheduled,False,True,Regular,False,False,,218,Temple,62,True,,222,Villanova,4,True,,Liacouras Center,Big 5 Classic - Campus Game
-2027,401925081,2026-12-01,5:30 PM,Scheduled,False,True,Regular,False,False,,2466,Northwestern State,25,True,,3120,Ecclesia,,False,,Prather Coliseum,
 2027,401929440,2026-12-01,5:30 PM,Scheduled,False,True,Regular,False,False,,2026,App State,27,True,,108942,Carolina University,,False,,Holmes Convocation Center,
 2027,401906854,2026-12-01,6:00 PM,Scheduled,False,True,Regular,False,False,,2633,Tennessee,23,True,,52,Florida State,2,True,,Food City Center,SEC/ACC Men's Challenge
 2027,401909537,2026-12-01,6:00 PM,Scheduled,False,True,Regular,False,False,,2507,Providence,4,True,,284,Stonehill,19,True,,Amica Mutual Pavilion,
@@ -1686,6 +1685,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401909528,2026-12-01,6:30 PM,Scheduled,False,True,Regular,False,False,,269,Marquette,4,True,,2681,Wagner,19,True,,Fiserv Forum,
 2027,401912712,2026-12-01,6:30 PM,Scheduled,False,True,Regular,False,False,,153,North Carolina,2,True,,8,Arkansas,23,True,,Dean E. Smith Center,SEC/ACC Men's Challenge
 2027,401920762,2026-12-01,6:30 PM,Scheduled,False,True,Regular,False,False,,98,Western Kentucky,11,True,,2057,Belmont,18,True,,E.A. Diddle Arena,
+2027,401925081,2026-12-01,6:30 PM,Scheduled,False,True,Regular,False,False,,2466,Northwestern State,25,True,,3120,Ecclesia,,False,,Prather Coliseum,
 2027,401926219,2026-12-01,6:30 PM,Scheduled,False,True,Regular,False,False,,2393,Middle Tennessee,11,True,,2635,Tennessee Tech,24,True,,Murphy Center,
 2027,401927343,2026-12-01,6:30 PM,Scheduled,False,True,Regular,False,False,,2169,Delaware State,16,True,,2441,New Haven,19,True,,Memorial Hall (DE),
 2027,401927354,2026-12-01,6:30 PM,Scheduled,False,True,Regular,False,False,,2428,North Carolina Central,16,True,,2648,Toccoa Falls,,False,,McDougald-McLendon Arena,
