@@ -1699,21 +1699,21 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401927358,2026-12-01,7:00 PM,Final,True,True,Regular,False,False,2,71,Bradley,18,True,90,263,Loras,,False,40,Carver Arena,
 2027,401929396,2026-12-01,7:00 PM,Final,True,True,Regular,False,False,2,2437,Omaha,49,True,87,573,Mount Marty,,False,50,Baxter Arena,
 2027,401929412,2026-12-01,7:00 PM,Final,True,True,Regular,False,False,2,155,North Dakota,49,True,106,3080,Waldorf,,False,73,Betty Engelstad Sioux Center,
-2027,401906808,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,201,Oklahoma,23,True,,183,Syracuse,2,True,,Lloyd Noble Center,SEC/ACC Men's Challenge
-2027,401906870,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,97,Louisville,2,True,,251,Texas,23,True,,KFC Yum! Center,SEC/ACC Men's Challenge
-2027,401909731,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,99,LSU,23,True,,154,Wake Forest,2,True,,Pete Maravich Assembly Center,SEC/ACC Men's Challenge
-2027,401909744,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,12,Arizona,8,True,,2443,LSU New Orleans,25,True,,McKale Center at ALKEME Arena,
-2027,401909764,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,38,Colorado,8,True,,2638,UTEP,44,True,,CU Events Center,
-2027,401911339,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,2005,Air Force,44,True,,2172,Denver,29,True,,Clune Arena,
-2027,401911525,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,302,UC Davis,44,True,,2501,Portland,29,True,,University Credit Union Center,
-2027,401920383,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,259,Virginia Tech,2,True,,145,Ole Miss,23,True,,Cassell Coliseum,SEC/ACC Men's Challenge
-2027,401921876,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,True,,77,Northwestern,7,True,,275,Wisconsin,7,True,,Welsh-Ryan Arena,
-2027,401929177,2026-12-01,8:00 PM,In Progress,False,True,Regular,False,False,,36,Colorado State,21,True,,250,UT Arlington,30,True,,Moby Arena,
-2027,401906775,2026-12-01,8:30 PM,Halftime,False,True,Regular,False,False,,57,Florida,23,True,,150,Duke,2,True,,Tower Hill Arena,SEC/ACC Men's Challenge
-2027,401917554,2026-12-01,8:30 PM,Halftime,False,True,Regular,False,False,,2608,Saint Mary's,29,True,,2275,Hofstra,10,True,,University Credit Union Pavilion,
-2027,401917555,2026-12-01,8:30 PM,Halftime,False,True,Regular,False,False,,301,San Diego,29,True,,62,Hawai'i,44,True,,Jenny Craig Pavilion,
-2027,401917553,2026-12-01,9:00 PM,In Progress,False,True,Regular,False,False,,2547,Seattle U,29,True,,2450,Norfolk State,16,True,,Redhawk Center,
-2027,401921875,2026-12-01,9:00 PM,In Progress,False,True,Regular,False,True,,26,UCLA,7,True,,2483,Oregon,7,True,,Pauley Pavilion,
+2027,401906808,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,201,Oklahoma,23,True,62,183,Syracuse,2,True,66,Lloyd Noble Center,SEC/ACC Men's Challenge
+2027,401906870,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,97,Louisville,2,True,64,251,Texas,23,True,77,KFC Yum! Center,SEC/ACC Men's Challenge
+2027,401909731,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,99,LSU,23,True,84,154,Wake Forest,2,True,80,Pete Maravich Assembly Center,SEC/ACC Men's Challenge
+2027,401909744,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,12,Arizona,8,True,97,2443,LSU New Orleans,25,True,63,McKale Center at ALKEME Arena,
+2027,401909764,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,38,Colorado,8,True,88,2638,UTEP,44,True,56,CU Events Center,
+2027,401911339,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,2005,Air Force,44,True,75,2172,Denver,29,True,87,Clune Arena,
+2027,401911525,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,302,UC Davis,44,True,60,2501,Portland,29,True,66,University Credit Union Center,
+2027,401920383,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,259,Virginia Tech,2,True,66,145,Ole Miss,23,True,72,Cassell Coliseum,SEC/ACC Men's Challenge
+2027,401921876,2026-12-01,8:00 PM,Final,True,True,Regular,False,True,2,77,Northwestern,7,True,73,275,Wisconsin,7,True,82,Welsh-Ryan Arena,
+2027,401929177,2026-12-01,8:00 PM,Final,True,True,Regular,False,False,2,36,Colorado State,21,True,95,250,UT Arlington,30,True,74,Moby Arena,
+2027,401906775,2026-12-01,8:30 PM,Final,True,True,Regular,False,False,2,57,Florida,23,True,63,150,Duke,2,True,74,Tower Hill Arena,SEC/ACC Men's Challenge
+2027,401917554,2026-12-01,8:30 PM,Final,True,True,Regular,False,False,2,2608,Saint Mary's,29,True,81,2275,Hofstra,10,True,71,University Credit Union Pavilion,
+2027,401917555,2026-12-01,8:30 PM,Final,True,True,Regular,False,False,2,301,San Diego,29,True,69,62,Hawai'i,44,True,68,Jenny Craig Pavilion,
+2027,401917553,2026-12-01,9:00 PM,Final,True,True,Regular,False,False,2,2547,Seattle U,29,True,89,2450,Norfolk State,16,True,38,Redhawk Center,
+2027,401921875,2026-12-01,9:00 PM,Final,True,True,Regular,False,True,2,26,UCLA,7,True,88,2483,Oregon,7,True,73,Pauley Pavilion,
 2027,401911396,2026-12-02,10:00 AM,Scheduled,False,True,Regular,False,False,,2241,Gardner-Webb,6,True,,3243,Bob Jones,,False,,Paul Porter Arena,
 2027,401912233,2026-12-02,10:00 AM,Scheduled,False,True,Regular,False,False,,349,Army,22,True,,2378,UMBC,1,True,,Christl Arena,
 2027,401918989,2026-12-02,11:00 AM,Scheduled,False,True,Regular,False,False,,235,Memphis,62,True,,2296,Jackson State,26,True,,FedExForum,

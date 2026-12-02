@@ -1,18 +1,18 @@
 game,round,top_seed,top_team,bottom_seed,bottom_team
-G1,First round,17,Purdue,16,Rutgers
-G2,First round,18,Maryland,15,Michigan
+G1,First round,17,Purdue,16,Northwestern
+G2,First round,18,Maryland,15,Rutgers
 G3,Second round,9,Michigan State,,Winner of G1
-G4,Second round,13,Northwestern,12,Wisconsin
+G4,Second round,13,Michigan,12,Ohio State
 G5,Second round,10,Penn State,,Winner of G2
-G6,Second round,14,Ohio State,11,Washington
+G6,Second round,14,Oregon,11,Washington
 G7,Third round,,Winner of G3,8,USC
-G8,Third round,,Winner of G4,5,Illinois
-G9,Third round,,Winner of G5,7,UCLA
-G10,Third round,,Winner of G6,6,Minnesota
+G8,Third round,,Winner of G4,5,Nebraska
+G9,Third round,,Winner of G5,7,Minnesota
+G10,Third round,,Winner of G6,6,Illinois
 G11,Quarterfinals,1,Indiana,,Winner of G7
-G12,Quarterfinals,,Winner of G8,4,Nebraska
-G13,Quarterfinals,,Winner of G9,2,Iowa
-G14,Quarterfinals,,Winner of G10,3,Oregon
+G12,Quarterfinals,,Winner of G8,4,Wisconsin
+G13,Quarterfinals,,Winner of G9,2,UCLA
+G14,Quarterfinals,,Winner of G10,3,Iowa
 G15,Semifinals,,Winner of G11,,Winner of G12
 G16,Semifinals,,Winner of G13,,Winner of G14
 Final,Championship,,Winner of G15,,Winner of G16
