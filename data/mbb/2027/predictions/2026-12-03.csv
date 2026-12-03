@@ -1,6 +1,6 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-03,5:00 PM,401916292,Western Illinois,Indiana,False,54.6,85.6,30.9,0.996,Indiana,0.996,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2710,84
-2026-12-03,5:00 PM,401920696,Princeton,Vermont,False,73.0,66.4,-6.6,0.283,Princeton,0.717,2026-12-03 02:52 AM,False,live,Scheduled,,,,,163,261
+2026-12-03,5:00 PM,401916292,Western Illinois,Indiana,False,54.6,85.6,30.9,0.996,Indiana,0.996,2026-12-03 02:52 AM,True,live,Halftime,,,,,2710,84
+2026-12-03,5:00 PM,401920696,Princeton,Vermont,False,73.0,66.4,-6.6,0.283,Princeton,0.717,2026-12-03 02:52 AM,True,live,In Progress,,,,,163,261
 2026-12-03,6:00 PM,401911281,Binghamton,Le Moyne,False,74.0,74.1,0.1,0.502,Le Moyne,0.502,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2066,2330
 2026-12-03,6:00 PM,401920203,Coppin State,VCU,False,55.4,76.4,21.0,0.966,VCU,0.966,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2154,2670
 2026-12-03,6:00 PM,401921143,James Madison,Elon,False,77.0,70.8,-6.2,0.294,James Madison,0.706,2026-12-03 02:52 AM,False,live,Scheduled,,,,,256,2210
