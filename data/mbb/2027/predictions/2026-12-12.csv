@@ -5,7 +5,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-12,11:00 AM,401916293,UCF,Indiana,False,75.6,88.4,12.8,0.867,Indiana,0.867,2026-12-02 11:30 PM,False,live,Scheduled,,,,,2116,84
 2026-12-12,11:00 AM,401920313,Georgia Tech,Florida,True,73.2,93.5,20.4,0.962,Florida,0.962,2026-12-03 02:52 AM,False,live,Scheduled,,,,,59,57
 2026-12-12,11:00 AM,401920897,Villanova,Wisconsin,True,70.5,71.6,1.0,0.536,Wisconsin,0.536,2026-12-03 02:52 AM,False,live,Scheduled,,,,,222,275
-2026-12-12,11:00 PM,401925053,LSU New Orleans,Grambling,False,71.8,79.2,7.4,0.739,Grambling,0.739,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2443,2755
 2026-12-12,11:30 AM,401920080,Old Dominion,George Mason,False,59.4,64.1,4.7,0.657,George Mason,0.657,2026-12-03 02:52 AM,False,live,Scheduled,,,,,295,2244
 2026-12-12,12:00 PM,401911052,Miami (OH),High Point,True,76.6,81.1,4.5,0.652,High Point,0.652,2026-12-03 02:52 AM,False,live,Scheduled,,,,,193,2272
 2026-12-12,12:00 PM,401911398,Campbell,Gardner-Webb,False,77.6,73.5,-4.1,0.359,Campbell,0.641,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2097,2241
@@ -60,7 +59,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-12,3:30 PM,401921068,San Francisco,Fresno State,False,76.2,76.7,0.5,0.517,Fresno State,0.517,2026-12-02 11:30 PM,False,live,Scheduled,,,,,2539,278
 2026-12-12,3:30 PM,401921889,Northwestern,Michigan,False,73.5,81.6,8.2,0.761,Michigan,0.761,2026-12-02 11:30 PM,False,live,Scheduled,,,,,77,130
 2026-12-12,4:00 PM,401909722,Mercyhurst,Syracuse,False,58.3,78.5,20.2,0.96,Syracuse,0.96,2026-12-02 11:30 PM,False,live,Scheduled,,,,,2385,183
-2026-12-12,4:00 PM,401911476,Southern Utah,San José State,False,72.5,85.6,13.1,0.873,San José State,0.873,2026-12-02 11:30 PM,False,live,Scheduled,,,,,253,23
+2026-12-12,4:00 PM,401917569,Utah Valley,Pacific,False,72.5,73.9,1.4,0.55,Pacific,0.55,2026-12-03 05:38 AM,False,live,Scheduled,,,,,3084,279
 2026-12-12,4:00 PM,401921035,UNC Wilmington,Georgia Southern,False,90.8,81.9,-8.9,0.218,UNC Wilmington,0.782,2026-12-03 02:52 AM,False,live,Scheduled,,,,,350,290
 2026-12-12,4:00 PM,401926109,East Tennessee State,Jacksonville State,False,63.5,65.6,2.2,0.575,Jacksonville State,0.575,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2193,55
 2026-12-12,4:00 PM,401928627,Missouri State,Tarleton State,False,66.5,65.9,-0.6,0.478,Missouri State,0.522,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2623,2627
@@ -84,6 +83,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-12,7:00 PM,401920957,Southern Illinois,Little Rock,False,87.2,81.9,-5.4,0.32,Southern Illinois,0.68,2026-12-03 02:52 AM,False,live,Scheduled,,,,,79,2031
 2026-12-12,7:00 PM,401921178,IU Indianapolis,Loyola Chicago,False,65.5,78.0,12.5,0.861,Loyola Chicago,0.861,2026-12-03 02:52 AM,False,live,Scheduled,,,,,85,2350
 2026-12-12,8:00 PM,401909766,Central Arkansas,Colorado,False,67.0,73.9,6.9,0.727,Colorado,0.727,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2110,38
+2026-12-12,8:00 PM,401911476,Southern Utah,San José State,False,72.5,85.6,13.1,0.873,San José State,0.873,2026-12-02 11:30 PM,False,live,Scheduled,,,,,253,23
 2026-12-12,9:00 PM,401909498,Gonzaga,Creighton,False,81.3,79.4,-1.9,0.434,Gonzaga,0.566,2026-12-03 02:52 AM,False,live,Scheduled,,,,,2250,156
 2026-12-12,9:00 PM,401911462,Sam Houston,Nevada,False,72.2,77.8,5.6,0.686,Nevada,0.686,2026-12-02 11:30 PM,False,live,Scheduled,,,,,2534,2440
 2026-12-12,9:00 PM,401920301,North Dakota,Cal State Northridge,False,78.0,86.2,8.2,0.763,Cal State Northridge,0.763,2026-12-03 02:52 AM,False,live,Scheduled,,,,,155,2463
