@@ -1,0 +1,137 @@
+date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
+2026-01-24,10:00 AM,401807703,Bellarmine,North Florida,False,87.1,85.9,-1.2,0.458,Bellarmine,0.542,,True,recalculated,Final,114,117,False,4.2,91,2454
+2026-01-24,10:00 AM,401808194,Ole Miss,Kentucky,False,68.2,77.6,9.3,0.791,Kentucky,0.791,,True,recalculated,Final,63,72,True,-0.3,145,96
+2026-01-24,10:00 AM,401809342,Mercer,Wofford,False,84.5,80.6,-3.9,0.366,Mercer,0.634,,True,recalculated,Final,77,80,False,6.9,2382,2747
+2026-01-24,10:59 PM,401809144,Cal State Northridge,Hawai'i,False,71.6,83.1,11.5,0.841,Hawai'i,0.841,,True,recalculated,Final,68,89,True,9.5,2463,62
+2026-01-24,11:00 AM,401808195,Vanderbilt,Mississippi State,False,85.5,75.4,-10.1,0.189,Vanderbilt,0.811,,True,recalculated,Final,88,56,True,-21.9,238,344
+2026-01-24,11:00 AM,401812031,Hofstra,William & Mary,False,78.9,80.5,1.7,0.557,William & Mary,0.557,,True,recalculated,Final,82,89,True,5.3,2275,2729
+2026-01-24,11:00 AM,401812032,Monmouth,Campbell,False,72.9,76.8,3.8,0.631,Campbell,0.631,,True,recalculated,Final,88,73,False,-18.8,2405,2097
+2026-01-24,11:00 AM,401812033,Towson,North Carolina A&T,False,70.2,65.2,-4.9,0.334,Towson,0.666,,True,recalculated,Final,73,80,False,11.9,119,2448
+2026-01-24,11:00 AM,401812034,Elon,Charleston,False,79.6,81.4,1.7,0.56,Charleston,0.56,,True,recalculated,Final,70,80,True,8.3,2210,232
+2026-01-24,11:00 AM,401812035,UNC Wilmington,Hampton,False,69.6,64.7,-4.8,0.337,UNC Wilmington,0.663,,True,recalculated,Final,75,67,True,-3.2,350,2261
+2026-01-24,11:00 AM,401813389,Niagara,Sacred Heart,False,65.9,75.2,9.3,0.791,Sacred Heart,0.791,,True,recalculated,Final,70,71,True,-8.3,315,2529
+2026-01-24,11:00 AM,401818560,Brown,Princeton,False,61.2,66.1,4.9,0.666,Princeton,0.666,,True,recalculated,Final,53,63,True,5.1,225,163
+2026-01-24,11:00 AM,401820689,Wake Forest,Duke,False,67.0,83.8,16.7,0.927,Duke,0.927,,True,recalculated,Final,69,90,True,4.3,154,150
+2026-01-24,11:00 AM,401820690,Clemson,Georgia Tech,False,75.9,66.2,-9.7,0.199,Clemson,0.801,,True,recalculated,Final,77,63,True,-4.3,228,59
+2026-01-24,11:00 AM,401820693,NC State,Pittsburgh,False,79.5,71.8,-7.7,0.251,NC State,0.749,,True,recalculated,Final,81,72,True,-1.3,152,221
+2026-01-24,11:00 AM,401820697,North Carolina,Virginia,False,71.8,78.7,6.9,0.727,Virginia,0.727,,True,recalculated,Final,85,80,False,-11.9,153,258
+2026-01-24,11:00 AM,401824389,American University,Holy Cross,False,73.1,68.0,-5.1,0.329,American University,0.671,,True,recalculated,Final,76,67,True,-3.9,44,107
+2026-01-24,11:00 AM,401825466,Maryland,Michigan State,False,58.5,79.0,20.5,0.963,Michigan State,0.963,,True,recalculated,Final,48,91,True,22.5,120,127
+2026-01-24,11:00 AM,401825467,Nebraska,Minnesota,False,71.2,62.6,-8.6,0.226,Nebraska,0.774,,True,recalculated,Final,76,57,True,-10.4,158,135
+2026-01-24,11:30 AM,401806453,Eastern Illinois,Morehead State,False,66.2,68.6,2.4,0.582,Morehead State,0.582,,True,recalculated,Final,68,73,True,2.6,2197,2413
+2026-01-24,11:30 AM,401822913,Villanova,UConn,False,63.5,69.5,6.0,0.699,UConn,0.699,,True,recalculated,Final,67,75,True,2.0,222,41
+2026-01-24,11:30 AM,401822916,Georgetown,Providence,False,81.4,88.8,7.4,0.741,Providence,0.741,,True,recalculated,Final,81,78,False,-10.4,46,2507
+2026-01-24,12:00 PM,401804900,Delaware,Liberty,False,60.2,75.2,15.0,0.904,Liberty,0.904,,True,recalculated,Final,51,67,True,1.0,48,2335
+2026-01-24,12:00 PM,401808197,South Carolina,Texas A&M,False,76.2,82.4,6.2,0.704,Texas A&M,0.704,,True,recalculated,Final,69,92,True,16.8,2579,245
+2026-01-24,12:00 PM,401808198,Georgia,Texas,False,87.7,86.7,-1.0,0.464,Georgia,0.536,,True,recalculated,Final,67,87,False,21.0,61,251
+2026-01-24,12:00 PM,401808635,Southern Miss,Coastal Carolina,False,70.1,71.6,1.5,0.553,Coastal Carolina,0.553,,True,recalculated,Final,67,85,True,16.5,2572,324
+2026-01-24,12:00 PM,401808638,Texas State,James Madison,False,70.2,74.5,4.3,0.645,James Madison,0.645,,True,recalculated,Final,57,82,True,20.7,326,256
+2026-01-24,12:00 PM,401812132,UMass Lowell,UMBC,False,74.2,79.5,5.2,0.676,UMBC,0.676,,True,recalculated,Final,56,79,True,17.8,2349,2378
+2026-01-24,12:00 PM,401812133,Vermont,Bryant,False,71.5,64.1,-7.4,0.26,Vermont,0.74,,True,recalculated,Final,62,52,True,-2.6,261,2803
+2026-01-24,12:00 PM,401813336,Quinnipiac,Marist,False,66.0,69.5,3.5,0.62,Marist,0.62,,True,recalculated,Final,64,71,True,3.5,2514,2368
+2026-01-24,12:00 PM,401817636,Green Bay,Robert Morris,False,69.7,73.8,4.1,0.64,Robert Morris,0.64,,True,recalculated,Final,71,67,False,-8.1,2739,2523
+2026-01-24,12:00 PM,401817637,Milwaukee,Youngstown State,False,73.5,77.8,4.3,0.644,Youngstown State,0.644,,True,recalculated,Final,65,64,False,-5.3,270,2754
+2026-01-24,12:00 PM,401817638,Northern Kentucky,Wright State,False,73.8,77.8,4.0,0.638,Wright State,0.638,,True,recalculated,Final,80,88,True,4.0,94,2750
+2026-01-24,12:00 PM,401828193,Temple,UTSA,False,80.1,67.6,-12.5,0.138,Temple,0.862,,True,recalculated,Final,70,64,True,6.5,218,2636
+2026-01-24,12:00 PM,401830207,Illinois State,Belmont,False,74.1,77.6,3.4,0.618,Belmont,0.618,,True,recalculated,Final,69,80,True,7.6,2287,2057
+2026-01-24,12:00 PM,401830278,Drake,Indiana State,False,74.2,75.1,0.9,0.53,Indiana State,0.53,,True,recalculated,Final,76,62,False,-14.9,2181,282
+2026-01-24,12:30 PM,401809341,VMI,Western Carolina,False,72.5,82.5,10.0,0.808,Western Carolina,0.808,,True,recalculated,Final,58,88,True,20.0,2678,2717
+2026-01-24,12:30 PM,401820167,Army,Navy,False,65.5,76.9,11.5,0.84,Navy,0.84,,True,recalculated,Final,56,84,True,16.5,349,2426
+2026-01-24,12:30 PM,401822771,Coppin State,Norfolk State,False,65.3,79.9,14.6,0.898,Norfolk State,0.898,,True,recalculated,Final,76,103,True,12.4,2154,2450
+2026-01-24,12:30 PM,401822914,St. John's,Xavier,False,84.3,76.4,-7.9,0.246,St. John's,0.754,,True,recalculated,Final,88,83,True,2.9,2599,2752
+2026-01-24,1:00 PM,401804896,Western Kentucky,Sam Houston,False,76.8,84.0,7.2,0.734,Sam Houston,0.734,,True,recalculated,Final,58,73,True,7.8,98,2534
+2026-01-24,1:00 PM,401804898,Florida International,New Mexico State,False,76.2,83.2,7.0,0.728,New Mexico State,0.728,,True,recalculated,Final,81,78,False,-10.0,2229,166
+2026-01-24,1:00 PM,401808196,Oklahoma,Missouri,False,76.4,79.4,3.0,0.602,Missouri,0.602,,True,recalculated,Final,87,88,True,-2.0,201,142
+2026-01-24,1:00 PM,401808637,Arkansas State,Georgia State,False,80.4,74.4,-6.0,0.3,Arkansas State,0.7,,True,recalculated,Final,81,82,False,7.0,2032,2247
+2026-01-24,1:00 PM,401809339,Chattanooga,Samford,False,72.5,76.3,3.8,0.63,Samford,0.63,,True,recalculated,Final,64,75,True,7.2,236,2535
+2026-01-24,1:00 PM,401812030,Northeastern,Drexel,False,70.3,75.2,4.9,0.666,Drexel,0.666,,True,recalculated,Final,78,83,True,0.1,111,2182
+2026-01-24,1:00 PM,401812130,UAlbany,New Hampshire,False,67.1,69.0,2.0,0.567,New Hampshire,0.567,,True,recalculated,Final,72,80,True,6.0,399,160
+2026-01-24,1:00 PM,401812131,Binghamton,Maine,False,59.0,65.9,6.9,0.726,Maine,0.726,,True,recalculated,Final,63,79,True,9.1,2066,311
+2026-01-24,1:00 PM,401812589,Yale,Pennsylvania,False,84.7,78.5,-6.1,0.298,Yale,0.702,,True,recalculated,Final,77,60,True,-10.9,43,219
+2026-01-24,1:00 PM,401812616,Cornell,Harvard,False,83.2,85.8,2.6,0.59,Harvard,0.59,,True,recalculated,Final,86,79,False,-9.6,172,108
+2026-01-24,1:00 PM,401814539,Northern Illinois,Ball State,False,67.5,69.2,1.8,0.561,Ball State,0.561,,True,recalculated,Final,53,58,True,3.2,2459,2050
+2026-01-24,1:00 PM,401818400,St. Thomas,South Dakota,False,86.7,78.9,-7.8,0.249,St. Thomas,0.751,,True,recalculated,Final,90,78,True,-4.2,2900,233
+2026-01-24,1:00 PM,401818541,Columbia,Dartmouth,False,78.9,77.3,-1.6,0.445,Columbia,0.555,,True,recalculated,Final,79,69,True,-8.4,171,159
+2026-01-24,1:00 PM,401820200,Bucknell,Loyola Maryland,False,72.6,73.9,1.4,0.547,Loyola Maryland,0.547,,True,recalculated,Final,62,67,True,3.6,2083,2352
+2026-01-24,1:00 PM,401820696,Miami,Syracuse,False,76.2,74.2,-2.0,0.432,Miami,0.568,,True,recalculated,Final,85,76,True,-7.0,2390,183
+2026-01-24,1:00 PM,401823925,Winthrop,Presbyterian,False,75.4,68.4,-7.0,0.271,Winthrop,0.729,,True,recalculated,Final,82,72,True,-3.0,2737,2506
+2026-01-24,1:00 PM,401824369,Boston University,Colgate,False,71.0,79.4,8.4,0.768,Colgate,0.768,,True,recalculated,Final,79,80,True,-7.4,104,2142
+2026-01-24,1:00 PM,401827639,West Virginia,Arizona,False,64.2,78.3,14.2,0.891,Arizona,0.891,,True,recalculated,Final,53,88,True,20.8,277,12
+2026-01-24,1:00 PM,401827646,Houston,Texas Tech,False,69.4,69.3,-0.0,0.498,Houston,0.502,,True,recalculated,Final,86,90,True,4.0,248,2641
+2026-01-24,1:00 PM,401828389,Dayton,Saint Joseph's,False,72.5,66.2,-6.3,0.292,Dayton,0.708,,True,recalculated,Final,74,81,False,13.3,2168,2603
+2026-01-24,1:00 PM,401828390,Duquesne,Loyola Chicago,False,84.2,75.1,-9.1,0.215,Duquesne,0.785,,True,recalculated,Final,71,59,True,-2.9,2184,2350
+2026-01-24,1:00 PM,401828391,George Mason,Rhode Island,False,68.2,65.8,-2.4,0.418,George Mason,0.582,,True,recalculated,Final,65,74,False,11.4,2244,227
+2026-01-24,1:00 PM,401828691,Morgan State,Howard,False,67.1,82.1,15.0,0.904,Howard,0.904,,True,recalculated,Final,78,77,False,-16.0,2415,47
+2026-01-24,1:15 PM,401820691,Virginia Tech,Louisville,False,75.1,85.1,10.0,0.807,Louisville,0.807,,True,recalculated,Final,71,85,True,4.0,259,97
+2026-01-24,1:30 PM,401806456,Tennessee Tech,SIU Edwardsville,False,63.5,71.8,8.4,0.767,SIU Edwardsville,0.767,,True,recalculated,Final,58,62,True,-4.4,2635,2565
+2026-01-24,1:30 PM,401807707,Queens University,West Georgia,False,87.7,79.3,-8.4,0.232,Queens University,0.768,,True,recalculated,Final,66,74,False,16.4,2511,2698
+2026-01-24,1:30 PM,401808925,Nicholls,SE Louisiana,False,71.7,71.0,-0.7,0.476,Nicholls,0.524,,True,recalculated,Final,61,67,False,6.7,2447,2545
+2026-01-24,2:00 PM,401807705,Eastern Kentucky,Jacksonville,False,71.5,70.6,-0.9,0.469,Eastern Kentucky,0.531,,True,recalculated,Final,76,81,False,5.9,2198,294
+2026-01-24,2:00 PM,401808636,Troy,Georgia Southern,False,84.7,77.2,-7.5,0.257,Troy,0.743,,True,recalculated,Final,83,78,True,2.5,2653,290
+2026-01-24,2:00 PM,401817639,Oakland,Detroit Mercy,False,90.7,82.8,-7.9,0.246,Oakland,0.754,,True,recalculated,Final,95,87,True,-0.1,2473,2174
+2026-01-24,2:00 PM,401818398,North Dakota State,Oral Roberts,False,76.8,67.4,-9.4,0.207,North Dakota State,0.793,,True,recalculated,Final,86,58,True,-18.6,2449,198
+2026-01-24,2:00 PM,401823849,Saint Peter's,Merrimack,False,64.0,66.4,2.4,0.584,Merrimack,0.584,,True,recalculated,Final,59,67,True,5.6,2612,2771
+2026-01-24,2:00 PM,401825468,Illinois,Purdue,False,74.7,77.7,3.1,0.605,Purdue,0.605,,True,recalculated,Final,88,82,False,-9.1,356,2509
+2026-01-24,2:00 PM,401827643,UCF,Colorado,False,82.9,82.3,-0.6,0.48,UCF,0.52,,True,recalculated,Final,95,86,True,-8.4,2116,38
+2026-01-24,2:00 PM,401827645,Iowa State,Oklahoma State,False,88.1,78.3,-9.8,0.197,Iowa State,0.803,,True,recalculated,Final,84,71,True,-3.2,66,197
+2026-01-24,2:00 PM,401828392,Richmond,George Washington,False,78.0,85.7,7.7,0.748,George Washington,0.748,,True,recalculated,Final,69,85,True,8.3,257,45
+2026-01-24,2:30 PM,401806454,Tennessee State,Lindenwood,False,78.3,82.1,3.8,0.628,Lindenwood,0.628,,True,recalculated,Final,96,86,False,-13.8,2634,2815
+2026-01-24,2:30 PM,401808879,LSU New Orleans,McNeese,False,73.3,87.9,14.6,0.899,McNeese,0.899,,True,recalculated,Final,63,82,True,4.4,2443,2377
+2026-01-24,2:30 PM,401814537,Kent State,Eastern Michigan,False,78.5,78.5,0.0,0.502,Eastern Michigan,0.502,,True,recalculated,Final,76,75,False,-1.0,2309,2199
+2026-01-24,2:30 PM,401827204,Alabama A&M,Texas Southern,False,73.8,72.4,-1.4,0.451,Alabama A&M,0.549,,True,recalculated,Final,74,89,False,16.4,2010,2640
+2026-01-24,3:00 PM,401804899,Missouri State,UTEP,False,69.0,66.2,-2.8,0.402,Missouri State,0.598,,True,recalculated,Final,62,57,True,-2.2,2623,2638
+2026-01-24,3:00 PM,401808193,Auburn,Florida,False,76.5,85.0,8.5,0.771,Florida,0.771,,True,recalculated,Final,76,67,False,-17.5,2,57
+2026-01-24,3:00 PM,401808970,Stephen F. Austin,Lamar,False,70.1,62.6,-7.5,0.258,Stephen F. Austin,0.742,,True,recalculated,Final,88,81,True,0.5,2617,2320
+2026-01-24,3:00 PM,401813413,Rider,Mount St. Mary's,False,64.7,72.6,8.0,0.756,Mount St. Mary's,0.756,,True,recalculated,Final,61,71,True,2.0,2520,116
+2026-01-24,3:00 PM,401818397,North Dakota,Denver,False,80.3,86.1,5.7,0.691,Denver,0.691,,True,recalculated,Final,93,86,False,-12.7,155,2172
+2026-01-24,3:00 PM,401820565,Air Force,Boise State,False,53.9,76.4,22.5,0.975,Boise State,0.975,,True,recalculated,Final,54,96,True,19.5,2005,68
+2026-01-24,3:00 PM,401820694,Florida State,SMU,False,78.2,91.5,13.3,0.876,SMU,0.876,,True,recalculated,Final,80,83,True,-10.3,52,2567
+2026-01-24,3:00 PM,401823777,San Diego State,UNLV,False,79.9,74.4,-5.5,0.316,San Diego State,0.684,,True,recalculated,Final,82,71,True,-5.5,21,2439
+2026-01-24,3:00 PM,401827117,Jackson State,Bethune-Cookman,False,74.6,83.7,9.1,0.785,Bethune-Cookman,0.785,,True,recalculated,Final,48,85,True,27.9,2296,2065
+2026-01-24,3:00 PM,401828192,Memphis,Wichita State,False,68.3,72.0,3.7,0.626,Wichita State,0.626,,True,recalculated,Final,59,74,True,11.3,235,2724
+2026-01-24,3:00 PM,401829329,San José State,Wyoming,False,67.2,79.5,12.3,0.858,Wyoming,0.858,,True,recalculated,Final,62,66,True,-8.3,23,2751
+2026-01-24,3:00 PM,401830279,Murray State,Northern Iowa,False,70.0,71.1,1.0,0.536,Northern Iowa,0.536,,True,recalculated,Final,76,81,True,4.0,93,2460
+2026-01-24,3:30 PM,401808712,East Texas A&M,Northwestern State,False,74.2,75.3,1.1,0.538,Northwestern State,0.538,,True,recalculated,Postponed,,,,,2837,2466
+2026-01-24,3:30 PM,401808979,UT Rio Grande Valley,Houston Christian,False,72.9,68.7,-4.2,0.359,UT Rio Grande Valley,0.641,,True,recalculated,Final,68,51,True,-12.8,292,2277
+2026-01-24,3:30 PM,401820491,Texas A&M-Corpus Christi,Incarnate Word,False,66.1,64.9,-1.2,0.46,Texas A&M-Corpus Christi,0.54,,True,recalculated,Final,79,71,True,-6.8,357,2916
+2026-01-24,3:30 PM,401828196,Tulsa,Rice,False,84.6,71.3,-13.3,0.123,Tulsa,0.877,,True,recalculated,Final,87,81,True,7.3,202,242
+2026-01-24,3:30 PM,401830244,Delaware State,North Carolina Central,False,64.2,70.6,6.4,0.712,North Carolina Central,0.712,,True,recalculated,Postponed,,,,,2169,2428
+2026-01-24,4:00 PM,401808192,LSU,Arkansas,False,80.7,88.3,7.6,0.746,Arkansas,0.746,,True,recalculated,Final,81,85,True,-3.6,99,8
+2026-01-24,4:00 PM,401808459,Sacramento State,Eastern Washington,False,80.2,86.2,6.1,0.701,Eastern Washington,0.701,,True,recalculated,Final,67,75,True,1.9,16,331
+2026-01-24,4:00 PM,401808476,Portland State,Idaho,False,71.1,71.9,0.8,0.528,Idaho,0.528,,True,recalculated,Final,69,66,False,-3.8,2502,70
+2026-01-24,4:00 PM,401809129,UC Riverside,UC Davis,False,72.4,82.3,9.8,0.803,UC Davis,0.803,,True,recalculated,Final,66,74,True,-1.8,27,302
+2026-01-24,4:00 PM,401814535,Bowling Green,Toledo,False,78.7,76.6,-2.1,0.429,Bowling Green,0.571,,True,recalculated,Final,72,73,False,3.1,189,2649
+2026-01-24,4:00 PM,401822915,Seton Hall,DePaul,False,67.0,62.2,-4.8,0.339,Seton Hall,0.661,,True,recalculated,Final,60,67,False,11.8,2550,305
+2026-01-24,4:00 PM,401828388,VCU,Davidson,False,77.5,72.7,-4.8,0.338,VCU,0.662,,True,recalculated,Final,75,69,True,-1.2,2670,2166
+2026-01-24,4:30 PM,401827052,Alabama State,Prairie View A&M,False,79.7,83.2,3.5,0.621,Prairie View A&M,0.621,,True,recalculated,Final,95,80,False,-18.5,2011,2504
+2026-01-24,4:30 PM,401827642,Utah,BYU,False,74.8,92.5,17.7,0.938,BYU,0.938,,True,recalculated,Final,78,91,True,-4.7,254,252
+2026-01-24,5:00 PM,401808492,Idaho State,Montana,False,73.5,78.6,5.1,0.67,Montana,0.67,,True,recalculated,Final,60,69,True,3.9,304,149
+2026-01-24,5:00 PM,401814536,Central Michigan,Western Michigan,False,71.7,80.0,8.3,0.765,Western Michigan,0.765,,True,recalculated,Final,65,77,True,3.7,2117,2711
+2026-01-24,5:00 PM,401820692,Boston College,Notre Dame,False,60.6,69.2,8.6,0.773,Notre Dame,0.773,,True,recalculated,Final,64,68,True,-4.6,103,87
+2026-01-24,5:00 PM,401825469,Northwestern,UCLA,False,69.8,74.5,4.6,0.657,UCLA,0.657,,True,recalculated,Final,64,71,True,2.4,77,26
+2026-01-24,5:00 PM,401827026,Arkansas-Pine Bluff,Southern,False,78.5,84.0,5.5,0.684,Southern,0.684,,True,recalculated,Final,75,74,False,-6.5,2029,2582
+2026-01-24,5:00 PM,401827641,TCU,Baylor,False,75.8,77.4,1.6,0.555,Baylor,0.555,,True,recalculated,Final,97,90,False,-8.6,2628,239
+2026-01-24,5:00 PM,401829212,Pepperdine,Washington State,False,66.8,76.5,9.7,0.8,Washington State,0.8,,True,recalculated,Final,79,95,True,6.3,2492,265
+2026-01-24,5:00 PM,401829687,Alcorn State,Florida A&M,False,70.2,77.5,7.3,0.737,Florida A&M,0.737,,True,recalculated,Final,58,66,True,0.7,2016,50
+2026-01-24,6:00 PM,401809158,Cal State Fullerton,Cal Poly,False,89.0,86.9,-2.0,0.429,Cal State Fullerton,0.571,,True,recalculated,Final,93,78,True,-13.0,2239,13
+2026-01-24,6:00 PM,401813314,Manhattan,Iona,False,74.1,85.5,11.4,0.839,Iona,0.839,,True,recalculated,Final,57,66,True,-2.4,2363,314
+2026-01-24,6:00 PM,401813364,Canisius,Fairfield,False,65.7,75.2,9.6,0.798,Fairfield,0.798,,True,recalculated,Final,55,61,True,-3.6,2099,2217
+2026-01-24,6:00 PM,401823337,UC Santa Barbara,Long Beach State,False,76.1,73.2,-2.9,0.399,UC Santa Barbara,0.601,,True,recalculated,Final,74,71,True,-0.1,2540,299
+2026-01-24,6:00 PM,401829216,Seattle U,Pacific,False,66.1,68.7,2.6,0.588,Pacific,0.588,,True,recalculated,Final,54,56,True,-0.6,2547,279
+2026-01-24,6:00 PM,401829417,Lafayette,Lehigh,False,71.3,74.8,3.5,0.619,Lehigh,0.619,,True,recalculated,Final,59,64,True,1.5,322,2329
+2026-01-24,6:50 PM,401823797,Grand Canyon,Fresno State,False,68.3,66.1,-2.2,0.425,Grand Canyon,0.575,,True,recalculated,Final,68,57,True,-8.8,2253,278
+2026-01-24,7:00 PM,401805180,Utah Valley,California Baptist,False,73.1,72.0,-1.1,0.462,Utah Valley,0.538,,True,recalculated,Final,71,78,False,8.1,3084,2856
+2026-01-24,7:00 PM,401808516,Weber State,Montana State,False,71.3,77.7,6.4,0.711,Montana State,0.711,,True,recalculated,Final,88,91,True,-3.4,2692,147
+2026-01-24,7:00 PM,401808526,Northern Colorado,Northern Arizona,False,77.4,70.1,-7.3,0.262,Northern Colorado,0.738,,True,recalculated,Final,77,81,False,11.3,2458,2464
+2026-01-24,7:00 PM,401818399,Omaha,Kansas City,False,76.8,72.8,-4.0,0.364,Omaha,0.636,,True,recalculated,Final,77,60,True,-13.0,2437,140
+2026-01-24,7:00 PM,401820695,California,Stanford,False,71.8,74.3,2.5,0.585,Stanford,0.585,,True,recalculated,Final,78,66,False,-14.5,25,24
+2026-01-24,7:00 PM,401827644,Kansas,Kansas State,False,83.7,74.8,-8.9,0.22,Kansas,0.78,,True,recalculated,Final,86,62,True,-15.1,2305,2306
+2026-01-24,7:00 PM,401829213,Saint Mary's,Portland,False,80.2,66.1,-14.0,0.111,Saint Mary's,0.889,,True,recalculated,Final,75,69,True,8.0,2608,2501
+2026-01-24,7:00 PM,401829214,San Francisco,Gonzaga,False,65.1,84.2,19.1,0.952,Gonzaga,0.952,,True,recalculated,Final,66,68,True,-17.1,2539,2250
+2026-01-24,7:00 PM,401829316,Nevada,New Mexico,False,72.5,77.9,5.3,0.678,New Mexico,0.678,,True,recalculated,Final,73,80,True,1.7,2440,167
+2026-01-24,7:00 PM,401830229,UIC,Bradley,False,69.8,73.6,3.7,0.628,Bradley,0.628,,True,recalculated,Final,85,70,False,-18.7,82,71
+2026-01-24,7:30 PM,401808199,Tennessee,Alabama,False,81.4,85.9,4.5,0.651,Alabama,0.651,,True,recalculated,Final,79,73,False,-10.5,2633,333
+2026-01-24,8:00 PM,401805179,Southern Utah,Utah Tech,False,70.7,78.3,7.6,0.745,Utah Tech,0.745,,True,recalculated,Final,91,102,True,3.4,253,3101
+2026-01-24,8:30 PM,401829215,Santa Clara,San Diego,False,87.1,74.0,-13.2,0.126,Santa Clara,0.874,,True,recalculated,Final,85,73,True,1.2,2541,301
+2026-01-24,9:00 PM,401809093,UC Irvine,UC San Diego,False,68.4,73.0,4.7,0.658,UC San Diego,0.658,,True,recalculated,Final,61,59,False,-6.7,300,28
+2026-01-24,9:00 PM,401827640,Cincinnati,Arizona State,False,74.6,74.0,-0.6,0.479,Cincinnati,0.521,,True,recalculated,Final,68,82,False,14.6,2132,9

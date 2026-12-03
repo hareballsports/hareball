@@ -1,0 +1,36 @@
+date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
+2026-01-27,10:00 PM,401830322,New Mexico,UNLV,False,83.1,75.4,-7.7,0.251,New Mexico,0.749,,True,recalculated,Final,89,61,True,-20.3,167,2439
+2026-01-27,1:00 PM,401827164,Alabama State,Texas Southern,False,80.7,80.3,-0.4,0.484,Alabama State,0.516,,True,recalculated,Final,64,96,False,32.4,2011,2640
+2026-01-27,1:00 PM,401858319,Alabama A&M,Prairie View A&M,False,75.0,77.8,2.8,0.597,Prairie View A&M,0.597,,True,recalculated,Final,80,60,False,-22.8,2010,2504
+2026-01-27,3:00 PM,401808941,Northwestern State,Stephen F. Austin,False,64.7,81.1,16.5,0.924,Stephen F. Austin,0.924,,True,recalculated,Final,67,69,True,-14.5,2466,2617
+2026-01-27,3:30 PM,401808909,LSU New Orleans,Nicholls,False,80.6,82.4,1.8,0.562,Nicholls,0.562,,True,recalculated,Final,80,62,False,-19.8,2443,2447
+2026-01-27,5:00 PM,401820704,Wake Forest,Pittsburgh,False,74.8,72.9,-1.8,0.437,Wake Forest,0.563,,True,recalculated,Final,76,80,False,5.8,154,221
+2026-01-27,5:30 PM,401825475,Michigan State,Rutgers,False,75.8,57.9,-18.0,0.059,Michigan State,0.941,,True,recalculated,Final,88,79,True,9.0,127,164
+2026-01-27,6:00 PM,401808206,Arkansas,Oklahoma,False,88.8,82.8,-5.9,0.303,Arkansas,0.697,,True,recalculated,Final,83,79,True,1.9,8,201
+2026-01-27,6:00 PM,401808880,McNeese,SE Louisiana,False,75.4,62.5,-12.9,0.132,McNeese,0.868,,True,recalculated,Final,76,66,True,2.9,2377,2545
+2026-01-27,6:00 PM,401814540,Buffalo,Bowling Green,False,71.5,79.0,7.5,0.743,Bowling Green,0.743,,True,recalculated,Final,89,78,False,-18.5,2084,189
+2026-01-27,6:00 PM,401814541,Eastern Michigan,Central Michigan,False,71.7,64.8,-6.9,0.274,Eastern Michigan,0.726,,True,recalculated,Final,65,100,False,41.9,2199,2117
+2026-01-27,6:00 PM,401814542,Ohio,Kent State,False,80.5,88.3,7.9,0.753,Kent State,0.753,,True,recalculated,Final,57,72,True,7.1,195,2309
+2026-01-27,6:00 PM,401814544,Toledo,Akron,False,81.8,94.6,12.8,0.867,Akron,0.867,,True,recalculated,Final,81,91,True,-2.8,2649,2006
+2026-01-27,6:00 PM,401820702,Syracuse,NC State,False,72.1,82.1,10.0,0.807,NC State,0.807,,True,recalculated,Final,68,88,True,10.0,183,152
+2026-01-27,6:00 PM,401820703,Virginia,Notre Dame,False,75.3,67.3,-8.0,0.243,Virginia,0.757,,True,recalculated,Final,100,97,True,5.0,258,87
+2026-01-27,6:00 PM,401825474,Nebraska,Michigan,False,73.3,82.0,8.7,0.776,Michigan,0.776,,True,recalculated,Final,72,75,True,-5.7,158,130
+2026-01-27,6:00 PM,401827647,Arizona State,UCF,False,80.0,87.4,7.3,0.738,UCF,0.738,,True,recalculated,Final,76,79,True,-4.3,9,2116
+2026-01-27,6:00 PM,401828393,Rhode Island,Dayton,False,65.2,70.1,4.9,0.665,Dayton,0.665,,True,recalculated,Final,81,76,False,-9.9,227,2168
+2026-01-27,6:00 PM,401828396,Richmond,VCU,False,75.0,85.4,10.3,0.816,VCU,0.816,,True,recalculated,Final,69,77,True,-2.3,257,2670
+2026-01-27,6:00 PM,401858320,East Texas A&M,Lamar,False,67.1,73.1,6.1,0.701,Lamar,0.701,,True,recalculated,Final,61,82,True,14.9,2837,2320
+2026-01-27,6:30 PM,401822918,Providence,UConn,False,72.7,87.7,15.0,0.904,UConn,0.904,,True,recalculated,Final,81,87,True,-9.0,2507,41
+2026-01-27,7:00 PM,401808204,Missouri,Alabama,False,80.5,91.5,11.0,0.831,Alabama,0.831,,True,recalculated,Final,64,90,True,15.0,142,333
+2026-01-27,7:00 PM,401814545,Western Michigan,Northern Illinois,False,76.6,73.7,-2.9,0.401,Western Michigan,0.599,,True,recalculated,Final,65,85,False,22.9,2711,2459
+2026-01-27,7:00 PM,401820479,Incarnate Word,Houston Christian,False,71.6,69.4,-2.2,0.423,Incarnate Word,0.577,,True,recalculated,Final,75,81,False,8.2,2916,2277
+2026-01-27,7:00 PM,401820699,Georgia Tech,Virginia Tech,False,70.8,82.1,11.3,0.838,Virginia Tech,0.838,,True,recalculated,Final,65,71,True,-5.3,59,259
+2026-01-27,7:00 PM,401828394,George Washington,Saint Louis,False,80.8,91.4,10.6,0.821,Saint Louis,0.821,,True,recalculated,Final,76,79,True,-7.6,45,139
+2026-01-27,7:00 PM,401830281,Indiana State,UIC,False,68.8,75.7,6.9,0.724,UIC,0.724,,True,recalculated,Final,74,76,True,-4.9,282,82
+2026-01-27,7:30 PM,401827648,Kansas State,West Virginia,False,71.0,76.4,5.4,0.682,West Virginia,0.682,,True,recalculated,Final,54,59,True,-0.4,2306,277
+2026-01-27,8:00 PM,401808205,Kentucky,Vanderbilt,False,78.0,84.5,6.5,0.714,Vanderbilt,0.714,,True,recalculated,Final,55,80,True,18.5,96,238
+2026-01-27,8:00 PM,401814543,Massachusetts,Miami (OH),False,77.9,89.1,11.2,0.835,Miami (OH),0.835,,True,recalculated,Final,84,86,True,-9.2,113,193
+2026-01-27,8:00 PM,401825473,Purdue,Indiana,False,78.3,74.1,-4.2,0.357,Purdue,0.643,,True,recalculated,Final,67,72,False,9.2,2509,84
+2026-01-27,8:00 PM,401828395,Saint Joseph's,Loyola Chicago,False,75.8,70.0,-5.8,0.307,Saint Joseph's,0.693,,True,recalculated,Final,85,64,True,-15.2,2603,2350
+2026-01-27,8:30 PM,401822917,Creighton,Marquette,False,79.0,74.0,-5.0,0.333,Creighton,0.667,,True,recalculated,Final,62,86,False,29.0,156,269
+2026-01-27,9:00 PM,401823826,Boise State,San José State,False,75.6,64.6,-11.0,0.169,Boise State,0.831,,True,recalculated,Final,89,58,True,-20.0,68,23
+2026-01-27,9:30 PM,401823798,Grand Canyon,Nevada,False,68.8,72.6,3.8,0.63,Nevada,0.63,,True,recalculated,Final,60,66,True,2.2,2253,2440

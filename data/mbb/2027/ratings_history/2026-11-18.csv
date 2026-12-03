@@ -1,0 +1,366 @@
+date,source,rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games,d1_w,d1_l,provisional
+2026-11-18,recalculated,1,2305,Kansas,8,big12,1,37.53,122.24,84.7,75.69,5,5,0,False
+2026-11-18,recalculated,2,356,Illinois,7,big10,1,35.62,132.81,97.19,78.32,5,4,1,False
+2026-11-18,recalculated,3,238,Vanderbilt,23,sec,1,32.92,119.83,86.92,70.51,5,5,0,False
+2026-11-18,recalculated,4,248,Houston,8,big12,2,32.72,124.92,92.2,71.35,5,5,0,False
+2026-11-18,recalculated,5,41,UConn,4,bige,1,30.65,121.23,90.58,67.01,5,4,1,False
+2026-11-18,recalculated,6,142,Missouri,23,sec,2,30.63,122.08,91.45,73.02,5,4,1,False
+2026-11-18,recalculated,7,245,Texas A&M,23,sec,3,29.62,119.51,89.89,78.36,5,5,0,False
+2026-11-18,recalculated,8,2571,South Dakota State,49,summ,1,29.55,119.36,89.81,65.25,3,3,0,True
+2026-11-18,recalculated,9,12,Arizona,8,big12,3,28.77,125.45,96.67,73.25,5,4,1,False
+2026-11-18,recalculated,10,158,Nebraska,7,big10,2,28.58,116.59,88.0,69.41,5,5,0,False
+2026-11-18,recalculated,11,2599,St. John's,4,bige,2,28.02,119.14,91.12,73.56,5,5,0,False
+2026-11-18,recalculated,12,45,George Washington,3,atl10,1,27.92,117.51,89.59,70.07,4,4,0,True
+2026-11-18,recalculated,13,258,Virginia,2,acc,1,27.8,123.79,95.99,72.91,6,6,0,False
+2026-11-18,recalculated,14,2750,Wright State,45,hor,1,27.73,122.32,94.59,68.78,4,4,0,True
+2026-11-18,recalculated,15,2250,Gonzaga,21,pac12,1,27.61,128.54,100.93,71.58,4,3,1,True
+2026-11-18,recalculated,16,2641,Texas Tech,8,big12,4,27.33,105.01,77.68,67.44,5,5,0,False
+2026-11-18,recalculated,17,130,Michigan,7,big10,3,26.59,121.02,94.44,79.49,4,3,1,True
+2026-11-18,recalculated,18,251,Texas,23,sec,4,26.21,124.99,98.77,69.07,4,4,0,True
+2026-11-18,recalculated,19,139,Saint Louis,3,atl10,2,25.97,124.2,98.22,73.09,4,3,1,True
+2026-11-18,recalculated,20,2540,UC Santa Barbara,9,bigw,1,25.86,125.43,99.56,69.26,2,2,0,True
+2026-11-18,recalculated,21,145,Ole Miss,23,sec,5,25.83,113.88,88.05,71.96,4,4,0,True
+2026-11-18,recalculated,22,57,Florida,23,sec,6,25.64,124.21,98.57,66.97,6,5,1,False
+2026-11-18,recalculated,23,2132,Cincinnati,8,big12,5,25.16,114.84,89.68,70.73,5,4,1,False
+2026-11-18,recalculated,24,26,UCLA,7,big10,4,25.12,120.77,95.66,68.63,5,5,0,False
+2026-11-18,recalculated,25,277,West Virginia,8,big12,6,24.81,119.73,94.92,67.84,5,4,1,False
+2026-11-18,recalculated,26,2,Auburn,23,sec,7,24.6,114.92,90.33,70.65,5,3,2,False
+2026-11-18,recalculated,27,30,USC,7,big10,5,24.58,122.98,98.41,73.21,4,4,0,True
+2026-11-18,recalculated,28,2306,Kansas State,8,big12,7,24.55,121.54,96.99,72.86,4,3,1,True
+2026-11-18,recalculated,29,252,BYU,8,big12,8,24.43,126.15,101.71,73.94,5,5,0,False
+2026-11-18,recalculated,30,221,Pittsburgh,2,acc,2,24.19,114.9,90.71,70.4,5,5,0,False
+2026-11-18,recalculated,31,2483,Oregon,7,big10,6,23.34,135.15,111.81,71.19,3,3,0,True
+2026-11-18,recalculated,32,167,New Mexico,44,mwest,1,23.2,115.8,92.6,72.15,4,3,1,True
+2026-11-18,recalculated,33,127,Michigan State,7,big10,7,22.93,118.23,95.3,69.48,5,4,1,False
+2026-11-18,recalculated,34,99,LSU,23,sec,8,22.87,108.4,85.53,71.88,5,5,0,False
+2026-11-18,recalculated,35,21,San Diego State,21,pac12,2,22.49,118.43,95.94,68.99,5,5,0,False
+2026-11-18,recalculated,36,2253,Grand Canyon,44,mwest,2,22.45,118.57,96.12,74.18,4,4,0,True
+2026-11-18,recalculated,37,135,Minnesota,7,big10,8,22.18,115.12,92.94,66.38,5,5,0,False
+2026-11-18,recalculated,38,2509,Purdue,7,big10,9,22.18,123.01,100.82,63.78,5,3,2,False
+2026-11-18,recalculated,39,2294,Iowa,7,big10,10,21.95,119.55,97.6,63.95,4,2,2,True
+2026-11-18,recalculated,40,328,Utah State,21,pac12,3,21.85,124.07,102.22,75.07,5,5,0,False
+2026-11-18,recalculated,41,269,Marquette,4,bige,3,21.79,106.04,84.26,68.38,5,3,2,False
+2026-11-18,recalculated,42,150,Duke,2,acc,3,21.2,108.75,87.55,76.03,5,3,2,False
+2026-11-18,recalculated,43,259,Virginia Tech,2,acc,4,20.78,120.54,99.76,71.32,5,5,0,False
+2026-11-18,recalculated,44,152,NC State,2,acc,5,20.52,117.26,96.74,69.75,4,4,0,True
+2026-11-18,recalculated,45,68,Boise State,21,pac12,4,20.22,125.23,105.02,80.66,3,2,1,True
+2026-11-18,recalculated,46,333,Alabama,23,sec,9,20.18,125.17,104.99,77.91,5,5,0,False
+2026-11-18,recalculated,47,2674,Valparaiso,18,mvc,1,19.89,112.42,92.53,69.83,3,2,1,True
+2026-11-18,recalculated,48,239,Baylor,8,big12,9,19.86,116.01,96.15,73.3,5,4,1,False
+2026-11-18,recalculated,49,197,Oklahoma State,8,big12,10,19.59,117.55,97.96,71.33,4,3,1,True
+2026-11-18,recalculated,50,305,DePaul,4,bige,4,19.52,111.93,92.42,67.85,5,5,0,False
+2026-11-18,recalculated,51,84,Indiana,7,big10,11,19.49,117.74,98.25,70.06,5,5,0,False
+2026-11-18,recalculated,52,156,Creighton,4,bige,5,19.19,109.63,90.44,71.87,5,4,1,False
+2026-11-18,recalculated,53,2633,Tennessee,23,sec,10,18.87,101.53,82.66,68.06,4,4,0,True
+2026-11-18,recalculated,54,235,Memphis,62,American,1,18.74,136.5,117.76,71.91,4,3,1,True
+2026-11-18,recalculated,55,87,Notre Dame,2,acc,6,18.51,122.36,103.85,71.65,6,5,1,False
+2026-11-18,recalculated,56,2272,High Point,6,bsou,1,18.27,104.29,86.02,68.87,5,5,0,False
+2026-11-18,recalculated,57,2752,Xavier,4,bige,6,17.83,98.49,80.66,78.76,5,5,0,False
+2026-11-18,recalculated,58,344,Mississippi State,23,sec,11,17.72,119.33,101.61,69.24,5,4,1,False
+2026-11-18,recalculated,59,232,Charleston,10,col,1,17.13,129.97,112.84,69.34,2,2,0,True
+2026-11-18,recalculated,60,61,Georgia,23,sec,12,17.05,119.46,102.41,70.45,5,5,0,False
+2026-11-18,recalculated,61,9,Arizona State,8,big12,11,16.9,124.57,107.67,67.88,5,5,0,False
+2026-11-18,recalculated,62,2390,Miami,2,acc,7,16.87,105.96,89.09,72.4,5,4,1,False
+2026-11-18,recalculated,63,97,Louisville,2,acc,8,16.76,109.34,92.58,71.87,3,2,1,True
+2026-11-18,recalculated,64,194,Ohio State,7,big10,12,16.65,120.44,103.78,68.95,5,3,2,False
+2026-11-18,recalculated,65,2507,Providence,4,bige,7,16.53,107.96,91.43,70.11,5,4,1,False
+2026-11-18,recalculated,66,120,Maryland,7,big10,13,16.33,120.14,103.81,72.63,4,2,2,True
+2026-11-18,recalculated,67,2541,Santa Clara,29,wcc,1,16.32,123.9,107.57,75.91,5,5,0,False
+2026-11-18,recalculated,68,93,Murray State,18,mvc,2,16.18,112.36,96.18,76.22,5,5,0,False
+2026-11-18,recalculated,69,103,Boston College,2,acc,9,16.12,119.35,103.23,63.52,5,5,0,False
+2026-11-18,recalculated,70,2608,Saint Mary's,29,wcc,2,15.73,122.89,107.16,73.19,5,4,1,False
+2026-11-18,recalculated,71,183,Syracuse,2,acc,10,15.02,118.19,103.17,70.79,5,3,2,False
+2026-11-18,recalculated,72,2628,TCU,8,big12,12,14.85,115.37,100.52,71.66,4,4,0,True
+2026-11-18,recalculated,73,2711,Western Michigan,14,midam,1,14.24,108.08,93.84,66.72,4,3,1,True
+2026-11-18,recalculated,74,2086,Butler,4,bige,8,14.2,114.08,99.88,73.05,5,3,2,False
+2026-11-18,recalculated,75,153,North Carolina,2,acc,11,14.03,107.31,93.28,73.79,4,3,1,True
+2026-11-18,recalculated,76,2724,Wichita State,62,American,2,13.71,113.42,99.72,72.51,4,3,1,True
+2026-11-18,recalculated,77,300,UC Irvine,9,bigw,2,13.5,107.27,93.77,71.59,2,1,1,True
+2026-11-18,recalculated,78,66,Iowa State,8,big12,13,13.48,98.45,84.97,68.93,4,3,1,True
+2026-11-18,recalculated,79,46,Georgetown,4,bige,9,13.39,119.81,106.41,68.14,5,5,0,False
+2026-11-18,recalculated,80,204,Oregon State,21,pac12,5,13.05,120.75,107.69,75.95,5,5,0,False
+2026-11-18,recalculated,81,24,Stanford,2,acc,12,12.96,109.03,96.06,68.26,5,4,1,False
+2026-11-18,recalculated,82,2579,South Carolina,23,sec,13,12.9,117.67,104.77,66.82,5,5,0,False
+2026-11-18,recalculated,83,179,St. Bonaventure,3,atl10,3,12.87,114.12,101.26,66.54,4,3,1,True
+2026-11-18,recalculated,84,164,Rutgers,7,big10,14,12.49,120.96,108.48,69.39,5,3,2,False
+2026-11-18,recalculated,85,2751,Wyoming,44,mwest,3,12.21,117.32,105.1,67.89,4,3,1,True
+2026-11-18,recalculated,86,213,Penn State,7,big10,15,12.11,116.26,104.15,72.24,6,5,1,False
+2026-11-18,recalculated,87,96,Kentucky,23,sec,14,12.01,117.6,105.59,68.34,5,4,1,False
+2026-11-18,recalculated,88,202,Tulsa,62,American,3,11.77,115.89,104.12,71.44,3,3,0,True
+2026-11-18,recalculated,89,279,Pacific,29,wcc,3,11.62,101.46,89.84,65.2,3,2,1,True
+2026-11-18,recalculated,90,58,South Florida,62,American,4,11.3,120.55,109.25,71.09,5,3,2,False
+2026-11-18,recalculated,91,2670,VCU,3,atl10,4,11.05,107.24,96.19,70.45,3,2,1,True
+2026-11-18,recalculated,92,326,Texas State,21,pac12,6,11.03,114.03,103.0,66.21,5,5,0,False
+2026-11-18,recalculated,93,147,Montana State,5,bsky,1,10.51,110.47,99.96,65.55,5,2,3,False
+2026-11-18,recalculated,94,2439,UNLV,44,mwest,4,10.46,116.54,106.08,73.37,5,3,2,False
+2026-11-18,recalculated,95,295,Old Dominion,27,belt,1,10.16,109.17,99.01,65.68,5,4,1,False
+2026-11-18,recalculated,96,193,Miami (OH),14,midam,2,9.88,114.48,104.6,73.28,3,3,0,True
+2026-11-18,recalculated,97,154,Wake Forest,2,acc,13,9.86,113.32,103.46,66.72,5,4,1,False
+2026-11-18,recalculated,98,52,Florida State,2,acc,14,9.48,117.41,107.93,74.54,5,4,1,False
+2026-11-18,recalculated,99,98,Western Kentucky,11,usa,1,9.47,98.16,88.69,73.56,3,1,2,True
+2026-11-18,recalculated,100,227,Rhode Island,3,atl10,5,9.43,116.54,107.11,67.32,5,5,0,False
+2026-11-18,recalculated,101,2377,McNeese,25,land,1,9.42,124.35,114.94,70.23,2,1,1,True
+2026-11-18,recalculated,102,171,Columbia,12,ivy,1,9.41,111.69,102.29,67.01,4,3,1,True
+2026-11-18,recalculated,103,222,Villanova,4,bige,10,9.23,109.81,100.58,69.31,5,3,2,False
+2026-11-18,recalculated,104,2440,Nevada,44,mwest,5,9.18,108.43,99.25,68.34,5,3,2,False
+2026-11-18,recalculated,105,236,Chattanooga,24,south,1,8.68,120.25,111.57,70.13,4,2,2,True
+2026-11-18,recalculated,106,249,North Texas,62,American,5,8.23,100.84,92.62,65.34,3,2,1,True
+2026-11-18,recalculated,107,276,Marshall,27,belt,2,8.22,104.39,96.17,75.62,5,2,3,False
+2026-11-18,recalculated,108,2567,SMU,2,acc,15,7.71,113.02,105.31,76.5,5,5,0,False
+2026-11-18,recalculated,109,2210,Elon,10,col,2,7.57,104.75,97.18,69.17,5,2,3,False
+2026-11-18,recalculated,110,256,James Madison,27,belt,3,7.47,113.17,105.7,71.9,5,3,2,False
+2026-11-18,recalculated,111,2026,App State,27,belt,4,7.31,106.4,99.1,62.55,3,2,1,True
+2026-11-18,recalculated,112,2534,Sam Houston,11,usa,2,7.06,108.35,101.29,72.84,4,1,3,True
+2026-11-18,recalculated,113,3084,Utah Valley,9,bigw,3,6.8,114.72,107.92,75.51,2,2,0,True
+2026-11-18,recalculated,114,257,Richmond,3,atl10,6,6.75,106.49,99.74,70.91,4,2,2,True
+2026-11-18,recalculated,115,2603,Saint Joseph's,3,atl10,7,6.71,101.21,94.5,73.43,5,5,0,False
+2026-11-18,recalculated,116,2350,Loyola Chicago,3,atl10,8,6.31,108.93,102.62,68.44,5,3,2,False
+2026-11-18,recalculated,117,2244,George Mason,3,atl10,9,6.17,107.87,101.7,67.62,5,4,1,False
+2026-11-18,recalculated,118,8,Arkansas,23,sec,15,6.1,114.22,108.12,67.0,5,3,2,False
+2026-11-18,recalculated,119,2550,Seton Hall,4,bige,11,6.09,101.26,95.18,67.81,4,3,1,True
+2026-11-18,recalculated,120,2230,Fordham,3,atl10,10,5.75,110.92,105.16,69.91,5,4,1,False
+2026-11-18,recalculated,121,38,Colorado,8,big12,14,5.38,100.27,94.88,72.98,5,2,3,False
+2026-11-18,recalculated,122,228,Clemson,2,acc,16,5.25,119.91,114.66,68.55,5,4,1,False
+2026-11-18,recalculated,123,2116,UCF,8,big12,15,4.93,114.44,109.51,70.62,5,4,1,False
+2026-11-18,recalculated,124,254,Utah,8,big12,16,4.87,104.62,99.75,67.0,4,3,1,True
+2026-11-18,recalculated,125,2630,UT Martin,20,ovc,1,4.66,107.08,102.43,69.24,3,1,2,True
+2026-11-18,recalculated,126,2239,Cal State Fullerton,9,bigw,4,4.63,107.52,102.89,77.8,3,1,2,True
+2026-11-18,recalculated,127,264,Washington,7,big10,16,4.47,117.46,112.99,69.3,2,2,0,True
+2026-11-18,recalculated,128,195,Ohio,14,midam,3,4.27,105.38,101.11,73.75,4,3,1,True
+2026-11-18,recalculated,129,2429,Charlotte,62,American,6,4.25,110.75,106.5,68.14,5,3,2,False
+2026-11-18,recalculated,130,2635,Tennessee Tech,24,south,2,4.17,116.85,112.68,77.96,4,2,2,True
+2026-11-18,recalculated,131,23,San José State,44,mwest,6,3.99,120.28,116.29,69.54,5,3,2,False
+2026-11-18,recalculated,132,2166,Davidson,3,atl10,11,3.77,100.41,96.64,67.85,5,3,2,False
+2026-11-18,recalculated,133,189,Bowling Green,14,midam,4,3.65,116.12,112.48,69.44,4,3,1,True
+2026-11-18,recalculated,134,2287,Illinois State,18,mvc,3,3.56,109.4,105.84,65.82,4,1,3,True
+2026-11-18,recalculated,135,331,Eastern Washington,5,bsky,2,3.55,107.09,103.54,70.51,4,1,3,True
+2026-11-18,recalculated,136,2226,Florida Atlantic,62,American,7,3.48,113.9,110.42,70.78,4,3,1,True
+2026-11-18,recalculated,137,2193,East Tennessee State,24,south,3,3.25,101.94,98.69,62.54,4,1,3,True
+2026-11-18,recalculated,138,275,Wisconsin,7,big10,17,3.15,109.39,106.25,74.2,4,4,0,True
+2026-11-18,recalculated,139,2393,Middle Tennessee,11,usa,3,3.01,109.83,106.82,67.71,4,3,1,True
+2026-11-18,recalculated,140,2649,Toledo,14,midam,5,2.93,104.15,101.23,71.67,5,2,3,False
+2026-11-18,recalculated,141,301,San Diego,29,wcc,4,2.48,118.9,116.43,66.26,4,3,1,True
+2026-11-18,recalculated,142,25,California,2,acc,17,2.45,105.75,103.31,67.64,4,2,2,True
+2026-11-18,recalculated,143,2729,William & Mary,10,col,3,2.44,110.41,107.97,76.69,4,2,2,True
+2026-11-18,recalculated,144,201,Oklahoma,23,sec,16,2.21,110.96,108.75,66.91,5,4,1,False
+2026-11-18,recalculated,145,2057,Belmont,18,mvc,4,2.13,101.18,99.04,70.03,3,2,1,True
+2026-11-18,recalculated,146,2277,Houston Christian,25,land,2,2.02,99.14,97.12,73.39,2,2,0,True
+2026-11-18,recalculated,147,36,Colorado State,21,pac12,7,1.5,99.67,98.16,73.68,5,4,1,False
+2026-11-18,recalculated,148,2335,Liberty,11,usa,4,1.2,113.71,112.51,65.69,3,2,1,True
+2026-11-18,recalculated,149,231,Furman,24,south,4,1.2,106.73,105.53,69.06,5,4,1,False
+2026-11-18,recalculated,150,2320,Lamar,25,land,3,1.15,108.46,107.31,79.76,2,1,1,True
+2026-11-18,recalculated,151,2117,Central Michigan,14,midam,6,0.82,107.82,107.0,67.09,4,3,1,True
+2026-11-18,recalculated,152,2405,Monmouth,10,col,4,0.61,101.98,101.37,72.32,4,1,3,True
+2026-11-18,recalculated,153,2934,Cal State Bakersfield,9,bigw,5,0.37,109.24,108.87,73.45,3,3,0,True
+2026-11-18,recalculated,154,219,Pennsylvania,12,ivy,2,0.2,104.94,104.74,75.67,4,1,3,True
+2026-11-18,recalculated,155,2754,Youngstown State,45,hor,2,0.13,105.6,105.48,72.93,5,2,3,False
+2026-11-18,recalculated,156,59,Georgia Tech,2,acc,18,0.08,107.02,106.94,76.12,5,5,0,False
+2026-11-18,recalculated,157,288,Lipscomb,46,ASUN,1,-0.23,108.59,108.81,73.62,6,3,3,False
+2026-11-18,recalculated,158,119,Towson,10,col,5,-0.37,96.82,97.19,66.16,6,3,3,False
+2026-11-18,recalculated,159,2229,Florida International,11,usa,5,-0.41,107.02,107.43,76.18,3,2,1,True
+2026-11-18,recalculated,160,299,Long Beach State,9,bigw,6,-0.44,108.36,108.8,71.66,4,1,3,True
+2026-11-18,recalculated,161,151,East Carolina,62,American,8,-0.51,92.25,92.76,72.87,4,3,1,True
+2026-11-18,recalculated,162,2168,Dayton,3,atl10,12,-0.52,109.89,110.41,70.64,5,2,3,False
+2026-11-18,recalculated,163,44,American University,22,pat,1,-0.61,103.62,104.23,67.83,4,2,2,True
+2026-11-18,recalculated,164,2184,Duquesne,3,atl10,13,-0.62,99.4,100.02,68.08,4,4,0,True
+2026-11-18,recalculated,165,28,UC San Diego,9,bigw,7,-0.74,113.89,114.64,70.82,3,2,1,True
+2026-11-18,recalculated,166,2065,Bethune-Cookman,26,swac,1,-0.75,111.36,112.11,72.09,5,0,5,False
+2026-11-18,recalculated,167,2459,Northern Illinois,45,hor,3,-0.82,115.83,116.65,66.12,5,2,3,False
+2026-11-18,recalculated,168,111,Northeastern,10,col,6,-0.86,109.9,110.77,71.61,4,2,2,True
+2026-11-18,recalculated,169,2247,Georgia State,27,belt,5,-1.24,103.79,105.03,68.29,4,1,3,True
+2026-11-18,recalculated,170,6,South Alabama,27,belt,6,-1.35,117.08,118.43,64.23,5,2,3,False
+2026-11-18,recalculated,171,2546,Southeast Missouri State,20,ovc,2,-1.57,104.74,106.31,73.55,3,1,2,True
+2026-11-18,recalculated,172,265,Washington State,21,pac12,8,-1.61,118.87,120.48,66.72,4,1,3,True
+2026-11-18,recalculated,173,2011,Alabama State,26,swac,2,-1.62,105.08,106.7,67.38,3,1,2,True
+2026-11-18,recalculated,174,2110,Central Arkansas,30,UAC,1,-1.64,104.8,106.45,72.56,4,1,3,True
+2026-11-18,recalculated,175,2344,Longwood,6,bsou,2,-1.68,110.86,112.54,72.51,4,2,2,True
+2026-11-18,recalculated,176,2199,Eastern Michigan,14,midam,7,-1.73,110.51,112.24,63.81,3,2,1,True
+2026-11-18,recalculated,177,2561,Siena,13,Metro,1,-1.98,110.45,112.43,78.18,5,3,2,False
+2026-11-18,recalculated,178,2464,Northern Arizona,5,bsky,3,-2.1,116.97,119.07,63.29,4,0,4,True
+2026-11-18,recalculated,179,526,Florida Gulf Coast,46,ASUN,2,-2.16,111.8,113.96,67.83,4,0,4,True
+2026-11-18,recalculated,180,2005,Air Force,44,mwest,7,-2.16,116.43,118.59,79.36,4,2,2,True
+2026-11-18,recalculated,181,218,Temple,62,American,9,-2.17,100.39,102.57,70.0,4,2,2,True
+2026-11-18,recalculated,182,2492,Pepperdine,29,wcc,5,-2.28,114.97,117.26,69.07,2,0,2,True
+2026-11-18,recalculated,183,79,Southern Illinois,18,mvc,5,-2.42,113.51,115.92,73.95,3,1,2,True
+2026-11-18,recalculated,184,2501,Portland,29,wcc,6,-2.5,111.19,113.69,70.28,4,2,2,True
+2026-11-18,recalculated,185,270,Milwaukee,45,hor,4,-2.59,96.13,98.72,73.19,4,1,3,True
+2026-11-18,recalculated,186,2329,Lehigh,22,pat,2,-2.7,102.36,105.06,67.61,5,3,2,False
+2026-11-18,recalculated,187,77,Northwestern,7,big10,18,-2.77,97.98,100.75,67.43,5,3,2,False
+2026-11-18,recalculated,188,2535,Samford,24,south,5,-2.83,103.64,106.46,71.16,3,1,2,True
+2026-11-18,recalculated,189,104,Boston University,22,pat,3,-2.88,109.62,112.5,68.61,5,4,1,False
+2026-11-18,recalculated,190,108,Harvard,12,ivy,3,-2.93,104.45,107.37,65.92,4,0,4,True
+2026-11-18,recalculated,191,339,Evansville,18,mvc,6,-3.03,105.11,108.14,67.57,4,2,2,True
+2026-11-18,recalculated,192,160,New Hampshire,1,aeast,1,-3.41,92.36,95.77,69.65,5,3,2,False
+2026-11-18,recalculated,193,338,Kennesaw State,11,usa,6,-3.54,105.11,108.65,75.66,3,2,1,True
+2026-11-18,recalculated,194,2473,Oakland,45,hor,5,-3.72,106.96,110.68,65.28,7,1,6,False
+2026-11-18,recalculated,195,2351,Loyola Marymount,29,wcc,7,-3.77,105.76,109.53,67.94,4,1,3,True
+2026-11-18,recalculated,196,2084,Buffalo,14,midam,8,-3.79,102.34,106.14,69.02,3,1,2,True
+2026-11-18,recalculated,197,250,UT Arlington,30,UAC,2,-3.8,102.24,106.04,75.66,4,3,1,True
+2026-11-18,recalculated,198,2463,Cal State Northridge,9,bigw,8,-3.8,102.18,105.99,75.5,3,0,3,True
+2026-11-18,recalculated,199,13,Cal Poly,9,bigw,9,-3.82,100.1,103.92,75.89,4,1,3,True
+2026-11-18,recalculated,200,27,UC Riverside,9,bigw,10,-3.97,93.31,97.28,73.56,4,2,2,True
+2026-11-18,recalculated,201,2046,Austin Peay,30,UAC,3,-4.12,91.38,95.5,69.57,2,0,2,True
+2026-11-18,recalculated,202,350,UNC Wilmington,10,col,7,-4.4,119.96,124.36,73.25,3,2,1,True
+2026-11-18,recalculated,203,166,New Mexico State,11,usa,7,-4.43,103.35,107.78,67.86,3,0,3,True
+2026-11-18,recalculated,204,2433,UL Monroe,27,belt,7,-4.44,104.1,108.54,70.92,6,0,6,False
+2026-11-18,recalculated,205,2634,Tennessee State,20,ovc,3,-4.45,102.61,107.05,78.04,3,0,3,True
+2026-11-18,recalculated,206,278,Fresno State,21,pac12,9,-4.65,110.33,114.99,71.63,4,2,2,True
+2026-11-18,recalculated,207,47,Howard,16,meac,1,-4.72,103.46,108.18,69.38,6,3,3,False
+2026-11-18,recalculated,208,82,UIC,18,mvc,7,-4.73,99.98,104.72,64.82,4,3,1,True
+2026-11-18,recalculated,209,2032,Arkansas State,27,belt,8,-4.94,101.27,106.22,73.95,4,2,2,True
+2026-11-18,recalculated,210,113,Massachusetts,14,midam,9,-5.12,99.48,104.6,70.64,4,2,2,True
+2026-11-18,recalculated,211,85,IU Indianapolis,45,hor,6,-5.22,105.33,110.55,68.55,4,2,2,True
+2026-11-18,recalculated,212,2382,Mercer,24,south,6,-5.27,108.31,113.57,72.01,5,1,4,False
+2026-11-18,recalculated,213,2870,Purdue Fort Wayne,45,hor,7,-5.35,113.57,118.92,69.92,4,2,2,True
+2026-11-18,recalculated,214,2697,West Florida,46,ASUN,3,-5.36,104.1,109.45,70.13,4,1,3,True
+2026-11-18,recalculated,215,2638,UTEP,44,mwest,8,-5.41,100.86,106.27,64.29,4,3,1,True
+2026-11-18,recalculated,216,2655,Tulane,62,American,10,-5.49,115.06,120.55,70.26,4,2,2,True
+2026-11-18,recalculated,217,172,Cornell,12,ivy,4,-5.5,102.31,107.81,74.37,4,1,3,True
+2026-11-18,recalculated,218,2182,Drexel,10,col,8,-5.54,103.08,108.62,67.22,4,2,2,True
+2026-11-18,recalculated,219,2717,Western Carolina,24,south,7,-5.58,105.55,111.13,67.35,4,1,3,True
+2026-11-18,recalculated,220,2448,North Carolina A&T,10,col,9,-5.7,107.61,113.31,69.33,3,1,2,True
+2026-11-18,recalculated,221,2678,VMI,24,south,8,-5.84,93.72,99.56,71.66,4,1,3,True
+2026-11-18,recalculated,222,2511,Queens University,46,ASUN,4,-6.02,116.31,122.34,75.05,5,3,2,False
+2026-11-18,recalculated,223,2627,Tarleton State,30,UAC,4,-6.35,100.75,107.09,73.51,3,2,1,True
+2026-11-18,recalculated,224,2837,East Texas A&M,25,land,4,-6.35,100.06,106.42,67.51,5,3,2,False
+2026-11-18,recalculated,225,5,UAB,62,American,11,-6.43,107.92,114.35,71.01,5,3,2,False
+2026-11-18,recalculated,226,2900,St. Thomas,49,summ,2,-6.44,110.64,117.07,67.68,5,2,3,False
+2026-11-18,recalculated,227,2545,SE Louisiana,25,land,5,-6.46,109.01,115.47,67.55,4,1,3,True
+2026-11-18,recalculated,228,294,Jacksonville,46,ASUN,5,-6.54,104.01,110.56,69.16,3,1,2,True
+2026-11-18,recalculated,229,48,Delaware,11,usa,8,-6.59,95.87,102.46,62.52,3,1,2,True
+2026-11-18,recalculated,230,2636,UTSA,62,American,12,-6.65,103.6,110.24,72.72,5,3,2,False
+2026-11-18,recalculated,231,2430,UNC Greensboro,24,south,9,-7.07,113.63,120.7,67.98,3,1,2,True
+2026-11-18,recalculated,232,140,Kansas City,49,summ,3,-7.19,105.3,112.49,69.08,5,2,3,False
+2026-11-18,recalculated,233,242,Rice,62,American,13,-7.2,108.93,116.12,73.19,4,2,2,True
+2026-11-18,recalculated,234,94,Northern Kentucky,45,hor,8,-7.22,104.89,112.11,75.61,5,2,3,False
+2026-11-18,recalculated,235,2623,Missouri State,11,usa,9,-7.22,89.46,96.68,70.58,1,1,0,True
+2026-11-18,recalculated,236,2460,Northern Iowa,18,mvc,8,-7.23,114.87,122.1,72.09,5,2,3,False
+2026-11-18,recalculated,237,149,Montana,5,bsky,4,-7.26,93.19,100.44,67.35,4,1,3,True
+2026-11-18,recalculated,238,2755,Grambling,26,swac,3,-7.26,101.48,108.74,73.64,3,1,2,True
+2026-11-18,recalculated,239,2349,UMass Lowell,1,aeast,2,-7.42,97.12,104.55,70.51,4,3,1,True
+2026-11-18,recalculated,240,2261,Hampton,10,col,10,-7.46,94.27,101.73,65.76,3,0,3,True
+2026-11-18,recalculated,241,302,UC Davis,44,mwest,9,-7.5,101.75,109.25,71.5,4,2,2,True
+2026-11-18,recalculated,242,43,Yale,12,ivy,5,-7.65,105.75,113.4,65.88,5,2,3,False
+2026-11-18,recalculated,243,292,UT Rio Grande Valley,25,land,6,-7.84,105.77,113.61,65.73,3,1,2,True
+2026-11-18,recalculated,244,3101,Utah Tech,5,bsky,5,-7.87,110.26,118.14,73.01,3,0,3,True
+2026-11-18,recalculated,245,2325,La Salle,3,atl10,14,-7.88,106.76,114.65,71.64,5,2,3,False
+2026-11-18,recalculated,246,163,Princeton,12,ivy,6,-7.93,95.21,103.14,67.56,4,2,2,True
+2026-11-18,recalculated,247,2514,Quinnipiac,13,Metro,2,-7.99,105.5,113.49,68.84,5,2,3,False
+2026-11-18,recalculated,248,2547,Seattle U,29,wcc,8,-8.01,99.07,107.07,71.8,5,3,2,False
+2026-11-18,recalculated,249,2097,Campbell,10,col,11,-8.03,113.67,121.7,68.57,5,1,4,False
+2026-11-18,recalculated,250,2198,Eastern Kentucky,30,UAC,5,-8.17,92.14,100.31,69.22,2,1,1,True
+2026-11-18,recalculated,251,2569,South Carolina State,16,meac,2,-8.22,93.27,101.49,74.83,4,2,2,True
+2026-11-18,recalculated,252,261,Vermont,1,aeast,3,-8.25,106.11,114.36,65.13,4,1,3,True
+2026-11-18,recalculated,253,2275,Hofstra,10,col,12,-8.26,96.3,104.56,65.99,4,1,3,True
+2026-11-18,recalculated,254,2653,Troy,27,belt,9,-8.28,103.13,111.41,65.16,5,2,3,False
+2026-11-18,recalculated,255,2539,San Francisco,29,wcc,9,-8.39,96.69,105.09,69.66,5,4,1,False
+2026-11-18,recalculated,256,2031,Little Rock,30,UAC,6,-8.53,111.76,120.29,68.87,4,1,3,True
+2026-11-18,recalculated,257,314,Iona,13,Metro,3,-8.76,96.78,105.54,66.98,6,2,4,False
+2026-11-18,recalculated,258,198,Oral Roberts,49,summ,4,-8.82,98.41,107.23,66.54,3,0,3,True
+2026-11-18,recalculated,259,325,Cleveland State,45,hor,9,-8.9,110.99,119.89,63.98,5,2,3,False
+2026-11-18,recalculated,260,2142,Colgate,22,pat,4,-8.94,101.95,110.89,70.92,4,0,4,True
+2026-11-18,recalculated,261,2502,Portland State,5,bsky,6,-8.94,106.18,115.13,69.3,4,1,3,True
+2026-11-18,recalculated,262,2453,North Alabama,30,UAC,7,-9.05,102.27,111.33,72.22,3,1,2,True
+2026-11-18,recalculated,263,2181,Drake,18,mvc,9,-9.18,100.97,110.15,70.18,3,2,1,True
+2026-11-18,recalculated,264,2640,Texas Southern,26,swac,4,-9.45,104.09,113.54,74.93,5,0,5,False
+2026-11-18,recalculated,265,2739,Green Bay,45,hor,10,-9.47,103.47,112.95,67.83,4,1,3,True
+2026-11-18,recalculated,266,55,Jacksonville State,11,usa,10,-9.72,94.12,103.84,64.74,4,1,3,True
+2026-11-18,recalculated,267,71,Bradley,18,mvc,10,-9.74,95.33,105.07,65.75,5,2,3,False
+2026-11-18,recalculated,268,225,Brown,12,ivy,7,-9.75,96.36,106.11,67.9,6,2,4,False
+2026-11-18,recalculated,269,2426,Navy,22,pat,5,-9.83,93.52,103.35,69.07,5,3,2,False
+2026-11-18,recalculated,270,322,Lafayette,22,pat,6,-10.09,92.94,103.03,70.98,4,1,3,True
+2026-11-18,recalculated,271,2529,Sacred Heart,13,Metro,4,-10.2,110.4,120.6,69.94,4,1,3,True
+2026-11-18,recalculated,272,2617,Stephen F. Austin,25,land,7,-10.33,97.9,108.24,65.38,2,1,1,True
+2026-11-18,recalculated,273,2506,Presbyterian,6,bsou,3,-10.43,108.0,118.44,70.38,4,1,3,True
+2026-11-18,recalculated,274,2458,Northern Colorado,5,bsky,7,-10.45,88.27,98.72,72.47,3,0,3,True
+2026-11-18,recalculated,275,2127,Charleston Southern,6,bsou,4,-10.69,97.02,107.71,74.59,4,1,3,True
+2026-11-18,recalculated,276,290,Georgia Southern,27,belt,10,-10.81,99.34,110.15,73.47,5,1,4,False
+2026-11-18,recalculated,277,2385,Mercyhurst,19,neast,1,-10.89,97.56,108.44,64.17,4,0,4,True
+2026-11-18,recalculated,278,16,Sacramento State,9,bigw,11,-10.94,78.29,89.23,78.86,2,0,2,True
+2026-11-18,recalculated,279,2006,Akron,14,midam,10,-11.01,81.41,92.41,66.97,3,2,1,True
+2026-11-18,recalculated,280,2368,Marist,13,Metro,5,-11.2,95.34,106.55,69.09,5,2,3,False
+2026-11-18,recalculated,281,2565,SIU Edwardsville,20,ovc,4,-11.25,100.28,111.53,66.26,4,0,4,True
+2026-11-18,recalculated,282,2466,Northwestern State,25,land,8,-11.34,97.96,109.29,67.64,4,0,4,True
+2026-11-18,recalculated,283,2115,Central Connecticut,19,neast,2,-11.36,100.01,111.38,64.78,5,3,2,False
+2026-11-18,recalculated,284,2710,Western Illinois,20,ovc,5,-11.51,106.74,118.26,69.68,4,0,4,True
+2026-11-18,recalculated,285,2449,North Dakota State,49,summ,5,-11.53,105.36,116.89,66.6,6,1,5,False
+2026-11-18,recalculated,286,62,Hawai'i,44,mwest,10,-11.57,90.95,102.52,69.12,4,2,2,True
+2026-11-18,recalculated,287,91,Bellarmine,46,ASUN,6,-11.64,104.65,116.28,65.28,5,0,5,False
+2026-11-18,recalculated,288,2172,Denver,29,wcc,10,-11.69,92.52,104.21,66.55,3,0,3,True
+2026-11-18,recalculated,289,2330,Le Moyne,19,neast,3,-11.8,101.58,113.38,71.86,4,1,3,True
+2026-11-18,recalculated,290,311,Maine,1,aeast,4,-11.86,91.26,103.13,71.14,5,1,4,False
+2026-11-18,recalculated,291,2747,Wofford,24,south,10,-12.0,113.14,125.14,69.63,4,1,3,True
+2026-11-18,recalculated,292,88,Southern Indiana,20,ovc,6,-12.08,94.33,106.41,71.72,4,0,4,True
+2026-11-18,recalculated,293,324,Coastal Carolina,27,belt,11,-12.15,97.0,109.14,71.8,4,1,3,True
+2026-11-18,recalculated,294,2428,North Carolina Central,16,meac,3,-12.31,94.55,106.87,67.31,5,0,5,False
+2026-11-18,recalculated,295,2169,Delaware State,16,meac,4,-12.36,98.87,111.23,67.86,3,0,3,True
+2026-11-18,recalculated,296,233,South Dakota,49,summ,6,-12.42,106.0,118.42,69.76,5,0,5,False
+2026-11-18,recalculated,297,2010,Alabama A&M,26,swac,5,-12.56,94.97,107.53,69.4,3,1,2,True
+2026-11-18,recalculated,298,2504,Prairie View A&M,26,swac,6,-12.64,97.63,110.27,68.9,4,0,4,True
+2026-11-18,recalculated,299,2296,Jackson State,26,swac,7,-12.71,94.96,107.66,72.51,6,2,4,False
+2026-11-18,recalculated,300,159,Dartmouth,12,ivy,8,-13.06,102.95,116.01,69.93,4,2,2,True
+2026-11-18,recalculated,301,2348,Louisiana Tech,27,belt,12,-13.29,105.32,118.61,71.36,4,2,2,True
+2026-11-18,recalculated,302,282,Indiana State,18,mvc,11,-13.56,102.06,115.62,71.07,3,1,2,True
+2026-11-18,recalculated,303,155,North Dakota,49,summ,7,-13.69,105.42,119.11,71.22,5,2,3,False
+2026-11-18,recalculated,304,2771,Merrimack,13,Metro,6,-13.73,96.58,110.31,64.43,5,1,4,False
+2026-11-18,recalculated,305,2241,Gardner-Webb,6,bsou,5,-13.74,91.61,105.36,71.44,4,0,4,True
+2026-11-18,recalculated,306,357,Texas A&M-Corpus Christi,25,land,9,-13.82,89.08,102.89,67.32,4,1,3,True
+2026-11-18,recalculated,307,2803,Bryant,1,aeast,5,-13.97,89.29,103.25,69.07,6,2,4,False
+2026-11-18,recalculated,308,2443,LSU New Orleans,25,land,10,-14.22,98.54,112.76,76.21,2,0,2,True
+2026-11-18,recalculated,309,2441,New Haven,19,neast,4,-14.25,87.4,101.65,66.13,4,1,3,True
+2026-11-18,recalculated,310,2681,Wagner,19,neast,5,-14.36,93.28,107.64,70.24,4,0,4,True
+2026-11-18,recalculated,311,304,Idaho State,5,bsky,8,-14.43,96.36,110.79,68.63,4,0,4,True
+2026-11-18,recalculated,312,70,Idaho,5,bsky,9,-14.48,108.95,123.43,67.47,3,0,3,True
+2026-11-18,recalculated,313,2447,Nicholls,25,land,11,-14.74,82.55,97.28,69.47,4,1,3,True
+2026-11-18,recalculated,314,2400,Mississippi Valley State,26,swac,8,-14.79,90.47,105.25,68.76,4,0,4,True
+2026-11-18,recalculated,315,2427,UNC Asheville,6,bsou,6,-14.93,102.06,116.99,70.28,5,1,4,False
+2026-11-18,recalculated,316,2515,Radford,6,bsou,7,-14.96,97.94,112.91,71.36,4,0,4,True
+2026-11-18,recalculated,317,2737,Winthrop,6,bsou,8,-15.0,99.83,114.84,74.62,5,0,5,False
+2026-11-18,recalculated,318,2692,Weber State,5,bsky,10,-15.04,102.06,117.1,71.46,4,0,4,True
+2026-11-18,recalculated,319,2083,Bucknell,22,pat,7,-15.07,99.19,114.26,67.95,5,1,4,False
+2026-11-18,recalculated,320,112358,Long Island University,19,neast,6,-15.11,91.88,106.99,71.22,7,1,6,False
+2026-11-18,recalculated,321,2572,Southern Miss,27,belt,13,-15.45,99.44,114.89,71.51,4,1,3,True
+2026-11-18,recalculated,322,2378,UMBC,1,aeast,6,-15.88,93.76,109.64,75.54,5,2,3,False
+2026-11-18,recalculated,323,161,Fairleigh Dickinson,19,neast,7,-15.9,100.06,115.96,67.28,5,2,3,False
+2026-11-18,recalculated,324,2413,Morehead State,20,ovc,7,-16.05,110.23,126.28,67.36,4,1,3,True
+2026-11-18,recalculated,325,2154,Coppin State,16,meac,5,-16.1,86.75,102.85,68.34,5,0,5,False
+2026-11-18,recalculated,326,2437,Omaha,49,summ,8,-16.33,96.41,112.74,67.36,4,1,3,True
+2026-11-18,recalculated,327,2379,Maryland Eastern Shore,16,meac,6,-16.42,89.43,105.85,68.22,5,0,5,False
+2026-11-18,recalculated,328,349,Army,22,pat,8,-16.49,103.63,120.12,64.84,4,1,3,True
+2026-11-18,recalculated,329,2582,Southern,26,swac,9,-16.84,95.9,112.75,72.66,5,0,5,False
+2026-11-18,recalculated,330,2815,Lindenwood,20,ovc,8,-17.05,90.58,107.64,72.66,4,0,4,True
+2026-11-18,recalculated,331,2000,Abilene Christian,30,UAC,8,-17.31,106.01,123.32,67.09,4,1,3,True
+2026-11-18,recalculated,332,56,Stetson,46,ASUN,7,-17.61,98.04,115.65,66.77,4,0,4,True
+2026-11-18,recalculated,333,2197,Eastern Illinois,20,ovc,9,-17.7,98.42,116.12,69.17,5,0,5,False
+2026-11-18,recalculated,334,315,Niagara,13,Metro,7,-18.46,90.28,108.74,72.18,4,0,4,True
+2026-11-18,recalculated,335,2016,Alcorn State,26,swac,10,-18.9,96.8,115.7,71.96,6,0,6,False
+2026-11-18,recalculated,336,2050,Ball State,14,midam,11,-19.02,91.95,110.98,64.69,4,0,4,True
+2026-11-18,recalculated,337,2698,West Georgia,30,UAC,9,-19.73,86.78,106.51,73.91,4,0,4,True
+2026-11-18,recalculated,338,116,Mount St. Mary's,13,Metro,8,-20.44,96.52,116.96,70.8,4,1,3,True
+2026-11-18,recalculated,339,2415,Morgan State,16,meac,7,-20.66,90.14,110.8,70.57,4,2,2,True
+2026-11-18,recalculated,340,2619,Stony Brook,10,col,13,-20.68,106.03,126.71,64.65,2,0,2,True
+2026-11-18,recalculated,341,253,Southern Utah,5,bsky,11,-20.97,95.91,116.88,72.97,2,0,2,True
+2026-11-18,recalculated,342,2130,Chicago State,19,neast,8,-20.99,97.1,118.1,67.34,7,2,5,False
+2026-11-18,recalculated,343,2454,North Florida,46,ASUN,8,-21.03,89.81,110.84,79.75,4,1,3,True
+2026-11-18,recalculated,344,2363,Manhattan,13,Metro,9,-21.78,90.85,112.63,68.39,5,1,4,False
+2026-11-18,recalculated,345,2908,South Carolina Upstate,6,bsou,9,-21.85,96.92,118.77,68.05,5,0,5,False
+2026-11-18,recalculated,346,2066,Binghamton,1,aeast,7,-22.37,103.46,125.83,64.29,5,2,3,False
+2026-11-18,recalculated,347,284,Stonehill,19,neast,9,-22.73,95.35,118.08,71.43,4,0,4,True
+2026-11-18,recalculated,348,2450,Norfolk State,16,meac,8,-22.83,101.82,124.65,65.67,4,0,4,True
+2026-11-18,recalculated,349,2099,Canisius,13,Metro,10,-23.59,95.63,119.22,70.31,4,1,3,True
+2026-11-18,recalculated,350,2643,The Citadel,24,south,11,-23.83,88.48,112.32,66.25,3,1,2,True
+2026-11-18,recalculated,351,2217,Fairfield,13,Metro,11,-23.87,85.81,109.68,69.87,4,2,2,True
+2026-11-18,recalculated,352,2520,Rider,13,Metro,12,-24.73,92.53,117.26,71.57,5,0,5,False
+2026-11-18,recalculated,353,399,UAlbany,1,aeast,8,-25.01,91.75,116.75,69.39,4,2,2,True
+2026-11-18,recalculated,354,2352,Loyola Maryland,22,pat,9,-26.01,85.15,111.15,69.1,4,0,4,True
+2026-11-18,recalculated,355,2916,Incarnate Word,25,land,12,-26.13,85.54,111.67,72.58,5,0,5,False
+2026-11-18,recalculated,356,107,Holy Cross,22,pat,10,-26.46,87.45,113.91,74.47,5,0,5,False
+2026-11-18,recalculated,357,2174,Detroit Mercy,45,hor,11,-28.19,97.27,125.45,71.53,4,0,4,True
+2026-11-18,recalculated,358,2612,Saint Peter's,13,Metro,13,-28.26,78.0,106.26,64.03,5,0,5,False
+2026-11-18,recalculated,359,2523,Robert Morris,45,hor,12,-28.7,84.92,113.62,70.79,3,0,3,True
+2026-11-18,recalculated,360,2885,NJIT,1,aeast,9,-29.3,86.69,115.98,69.66,7,1,6,False
+2026-11-18,recalculated,361,2309,Kent State,14,midam,12,-29.35,89.48,118.83,66.22,3,0,3,True
+2026-11-18,recalculated,362,309,Louisiana,27,belt,14,-32.88,94.19,127.08,68.86,3,0,3,True
+2026-11-18,recalculated,363,2856,California Baptist,9,bigw,12,-34.52,90.09,124.61,63.37,5,1,4,False
+2026-11-18,recalculated,364,2029,Arkansas-Pine Bluff,26,swac,11,-34.63,84.94,119.57,75.96,6,0,6,False
+2026-11-18,recalculated,365,50,Florida A&M,26,swac,12,-34.65,86.19,120.84,74.26,5,0,5,False

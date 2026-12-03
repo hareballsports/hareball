@@ -1,0 +1,24 @@
+{
+ "season": "2025-26",
+ "updated": "2026-12-02 09:39 PM CST",
+ "publish_date": "2025-12-01",
+ "published": true,
+ "home_court_points": 2.49,
+ "settings": {
+  "model": "additive",
+  "half_life_days": null,
+  "blowout_start": 20,
+  "blowout_rate": 0.5,
+  "stabilizer": 0.0,
+  "conference_fade_k": null,
+  "sigma": 11.5,
+  "publish": {
+   "rule": "fixed",
+   "month": 12,
+   "day": 1
+  },
+  "publish_overrides": {},
+  "provisional_games": 5,
+  "prediction_days_ahead": 14
+ }
+}
