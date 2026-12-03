@@ -49,6 +49,10 @@ jobs:
         if: always() && steps.fetch.outputs.skip != 'true'
         run: python scripts/build_standings.py
 
+      - name: Build ratings, snapshots and predictions
+        if: always() && steps.fetch.outputs.skip != 'true'
+        run: python scripts/build_ratings.py
+
       - name: Save data files to the repository
         if: always()        # save whatever was built, even if a later part failed
         run: |
