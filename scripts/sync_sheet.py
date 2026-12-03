@@ -6,7 +6,7 @@ Data tabs for seasons we no longer keep are removed (the files stay in the repos
 """
 
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -69,6 +69,27 @@ def sport_tables(key, sport, today):
         bracket = storage.read_rows(storage.standings_path(key, cur, fid, "bracket"))
         if bracket:
             tables[f"{L} {conf_name} Bracket"] = (storage.BRACKET_FIELDS, bracket)
+
+    # Ratings (current season): everyone, the focus conference, and predictions around today
+    ratings = storage.read_rows(storage.sport_dir(key) / str(cur) / "ratings.csv")
+    if ratings:
+        header = ["rank", "team", "conference", "adj_em", "adj_o", "adj_d", "adj_t", "d1_w", "d1_l", "provisional"]
+        tables[f"{L} Ratings"] = (header, ratings)
+        if fid:
+            mine = [r for r in ratings if r["conf_id"] == fid]
+            header = ["conf_rank", "rank", "team", "adj_em", "adj_o", "adj_d", "adj_t", "d1_w", "d1_l", "provisional"]
+            tables[f"{L} {sport['focus_conference_name']} Ratings"] = (header, mine)
+    pred_rows = []
+    for offset in range(-1, 8):
+        day = today + timedelta(days=offset)
+        pred_rows += storage.read_rows(storage.sport_dir(key) / str(cur) / "predictions" / f"{day.isoformat()}.csv")
+    if pred_rows:
+        if fid:
+            conf_teams = {r["team_id"] for r in ratings if r["conf_id"] == fid}
+            pred_rows.sort(key=lambda r: (r["date"], not ({r["home_id"], r["away_id"]} & conf_teams)))
+        header = ["date", "time_local", "away_team", "home_team", "away_pred", "home_pred", "favorite",
+                  "fav_win_prob", "locked", "source", "status", "away_score", "home_score", "correct"]
+        tables[f"{L} Predictions"] = (header, pred_rows)
 
     # Official seed checks (seasons where we know the real answer)
     checks = storage.load_json_run("standings_checks.json") or {}
@@ -149,6 +170,19 @@ def main():
                 status.append([f"{sport['label']} run type", info["run_type"]])
                 status.append([f"{sport['label']} anything changed", "TRUE" if info["changed"] else "FALSE"])
                 status += info["report"]
+            rsum = storage.load_json_run("ratings_summary.json") or {}
+            for r in rsum.values():
+                if r["sport"] not in dict(members):
+                    continue
+                L = config.SPORTS[r["sport"]]["label"]
+                status.append([f"{L} {r['season']} ratings public",
+                               f"{'yes' if r['published'] else 'not yet'} (from {r['publish_date']})"])
+                if r.get("live_games"):
+                    status.append([f"{L} {r['season']} live predictions: winners picked",
+                                   f"{r['live_winner_pct']}% of {r['live_games']} (avg miss {r['live_avg_miss']} pts)"])
+                if r.get("recalculated_games"):
+                    status.append([f"{L} {r['season']} recalculated predictions: winners picked",
+                                   f"{r['recalculated_winner_pct']}% of {r['recalculated_games']} (avg miss {r['recalculated_avg_miss']} pts)"])
             checks = storage.load_json_run("standings_checks.json") or {}
             for c in checks.values():
                 if c["sport"] in dict(members):

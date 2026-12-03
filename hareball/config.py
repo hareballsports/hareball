@@ -21,6 +21,23 @@ SPORTS = {
         "focus_conference_name": "Big Ten",
         "sheet_env": "SHEET_ID",             # which GitHub secret holds this sport's Google Sheet id
         "box_scores": True,
+        "ratings": {
+            # Model settings chosen by testing on 2025-26 (see the phase 4 results)
+            "model": "additive",             # "additive" or "multiplicative"
+            "half_life_days": None,          # recency weighting; None = every game counts equally
+            "blowout_start": 20,             # margins past this many points count less...
+            "blowout_rate": 0.5,             # ...at this share (1.0 = no dampening)
+            "stabilizer": 0.0,               # pull toward average; 0 = none (testing showed it isn't needed)
+            "conference_fade_k": None,       # non-conference fade for the conference rating; None = off
+            "sigma": 11.5,                   # spread of real results around predicted margins (points)
+            # When ratings go public each season. Rule types:
+            #   {"rule": "fixed", "month": 12, "day": 1}                        every December 1
+            #   {"rule": "nth_weekday", "month": 12, "weekday": "Sunday", "n": 1}  first Sunday of December
+            "publish": {"rule": "fixed", "month": 12, "day": 1},
+            "publish_overrides": {},         # one-off dates by season, e.g. {2028: "2027-12-08"}
+            "provisional_games": 5,          # teams with fewer Division I games are marked provisional
+            "prediction_days_ahead": 14,     # how far ahead to predict scheduled games
+        },
     },
 }
 

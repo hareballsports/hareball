@@ -14,8 +14,10 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
 2. **`scripts/pull_inputs.py`** copies the tabs you edit by hand (Settings, Overrides, NET Ranks) into `data/inputs/`.
 3. **`scripts/build_standings.py`** rebuilds Big Ten standings with the official tiebreakers, the daily
    standings history, the projected tournament bracket, and checks past seasons against the official seeds.
-4. The job saves any changed files in `data/` back to this repository.
-5. **`scripts/sync_sheet.py`** mirrors the data into the Google Sheet, rewriting only tabs that changed.
+4. **`scripts/build_ratings.py`** fits the ratings model, saves the daily ratings snapshot, and
+   updates game predictions (locked at tip-off, never changed afterwards).
+5. The job saves any changed files in `data/` back to this repository.
+6. **`scripts/sync_sheet.py`** mirrors the data into the Google Sheet, rewriting only tabs that changed.
 
 Seasons are worked out from the date (`hareball/seasons.py`), so a new season starts on its own.
 
@@ -29,6 +31,8 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/storage.py` | Reads and writes the CSV files in `data/` |
 | `hareball/sheets.py` | Writes to the Google Sheet |
 | `hareball/standings.py` | Standings and the official tiebreaker procedure |
+| `hareball/model.py` | The ratings model (adjusted efficiency, tempo, predictions) |
+| `hareball/publish.py` | When ratings go public each season |
 | `hareball/formats.py` | Tournament brackets, official seeds for testing, tiebreaker reading options |
 | `data/<sport>/<season>/games.csv` | Every game: schedule, status and scores |
 | `data/<sport>/<season>/team_box.csv` | One row per team per game: box score stats |
@@ -36,12 +40,16 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/standings_conf<id>.csv` | Standings today (or final), with tiebreaker notes |
 | `data/<sport>/<season>/standings_history_conf<id>.csv` | Standings as of every day of the season |
 | `data/<sport>/<season>/bracket_conf<id>.csv` | Tournament bracket if the season ended today |
+| `data/<sport>/<season>/ratings.csv` | Latest ratings for every Division I team |
+| `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
+| `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
 | `data/inputs/` | Copies of the Sheet tabs you edit by hand |
 
 ## Common changes
 
 - **Keep more past seasons for testing:** raise `HISTORY_SEASONS` in `hareball/config.py`.
 - **Re-download everything:** Actions → Update data → Run workflow → tick "Full refresh".
+- **Change ratings settings or the publish date:** the `ratings` section in `hareball/config.py`.
 - **Add a sport:** add an entry to `SPORTS` in `hareball/config.py`.
 
 ## Secrets (Settings → Secrets and variables → Actions)
