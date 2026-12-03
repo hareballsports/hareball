@@ -1773,18 +1773,18 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401926070,2026-12-02,7:00 PM,Final,True,True,Regular,False,False,2,2197,Eastern Illinois,20,True,57,2287,Illinois State,18,True,74,Groniger Arena,
 2027,401928469,2026-12-02,7:00 PM,Final,True,True,Regular,False,False,2,326,Texas State,21,True,82,2348,Louisiana Tech,27,True,54,Strahan Arena at the University Events Center,
 2027,401929367,2026-12-02,7:00 PM,Final,True,True,Regular,False,False,2,2627,Tarleton State,30,True,93,3090,Randall,,False,49,EECU Center,
-2027,401919008,2026-12-02,7:30 PM,In Progress,False,True,Regular,False,False,,2572,Southern Miss,27,True,,2655,Tulane,62,True,,Reed Green Coliseum,
+2027,401919008,2026-12-02,7:30 PM,Final,True,True,Regular,False,False,2,2572,Southern Miss,27,True,84,2655,Tulane,62,True,94,Reed Green Coliseum,
 2027,401921878,2026-12-02,7:30 PM,Final,True,True,Regular,False,True,2,158,Nebraska,7,True,75,194,Ohio State,7,True,85,Pinnacle Bank Arena,
-2027,401917955,2026-12-02,8:00 PM,In Progress,False,True,Regular,False,False,,2751,Wyoming,44,True,,2046,Austin Peay,30,True,,Arena-Auditorium,
-2027,401918058,2026-12-02,8:00 PM,In Progress,False,True,Regular,False,False,,254,Utah,8,True,,25,California,2,True,,Jon M. Huntsman Center,
-2027,401906763,2026-12-02,8:15 PM,In Progress,False,True,Regular,False,False,,2390,Miami,2,True,,333,Alabama,23,True,,Watsco Center,SEC/ACC Men's Challenge
-2027,401906795,2026-12-02,8:15 PM,In Progress,False,True,Regular,False,False,,344,Mississippi State,23,True,,59,Georgia Tech,2,True,,Humphrey Coliseum,SEC/ACC Men's Challenge
-2027,401920811,2026-12-02,8:15 PM,In Progress,False,True,Regular,False,False,,245,Texas A&M,23,True,,24,Stanford,2,True,,Reed Arena,SEC/ACC Men's Challenge
-2027,401911460,2026-12-02,9:00 PM,In Progress,False,True,Regular,False,False,,2440,Nevada,44,True,,279,Pacific,29,True,,Lawlor Events Center,
-2027,401917556,2026-12-02,9:00 PM,In Progress,False,True,Regular,False,False,,2541,Santa Clara,29,True,,278,Fresno State,21,True,,Leavey Center,
-2027,401921066,2026-12-02,9:00 PM,In Progress,False,True,Regular,False,False,,2539,San Francisco,29,True,,2439,UNLV,44,True,,The Sobrato Center,
-2027,401929187,2026-12-02,9:00 PM,In Progress,False,True,Regular,False,False,,2250,Gonzaga,21,True,,2202,Eastern Oregon,,False,,McCarthey Athletic Center,
-2027,401921879,2026-12-02,9:30 PM,Scheduled,False,True,Regular,False,True,,30,USC,7,True,,264,Washington,7,True,,Galen Center,
+2027,401917955,2026-12-02,8:00 PM,Final,True,True,Regular,False,False,2,2751,Wyoming,44,True,93,2046,Austin Peay,30,True,67,Arena-Auditorium,
+2027,401918058,2026-12-02,8:00 PM,Final,True,True,Regular,False,False,2,254,Utah,8,True,74,25,California,2,True,78,Jon M. Huntsman Center,
+2027,401906763,2026-12-02,8:15 PM,Final,True,True,Regular,False,False,2,2390,Miami,2,True,101,333,Alabama,23,True,68,Watsco Center,SEC/ACC Men's Challenge
+2027,401906795,2026-12-02,8:15 PM,Final,True,True,Regular,False,False,2,344,Mississippi State,23,True,90,59,Georgia Tech,2,True,80,Humphrey Coliseum,SEC/ACC Men's Challenge
+2027,401920811,2026-12-02,8:15 PM,Final,True,True,Regular,False,False,2,245,Texas A&M,23,True,75,24,Stanford,2,True,72,Reed Arena,SEC/ACC Men's Challenge
+2027,401911460,2026-12-02,9:00 PM,Final,True,True,Regular,False,False,2,2440,Nevada,44,True,79,279,Pacific,29,True,64,Lawlor Events Center,
+2027,401917556,2026-12-02,9:00 PM,Final,True,True,Regular,False,False,2,2541,Santa Clara,29,True,101,278,Fresno State,21,True,76,Leavey Center,
+2027,401921066,2026-12-02,9:00 PM,Final,True,True,Regular,False,False,2,2539,San Francisco,29,True,58,2439,UNLV,44,True,75,The Sobrato Center,
+2027,401929187,2026-12-02,9:00 PM,Final,True,True,Regular,False,False,2,2250,Gonzaga,21,True,113,2202,Eastern Oregon,,False,70,McCarthey Athletic Center,
+2027,401921879,2026-12-02,9:30 PM,In Progress,False,True,Regular,False,True,,30,USC,7,True,,264,Washington,7,True,,Galen Center,
 2027,401916292,2026-12-03,5:00 PM,Scheduled,False,True,Regular,False,False,,84,Indiana,7,True,,2710,Western Illinois,20,True,,Simon Skjodt Assembly Hall,
 2027,401920696,2026-12-03,5:00 PM,Scheduled,False,True,Regular,False,False,,261,Vermont,1,True,,163,Princeton,12,True,,Patrick Gymnasium,
 2027,401911204,2026-12-03,6:00 PM,Scheduled,False,True,Regular,False,False,,2230,Fordham,3,True,,2595,St. Francis (IL),,False,,Rose Hill Gym,
