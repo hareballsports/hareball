@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-04,5:00 PM,401911314,Brown,Bryant,False,62.4,68.0,5.6,0.687,Bryant,0.687,2026-12-04 12:17 AM,False,live,Scheduled,,,,,225,2803
-2026-12-04,5:00 PM,401911708,Grambling,Tennessee State,True,77.6,81.6,4.0,0.636,Tennessee State,0.636,2026-12-04 12:17 AM,False,live,Scheduled,,,,,2755,2634
-2026-12-04,5:00 PM,401924706,Columbia,New Haven,False,66.8,56.8,-10.0,0.193,Columbia,0.807,2026-12-04 12:17 AM,False,live,Scheduled,,,,,171,2441
+2026-12-04,5:00 PM,401911314,Brown,Bryant,False,62.4,68.0,5.6,0.687,Bryant,0.687,2026-12-04 12:17 AM,True,live,In Progress,,,,,225,2803
+2026-12-04,5:00 PM,401911708,Grambling,Tennessee State,True,77.6,81.6,4.0,0.636,Tennessee State,0.636,2026-12-04 12:17 AM,True,live,In Progress,,,,,2755,2634
+2026-12-04,5:00 PM,401924706,Columbia,New Haven,False,66.8,56.8,-10.0,0.193,Columbia,0.807,2026-12-04 12:17 AM,True,live,In Progress,,,,,171,2441
 2026-12-04,5:30 PM,401920925,Mount St. Mary's,Niagara,False,73.8,76.4,2.6,0.589,Niagara,0.589,2026-12-04 12:17 AM,False,live,Scheduled,,,,,116,315
 2026-12-04,6:00 PM,401909569,Harvard,Duke,False,56.2,82.9,26.7,0.99,Duke,0.99,2026-12-04 12:17 AM,False,live,Scheduled,,,,,108,150
 2026-12-04,6:00 PM,401909801,Kansas State,Seton Hall,False,64.7,76.4,11.7,0.845,Seton Hall,0.845,2026-12-04 12:17 AM,False,live,Scheduled,,,,,2306,2550
