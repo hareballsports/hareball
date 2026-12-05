@@ -1834,7 +1834,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401927390,2026-12-04,7:00 PM,Final,True,True,Regular,False,False,2,2460,Northern Iowa,18,True,82,2685,Wartburg,,False,62,McLeod Center,
 2027,401927393,2026-12-04,7:00 PM,Final,True,True,Regular,False,False,2,2350,Loyola Chicago,3,True,86,2042,Augustana (IL),,False,46,Gentile Arena,
 2027,401925899,2026-12-04,7:30 PM,Final,True,True,Regular,True,False,2,2450,Norfolk State,16,True,70,50,Florida A&M,26,True,59,CareFirst Arena,Chris Paul HBCU Classic
-2027,401917557,2026-12-04,9:00 PM,In Progress,False,True,Regular,False,False,,2351,Loyola Marymount,29,True,,62,Hawai'i,44,True,,Gersten Pavilion,
+2027,401917557,2026-12-04,9:00 PM,Final,True,True,Regular,False,False,2,2351,Loyola Marymount,29,True,56,62,Hawai'i,44,True,61,Gersten Pavilion,
 2027,401926138,2026-12-05,10:30 PM,Scheduled,False,True,Regular,True,False,,26,UCLA,7,True,,2250,Gonzaga,21,True,,Honda Center,
 2027,401906809,2026-12-05,11:00 AM,Scheduled,False,True,Regular,True,False,,201,Oklahoma,23,True,,9,Arizona State,8,True,,BOK Center,
 2027,401909538,2026-12-05,11:00 AM,Scheduled,False,True,Regular,False,False,,227,Rhode Island,3,True,,2507,Providence,4,True,,Thomas M. Ryan Center,
@@ -1912,7 +1912,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401920384,2026-12-05,3:30 PM,Scheduled,False,True,Regular,False,False,,277,West Virginia,8,True,,259,Virginia Tech,2,True,,Hope Coliseum,
 2027,401923403,2026-12-05,3:30 PM,Scheduled,False,True,Regular,False,False,,104,Boston University,22,True,,160,New Hampshire,1,True,,Case Gym,
 2027,401924914,2026-12-05,3:30 PM,Scheduled,False,True,Regular,False,False,,21,San Diego State,21,True,,2439,UNLV,44,True,,Viejas Arena,
-2027,401929279,2026-12-05,3:30 PM,Scheduled,False,True,Regular,True,False,,219,Pennsylvania,12,True,,218,Temple,62,True,,Xfinity Mobile Arena,Big 5 Classic - Third Place Game
+2027,401929279,2026-12-05,3:45 PM,Scheduled,False,True,Regular,True,False,,219,Pennsylvania,12,True,,218,Temple,62,True,,Xfinity Mobile Arena,Big 5 Classic - Third Place Game
 2027,401911042,2026-12-05,4:00 PM,Scheduled,False,True,Regular,False,True,,2084,Buffalo,14,True,,193,Miami (OH),14,True,,Broadview Arena,
 2027,401911824,2026-12-05,4:00 PM,Scheduled,False,True,Regular,False,True,,2635,Tennessee Tech,24,True,,2535,Samford,24,True,,Hooper Eblen Center,
 2027,401913422,2026-12-05,4:00 PM,Scheduled,False,True,Regular,False,True,,2502,Portland State,5,True,,70,Idaho,5,True,,Viking Pavilion,
@@ -1939,7 +1939,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401921067,2026-12-05,6:00 PM,Scheduled,False,True,Regular,False,False,,2539,San Francisco,29,True,,233,South Dakota,49,True,,The Sobrato Center,
 2027,401925015,2026-12-05,6:00 PM,Scheduled,False,True,Regular,False,True,,2320,Lamar,25,True,,2466,Northwestern State,25,True,,Montagne Center,
 2027,401926865,2026-12-05,6:00 PM,Scheduled,False,True,Regular,False,False,,350,UNC Wilmington,10,True,,2674,Valparaiso,18,True,,Trask Coliseum,
-2027,401929280,2026-12-05,6:00 PM,Scheduled,False,True,Regular,True,False,,222,Villanova,4,True,,2603,Saint Joseph's,3,True,,Xfinity Mobile Arena,Big 5 Classic - Championship
+2027,401929280,2026-12-05,6:30 PM,Scheduled,False,True,Regular,False,False,,222,Villanova,4,True,,2603,Saint Joseph's,3,True,,Xfinity Mobile Arena,Big 5 Classic - Championship
 2027,401909547,2026-12-05,7:00 PM,Scheduled,False,True,Regular,False,False,,2132,Cincinnati,8,True,,2752,Xavier,4,True,,Fifth Third Arena (OH),Crosstown Shootout
 2027,401909777,2026-12-05,7:00 PM,Scheduled,False,True,Regular,False,False,,66,Iowa State,8,True,,2509,Purdue,7,True,,Hilton Coliseum,
 2027,401911350,2026-12-05,7:00 PM,Scheduled,False,True,Regular,False,False,,2253,Grand Canyon,44,True,,2541,Santa Clara,29,True,,Global Credit Union Arena,
