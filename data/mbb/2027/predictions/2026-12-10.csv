@@ -1,16 +1,16 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-10,1:00 PM,401917565,Lamar,Portland,False,89.3,79.3,-10.0,0.191,Lamar,0.809,2026-12-04 12:17 AM,False,live,Scheduled,,,,,2320,2501
-2026-12-10,6:00 PM,401909778,Iowa State,Iowa,False,60.5,67.5,6.9,0.727,Iowa,0.727,2026-12-04 07:44 PM,False,live,Scheduled,,,,,66,2294
-2026-12-10,6:00 PM,401911206,Bryant,Fordham,False,61.3,73.5,12.2,0.855,Fordham,0.855,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2803,2230
-2026-12-10,6:00 PM,401918459,William & Mary,Delaware,False,77.2,78.3,1.1,0.539,Delaware,0.539,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2729,48
+2026-12-10,1:00 PM,401917565,Lamar,Portland,False,89.5,79.2,-10.3,0.185,Lamar,0.815,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2320,2501
+2026-12-10,6:00 PM,401909778,Iowa State,Iowa,False,60.5,67.4,6.9,0.726,Iowa,0.726,2026-12-04 09:17 PM,False,live,Scheduled,,,,,66,2294
+2026-12-10,6:00 PM,401911206,Bryant,Fordham,False,61.4,73.7,12.3,0.858,Fordham,0.858,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2803,2230
+2026-12-10,6:00 PM,401918459,William & Mary,Delaware,False,77.1,78.3,1.2,0.541,Delaware,0.541,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2729,48
 2026-12-10,6:00 PM,401920385,Maryland Eastern Shore,Virginia Tech,False,56.1,83.2,27.1,0.991,Virginia Tech,0.991,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2379,259
-2026-12-10,6:00 PM,401920697,Vermont,Merrimack,False,62.3,68.2,5.9,0.696,Merrimack,0.696,2026-12-04 07:44 PM,False,live,Scheduled,,,,,261,2771
-2026-12-10,6:00 PM,401920926,Mount St. Mary's,Coppin State,False,62.5,68.0,5.5,0.685,Coppin State,0.685,2026-12-04 07:44 PM,False,live,Scheduled,,,,,116,2154
-2026-12-10,6:00 PM,401924269,Long Beach State,Illinois State,False,67.2,80.8,13.6,0.882,Illinois State,0.882,2026-12-04 07:44 PM,False,live,Scheduled,,,,,299,2287
-2026-12-10,6:30 PM,401925034,Southern Miss,McNeese,False,76.3,84.9,8.6,0.773,McNeese,0.773,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2572,2377
-2026-12-10,7:00 PM,401911341,Air Force,Austin Peay,False,81.9,88.4,6.6,0.716,Austin Peay,0.716,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2005,2046
-2026-12-10,7:00 PM,401920852,UNC Asheville,St. Thomas,False,71.4,80.2,8.8,0.777,St. Thomas,0.777,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2427,2900
-2026-12-10,7:00 PM,401921100,Nicholls,Rice,False,65.9,78.7,12.9,0.868,Rice,0.868,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2447,242
+2026-12-10,6:00 PM,401920697,Vermont,Merrimack,False,62.0,68.2,6.2,0.705,Merrimack,0.705,2026-12-04 09:17 PM,False,live,Scheduled,,,,,261,2771
+2026-12-10,6:00 PM,401920926,Mount St. Mary's,Coppin State,False,62.4,67.8,5.3,0.679,Coppin State,0.679,2026-12-04 09:17 PM,False,live,Scheduled,,,,,116,2154
+2026-12-10,6:00 PM,401924269,Long Beach State,Illinois State,False,67.1,80.9,13.8,0.884,Illinois State,0.884,2026-12-04 09:17 PM,False,live,Scheduled,,,,,299,2287
+2026-12-10,6:30 PM,401925034,Southern Miss,McNeese,False,75.9,85.1,9.1,0.787,McNeese,0.787,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2572,2377
+2026-12-10,7:00 PM,401911341,Air Force,Austin Peay,False,81.8,88.4,6.6,0.718,Austin Peay,0.718,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2005,2046
+2026-12-10,7:00 PM,401920852,UNC Asheville,St. Thomas,False,71.3,80.1,8.8,0.777,St. Thomas,0.777,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2427,2900
+2026-12-10,7:00 PM,401921100,Nicholls,Rice,False,65.0,79.1,14.1,0.89,Rice,0.89,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2447,242
 2026-12-10,7:00 PM,401927394,Loyola Chicago,Howard,False,71.2,67.5,-3.8,0.371,Loyola Chicago,0.629,2026-12-04 07:44 PM,False,live,Scheduled,,,,,2350,47
-2026-12-10,8:00 PM,401920161,Cal State Fullerton,Idaho State,False,87.2,83.3,-3.9,0.367,Cal State Fullerton,0.633,2026-12-04 12:17 AM,False,live,Scheduled,,,,,2239,304
-2026-12-10,9:00 PM,401918060,SE Louisiana,California,False,63.8,85.4,21.7,0.97,California,0.97,2026-12-04 12:17 AM,False,live,Scheduled,,,,,2545,25
+2026-12-10,8:00 PM,401920161,Cal State Fullerton,Idaho State,False,87.2,83.3,-4.0,0.364,Cal State Fullerton,0.636,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2239,304
+2026-12-10,9:00 PM,401918060,SE Louisiana,California,False,63.8,85.5,21.7,0.971,California,0.971,2026-12-04 09:17 PM,False,live,Scheduled,,,,,2545,25

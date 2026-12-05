@@ -3,17 +3,17 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-04,5:00 PM,401911708,Grambling,Tennessee State,True,77.6,81.6,4.0,0.636,Tennessee State,0.636,2026-12-04 12:17 AM,True,live,Final,56,64,True,4.0,2755,2634
 2026-12-04,5:00 PM,401924706,Columbia,New Haven,False,66.8,56.8,-10.0,0.193,Columbia,0.807,2026-12-04 12:17 AM,True,live,Final,79,64,True,-5.0,171,2441
 2026-12-04,5:30 PM,401920925,Mount St. Mary's,Niagara,False,73.8,76.4,2.6,0.589,Niagara,0.589,2026-12-04 12:17 AM,True,live,Final,64,71,True,4.4,116,315
-2026-12-04,6:00 PM,401909569,Harvard,Duke,False,56.2,82.9,26.7,0.99,Duke,0.99,2026-12-04 12:17 AM,True,live,In Progress,,,,,108,150
-2026-12-04,6:00 PM,401909801,Kansas State,Seton Hall,False,64.7,76.4,11.7,0.845,Seton Hall,0.845,2026-12-04 12:17 AM,True,live,In Progress,,,,,2306,2550
-2026-12-04,6:00 PM,401913532,UConn,Illinois,True,83.0,93.6,10.6,0.821,Illinois,0.821,2026-12-03 10:33 PM,True,live,In Progress,,,,,41,356
-2026-12-04,6:00 PM,401919763,Lafayette,Fairleigh Dickinson,False,68.8,67.0,-1.7,0.44,Lafayette,0.56,2026-12-04 12:17 AM,True,live,In Progress,,,,,322,161
-2026-12-04,6:00 PM,401920281,Rider,Canisius,False,73.4,76.5,3.1,0.607,Canisius,0.607,2026-12-04 12:17 AM,True,live,In Progress,,,,,2520,2099
-2026-12-04,6:00 PM,401920416,Wagner,High Point,False,52.1,77.4,25.3,0.986,High Point,0.986,2026-12-04 12:17 AM,True,live,In Progress,,,,,2681,2272
-2026-12-04,6:00 PM,401921193,Quinnipiac,Iona,False,62.9,65.5,2.6,0.591,Iona,0.591,2026-12-04 12:17 AM,True,live,In Progress,,,,,2514,314
-2026-12-04,6:00 PM,401924765,Manhattan,Fairfield,False,66.2,73.8,7.6,0.745,Fairfield,0.745,2026-12-03 10:33 PM,True,live,In Progress,,,,,2363,2217
-2026-12-04,6:00 PM,401924797,Sacred Heart,Marist,False,76.7,80.6,3.9,0.632,Marist,0.632,2026-12-04 12:17 AM,True,live,In Progress,,,,,2529,2368
-2026-12-04,6:00 PM,401924812,Merrimack,Siena,False,75.1,81.7,6.5,0.714,Siena,0.714,2026-12-04 12:17 AM,True,live,In Progress,,,,,2771,2561
-2026-12-04,7:00 PM,401921099,Sam Houston,Rice,False,80.0,74.8,-5.2,0.326,Sam Houston,0.674,2026-12-04 12:17 AM,True,live,In Progress,,,,,2534,242
-2026-12-04,7:00 PM,401925832,Bradley,North Texas,False,53.3,64.2,10.9,0.828,North Texas,0.828,2026-12-04 12:17 AM,True,live,Halftime,,,,,71,249
+2026-12-04,6:00 PM,401909569,Harvard,Duke,False,56.2,82.9,26.7,0.99,Duke,0.99,2026-12-04 12:17 AM,True,live,Final,46,78,True,5.3,108,150
+2026-12-04,6:00 PM,401909801,Kansas State,Seton Hall,False,64.7,76.4,11.7,0.845,Seton Hall,0.845,2026-12-04 12:17 AM,True,live,Final,57,72,True,3.3,2306,2550
+2026-12-04,6:00 PM,401913532,UConn,Illinois,True,83.0,93.6,10.6,0.821,Illinois,0.821,2026-12-03 10:33 PM,True,live,Final,68,90,True,11.4,41,356
+2026-12-04,6:00 PM,401919763,Lafayette,Fairleigh Dickinson,False,68.8,67.0,-1.7,0.44,Lafayette,0.56,2026-12-04 12:17 AM,True,live,Final,74,78,False,5.7,322,161
+2026-12-04,6:00 PM,401920281,Rider,Canisius,False,73.4,76.5,3.1,0.607,Canisius,0.607,2026-12-04 12:17 AM,True,live,Final,70,59,False,-14.1,2520,2099
+2026-12-04,6:00 PM,401920416,Wagner,High Point,False,52.1,77.4,25.3,0.986,High Point,0.986,2026-12-04 12:17 AM,True,live,Final,46,79,True,7.7,2681,2272
+2026-12-04,6:00 PM,401921193,Quinnipiac,Iona,False,62.9,65.5,2.6,0.591,Iona,0.591,2026-12-04 12:17 AM,True,live,Final,82,86,True,1.4,2514,314
+2026-12-04,6:00 PM,401924765,Manhattan,Fairfield,False,66.2,73.8,7.6,0.745,Fairfield,0.745,2026-12-03 10:33 PM,True,live,Final,70,81,True,3.4,2363,2217
+2026-12-04,6:00 PM,401924797,Sacred Heart,Marist,False,76.7,80.6,3.9,0.632,Marist,0.632,2026-12-04 12:17 AM,True,live,Final,63,54,False,-12.9,2529,2368
+2026-12-04,6:00 PM,401924812,Merrimack,Siena,False,75.1,81.7,6.5,0.714,Siena,0.714,2026-12-04 12:17 AM,True,live,Final,75,78,True,-3.5,2771,2561
+2026-12-04,7:00 PM,401921099,Sam Houston,Rice,False,80.0,74.8,-5.2,0.326,Sam Houston,0.674,2026-12-04 12:17 AM,True,live,Final,71,79,False,13.2,2534,242
+2026-12-04,7:00 PM,401925832,Bradley,North Texas,False,53.3,64.2,10.9,0.828,North Texas,0.828,2026-12-04 12:17 AM,True,live,Final,49,76,True,16.1,71,249
 2026-12-04,7:30 PM,401925899,Florida A&M,Norfolk State,True,65.0,72.8,7.8,0.751,Norfolk State,0.751,2026-12-04 12:17 AM,True,live,In Progress,,,,,50,2450
-2026-12-04,9:00 PM,401917557,Hawai'i,Loyola Marymount,False,68.6,73.8,5.2,0.674,Loyola Marymount,0.674,2026-12-04 07:44 PM,False,live,Scheduled,,,,,62,2351
+2026-12-04,9:00 PM,401917557,Hawai'i,Loyola Marymount,False,68.6,73.8,5.2,0.674,Loyola Marymount,0.674,2026-12-04 07:44 PM,True,live,In Progress,,,,,62,2351
