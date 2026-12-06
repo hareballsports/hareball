@@ -1940,22 +1940,22 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401925015,2026-12-05,6:00 PM,Final,True,True,Regular,False,True,2,2320,Lamar,25,True,69,2466,Northwestern State,25,True,70,Montagne Center,
 2027,401926865,2026-12-05,6:00 PM,Final,True,True,Regular,False,False,3,350,UNC Wilmington,10,True,87,2674,Valparaiso,18,True,77,Trask Coliseum,
 2027,401929280,2026-12-05,6:30 PM,Final,True,True,Regular,True,False,2,2603,Saint Joseph's,3,True,68,222,Villanova,4,True,74,Xfinity Mobile Arena,Big 5 Classic - Championship
-2027,401909547,2026-12-05,7:00 PM,In Progress,False,True,Regular,False,False,,2132,Cincinnati,8,True,,2752,Xavier,4,True,,Fifth Third Arena (OH),Crosstown Shootout
+2027,401909547,2026-12-05,7:00 PM,Final,True,True,Regular,False,False,2,2132,Cincinnati,8,True,95,2752,Xavier,4,True,81,Fifth Third Arena (OH),Crosstown Shootout
 2027,401909777,2026-12-05,7:00 PM,Final,True,True,Regular,False,False,2,66,Iowa State,8,True,69,2509,Purdue,7,True,43,Hilton Coliseum,
-2027,401911350,2026-12-05,7:00 PM,In Progress,False,True,Regular,False,False,,2253,Grand Canyon,44,True,,2541,Santa Clara,29,True,,Global Credit Union Arena,
+2027,401911350,2026-12-05,7:00 PM,Final,True,True,Regular,False,False,2,2253,Grand Canyon,44,True,83,2541,Santa Clara,29,True,78,Global Credit Union Arena,
 2027,401913424,2026-12-05,7:00 PM,Final,True,True,Regular,False,True,2,2464,Northern Arizona,5,True,80,147,Montana State,5,True,61,Rolle Activity Center,
-2027,401917559,2026-12-05,7:00 PM,In Progress,False,True,Regular,False,False,,2492,Pepperdine,29,True,,526,Florida Gulf Coast,46,True,,Firestone Fieldhouse,
+2027,401917559,2026-12-05,7:00 PM,Final,True,True,Regular,False,False,2,2492,Pepperdine,29,True,75,526,Florida Gulf Coast,46,True,67,Firestone Fieldhouse,
 2027,401920763,2026-12-05,7:00 PM,Final,True,True,Regular,False,False,2,2057,Belmont,18,True,71,2393,Middle Tennessee,11,True,65,Curb Event Center Arena,
 2027,401920985,2026-12-05,7:00 PM,Final,True,True,Regular,False,True,2,2617,Stephen F. Austin,25,True,73,2837,East Texas A&M,25,True,66,William R. Johnson Coliseum,
-2027,401913425,2026-12-05,7:30 PM,In Progress,False,True,Regular,False,True,,253,Southern Utah,5,True,,2692,Weber State,5,True,,America First Event Center,
-2027,401929193,2026-12-05,7:30 PM,In Progress,False,True,Regular,False,False,,204,Oregon State,21,True,,2572,Southern Miss,27,True,,Gill Coliseum,
-2027,401929290,2026-12-05,7:30 PM,In Progress,False,True,Regular,True,False,,47,Howard,16,True,,2261,Hampton,10,True,,CareFirst Arena,Chris Paul HBCU Classic
-2027,401911474,2026-12-05,8:00 PM,Halftime,False,True,Regular,False,False,,23,San José State,44,True,,2547,Seattle U,29,True,,Provident Credit Union Event Center,
-2027,401913423,2026-12-05,8:00 PM,In Progress,False,True,Regular,False,True,,3101,Utah Tech,5,True,,304,Idaho State,5,True,,Burns Arena,
-2027,401917380,2026-12-05,8:00 PM,In Progress,False,True,Regular,False,True,,2540,UC Santa Barbara,9,True,,13,Cal Poly,9,True,,The Thunderdome,
-2027,401917383,2026-12-05,8:00 PM,Halftime,False,True,Regular,False,True,,27,UC Riverside,9,True,,2856,California Baptist,9,True,,SRC Arena,
+2027,401913425,2026-12-05,7:30 PM,Final,True,True,Regular,False,True,2,253,Southern Utah,5,True,77,2692,Weber State,5,True,78,America First Event Center,
+2027,401929193,2026-12-05,7:30 PM,Final,True,True,Regular,False,False,2,204,Oregon State,21,True,99,2572,Southern Miss,27,True,85,Gill Coliseum,
+2027,401929290,2026-12-05,7:30 PM,Final,True,True,Regular,True,False,2,47,Howard,16,True,64,2261,Hampton,10,True,60,CareFirst Arena,Chris Paul HBCU Classic
+2027,401911474,2026-12-05,8:00 PM,Final,True,True,Regular,False,False,2,23,San José State,44,True,62,2547,Seattle U,29,True,73,Provident Credit Union Event Center,
+2027,401913423,2026-12-05,8:00 PM,Final,True,True,Regular,False,True,2,3101,Utah Tech,5,True,84,304,Idaho State,5,True,74,Burns Arena,
+2027,401917380,2026-12-05,8:00 PM,Final,True,True,Regular,False,True,2,2540,UC Santa Barbara,9,True,72,13,Cal Poly,9,True,56,The Thunderdome,
+2027,401917383,2026-12-05,8:00 PM,Final,True,True,Regular,False,True,2,27,UC Riverside,9,True,62,2856,California Baptist,9,True,73,SRC Arena,
 2027,401909765,2026-12-05,9:00 PM,In Progress,False,True,Regular,False,False,,38,Colorado,8,True,,36,Colorado State,21,True,,CU Events Center,
-2027,401917384,2026-12-05,9:00 PM,In Progress,False,True,Regular,False,True,,300,UC Irvine,9,True,,28,UC San Diego,9,True,,Bren Events Center,
+2027,401917384,2026-12-05,9:00 PM,Halftime,False,True,Regular,False,True,,300,UC Irvine,9,True,,28,UC San Diego,9,True,,Bren Events Center,
 2027,401906776,2026-12-06,11:00 AM,Scheduled,False,True,Regular,False,False,,57,Florida,23,True,,261,Vermont,1,True,,Tower Hill Arena,
 2027,401921822,2026-12-06,11:00 AM,Scheduled,False,True,Regular,False,False,,2579,South Carolina,23,True,,2630,UT Martin,20,True,,Colonial Life Arena,
 2027,401921881,2026-12-06,11:00 AM,Scheduled,False,True,Regular,False,True,,194,Ohio State,7,True,,120,Maryland,7,True,,Schottenstein Center,
