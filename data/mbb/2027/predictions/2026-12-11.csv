@@ -1,16 +1,16 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-11,11:00 AM,401926231,Denver,UTSA,False,70.1,69.6,-0.5,0.484,Denver,0.516,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2172,2636
-2026-12-11,11:00 PM,401922266,Idaho,South Dakota State,False,70.8,78.3,7.4,0.741,South Dakota State,0.741,2026-12-06 04:59 PM,False,live,Scheduled,,,,,70,2571
-2026-12-11,6:00 PM,401911710,Tennessee State,Western Illinois,False,76.6,65.8,-10.7,0.176,Tennessee State,0.824,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2634,2710
+2026-12-11,11:00 AM,401926231,Denver,UTSA,False,70.1,69.6,-0.4,0.485,Denver,0.515,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2172,2636
+2026-12-11,11:00 PM,401922266,Idaho,South Dakota State,False,70.6,78.2,7.6,0.746,South Dakota State,0.746,2026-12-06 05:58 PM,False,live,Scheduled,,,,,70,2571
+2026-12-11,6:00 PM,401911710,Tennessee State,Western Illinois,False,76.7,65.9,-10.7,0.176,Tennessee State,0.824,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2634,2710
 2026-12-11,6:00 PM,401912236,Army,Columbia,False,58.4,75.8,17.4,0.935,Columbia,0.935,2026-12-06 04:59 PM,False,live,Scheduled,,,,,349,171
-2026-12-11,6:00 PM,401918963,UNC Greensboro,NC State,False,68.5,89.3,20.9,0.965,NC State,0.965,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2430,152
-2026-12-11,6:00 PM,401925928,South Carolina State,Northern Kentucky,False,68.1,72.3,4.2,0.643,Northern Kentucky,0.643,2026-12-06 04:02 PM,False,live,Scheduled,,,,,2569,94
-2026-12-11,6:30 PM,401927355,North Carolina Central,Drake,False,58.6,71.4,12.8,0.868,Drake,0.868,2026-12-06 04:02 PM,False,live,Scheduled,,,,,2428,2181
+2026-12-11,6:00 PM,401918963,UNC Greensboro,NC State,False,68.5,89.4,20.9,0.965,NC State,0.965,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2430,152
+2026-12-11,6:00 PM,401925928,South Carolina State,Northern Kentucky,False,68.1,72.4,4.3,0.646,Northern Kentucky,0.646,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2569,94
+2026-12-11,6:30 PM,401927355,North Carolina Central,Drake,False,58.6,71.2,12.7,0.865,Drake,0.865,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2428,2181
 2026-12-11,7:00 PM,401906856,Tennessee,Purdue,False,66.4,61.9,-4.5,0.347,Tennessee,0.653,2026-12-06 03:03 PM,False,live,Scheduled,,,,,2633,2509
-2026-12-11,7:00 PM,401911402,Grand Canyon,Memphis,False,83.4,88.3,4.8,0.663,Memphis,0.663,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2253,235
-2026-12-11,7:00 PM,401924923,Wyoming,Colorado State,False,77.0,71.7,-5.3,0.322,Wyoming,0.678,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2751,36
-2026-12-11,7:30 PM,401909803,Wichita State,Kansas State,True,83.3,68.7,-14.5,0.103,Wichita State,0.897,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2724,2306
-2026-12-11,8:30 PM,401917566,Prairie View A&M,San Diego,False,61.9,77.2,15.2,0.907,San Diego,0.907,2026-12-06 03:03 PM,False,live,Scheduled,,,,,2504,301
-2026-12-11,8:30 PM,401925016,Lamar,Oregon State,False,83.2,93.4,10.2,0.813,Oregon State,0.813,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2320,204
-2026-12-11,9:00 PM,401925883,Montana State,San Diego State,False,67.0,80.4,13.5,0.879,San Diego State,0.879,2026-12-06 04:59 PM,False,live,Scheduled,,,,,147,21
-2026-12-11,9:00 PM,401927391,Northern Iowa,UC Irvine,False,69.0,83.5,14.6,0.898,UC Irvine,0.898,2026-12-06 04:59 PM,False,live,Scheduled,,,,,2460,300
+2026-12-11,7:00 PM,401911402,Grand Canyon,Memphis,False,83.4,88.2,4.8,0.66,Memphis,0.66,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2253,235
+2026-12-11,7:00 PM,401924923,Wyoming,Colorado State,False,76.8,71.7,-5.1,0.33,Wyoming,0.67,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2751,36
+2026-12-11,7:30 PM,401909803,Wichita State,Kansas State,True,83.2,68.7,-14.5,0.104,Wichita State,0.896,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2724,2306
+2026-12-11,8:30 PM,401917566,Prairie View A&M,San Diego,False,62.0,77.1,15.2,0.906,San Diego,0.906,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2504,301
+2026-12-11,8:30 PM,401925016,Lamar,Oregon State,False,83.2,93.6,10.4,0.817,Oregon State,0.817,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2320,204
+2026-12-11,9:00 PM,401925883,Montana State,San Diego State,False,67.0,80.5,13.5,0.88,San Diego State,0.88,2026-12-06 05:58 PM,False,live,Scheduled,,,,,147,21
+2026-12-11,9:00 PM,401927391,Northern Iowa,UC Irvine,False,69.0,83.6,14.6,0.898,UC Irvine,0.898,2026-12-06 05:58 PM,False,live,Scheduled,,,,,2460,300

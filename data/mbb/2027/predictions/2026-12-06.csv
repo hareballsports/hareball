@@ -22,14 +22,14 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-06,2:00 PM,401929382,Little Rock,Arkansas State,False,82.9,95.7,12.8,0.866,Arkansas State,0.866,2026-12-06 01:10 PM,True,live,Final,77,88,True,-1.8,2031,2032
 2026-12-06,2:30 PM,401911315,Brown,Central Connecticut,True,62.7,58.6,-4.1,0.361,Brown,0.639,2026-12-06 02:08 PM,True,live,Final,65,76,False,15.1,225,2115
 2026-12-06,3:00 PM,401917561,Pacific,Stanford,False,60.9,69.1,8.2,0.762,Stanford,0.762,2026-12-05 11:23 PM,True,live,Final,49,62,True,4.8,279,24
-2026-12-06,3:00 PM,401920311,Murray State,Georgia Tech,True,91.7,77.3,-14.5,0.104,Murray State,0.896,2026-12-06 02:08 PM,True,live,In Progress,,,,,93,59
-2026-12-06,3:00 PM,401920800,Eastern Kentucky,Auburn,False,59.2,81.6,22.4,0.974,Auburn,0.974,2026-12-06 02:08 PM,True,live,In Progress,,,,,2198,2
-2026-12-06,3:00 PM,401920812,Arkansas-Pine Bluff,Texas A&M,False,63.0,107.6,44.6,1.0,Texas A&M,1.0,2026-12-06 01:30 AM,True,live,In Progress,,,,,2029,245
-2026-12-06,3:00 PM,401922050,Longwood,James Madison,False,73.0,87.4,14.4,0.895,James Madison,0.895,2026-12-05 09:06 PM,True,live,In Progress,,,,,2344,256
-2026-12-06,3:00 PM,401925833,Mississippi Valley State,North Texas,False,61.5,77.6,16.1,0.919,North Texas,0.919,2026-12-06 02:08 PM,True,live,In Progress,,,,,2400,249
+2026-12-06,3:00 PM,401920311,Murray State,Georgia Tech,True,91.7,77.3,-14.5,0.104,Murray State,0.896,2026-12-06 02:08 PM,True,live,Final,88,77,True,3.5,93,59
+2026-12-06,3:00 PM,401920800,Eastern Kentucky,Auburn,False,59.2,81.6,22.4,0.974,Auburn,0.974,2026-12-06 02:08 PM,True,live,Delayed,,,,,2198,2
+2026-12-06,3:00 PM,401920812,Arkansas-Pine Bluff,Texas A&M,False,63.0,107.6,44.6,1.0,Texas A&M,1.0,2026-12-06 01:30 AM,True,live,Final,42,120,True,33.4,2029,245
+2026-12-06,3:00 PM,401922050,Longwood,James Madison,False,73.0,87.4,14.4,0.895,James Madison,0.895,2026-12-05 09:06 PM,True,live,Final,81,79,False,-16.4,2344,256
+2026-12-06,3:00 PM,401925833,Mississippi Valley State,North Texas,False,61.5,77.6,16.1,0.919,North Texas,0.919,2026-12-06 02:08 PM,True,live,Final,60,67,True,-9.1,2400,249
 2026-12-06,3:00 PM,401926785,Louisiana Tech,Jacksonville State,False,67.4,68.4,1.0,0.536,Jacksonville State,0.536,2026-12-06 02:08 PM,True,live,Final,74,55,False,-20.0,2348,55
-2026-12-06,3:00 PM,401929364,North Dakota State,Washington State,False,70.9,83.0,12.1,0.854,Washington State,0.854,2026-12-06 02:08 PM,True,live,In Progress,,,,,2449,265
-2026-12-06,4:00 PM,401909791,Kansas,Missouri,True,84.2,76.2,-7.9,0.245,Kansas,0.755,2026-12-06 03:03 PM,True,live,Halftime,,,,,2305,142
-2026-12-06,6:00 PM,401906855,NC State,Tennessee,True,70.3,72.8,2.5,0.587,Tennessee,0.587,2026-12-06 04:59 PM,False,live,Scheduled,,,,,152,2633
-2026-12-06,6:00 PM,401925868,Tulsa,Missouri State,False,70.7,61.1,-9.5,0.204,Tulsa,0.796,2026-12-06 04:59 PM,False,live,Scheduled,,,,,202,2623
-2026-12-06,7:00 PM,401918059,Vanderbilt,California,False,78.9,69.6,-9.3,0.208,Vanderbilt,0.792,2026-12-06 04:59 PM,False,live,Scheduled,,,,,238,25
+2026-12-06,3:00 PM,401929364,North Dakota State,Washington State,False,70.9,83.0,12.1,0.854,Washington State,0.854,2026-12-06 02:08 PM,True,live,Final,95,86,False,-21.1,2449,265
+2026-12-06,4:00 PM,401909791,Kansas,Missouri,True,84.2,76.2,-7.9,0.245,Kansas,0.755,2026-12-06 03:03 PM,True,live,In Progress,,,,,2305,142
+2026-12-06,6:00 PM,401906855,NC State,Tennessee,True,70.3,72.9,2.5,0.587,Tennessee,0.587,2026-12-06 05:58 PM,False,live,Scheduled,,,,,152,2633
+2026-12-06,6:00 PM,401925868,Tulsa,Missouri State,False,70.8,61.1,-9.6,0.201,Tulsa,0.799,2026-12-06 05:58 PM,False,live,Scheduled,,,,,202,2623
+2026-12-06,7:00 PM,401918059,Vanderbilt,California,False,78.9,69.5,-9.4,0.208,Vanderbilt,0.792,2026-12-06 05:58 PM,False,live,Scheduled,,,,,238,25

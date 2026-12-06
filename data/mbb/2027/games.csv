@@ -1984,16 +1984,16 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401929382,2026-12-06,2:00 PM,Final,True,True,Regular,False,False,2,2032,Arkansas State,27,True,88,2031,Little Rock,30,True,77,First National Bank Arena,
 2027,401911315,2026-12-06,2:30 PM,Final,True,True,Regular,True,False,2,2115,Central Connecticut,19,True,76,225,Brown,12,True,65,MassMutual Center,Basketball Hall of Fame Classic
 2027,401917561,2026-12-06,3:00 PM,Final,True,True,Regular,False,False,2,24,Stanford,2,True,62,279,Pacific,29,True,49,Maples Pavilion,
-2027,401920311,2026-12-06,3:00 PM,In Progress,False,True,Regular,True,False,,59,Georgia Tech,2,True,,93,Murray State,18,True,,Bridgestone Arena,Bad Boy Mowers Series
-2027,401920800,2026-12-06,3:00 PM,In Progress,False,True,Regular,False,False,,2,Auburn,23,True,,2198,Eastern Kentucky,30,True,,Neville Arena,
-2027,401920812,2026-12-06,3:00 PM,In Progress,False,True,Regular,False,False,,245,Texas A&M,23,True,,2029,Arkansas-Pine Bluff,26,True,,Reed Arena,
-2027,401922050,2026-12-06,3:00 PM,In Progress,False,True,Regular,False,False,,256,James Madison,27,True,,2344,Longwood,6,True,,Atlantic Union Bank Center,
-2027,401925833,2026-12-06,3:00 PM,In Progress,False,True,Regular,False,False,,249,North Texas,62,True,,2400,Mississippi Valley State,26,True,,The Super Pit,
+2027,401920311,2026-12-06,3:00 PM,Final,True,True,Regular,True,False,2,59,Georgia Tech,2,True,77,93,Murray State,18,True,88,Bridgestone Arena,Bad Boy Mowers Series
+2027,401920800,2026-12-06,3:00 PM,Delayed,False,True,Regular,False,False,,2,Auburn,23,True,,2198,Eastern Kentucky,30,True,,Neville Arena,
+2027,401920812,2026-12-06,3:00 PM,Final,True,True,Regular,False,False,2,245,Texas A&M,23,True,120,2029,Arkansas-Pine Bluff,26,True,42,Reed Arena,
+2027,401922050,2026-12-06,3:00 PM,Final,True,True,Regular,False,False,2,256,James Madison,27,True,79,2344,Longwood,6,True,81,Atlantic Union Bank Center,
+2027,401925833,2026-12-06,3:00 PM,Final,True,True,Regular,False,False,2,249,North Texas,62,True,67,2400,Mississippi Valley State,26,True,60,The Super Pit,
 2027,401926785,2026-12-06,3:00 PM,Final,True,True,Regular,False,False,2,55,Jacksonville State,11,True,55,2348,Louisiana Tech,27,True,74,Pete Mathews Coliseum,
-2027,401929364,2026-12-06,3:00 PM,In Progress,False,True,Regular,False,False,,265,Washington State,21,True,,2449,North Dakota State,49,True,,Beasley Coliseum,
-2027,401909791,2026-12-06,4:00 PM,Halftime,False,True,Regular,True,False,,142,Missouri,23,True,,2305,Kansas,8,True,,T-Mobile Center,
-2027,401929037,2026-12-06,4:00 PM,In Progress,False,True,Regular,False,False,,2441,New Haven,19,True,,2380,Medgar Evers,,False,,Jeffery P. Hazell Athletics Center,
-2027,401917907,2026-12-06,5:00 PM,Scheduled,False,True,Regular,False,False,,2698,West Georgia,30,True,,124721,Life University,,False,,The Coliseum,
+2027,401929364,2026-12-06,3:00 PM,Final,True,True,Regular,False,False,2,265,Washington State,21,True,86,2449,North Dakota State,49,True,95,Beasley Coliseum,
+2027,401909791,2026-12-06,4:00 PM,In Progress,False,True,Regular,True,False,,142,Missouri,23,True,,2305,Kansas,8,True,,T-Mobile Center,
+2027,401929037,2026-12-06,4:00 PM,Final,True,True,Regular,False,False,2,2441,New Haven,19,True,88,2380,Medgar Evers,,False,45,Jeffery P. Hazell Athletics Center,
+2027,401917907,2026-12-06,5:00 PM,Halftime,False,True,Regular,False,False,,2698,West Georgia,30,True,,124721,Life University,,False,,The Coliseum,
 2027,401906855,2026-12-06,6:00 PM,Scheduled,False,True,Regular,True,False,,2633,Tennessee,23,True,,152,NC State,2,True,,Bridgestone Arena,Bad Boy Mowers Series
 2027,401925868,2026-12-06,6:00 PM,Scheduled,False,True,Regular,False,False,,2623,Missouri State,11,True,,202,Tulsa,62,True,,Great Southern Bank Arena,
 2027,401918059,2026-12-06,7:00 PM,Scheduled,False,True,Regular,False,False,,25,California,2,True,,238,Vanderbilt,23,True,,Haas Pavilion,
