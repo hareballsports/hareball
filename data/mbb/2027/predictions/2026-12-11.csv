@@ -1,16 +1,16 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-11,11:00 AM,401926231,Denver,UTSA,False,70.2,69.5,-0.7,0.475,Denver,0.525,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2172,2636
-2026-12-11,11:00 PM,401922266,Idaho,South Dakota State,False,70.6,78.0,7.4,0.741,South Dakota State,0.741,2026-12-06 09:16 PM,False,live,Scheduled,,,,,70,2571
+2026-12-11,11:00 AM,401926231,Denver,UTSA,False,70.2,69.4,-0.8,0.473,Denver,0.527,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2172,2636
+2026-12-11,11:00 PM,401922266,Idaho,South Dakota State,False,70.6,78.0,7.4,0.739,South Dakota State,0.739,2026-12-07 10:30 PM,False,live,Scheduled,,,,,70,2571
 2026-12-11,6:00 PM,401911710,Tennessee State,Western Illinois,False,76.2,65.3,-10.9,0.171,Tennessee State,0.829,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2634,2710
 2026-12-11,6:00 PM,401912236,Army,Columbia,False,58.5,75.8,17.4,0.934,Columbia,0.934,2026-12-07 09:16 PM,False,live,Scheduled,,,,,349,171
-2026-12-11,6:00 PM,401918963,UNC Greensboro,NC State,False,69.4,90.4,21.0,0.966,NC State,0.966,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2430,152
-2026-12-11,6:00 PM,401925928,South Carolina State,Northern Kentucky,False,68.2,72.4,4.2,0.641,Northern Kentucky,0.641,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2569,94
+2026-12-11,6:00 PM,401918963,UNC Greensboro,NC State,False,69.4,90.4,21.1,0.966,NC State,0.966,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2430,152
+2026-12-11,6:00 PM,401925928,South Carolina State,Northern Kentucky,False,68.2,72.3,4.1,0.64,Northern Kentucky,0.64,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2569,94
 2026-12-11,6:30 PM,401927355,North Carolina Central,Drake,False,59.9,72.4,12.5,0.861,Drake,0.861,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2428,2181
-2026-12-11,7:00 PM,401906856,Tennessee,Purdue,False,67.1,62.6,-4.5,0.347,Tennessee,0.653,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2633,2509
-2026-12-11,7:00 PM,401911402,Grand Canyon,Memphis,False,83.5,88.1,4.7,0.658,Memphis,0.658,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2253,235
+2026-12-11,7:00 PM,401906856,Tennessee,Purdue,False,67.0,62.7,-4.3,0.353,Tennessee,0.647,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2633,2509
+2026-12-11,7:00 PM,401911402,Grand Canyon,Memphis,False,83.4,88.1,4.7,0.659,Memphis,0.659,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2253,235
 2026-12-11,7:00 PM,401924923,Wyoming,Colorado State,False,76.7,71.6,-5.1,0.329,Wyoming,0.671,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2751,36
-2026-12-11,7:30 PM,401909803,Wichita State,Kansas State,True,83.3,68.8,-14.5,0.104,Wichita State,0.896,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2724,2306
-2026-12-11,8:30 PM,401917566,Prairie View A&M,San Diego,False,61.2,76.7,15.5,0.911,San Diego,0.911,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2504,301
-2026-12-11,8:30 PM,401925016,Lamar,Oregon State,False,83.7,93.7,9.9,0.806,Oregon State,0.806,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2320,204
-2026-12-11,9:00 PM,401925883,Montana State,San Diego State,False,67.0,80.5,13.5,0.88,San Diego State,0.88,2026-12-06 05:58 PM,False,live,Scheduled,,,,,147,21
-2026-12-11,9:00 PM,401927391,Northern Iowa,UC Irvine,False,69.2,83.6,14.4,0.894,UC Irvine,0.894,2026-12-07 09:16 PM,False,live,Scheduled,,,,,2460,300
+2026-12-11,7:30 PM,401909803,Wichita State,Kansas State,True,83.3,68.9,-14.5,0.104,Wichita State,0.896,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2724,2306
+2026-12-11,8:30 PM,401917566,Prairie View A&M,San Diego,False,61.3,76.7,15.4,0.91,San Diego,0.91,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2504,301
+2026-12-11,8:30 PM,401925016,Lamar,Oregon State,False,83.7,93.7,10.0,0.807,Oregon State,0.807,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2320,204
+2026-12-11,9:00 PM,401925883,Montana State,San Diego State,False,67.0,80.6,13.5,0.88,San Diego State,0.88,2026-12-07 10:30 PM,False,live,Scheduled,,,,,147,21
+2026-12-11,9:00 PM,401927391,Northern Iowa,UC Irvine,False,69.3,83.5,14.2,0.892,UC Irvine,0.892,2026-12-07 10:30 PM,False,live,Scheduled,,,,,2460,300
