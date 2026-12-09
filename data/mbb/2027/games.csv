@@ -2127,7 +2127,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401917564,2026-12-09,9:00 PM,Scheduled,False,True,Regular,False,False,,2608,Saint Mary's,29,True,,166,New Mexico State,11,True,,University Credit Union Pavilion,
 2027,401920351,2026-12-09,9:00 PM,Scheduled,False,True,Regular,False,False,,16,Sacramento State,9,True,,3246,Bethesda,,False,,Hornet Pavilion,
 2027,401921743,2026-12-09,9:00 PM,Scheduled,False,True,Regular,False,False,,252,BYU,8,True,,328,Utah State,21,True,,Marriott Center,
-2027,401917565,2026-12-10,1:00 PM,Scheduled,False,True,Regular,False,False,,2501,Portland,29,True,,2320,Lamar,25,True,,Chiles Center,
+2027,401917565,2026-12-10,3:00 PM,Scheduled,False,True,Regular,False,False,,2501,Portland,29,True,,2320,Lamar,25,True,,Chiles Center,
 2027,401926205,2026-12-10,5:00 PM,Scheduled,False,True,Regular,False,False,,2678,VMI,24,True,,495,Bluefield,,False,,Cameron Hall,
 2027,401909778,2026-12-10,6:00 PM,Scheduled,False,True,Regular,False,False,,2294,Iowa,7,True,,66,Iowa State,8,True,,Carver-Hawkeye Arena,
 2027,401911206,2026-12-10,6:00 PM,Scheduled,False,True,Regular,False,False,,2230,Fordham,3,True,,2803,Bryant,1,True,,Rose Hill Gym,
@@ -2405,6 +2405,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401919834,2026-12-16,7:00 PM,Scheduled,False,True,Regular,False,False,,77,Northwestern,7,True,,2385,Mercyhurst,19,True,,Welsh-Ryan Arena,
 2027,401921111,2026-12-16,7:00 PM,Scheduled,False,True,Regular,False,False,,88,Southern Indiana,20,True,,91,Bellarmine,46,True,,Liberty Arena (IN),
 2027,401925834,2026-12-16,7:00 PM,Scheduled,False,True,Regular,False,False,,249,North Texas,62,True,,2737,Winthrop,6,True,,The Super Pit,
+2027,401911950,2026-12-16,7:30 PM,Scheduled,False,True,Regular,False,True,,2653,Troy,27,True,,2348,Louisiana Tech,27,True,,Trojan Arena,
 2027,401916310,2026-12-16,7:30 PM,Scheduled,False,True,Regular,False,False,,135,Minnesota,7,True,,2640,Texas Southern,26,True,,The Barn by Blue Cross and Blue Shield of Minnesota,
 2027,401921069,2026-12-16,7:30 PM,Scheduled,False,True,Regular,False,False,,326,Texas State,21,True,,2539,San Francisco,29,True,,Strahan Arena at the University Events Center,
 2027,401906873,2026-12-16,8:00 PM,Scheduled,False,True,Regular,False,False,,251,Texas,23,True,,235,Memphis,62,True,,Moody Center,
@@ -2413,7 +2414,6 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401920437,2026-12-16,8:00 PM,Scheduled,False,True,Regular,False,False,,68,Boise State,21,True,,3084,Utah Valley,9,True,,ExtraMile Arena,
 2027,401926232,2026-12-16,8:00 PM,Scheduled,False,True,Regular,False,False,,2172,Denver,29,True,,2862,Colorado Christian,,False,,Hamilton Gymnasium,
 2027,401930159,2026-12-16,8:00 PM,Scheduled,False,True,Regular,False,False,,2638,UTEP,44,True,,3081,UT Permian Basin,,False,,Don Haskins Center,
-2027,401911950,2026-12-16,8:15 PM,Scheduled,False,True,Regular,False,True,,2653,Troy,27,True,,2348,Louisiana Tech,27,True,,Trojan Arena,
 2027,401926075,2026-12-16,9:30 PM,Scheduled,False,True,Regular,False,False,,2483,Oregon,7,True,,2582,Southern,26,True,,Matthew Knight Arena,
 2027,401921179,2026-12-17,1:00 PM,Scheduled,False,True,Regular,False,False,,85,IU Indianapolis,45,True,,546,Judson,,False,,James T. Morris Arena,
 2027,401922513,2026-12-17,5:00 PM,Scheduled,False,True,Regular,False,True,,93,Murray State,18,True,,2287,Illinois State,18,True,,CFSB Center,
@@ -6077,3 +6077,78 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401927745,2027-03-07,2:00 PM,Scheduled,False,True,Regular,False,True,,235,Memphis,62,True,,2655,Tulane,62,True,,FedExForum,
 2027,401927746,2027-03-07,3:00 PM,Scheduled,False,True,Regular,False,True,,249,North Texas,62,True,,242,Rice,62,True,,The Super Pit,
 2027,401922015,2027-03-07,6:00 PM,Scheduled,False,True,Regular,False,True,,158,Nebraska,7,True,,135,Minnesota,7,True,,Pinnacle Bank Arena,
+2027,401940162,2027-03-15,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940163,2027-03-15,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940164,2027-03-15,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940165,2027-03-15,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940166,2027-03-15,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940167,2027-03-15,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940168,2027-03-16,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940169,2027-03-16,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940170,2027-03-16,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940171,2027-03-16,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940172,2027-03-16,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940173,2027-03-16,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Opening Round
+2027,401940199,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940201,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940203,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940205,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940208,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940210,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940212,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940214,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940228,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940240,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940242,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940244,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940246,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940247,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940248,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940249,2027-03-17,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940217,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940218,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940219,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940220,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940221,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940222,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940224,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940225,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940230,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940251,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940252,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940253,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940255,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940256,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940258,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940260,2027-03-18,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 1st Round
+2027,401940263,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940264,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940266,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940268,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940269,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940270,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940271,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940273,2027-03-19,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940276,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940277,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940279,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940280,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940282,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940284,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940286,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940287,2027-03-20,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - 2nd Round
+2027,401940297,2027-03-24,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940298,2027-03-24,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940299,2027-03-24,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940300,2027-03-24,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940302,2027-03-25,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940309,2027-03-25,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940310,2027-03-25,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940311,2027-03-25,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Sweet 16
+2027,401940312,2027-03-26,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Elite 8
+2027,401940313,2027-03-26,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Elite 8
+2027,401940314,2027-03-27,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Elite 8
+2027,401940315,2027-03-27,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,,NCAA Men's Basketball Championship - Elite 8
+2027,401940316,2027-04-02,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,Ford Field,NCAA Men's Basketball Championship - Final Four
+2027,401940317,2027-04-02,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,Ford Field,NCAA Men's Basketball Championship - Final Four
+2027,401940318,2027-04-04,11:00 PM,Scheduled,False,True,Postseason,True,False,,-1,TBD,,False,,-2,TBD,,False,,Ford Field,NCAA Men's Basketball Championship - National Championship
