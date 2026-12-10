@@ -4,16 +4,16 @@ position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,
 3,Bye to the quarterfinals,356,Illinois,1,0,1.000,0.5,9-1,9-1,"Tied at 1-0 with Indiana, Michigan State, UCLA, USC; record vs Division I 9-1; UNRESOLVED: needs NET rankings in the Sheet",True
 4,Bye to the quarterfinals,26,UCLA,1,0,1.000,0.5,9-1,9-1,"Tied at 1-0 with Illinois, Indiana, Michigan State, USC; record vs Division I 9-1; UNRESOLVED: needs NET rankings in the Sheet",True
 5,Bye to the third round,127,Michigan State,1,0,1.000,0.5,8-1,8-1,"Tied at 1-0 with Illinois, Indiana, UCLA, USC; record vs Division I 8-1",False
-6,Bye to the third round,158,Nebraska,1,1,0.500,1,9-1,9-1,"Tied at 1-1 with Iowa, Maryland, Michigan, Ohio State, Purdue, Wisconsin; record vs Division I 9-1",False
-7,Bye to the third round,2294,Iowa,1,1,0.500,1,6-3,6-3,"Tied at 1-1 with Maryland, Michigan, Nebraska, Ohio State, Purdue, Wisconsin; record vs Division I 6-3",False
-8,Bye to the third round,130,Michigan,0,0,0.000,1,6-4,6-4,"Tied at 1-1 with Iowa, Maryland, Nebraska, Ohio State, Purdue, Wisconsin; record vs Division I 6-4; UNRESOLVED: needs NET rankings in the Sheet",True
-9,Bye to the second round,194,Ohio State,1,1,0.500,1,6-4,6-4,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Purdue, Wisconsin; record vs Division I 6-4; UNRESOLVED: needs NET rankings in the Sheet",True
-10,Bye to the second round,275,Wisconsin,1,1,0.500,1,6-4,6-4,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Ohio State, Purdue; record vs Division I 6-4; UNRESOLVED: needs NET rankings in the Sheet",True
-11,Bye to the second round,120,Maryland,1,1,0.500,1,5-5,5-5,"Tied at 1-1 with Iowa, Michigan, Nebraska, Ohio State, Purdue, Wisconsin; record vs Division I 5-5",False
-12,Bye to the second round,2509,Purdue,1,1,0.500,1,5-6,5-6,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Ohio State, Wisconsin; record vs Division I 5-6",False
+6,Bye to the third round,158,Nebraska,1,1,0.500,1,9-1,9-1,"Tied at 1-1 with Iowa, Maryland, Ohio State, Purdue, Rutgers, Wisconsin; record vs Division I 9-1",False
+7,Bye to the third round,2294,Iowa,1,1,0.500,1,6-3,6-3,"Tied at 1-1 with Maryland, Nebraska, Ohio State, Purdue, Rutgers, Wisconsin; record vs Division I 6-3; UNRESOLVED: needs NET rankings in the Sheet",True
+8,Bye to the third round,164,Rutgers,1,1,0.500,1,6-3,6-3,"Tied at 1-1 with Iowa, Maryland, Nebraska, Ohio State, Purdue, Wisconsin; record vs Division I 6-3; UNRESOLVED: needs NET rankings in the Sheet",True
+9,Bye to the second round,194,Ohio State,1,1,0.500,1,6-4,6-4,"Tied at 1-1 with Iowa, Maryland, Nebraska, Purdue, Rutgers, Wisconsin; record vs Division I 6-4; UNRESOLVED: needs NET rankings in the Sheet",True
+10,Bye to the second round,275,Wisconsin,1,1,0.500,1,6-4,6-4,"Tied at 1-1 with Iowa, Maryland, Nebraska, Ohio State, Purdue, Rutgers; record vs Division I 6-4; UNRESOLVED: needs NET rankings in the Sheet",True
+11,Bye to the second round,120,Maryland,1,1,0.500,1,5-5,5-5,"Tied at 1-1 with Iowa, Nebraska, Ohio State, Purdue, Rutgers, Wisconsin; record vs Division I 5-5",False
+12,Bye to the second round,2509,Purdue,1,1,0.500,1,5-6,5-6,"Tied at 1-1 with Iowa, Maryland, Nebraska, Ohio State, Rutgers, Wisconsin; record vs Division I 5-6",False
 13,Bye to the second round,2483,Oregon,1,2,0.333,1.5,4-5,4-5,,False
-14,Bye to the second round,135,Minnesota,0,2,0.000,2,7-3,7-3,"Tied at 0-2 with Northwestern, Penn State, Rutgers, Washington; record vs Division I 7-3; UNRESOLVED: needs NET rankings in the Sheet",True
-15,Plays in the first round,213,Penn State,0,1,0.000,1.5,7-3,7-3,"Tied at 0-2 with Minnesota, Northwestern, Rutgers, Washington; record vs Division I 7-3; UNRESOLVED: needs NET rankings in the Sheet",True
-16,Plays in the first round,164,Rutgers,0,1,0.000,1.5,5-3,5-3,"Tied at 0-2 with Minnesota, Northwestern, Penn State, Washington; record vs Division I 5-3",False
-17,Plays in the first round,264,Washington,0,1,0.000,1.5,7-4,6-4,"Tied at 0-2 with Minnesota, Northwestern, Penn State, Rutgers; record vs Division I 6-4",False
-18,Plays in the first round,77,Northwestern,0,1,0.000,1.5,5-5,5-5,"Tied at 0-2 with Minnesota, Penn State, Rutgers, Washington; record vs Division I 5-5",False
+14,Bye to the second round,135,Minnesota,0,2,0.000,2,7-3,7-3,"Tied at 0-1 with Michigan, Northwestern, Penn State, Washington; record vs Division I 7-3; UNRESOLVED: needs NET rankings in the Sheet",True
+15,Plays in the first round,213,Penn State,0,1,0.000,1.5,7-3,7-3,"Tied at 0-1 with Michigan, Minnesota, Northwestern, Washington; record vs Division I 7-3; UNRESOLVED: needs NET rankings in the Sheet",True
+16,Plays in the first round,264,Washington,0,1,0.000,1.5,7-4,6-4,"Tied at 0-1 with Michigan, Minnesota, Northwestern, Penn State; record vs Division I 6-4",False
+17,Plays in the first round,130,Michigan,0,1,0.000,1.5,6-5,6-5,"Tied at 0-1 with Minnesota, Northwestern, Penn State, Washington; record vs Division I 6-5",False
+18,Plays in the first round,77,Northwestern,0,1,0.000,1.5,5-5,5-5,"Tied at 0-1 with Michigan, Minnesota, Penn State, Washington; record vs Division I 5-5",False
