@@ -1,11 +1,11 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2026-12-12,10:59 PM,401917570,Santa Clara,Murray State,True,82.9,85.6,2.8,0.595,Murray State,0.595,2026-12-11 11:47 PM,False,live,Scheduled,,,,,2541,93
 2026-12-12,10:59 PM,401929007,SE Louisiana,Hawai'i,False,65.1,71.0,5.9,0.695,Hawai'i,0.695,2026-12-11 11:47 PM,False,live,Scheduled,,,,,2545,62
-2026-12-12,11:00 AM,401909520,North Carolina,Georgetown,False,87.2,83.8,-3.3,0.387,North Carolina,0.613,2026-12-11 11:47 PM,False,live,Scheduled,,,,,153,46
-2026-12-12,11:00 AM,401909559,George Washington,Boston College,False,68.1,69.4,1.4,0.547,Boston College,0.547,2026-12-11 11:47 PM,False,live,Scheduled,,,,,45,103
-2026-12-12,11:00 AM,401916293,UCF,Indiana,False,76.2,89.2,12.9,0.869,Indiana,0.869,2026-12-11 11:47 PM,False,live,Scheduled,,,,,2116,84
-2026-12-12,11:00 AM,401920313,Georgia Tech,Florida,True,70.2,90.8,20.6,0.963,Florida,0.963,2026-12-11 02:38 PM,False,live,Scheduled,,,,,59,57
-2026-12-12,11:00 AM,401920897,Villanova,Wisconsin,True,71.3,70.0,-1.2,0.457,Villanova,0.543,2026-12-11 09:45 PM,False,live,Scheduled,,,,,222,275
+2026-12-12,11:00 AM,401909520,North Carolina,Georgetown,False,87.2,83.8,-3.3,0.387,North Carolina,0.613,2026-12-11 11:47 PM,True,live,In Progress,,,,,153,46
+2026-12-12,11:00 AM,401909559,George Washington,Boston College,False,68.1,69.4,1.4,0.547,Boston College,0.547,2026-12-11 11:47 PM,True,live,In Progress,,,,,45,103
+2026-12-12,11:00 AM,401916293,UCF,Indiana,False,76.2,89.2,12.9,0.869,Indiana,0.869,2026-12-11 11:47 PM,True,live,In Progress,,,,,2116,84
+2026-12-12,11:00 AM,401920313,Georgia Tech,Florida,True,70.2,90.8,20.6,0.963,Florida,0.963,2026-12-11 02:38 PM,True,live,In Progress,,,,,59,57
+2026-12-12,11:00 AM,401920897,Wisconsin,Villanova,True,71.3,70.0,-1.2,0.457,Villanova,0.543,2026-12-11 09:45 PM,True,live,In Progress,,,,,275,222
 2026-12-12,11:30 AM,401920080,Old Dominion,George Mason,False,60.8,63.9,3.1,0.605,George Mason,0.605,2026-12-11 11:47 PM,False,live,Scheduled,,,,,295,2244
 2026-12-12,12:00 PM,401911052,Miami (OH),High Point,True,74.2,79.4,5.1,0.673,High Point,0.673,2026-12-11 11:47 PM,False,live,Scheduled,,,,,193,2272
 2026-12-12,12:00 PM,401911398,Campbell,Gardner-Webb,False,79.7,73.7,-5.9,0.303,Campbell,0.697,2026-12-11 11:47 PM,False,live,Scheduled,,,,,2097,2241
