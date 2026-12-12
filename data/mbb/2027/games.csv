@@ -2156,13 +2156,14 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401929375,2026-12-11,6:00 PM,Final,True,True,Regular,False,False,2,2453,North Alabama,30,True,118,2161,Cumberland,,False,71,CB&S Bank Arena at Flowers Hall,
 2027,401927355,2026-12-11,6:30 PM,Final,True,True,Regular,False,False,2,2181,Drake,18,True,85,2428,North Carolina Central,16,True,67,Knapp Center,
 2027,401906856,2026-12-11,7:00 PM,Final,True,True,Regular,False,False,2,2509,Purdue,7,True,90,2633,Tennessee,23,True,63,Mackey Arena,
-2027,401911402,2026-12-11,7:00 PM,In Progress,False,True,Regular,False,False,,235,Memphis,62,True,,2253,Grand Canyon,44,True,,FedExForum,
+2027,401911402,2026-12-11,7:00 PM,Final,True,True,Regular,False,False,3,235,Memphis,62,True,78,2253,Grand Canyon,44,True,84,FedExForum,
 2027,401924923,2026-12-11,7:00 PM,Final,True,True,Regular,False,False,4,36,Colorado State,21,True,88,2751,Wyoming,44,True,84,Moby Arena,
 2027,401909803,2026-12-11,7:30 PM,Final,True,True,Regular,True,False,2,2306,Kansas State,8,True,75,2724,Wichita State,62,True,69,T-Mobile Center,Wildcat Classic
-2027,401917566,2026-12-11,8:30 PM,In Progress,False,True,Regular,False,False,,301,San Diego,29,True,,2504,Prairie View A&M,26,True,,Jenny Craig Pavilion,
-2027,401925016,2026-12-11,8:30 PM,In Progress,False,True,Regular,False,False,,204,Oregon State,21,True,,2320,Lamar,25,True,,Gill Coliseum,
-2027,401925883,2026-12-11,9:00 PM,Halftime,False,True,Regular,False,False,,21,San Diego State,21,True,,147,Montana State,5,True,,Viejas Arena,
-2027,401927391,2026-12-11,9:00 PM,In Progress,False,True,Regular,False,False,,300,UC Irvine,9,True,,2460,Northern Iowa,18,True,,Bren Events Center,
+2027,401917566,2026-12-11,8:30 PM,Final,True,True,Regular,False,False,2,301,San Diego,29,True,87,2504,Prairie View A&M,26,True,66,Jenny Craig Pavilion,
+2027,401925016,2026-12-11,8:30 PM,Final,True,True,Regular,False,False,2,204,Oregon State,21,True,117,2320,Lamar,25,True,90,Gill Coliseum,
+2027,401925883,2026-12-11,9:00 PM,Final,True,True,Regular,False,False,2,21,San Diego State,21,True,81,147,Montana State,5,True,60,Viejas Arena,
+2027,401927391,2026-12-11,9:00 PM,Final,True,True,Regular,False,False,2,300,UC Irvine,9,True,89,2460,Northern Iowa,18,True,79,Bren Events Center,
+2027,401917570,2026-12-12,10:59 PM,Scheduled,False,True,Regular,True,False,,93,Murray State,18,True,,2541,Santa Clara,29,True,,Lee's Family Forum,Jack Jones Classic
 2027,401929007,2026-12-12,10:59 PM,Scheduled,False,True,Regular,False,False,,62,Hawai'i,44,True,,2545,SE Louisiana,25,True,,Stan Sheriff Center,
 2027,401909520,2026-12-12,11:00 AM,Scheduled,False,True,Regular,False,False,,46,Georgetown,4,True,,153,North Carolina,2,True,,Capital One Arena,
 2027,401909559,2026-12-12,11:00 AM,Scheduled,False,True,Regular,False,False,,103,Boston College,2,True,,45,George Washington,3,True,,Conte Forum,
@@ -2243,11 +2244,10 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401917568,2026-12-12,5:30 PM,Scheduled,False,True,Regular,False,False,,167,New Mexico,44,True,,2608,Saint Mary's,29,True,,The Pit,
 2027,401911051,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,True,,2309,Kent State,14,True,,113,Massachusetts,14,True,,M.A.C. Center,
 2027,401911191,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,False,,2168,Dayton,3,True,,58,South Florida,62,True,,UD Arena,
-2027,401917570,2026-12-12,6:00 PM,Scheduled,False,True,Regular,True,False,,93,Murray State,18,True,,2541,Santa Clara,29,True,,Lee's Family Forum,Jack Jones Classic
 2027,401919025,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,False,,98,Western Kentucky,11,True,,5,UAB,62,True,,E.A. Diddle Arena,
 2027,401920778,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,False,,314,Iona,13,True,,2142,Colgate,22,True,,Hynes Athletics Center,
 2027,401920862,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,False,,276,Marshall,27,True,,3077,Kentucky Christian,,False,,Cam Henderson Center,
-2027,401921690,2026-12-12,6:00 PM,Scheduled,False,True,Regular,True,False,,142,Missouri,23,True,,158,Nebraska,7,True,,T-Mobile Center,Bad Boy Mowers Series
+2027,401921690,2026-12-12,6:00 PM,Scheduled,False,True,Regular,True,False,,158,Nebraska,7,True,,142,Missouri,23,True,,T-Mobile Center,Bad Boy Mowers Series
 2027,401923319,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,False,,399,UAlbany,1,True,,2561,Siena,13,True,,Broadview Center,
 2027,401924798,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,False,,2368,Marist,13,True,,355,SUNY Oneonta,,False,,McCann Arena,
 2027,401926118,2026-12-12,6:00 PM,Scheduled,False,True,Regular,False,False,,2506,Presbyterian,6,True,,2535,Samford,24,True,,Templeton Center,
