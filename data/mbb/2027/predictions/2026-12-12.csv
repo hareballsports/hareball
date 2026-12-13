@@ -1,6 +1,6 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-12,10:59 PM,401917570,Santa Clara,Murray State,True,83.5,86.1,2.7,0.592,Murray State,0.592,2026-12-12 09:00 PM,False,live,Scheduled,,,,,2541,93
-2026-12-12,10:59 PM,401929007,SE Louisiana,Hawai'i,False,65.0,71.0,5.9,0.697,Hawai'i,0.697,2026-12-12 09:00 PM,False,live,Scheduled,,,,,2545,62
+2026-12-12,10:59 PM,401917570,Santa Clara,Murray State,True,83.5,86.1,2.7,0.592,Murray State,0.592,2026-12-12 09:00 PM,True,live,Scheduled,,,,,2541,93
+2026-12-12,10:59 PM,401929007,SE Louisiana,Hawai'i,False,65.0,71.0,5.9,0.697,Hawai'i,0.697,2026-12-12 09:00 PM,True,live,In Progress,,,,,2545,62
 2026-12-12,11:00 AM,401909520,North Carolina,Georgetown,False,87.2,83.8,-3.3,0.387,North Carolina,0.613,2026-12-11 11:47 PM,True,live,Final,79,71,True,-4.7,153,46
 2026-12-12,11:00 AM,401909559,George Washington,Boston College,False,68.1,69.4,1.4,0.547,Boston College,0.547,2026-12-11 11:47 PM,True,live,Final,77,74,False,-4.4,45,103
 2026-12-12,11:00 AM,401916293,UCF,Indiana,False,76.2,89.2,12.9,0.869,Indiana,0.869,2026-12-11 11:47 PM,True,live,Final,80,82,True,-10.9,2116,84
@@ -80,13 +80,13 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-12,6:00 PM,401923319,Siena,UAlbany,False,96.6,80.0,-16.7,0.074,Siena,0.926,2026-12-12 05:14 PM,True,live,Final,104,72,True,-15.3,2561,399
 2026-12-12,6:00 PM,401926118,Samford,Presbyterian,False,80.5,75.9,-4.6,0.344,Samford,0.656,2026-12-12 05:14 PM,True,live,Final,57,73,False,20.6,2535,2506
 2026-12-12,6:30 PM,401920283,Canisius,Duquesne,False,58.8,80.3,21.5,0.969,Duquesne,0.969,2026-12-12 06:23 PM,True,live,Final,67,85,True,-3.5,2099,2184
-2026-12-12,7:00 PM,401909792,Kansas,UConn,False,76.8,72.3,-4.5,0.347,Kansas,0.653,2026-12-12 06:23 PM,True,live,In Progress,,,,,2305,41
-2026-12-12,7:00 PM,401920957,Southern Illinois,Little Rock,False,86.2,78.3,-7.8,0.248,Southern Illinois,0.752,2026-12-12 06:23 PM,True,live,In Progress,,,,,79,2031
-2026-12-12,7:00 PM,401921178,IU Indianapolis,Loyola Chicago,False,66.7,80.5,13.8,0.885,Loyola Chicago,0.885,2026-12-12 06:23 PM,True,live,In Progress,,,,,85,2350
+2026-12-12,7:00 PM,401909792,Kansas,UConn,False,76.8,72.3,-4.5,0.347,Kansas,0.653,2026-12-12 06:23 PM,True,live,Final,77,84,False,11.5,2305,41
+2026-12-12,7:00 PM,401920957,Southern Illinois,Little Rock,False,86.2,78.3,-7.8,0.248,Southern Illinois,0.752,2026-12-12 06:23 PM,True,live,Final,99,93,True,1.8,79,2031
+2026-12-12,7:00 PM,401921178,IU Indianapolis,Loyola Chicago,False,66.7,80.5,13.8,0.885,Loyola Chicago,0.885,2026-12-12 06:23 PM,True,live,Final,66,69,True,-10.8,85,2350
 2026-12-12,7:00 PM,401924747,Yale,UC Santa Barbara,True,58.1,71.1,12.9,0.869,UC Santa Barbara,0.869,2026-12-12 06:23 PM,True,live,Final,51,60,True,-3.9,43,2540
-2026-12-12,8:00 PM,401909766,Central Arkansas,Colorado,False,65.9,74.6,8.7,0.775,Colorado,0.775,2026-12-12 05:14 PM,True,live,Halftime,,,,,2110,38
-2026-12-12,8:00 PM,401911476,Southern Utah,San José State,False,71.2,85.0,13.7,0.883,San José State,0.883,2026-12-12 06:23 PM,True,live,Halftime,,,,,253,23
-2026-12-12,9:00 PM,401909498,Gonzaga,Creighton,False,81.7,79.6,-2.1,0.429,Gonzaga,0.571,2026-12-12 06:23 PM,True,live,Scheduled,,,,,2250,156
-2026-12-12,9:00 PM,401911462,Sam Houston,Nevada,False,74.3,79.8,5.6,0.686,Nevada,0.686,2026-12-12 06:23 PM,True,live,Scheduled,,,,,2534,2440
-2026-12-12,9:00 PM,401920301,North Dakota,Cal State Northridge,False,81.9,88.6,6.7,0.72,Cal State Northridge,0.72,2026-12-12 06:23 PM,True,live,Scheduled,,,,,155,2463
-2026-12-12,9:00 PM,401925714,Winthrop,Utah State,False,74.3,109.0,34.6,0.999,Utah State,0.999,2026-12-12 06:23 PM,True,live,Scheduled,,,,,2737,328
+2026-12-12,8:00 PM,401909766,Central Arkansas,Colorado,False,65.9,74.6,8.7,0.775,Colorado,0.775,2026-12-12 05:14 PM,True,live,Final,72,70,False,-10.7,2110,38
+2026-12-12,8:00 PM,401911476,Southern Utah,San José State,False,71.2,85.0,13.7,0.883,San José State,0.883,2026-12-12 06:23 PM,True,live,Final,71,82,True,-2.7,253,23
+2026-12-12,9:00 PM,401909498,Gonzaga,Creighton,False,81.7,79.6,-2.1,0.429,Gonzaga,0.571,2026-12-12 06:23 PM,True,live,In Progress,,,,,2250,156
+2026-12-12,9:00 PM,401911462,Sam Houston,Nevada,False,74.3,79.8,5.6,0.686,Nevada,0.686,2026-12-12 06:23 PM,True,live,Final,64,79,True,9.4,2534,2440
+2026-12-12,9:00 PM,401920301,North Dakota,Cal State Northridge,False,81.9,88.6,6.7,0.72,Cal State Northridge,0.72,2026-12-12 06:23 PM,True,live,Final,72,82,True,3.3,155,2463
+2026-12-12,9:00 PM,401925714,Winthrop,Utah State,False,74.3,109.0,34.6,0.999,Utah State,0.999,2026-12-12 06:23 PM,True,live,Final,72,127,True,20.4,2737,328
