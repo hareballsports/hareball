@@ -1,6 +1,6 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-13,11:00 AM,401920432,Western Carolina,Virginia,False,64.7,86.3,21.6,0.97,Virginia,0.97,2026-12-12 11:09 PM,False,live,Scheduled,,,,,2717,258
-2026-12-13,11:00 AM,401922214,Alcorn State,Florida Gulf Coast,False,71.9,88.6,16.7,0.926,Florida Gulf Coast,0.926,2026-12-13 03:13 AM,False,live,Scheduled,,,,,2016,526
+2026-12-13,11:00 AM,401920432,Western Carolina,Virginia,False,64.7,86.3,21.6,0.97,Virginia,0.97,2026-12-12 11:09 PM,True,live,In Progress,,,,,2717,258
+2026-12-13,11:00 AM,401922214,Alcorn State,Florida Gulf Coast,False,71.9,88.6,16.7,0.926,Florida Gulf Coast,0.926,2026-12-13 03:13 AM,True,live,In Progress,,,,,2016,526
 2026-12-13,12:00 PM,401918983,East Carolina,App State,False,63.5,72.9,9.3,0.791,App State,0.791,2026-12-13 03:13 AM,False,live,Scheduled,,,,,151,2026
 2026-12-13,12:00 PM,401920386,Radford,Virginia Tech,False,65.6,80.2,14.7,0.899,Virginia Tech,0.899,2026-12-12 11:09 PM,False,live,Scheduled,,,,,2515,259
 2026-12-13,12:00 PM,401921246,Navy,West Florida,False,62.0,70.0,8.1,0.758,West Florida,0.758,2026-12-13 03:13 AM,False,live,Scheduled,,,,,2426,2697
