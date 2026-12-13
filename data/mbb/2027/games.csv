@@ -2163,8 +2163,8 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401925016,2026-12-11,8:30 PM,Final,True,True,Regular,False,False,2,204,Oregon State,21,True,117,2320,Lamar,25,True,90,Gill Coliseum,
 2027,401925883,2026-12-11,9:00 PM,Final,True,True,Regular,False,False,2,21,San Diego State,21,True,81,147,Montana State,5,True,60,Viejas Arena,
 2027,401927391,2026-12-11,9:00 PM,Final,True,True,Regular,False,False,2,300,UC Irvine,9,True,89,2460,Northern Iowa,18,True,79,Bren Events Center,
-2027,401917570,2026-12-12,10:59 PM,Scheduled,False,True,Regular,True,False,,93,Murray State,18,True,,2541,Santa Clara,29,True,,Lee's Family Forum,Jack Jones Classic
-2027,401929007,2026-12-12,10:59 PM,In Progress,False,True,Regular,False,False,,62,Hawai'i,44,True,,2545,SE Louisiana,25,True,,Stan Sheriff Center,
+2027,401917570,2026-12-12,10:59 PM,In Progress,False,True,Regular,True,False,,93,Murray State,18,True,,2541,Santa Clara,29,True,,Lee's Family Forum,Jack Jones Classic
+2027,401929007,2026-12-12,10:59 PM,Final,True,True,Regular,False,False,2,62,Hawai'i,44,True,81,2545,SE Louisiana,25,True,55,Stan Sheriff Center,
 2027,401909520,2026-12-12,11:00 AM,Final,True,True,Regular,False,False,2,46,Georgetown,4,True,71,153,North Carolina,2,True,79,Capital One Arena,
 2027,401909559,2026-12-12,11:00 AM,Final,True,True,Regular,False,False,2,103,Boston College,2,True,74,45,George Washington,3,True,77,Conte Forum,
 2027,401916293,2026-12-12,11:00 AM,Final,True,True,Regular,False,False,2,84,Indiana,7,True,82,2116,UCF,8,True,80,Simon Skjodt Assembly Hall,Bad Boy Mowers Series
@@ -2261,7 +2261,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401911476,2026-12-12,8:00 PM,Final,True,True,Regular,False,False,2,23,San José State,44,True,82,253,Southern Utah,5,True,71,Provident Credit Union Event Center,
 2027,401920374,2026-12-12,8:00 PM,Final,True,True,Regular,False,False,2,28,UC San Diego,9,True,91,128501,Stanton,,False,57,LionTree Arena,
 2027,401920140,2026-12-12,8:30 PM,Final,True,True,Regular,False,False,2,2934,Cal State Bakersfield,9,True,101,2850,Whittier,,False,70,Icardo Center,
-2027,401909498,2026-12-12,9:00 PM,In Progress,False,True,Regular,False,False,,156,Creighton,4,True,,2250,Gonzaga,21,True,,CHI Health Center Omaha,
+2027,401909498,2026-12-12,9:00 PM,Final,True,True,Regular,False,False,2,156,Creighton,4,True,73,2250,Gonzaga,21,True,69,CHI Health Center Omaha,
 2027,401911462,2026-12-12,9:00 PM,Final,True,True,Regular,False,False,2,2440,Nevada,44,True,79,2534,Sam Houston,11,True,64,Lawlor Events Center,
 2027,401920301,2026-12-12,9:00 PM,Final,True,True,Regular,False,False,2,2463,Cal State Northridge,9,True,82,155,North Dakota,49,True,72,Premier America Credit Union Arena,
 2027,401925714,2026-12-12,9:00 PM,Final,True,True,Regular,False,False,2,328,Utah State,21,True,127,2737,Winthrop,6,True,72,Dee Glen Smith Spectrum,
