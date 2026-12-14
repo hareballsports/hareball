@@ -2436,17 +2436,17 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401920755,2026-12-18,10:00 AM,Scheduled,False,True,Regular,False,False,,2754,Youngstown State,45,True,,130195,Penn State Shenango,,False,,Zidian Family Arena at Beeghly Center,
 2027,401917578,2026-12-18,10:00 PM,Scheduled,False,True,Regular,False,False,,279,Pacific,29,True,,2582,Southern,26,True,,Alex G. Spanos Center,
 2027,401925825,2026-12-18,11:00 AM,Scheduled,False,True,Regular,False,False,,82,UIC,18,True,,2429,Charlotte,62,True,,Credit Union 1 Arena,
-2027,401928401,2026-12-18,11:00 AM,Scheduled,False,True,Regular,False,False,,2029,Arkansas-Pine Bluff,26,True,,3134,Champion Christian,,False,,H.O. Clemmons Arena,
 2027,401911235,2026-12-18,1:00 PM,Scheduled,False,True,Regular,True,False,,2350,Loyola Chicago,3,True,,2226,Florida Atlantic,62,True,,Fifth Third Arena (TX),Texas Legends Classic
 2027,401911386,2026-12-18,1:00 PM,Scheduled,False,True,Regular,False,False,,2127,Charleston Southern,6,True,,2496,Piedmont,,False,,Buccaneer Fieldhouse,
 2027,401911463,2026-12-18,3:30 PM,Scheduled,False,True,Regular,True,False,,2440,Nevada,44,True,,36,Colorado State,21,True,,Fifth Third Arena (TX),Texas Legends Classic
 2027,401921828,2026-12-18,4:00 PM,Scheduled,False,True,Regular,False,False,,238,Vanderbilt,23,True,,88,Southern Indiana,20,True,,Memorial Gymnasium (TN),
-2027,401922288,2026-12-18,4:00 PM,Scheduled,False,True,Regular,False,False,,2908,South Carolina Upstate,6,True,,2488,Paine,,False,,G.B. Hodge Center,
+2027,401922288,2026-12-18,4:00 PM,Removed from ESPN schedule,False,False,Regular,False,False,,2908,South Carolina Upstate,6,True,,2488,Paine,,False,,G.B. Hodge Center,
+2027,401916294,2026-12-18,4:30 PM,Scheduled,False,True,Regular,False,False,,84,Indiana,7,True,,142,Missouri,23,True,,Simon Skjodt Assembly Hall,Bad Boy Mowers Series
 2027,401911353,2026-12-18,5:00 PM,Scheduled,False,True,Regular,True,False,,57,Florida,23,True,,2253,Grand Canyon,44,True,,VyStar Veterans Memorial Arena,Jacksonville Hoops Showdown
 2027,401911399,2026-12-18,5:00 PM,Scheduled,False,True,Regular,False,False,,2241,Gardner-Webb,6,True,,2648,Toccoa Falls,,False,,Paul Porter Arena,
-2027,401916294,2026-12-18,5:00 PM,Scheduled,False,True,Regular,False,False,,84,Indiana,7,True,,142,Missouri,23,True,,Simon Skjodt Assembly Hall,Bad Boy Mowers Series
 2027,401911284,2026-12-18,5:30 PM,Scheduled,False,True,Regular,False,False,,315,Niagara,13,True,,2066,Binghamton,1,True,,Gallagher Center,
 2027,401926837,2026-12-18,5:30 PM,Scheduled,False,True,Regular,False,False,,2619,Stony Brook,10,True,,2441,New Haven,19,True,,Stony Brook Arena,
+2027,401928401,2026-12-18,5:30 PM,Scheduled,False,True,Regular,False,False,,2029,Arkansas-Pine Bluff,26,True,,3134,Champion Christian,,False,,H.O. Clemmons Arena,
 2027,401909714,2026-12-18,6:00 PM,Scheduled,False,True,Regular,False,False,,221,Pittsburgh,2,True,,2247,Georgia State,27,True,,Petersen Events Center,
 2027,401911246,2026-12-18,6:00 PM,Scheduled,False,True,Regular,False,False,,257,Richmond,3,True,,2729,William & Mary,10,True,,Robins Center,
 2027,401918984,2026-12-18,6:00 PM,Scheduled,False,True,Regular,False,False,,151,East Carolina,62,True,,2097,Campbell,10,True,,Williams Arena at Minges Coliseum,
@@ -2660,6 +2660,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401928810,2026-12-21,7:00 PM,Scheduled,False,True,Regular,False,False,,2571,South Dakota State,49,True,,2739,Green Bay,45,True,,First Bank & Trust Arena,
 2027,401929194,2026-12-21,7:00 PM,Scheduled,False,True,Regular,True,False,,204,Oregon State,21,True,,167,New Mexico,44,True,,Pavilion (CA),
 2027,401929291,2026-12-21,7:00 PM,Scheduled,False,True,Regular,False,False,,88,Southern Indiana,20,True,,134850,Wright State-Lake,,False,,Liberty Arena (IN),
+2027,401942284,2026-12-21,7:30 PM,Scheduled,False,True,Regular,False,False,,166,New Mexico State,11,True,,131646,Nelson American Indian,,False,,Pan American Center,
 2027,401909748,2026-12-21,8:00 PM,Scheduled,False,True,Regular,False,False,,12,Arizona,8,True,,2459,Northern Illinois,45,True,,McKale Center at ALKEME Arena,
 2027,401922036,2026-12-21,8:00 PM,Scheduled,False,True,Regular,False,False,,149,Montana,5,True,,531,Providence (MT),,False,,Dahlberg Arena,
 2027,401922517,2026-12-21,8:00 PM,Scheduled,False,True,Regular,False,True,,2287,Illinois State,18,True,,2057,Belmont,18,True,,CEFCU Arena,
