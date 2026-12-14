@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from hareball import config, formats, seasons, storage  # noqa: E402
-from hareball.standings import ConferenceStandings  # noqa: E402
+from hareball.standings import ConferenceStandings, is_conference_game  # noqa: E402
 
 
 def load_net_ranks(sport_key, season):
@@ -40,6 +40,20 @@ def load_net_ranks(sport_key, season):
 
 
 seasons_label_cache = {}
+
+
+def load_conference_overrides(sport_key):
+    """Overrides tab rows with field 'conference_game': {game_id: True/False}."""
+    path = storage.INPUTS_DIR / "overrides.csv"
+    out = {}
+    if not path.exists():
+        return out
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if (row.get("sport", "").strip() in (sport_key, "all")
+                    and row.get("field", "").strip().lower() == "conference_game" and row.get("game_id")):
+                out[row["game_id"].strip()] = row.get("value", "").strip().upper() in ("TRUE", "YES", "1")
+    return out
 
 
 def build_bracket(fmt, seeds):
@@ -82,7 +96,8 @@ def main():
             last_day = min(today, end)
             net = load_net_ranks(key, season)
             fmt = formats.tournament_format(key, conf, season)
-            opts = formats.tiebreak_options(key, conf)
+            opts = dict(formats.tiebreak_options(key, conf))
+            opts["conference_overrides"] = load_conference_overrides(key)
 
             # ---- standings now (or final)
             st = ConferenceStandings(games, conf, names=names, net_ranks=net, conf_name=sport["focus_conference_name"], **opts)
@@ -106,8 +121,7 @@ def main():
 
             # ---- standings as of every day, from the first conference game on
             conf_dates = sorted({g["date_local"] for g in games
-                                 if g["completed"] and g["home_conf_id"] == conf and g["away_conf_id"] == conf
-                                 and g.get("season_type") == "Regular"})
+                                 if g["completed"] and is_conference_game(g, st.members, opts["conference_overrides"])})
             history = []
             if conf_dates:
                 d = date.fromisoformat(conf_dates[0])

@@ -23,7 +23,26 @@ Winning percentage decides comparisons even when the number of games differs
 import re
 from fractions import Fraction
 
-NOT_CONFERENCE_SEASON = re.compile(r"tournament|championship", re.IGNORECASE)
+
+
+def is_conference_game(g, members, overrides=None):
+    """Does this game count in the conference standings?
+
+    ESPN marks every game between two members as a "conference" game, even when they meet in an
+    early-season event (e.g. Maryland vs Oregon at the Players Era Festival, Nov. 2026) or in the
+    conference tournament. Real conference games never carry an event name, so:
+      - both teams must be members, it must be a regular-season game, and
+      - it must NOT have an event name ("note") attached.
+    A game can be forced either way with a row in the Sheet's Overrides tab
+    (field "conference_game", value TRUE or FALSE).
+    """
+    if overrides and g["game_id"] in overrides:
+        return overrides[g["game_id"]]
+    if g.get("season_type") != "Regular":
+        return False
+    if g["home_id"] not in members or g["away_id"] not in members:
+        return False
+    return not str(g.get("note", "")).strip()
 
 STEP_NAMES = {
     1: "head-to-head",
@@ -43,7 +62,7 @@ def _rec_text(w, l):
 
 class ConferenceStandings:
     def __init__(self, games, conf_id, names=None, through_date=None, net_ranks=None, conf_name="",
-                 restart_when_two_remain=False):
+                 restart_when_two_remain=False, conference_overrides=None):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -77,7 +96,7 @@ class ConferenceStandings:
             if str(g["home_score"]) == "" or str(g["away_score"]) == "":
                 continue
             if own_tourney and own_tourney.search(g.get("note", "")):
-                continue
+                continue  # conference tournament games don't count toward any record here
             h, a = g["home_id"], g["away_id"]
             home_won = int(g["home_score"]) > int(g["away_score"])
             winner, loser = (h, a) if home_won else (a, h)
@@ -88,9 +107,7 @@ class ConferenceStandings:
                     if g["home_d1"] and g["away_d1"]:
                         self.d1[t][0 if t == winner else 1] += 1
 
-            if h in self.members and a in self.members and not NOT_CONFERENCE_SEASON.search(g.get("note", "")):
-                if not g["conference_game"]:
-                    self.warnings.append(f"Game {g['game_id']} between two members isn't flagged as a conference game; counted anyway")
+            if is_conference_game(g, self.members, conference_overrides):
                 self.wins[winner] += 1
                 self.losses[loser] += 1
                 self.h2h.setdefault((winner, loser), [0, 0])[0] += 1

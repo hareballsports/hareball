@@ -89,15 +89,20 @@ def ratings_rows(f, played, teams, rcfg):
     adj["d1_games"] = adj.team_id.map(games).fillna(0).astype(int)
     adj["d1_w"] = adj.team_id.map(wins).fillna(0).astype(int)
     adj["d1_l"] = adj.d1_games - adj.d1_w
-    adj = adj.sort_values("adj_em", ascending=False).reset_index(drop=True)
+    # Round once, here, and derive AdjEM from the rounded parts so every display adds up
+    # (AdjO - AdjD = AdjEM exactly). Rank by the displayed AdjEM; the unrounded value only breaks ties.
+    adj["em_raw"] = adj.adj_em
+    adj["adj_o"] = adj.adj_o.round(1)
+    adj["adj_d"] = adj.adj_d.round(1)
+    adj["adj_em"] = (adj.adj_o - adj.adj_d).round(1)
+    adj["adj_t"] = adj.adj_t.round(1)
+    adj = adj.sort_values(["adj_em", "em_raw"], ascending=False).reset_index(drop=True)
     adj["rank"] = np.arange(1, len(adj) + 1)
     adj["team"] = adj.team_id.map(lambda t: teams.get(t, {}).get("team", t))
     adj["conf_id"] = adj.team_id.map(lambda t: teams.get(t, {}).get("conf_id", ""))
     adj["conference"] = adj.team_id.map(lambda t: teams.get(t, {}).get("conference", ""))
     adj["conf_rank"] = adj.groupby("conf_id").cumcount() + 1
     adj["provisional"] = adj.d1_games < rcfg["provisional_games"]
-    for c in ("adj_em", "adj_o", "adj_d", "adj_t"):
-        adj[c] = adj[c].round(2)
     return adj[RATING_FIELDS].to_dict("records")
 
 
@@ -168,7 +173,8 @@ def build_season(key, sport, season, now, teams):
     # ---- predictions, one file per date
     sigma = rcfg["sigma"]
     pred_dir = sdir / "predictions"
-    horizon = min(end, today + timedelta(days=rcfg["prediction_days_ahead"]))
+    ahead = rcfg.get("prediction_days_ahead")
+    horizon = end if ahead is None else min(end, today + timedelta(days=ahead))
     by_date = {}
     for row in games_rows:
         if row["home_d1"] and row["away_d1"] and row.get("date_local"):

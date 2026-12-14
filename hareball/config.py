@@ -36,7 +36,7 @@ SPORTS = {
             "publish": {"rule": "fixed", "month": 12, "day": 1},
             "publish_overrides": {},         # one-off dates by season, e.g. {2028: "2027-12-08"}
             "provisional_games": 5,          # teams with fewer Division I games are marked provisional
-            "prediction_days_ahead": 14,     # how far ahead to predict scheduled games
+            "prediction_days_ahead": None,   # how far ahead to predict games; None = the whole season
         },
     },
 }
