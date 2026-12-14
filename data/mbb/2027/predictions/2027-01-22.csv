@@ -1,12 +1,12 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-01-22,10:00 PM,401924887,Wyoming,Air Force,False,93.8,74.7,-19.1,0.049,Wyoming,0.951,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2751,2005
+2027-01-22,10:00 PM,401924887,Wyoming,Air Force,False,93.8,74.7,-19.1,0.048,Wyoming,0.952,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2751,2005
 2027-01-22,11:00 PM,401911107,Western Michigan,Central Michigan,False,78.1,71.2,-6.9,0.274,Western Michigan,0.726,2026-12-13 07:10 PM,False,live,Scheduled,,,,,2711,2117
-2027-01-22,11:00 PM,401911442,Nevada,San José State,False,82.4,73.6,-8.8,0.221,Nevada,0.779,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2440,23
+2027-01-22,11:00 PM,401911442,Nevada,San José State,False,82.5,73.6,-8.8,0.221,Nevada,0.779,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2440,23
 2027-01-22,11:00 PM,401922820,Kansas,Kansas State,False,88.0,70.2,-17.8,0.061,Kansas,0.939,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2305,2306
-2027-01-22,11:00 PM,401925744,Grambling,Mississippi Valley State,False,71.9,70.1,-1.8,0.439,Grambling,0.561,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2755,2400
-2027-01-22,11:00 PM,401928367,Southern,Arkansas-Pine Bluff,False,84.0,73.5,-10.5,0.182,Southern,0.818,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2582,2029
+2027-01-22,11:00 PM,401925744,Grambling,Mississippi Valley State,False,71.8,70.0,-1.8,0.438,Grambling,0.562,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2755,2400
+2027-01-22,11:00 PM,401928367,Southern,Arkansas-Pine Bluff,False,83.9,73.4,-10.4,0.182,Southern,0.818,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2582,2029
 2027-01-22,5:30 PM,401924852,Siena,Niagara,False,97.0,82.6,-14.4,0.106,Siena,0.894,2026-12-13 07:10 PM,False,live,Scheduled,,,,,2561,315
-2027-01-22,6:00 PM,401905420,North Florida,Jacksonville,False,78.3,80.5,2.1,0.573,Jacksonville,0.573,2026-12-13 07:10 PM,False,live,Scheduled,,,,,2454,294
+2027-01-22,6:00 PM,401905420,North Florida,Jacksonville,False,78.2,80.3,2.1,0.573,Jacksonville,0.573,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2454,294
 2027-01-22,6:00 PM,401911106,Kent State,Bowling Green,False,75.3,77.1,1.8,0.564,Bowling Green,0.564,2026-12-13 07:10 PM,False,live,Scheduled,,,,,2309,189
 2027-01-22,6:00 PM,401920390,Sacred Heart,Canisius,False,82.1,77.1,-5.0,0.33,Sacred Heart,0.67,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2529,2099
 2027-01-22,6:00 PM,401920614,Villanova,DePaul,False,60.6,66.7,6.2,0.704,DePaul,0.704,2026-12-13 08:08 PM,False,live,Scheduled,,,,,222,305
@@ -14,7 +14,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-22,6:00 PM,401921202,Iona,Quinnipiac,False,65.8,64.3,-1.5,0.448,Iona,0.552,2026-12-13 08:08 PM,False,live,Scheduled,,,,,314,2514
 2027-01-22,6:00 PM,401924771,Rider,Fairfield,False,66.6,77.2,10.6,0.821,Fairfield,0.821,2026-12-13 07:10 PM,False,live,Scheduled,,,,,2520,2217
 2027-01-22,6:00 PM,401924803,Merrimack,Marist,False,60.7,57.3,-3.5,0.381,Merrimack,0.619,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2771,2368
-2027-01-22,6:00 PM,401927252,VCU,Dayton,False,76.3,71.5,-4.8,0.34,VCU,0.66,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2670,2168
-2027-01-22,7:00 PM,401911110,Akron,Miami (OH),False,72.6,75.1,2.5,0.588,Miami (OH),0.588,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2006,193
-2027-01-22,7:00 PM,401922816,Arizona,Texas Tech,False,71.3,70.4,-0.9,0.47,Arizona,0.53,2026-12-13 07:10 PM,False,live,Scheduled,,,,,12,2641
-2027-01-22,8:00 PM,401921932,UCLA,Nebraska,False,74.0,74.3,0.3,0.511,Nebraska,0.511,2026-12-13 08:08 PM,False,live,Scheduled,,,,,26,158
+2027-01-22,6:00 PM,401927252,VCU,Dayton,False,76.2,71.4,-4.7,0.34,VCU,0.66,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2670,2168
+2027-01-22,7:00 PM,401911110,Akron,Miami (OH),False,72.5,75.1,2.5,0.587,Miami (OH),0.587,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2006,193
+2027-01-22,7:00 PM,401922816,Arizona,Texas Tech,False,71.2,70.3,-0.9,0.47,Arizona,0.53,2026-12-13 09:55 PM,False,live,Scheduled,,,,,12,2641
+2027-01-22,8:00 PM,401921932,UCLA,Nebraska,False,75.1,75.3,0.2,0.506,Nebraska,0.506,2026-12-13 09:55 PM,False,live,Scheduled,,,,,26,158
