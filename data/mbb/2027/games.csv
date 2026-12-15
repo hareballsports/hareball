@@ -2436,6 +2436,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401920755,2026-12-18,10:00 AM,Scheduled,False,True,Regular,False,False,,2754,Youngstown State,45,True,,130195,Penn State Shenango,,False,,Zidian Family Arena at Beeghly Center,
 2027,401917578,2026-12-18,10:00 PM,Scheduled,False,True,Regular,False,False,,279,Pacific,29,True,,2582,Southern,26,True,,Alex G. Spanos Center,
 2027,401925825,2026-12-18,11:00 AM,Scheduled,False,True,Regular,False,False,,82,UIC,18,True,,2429,Charlotte,62,True,,Credit Union 1 Arena,
+2027,401928401,2026-12-18,11:00 AM,Scheduled,False,True,Regular,False,False,,2029,Arkansas-Pine Bluff,26,True,,3134,Champion Christian,,False,,H.O. Clemmons Arena,
 2027,401911235,2026-12-18,1:00 PM,Scheduled,False,True,Regular,True,False,,2350,Loyola Chicago,3,True,,2226,Florida Atlantic,62,True,,Fifth Third Arena (TX),Texas Legends Classic
 2027,401911386,2026-12-18,1:00 PM,Scheduled,False,True,Regular,False,False,,2127,Charleston Southern,6,True,,2496,Piedmont,,False,,Buccaneer Fieldhouse,
 2027,401911463,2026-12-18,3:30 PM,Scheduled,False,True,Regular,True,False,,2440,Nevada,44,True,,36,Colorado State,21,True,,Fifth Third Arena (TX),Texas Legends Classic
@@ -2446,7 +2447,6 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401911399,2026-12-18,5:00 PM,Scheduled,False,True,Regular,False,False,,2241,Gardner-Webb,6,True,,2648,Toccoa Falls,,False,,Paul Porter Arena,
 2027,401911284,2026-12-18,5:30 PM,Scheduled,False,True,Regular,False,False,,315,Niagara,13,True,,2066,Binghamton,1,True,,Gallagher Center,
 2027,401926837,2026-12-18,5:30 PM,Scheduled,False,True,Regular,False,False,,2619,Stony Brook,10,True,,2441,New Haven,19,True,,Stony Brook Arena,
-2027,401928401,2026-12-18,5:30 PM,Scheduled,False,True,Regular,False,False,,2029,Arkansas-Pine Bluff,26,True,,3134,Champion Christian,,False,,H.O. Clemmons Arena,
 2027,401909714,2026-12-18,6:00 PM,Scheduled,False,True,Regular,False,False,,221,Pittsburgh,2,True,,2247,Georgia State,27,True,,Petersen Events Center,
 2027,401911246,2026-12-18,6:00 PM,Scheduled,False,True,Regular,False,False,,257,Richmond,3,True,,2729,William & Mary,10,True,,Robins Center,
 2027,401918984,2026-12-18,6:00 PM,Scheduled,False,True,Regular,False,False,,151,East Carolina,62,True,,2097,Campbell,10,True,,Williams Arena at Minges Coliseum,
@@ -2584,7 +2584,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401926760,2026-12-20,1:00 PM,Scheduled,False,True,Regular,False,False,,2229,Florida International,11,True,,2329,Lehigh,22,True,,Ocean Bank Convocation Center,
 2027,401911259,2026-12-20,2:00 PM,Scheduled,False,True,Regular,False,False,,139,Saint Louis,3,True,,2296,Jackson State,26,True,,Chaifetz Arena,
 2027,401918062,2026-12-20,2:00 PM,Scheduled,False,True,Regular,False,False,,25,California,2,True,,2582,Southern,26,True,,Haas Pavilion,
-2027,401920433,2026-12-20,2:00 PM,Scheduled,False,True,Regular,True,False,,258,Virginia,2,True,,41,UConn,4,True,,Madison Square Garden,
+2027,401920433,2026-12-20,2:00 PM,Scheduled,False,True,Regular,True,False,,41,UConn,4,True,,258,Virginia,2,True,,Madison Square Garden,
 2027,401926014,2026-12-20,2:00 PM,Scheduled,False,True,Regular,False,False,,2393,Middle Tennessee,11,True,,2370,UT Southern,,False,,Murphy Center,
 2027,401906858,2026-12-20,3:00 PM,Scheduled,False,True,Regular,False,False,,2633,Tennessee,23,True,,2368,Marist,13,True,,Food City Center,
 2027,401919766,2026-12-20,3:00 PM,Scheduled,False,True,Regular,False,False,,158,Nebraska,7,True,,161,Fairleigh Dickinson,19,True,,Pinnacle Bank Arena,
@@ -2615,7 +2615,7 @@ season,game_id,date_local,time_local,status,completed,on_schedule,season_type,ne
 2027,401923310,2026-12-21,1:00 PM,Scheduled,False,True,Regular,False,False,,311,Maine,1,True,,2771,Merrimack,13,True,,Skip Chappelle Court in Memorial Gymnasium,
 2027,401928392,2026-12-21,1:00 PM,Scheduled,False,True,Regular,False,False,,2755,Grambling,26,True,,2026,App State,27,True,,Fredrick C. Hobdy Assembly Center,
 2027,401932195,2026-12-21,1:00 PM,Scheduled,False,True,Regular,False,False,,2229,Florida International,11,True,,3174,Trinity College of Jacksonville,,False,,Ocean Bank Convocation Center,
-2027,401909757,2026-12-21,2:00 PM,Scheduled,False,True,Regular,False,False,,239,Baylor,8,True,,3109,Ozarks (AR),,False,,Foster Pavilion,
+2027,401909757,2026-12-21,2:00 PM,Scheduled,False,True,Regular,False,False,,239,Baylor,8,True,,134253,Ozarks (MO),,False,,Foster Pavilion,
 2027,401911343,2026-12-21,2:00 PM,Scheduled,False,True,Regular,False,False,,2005,Air Force,44,True,,2198,Eastern Kentucky,30,True,,Clune Arena,
 2027,401919027,2026-12-21,2:00 PM,Scheduled,False,True,Regular,False,False,,5,UAB,62,True,,2427,UNC Asheville,6,True,,Bartow Arena,
 2027,401921016,2026-12-21,2:00 PM,Scheduled,False,True,Regular,False,False,,140,Kansas City,49,True,,2565,SIU Edwardsville,20,True,,Swinney Center,
