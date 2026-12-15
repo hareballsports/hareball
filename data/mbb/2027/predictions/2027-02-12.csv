@@ -1,16 +1,16 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-12,11:00 PM,401911138,Akron,Kent State,False,67.8,66.7,-1.1,0.461,Akron,0.539,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2006,2309
-2027-02-12,11:00 PM,401911488,Air Force,San José State,False,83.8,95.9,12.0,0.853,San José State,0.853,2026-12-14 12:38 PM,False,live,Scheduled,,,,,2005,23
+2027-02-12,11:00 PM,401911138,Akron,Kent State,False,67.9,66.7,-1.2,0.457,Akron,0.543,2026-12-14 08:58 PM,False,live,Scheduled,,,,,2006,2309
+2027-02-12,11:00 PM,401911488,Air Force,San José State,False,83.8,95.8,12.0,0.852,San José State,0.852,2026-12-14 08:58 PM,False,live,Scheduled,,,,,2005,23
 2027-02-12,11:00 PM,401917674,Seattle U,San Diego,False,68.1,71.0,2.9,0.599,San Diego,0.599,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2547,301
-2027-02-12,11:00 PM,401921053,Jackson State,Florida A&M,False,75.0,62.7,-12.2,0.144,Jackson State,0.856,2026-12-13 08:08 PM,False,live,Scheduled,,,,,2296,50
-2027-02-12,11:00 PM,401925654,Alabama A&M,Mississippi Valley State,False,69.9,70.5,0.6,0.52,Mississippi Valley State,0.52,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2010,2400
-2027-02-12,11:00 PM,401925677,Alabama State,Arkansas-Pine Bluff,False,75.5,68.2,-7.3,0.264,Alabama State,0.736,2026-12-13 09:55 PM,False,live,Scheduled,,,,,2011,2029
-2027-02-12,11:00 PM,401926127,Prairie View A&M,Southern,False,74.3,75.3,1.0,0.536,Southern,0.536,2026-12-13 07:10 PM,False,live,Scheduled,,,,,2504,2582
-2027-02-12,4:30 PM,401920366,Harvard,Yale,False,58.5,64.3,5.8,0.692,Yale,0.692,2026-12-14 12:38 PM,False,live,Scheduled,,,,,108,43
-2027-02-12,5:00 PM,401911417,Pennsylvania,Cornell,False,87.6,86.9,-0.7,0.475,Pennsylvania,0.525,2026-12-14 12:38 PM,False,live,Scheduled,,,,,219,172
+2027-02-12,11:00 PM,401921053,Jackson State,Florida A&M,False,75.0,62.7,-12.3,0.142,Jackson State,0.858,2026-12-14 08:58 PM,False,live,Scheduled,,,,,2296,50
+2027-02-12,11:00 PM,401925654,Alabama A&M,Mississippi Valley State,False,70.0,70.5,0.5,0.519,Mississippi Valley State,0.519,2026-12-14 08:58 PM,False,live,Scheduled,,,,,2010,2400
+2027-02-12,11:00 PM,401925677,Alabama State,Arkansas-Pine Bluff,False,75.5,68.2,-7.3,0.263,Alabama State,0.737,2026-12-14 08:58 PM,False,live,Scheduled,,,,,2011,2029
+2027-02-12,11:00 PM,401926127,Prairie View A&M,Southern,False,74.3,75.3,1.0,0.534,Southern,0.534,2026-12-14 08:58 PM,False,live,Scheduled,,,,,2504,2582
+2027-02-12,4:30 PM,401920366,Harvard,Yale,False,58.6,64.2,5.6,0.687,Yale,0.687,2026-12-14 08:58 PM,False,live,Scheduled,,,,,108,43
+2027-02-12,5:00 PM,401911417,Pennsylvania,Cornell,False,87.7,86.9,-0.8,0.474,Pennsylvania,0.526,2026-12-14 08:58 PM,False,live,Scheduled,,,,,219,172
 2027-02-12,6:00 PM,401911327,Dartmouth,Brown,False,74.9,73.1,-1.8,0.437,Dartmouth,0.563,2026-12-13 07:10 PM,False,live,Scheduled,,,,,159,225
-2027-02-12,6:00 PM,401924715,Princeton,Columbia,False,69.6,72.9,3.3,0.614,Columbia,0.614,2026-12-13 09:55 PM,False,live,Scheduled,,,,,163,171
-2027-02-12,6:00 PM,401927290,Saint Joseph's,Saint Louis,False,76.1,86.2,10.1,0.811,Saint Louis,0.811,2026-12-13 07:10 PM,False,live,Scheduled,,,,,2603,139
-2027-02-12,7:00 PM,401921969,Illinois,Purdue,False,91.9,75.9,-15.9,0.083,Illinois,0.917,2026-12-13 07:10 PM,False,live,Scheduled,,,,,356,2509
-2027-02-12,7:00 PM,401922591,Evansville,Belmont,False,69.1,71.3,2.2,0.575,Belmont,0.575,2026-12-13 08:08 PM,False,live,Scheduled,,,,,339,2057
-2027-02-12,8:30 PM,401921968,Penn State,Nebraska,False,70.1,85.7,15.6,0.913,Nebraska,0.913,2026-12-13 08:08 PM,False,live,Scheduled,,,,,213,158
+2027-02-12,6:00 PM,401924715,Princeton,Columbia,False,69.6,72.9,3.3,0.613,Columbia,0.613,2026-12-14 08:58 PM,False,live,Scheduled,,,,,163,171
+2027-02-12,6:00 PM,401927290,Saint Joseph's,Saint Louis,False,76.1,86.2,10.1,0.81,Saint Louis,0.81,2026-12-14 08:58 PM,False,live,Scheduled,,,,,2603,139
+2027-02-12,7:00 PM,401921969,Illinois,Purdue,False,91.9,75.9,-16.0,0.082,Illinois,0.918,2026-12-14 08:58 PM,False,live,Scheduled,,,,,356,2509
+2027-02-12,7:00 PM,401922591,Evansville,Belmont,False,68.9,71.3,2.5,0.584,Belmont,0.584,2026-12-14 08:58 PM,False,live,Scheduled,,,,,339,2057
+2027-02-12,8:30 PM,401921968,Penn State,Nebraska,False,70.1,85.7,15.5,0.912,Nebraska,0.912,2026-12-14 08:58 PM,False,live,Scheduled,,,,,213,158
