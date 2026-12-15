@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-15,4:00 PM,401920968,North Alabama,Morehead State,False,83.3,80.7,-2.6,0.41,North Alabama,0.59,2026-12-14 10:55 PM,False,live,Scheduled,,,,,2453,2413
-2026-12-15,4:00 PM,401924885,Siena,Monmouth,False,89.8,80.7,-9.1,0.215,Siena,0.785,2026-12-15 12:55 AM,False,live,Scheduled,,,,,2561,2405
-2026-12-15,5:00 PM,401916322,Stony Brook,Ohio State,False,64.8,76.7,11.9,0.85,Ohio State,0.85,2026-12-15 12:55 AM,False,live,Scheduled,,,,,2619,194
+2026-12-15,4:00 PM,401920968,North Alabama,Morehead State,False,83.3,80.7,-2.6,0.41,North Alabama,0.59,2026-12-14 10:55 PM,True,live,In Progress,,,,,2453,2413
+2026-12-15,4:00 PM,401924885,Siena,Monmouth,False,89.8,80.7,-9.1,0.215,Siena,0.785,2026-12-15 12:55 AM,True,live,In Progress,,,,,2561,2405
+2026-12-15,5:00 PM,401916322,Stony Brook,Ohio State,False,64.8,76.7,11.9,0.85,Ohio State,0.85,2026-12-15 12:55 AM,True,live,In Progress,,,,,2619,194
 2026-12-15,6:00 PM,401909570,Campbell,Duke,False,64.6,89.1,24.5,0.983,Duke,0.983,2026-12-14 10:55 PM,False,live,Scheduled,,,,,2097,150
 2026-12-15,6:00 PM,401909713,Drexel,Pittsburgh,False,59.1,80.3,21.2,0.967,Pittsburgh,0.967,2026-12-13 06:15 PM,False,live,Scheduled,,,,,2182,221
 2026-12-15,6:00 PM,401911192,UT Rio Grande Valley,Dayton,False,66.9,73.6,6.7,0.721,Dayton,0.721,2026-12-15 12:55 AM,False,live,Scheduled,,,,,292,2168
