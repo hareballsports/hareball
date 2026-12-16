@@ -1,11 +1,11 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-02-02,10:00 PM,401922702,Texas Tech,Colorado,False,66.5,60.2,-6.4,0.289,Texas Tech,0.711,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2641,38
 2027-02-02,11:00 PM,401922578,Northern Iowa,Illinois State,False,69.8,83.3,13.6,0.881,Illinois State,0.881,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2460,2287
-2027-02-02,11:00 PM,401922579,Indiana State,Southern Illinois,False,71.8,83.7,11.9,0.85,Southern Illinois,0.85,2026-12-15 10:56 PM,False,live,Scheduled,,,,,282,79
-2027-02-02,11:00 PM,401922580,Drake,Valparaiso,False,71.9,75.3,3.4,0.618,Valparaiso,0.618,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2181,2674
+2027-02-02,11:00 PM,401922579,Indiana State,Southern Illinois,False,71.8,83.8,11.9,0.85,Southern Illinois,0.85,2026-12-15 11:53 PM,False,live,Scheduled,,,,,282,79
+2027-02-02,11:00 PM,401922580,Drake,Valparaiso,False,71.8,75.3,3.5,0.618,Valparaiso,0.618,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2181,2674
 2027-02-02,5:00 PM,401918176,Boston College,Wake Forest,False,70.3,75.3,5.0,0.669,Wake Forest,0.669,2026-12-15 10:56 PM,False,live,Scheduled,,,,,103,154
 2027-02-02,5:00 PM,401921791,Indiana,Penn State,False,86.1,72.4,-13.7,0.116,Indiana,0.884,2026-12-15 08:55 PM,False,live,Scheduled,,,,,84,213
-2027-02-02,5:30 PM,401911124,Toledo,Eastern Michigan,False,67.7,68.6,0.9,0.531,Eastern Michigan,0.531,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2649,2199
+2027-02-02,5:30 PM,401911124,Toledo,Eastern Michigan,False,67.8,68.6,0.9,0.53,Eastern Michigan,0.53,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2649,2199
 2027-02-02,5:30 PM,401911127,Ohio,Buffalo,False,76.2,77.3,1.0,0.535,Buffalo,0.535,2026-12-15 10:56 PM,False,live,Scheduled,,,,,195,2084
 2027-02-02,6:00 PM,401911123,Kent State,Miami (OH),False,74.9,81.2,6.3,0.709,Miami (OH),0.709,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2309,193
 2027-02-02,6:00 PM,401911125,Akron,Western Michigan,False,66.1,66.7,0.6,0.522,Western Michigan,0.522,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2006,2711
@@ -18,11 +18,11 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-02,6:30 PM,401920629,St. John's,Marquette,False,71.7,73.6,1.9,0.566,Marquette,0.566,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2599,269
 2027-02-02,7:00 PM,401918175,Clemson,Virginia Tech,False,67.3,77.0,9.7,0.8,Virginia Tech,0.8,2026-12-15 10:56 PM,False,live,Scheduled,,,,,228,259
 2027-02-02,7:00 PM,401922701,Baylor,BYU,False,76.8,81.6,4.8,0.661,BYU,0.661,2026-12-15 10:56 PM,False,live,Scheduled,,,,,239,252
-2027-02-02,8:00 PM,401902372,Kentucky,Ole Miss,False,65.7,74.9,9.2,0.789,Ole Miss,0.789,2026-12-15 10:56 PM,False,live,Scheduled,,,,,96,145
+2027-02-02,8:00 PM,401902372,Kentucky,Ole Miss,False,65.7,74.9,9.3,0.79,Ole Miss,0.79,2026-12-15 11:53 PM,False,live,Scheduled,,,,,96,145
 2027-02-02,8:00 PM,401902374,Vanderbilt,LSU,False,78.3,74.3,-4.0,0.363,Vanderbilt,0.637,2026-12-15 10:56 PM,False,live,Scheduled,,,,,238,99
 2027-02-02,8:00 PM,401902376,Oklahoma,Texas A&M,False,72.1,83.0,11.0,0.83,Texas A&M,0.83,2026-12-15 10:56 PM,False,live,Scheduled,,,,,201,245
 2027-02-02,8:00 PM,401918174,Pittsburgh,Louisville,False,77.0,79.1,2.1,0.571,Louisville,0.571,2026-12-15 10:56 PM,False,live,Scheduled,,,,,221,97
 2027-02-02,8:00 PM,401921952,UCLA,Illinois,False,82.4,95.6,13.2,0.874,Illinois,0.874,2026-12-15 10:56 PM,False,live,Scheduled,,,,,26,356
-2027-02-02,8:00 PM,401927272,Dayton,Loyola Chicago,False,66.0,68.6,2.6,0.59,Loyola Chicago,0.59,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2168,2350
+2027-02-02,8:00 PM,401927272,Dayton,Loyola Chicago,False,65.9,68.6,2.7,0.592,Loyola Chicago,0.592,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2168,2350
 2027-02-02,8:30 PM,401922703,Utah,Iowa State,False,54.7,74.8,20.1,0.96,Iowa State,0.96,2026-12-15 09:56 PM,False,live,Scheduled,,,,,254,66
-2027-02-02,9:00 PM,401911485,New Mexico,San José State,False,86.0,76.2,-9.8,0.198,New Mexico,0.802,2026-12-15 10:56 PM,False,live,Scheduled,,,,,167,23
+2027-02-02,9:00 PM,401911485,New Mexico,San José State,False,85.9,76.3,-9.7,0.2,New Mexico,0.8,2026-12-15 11:53 PM,False,live,Scheduled,,,,,167,23

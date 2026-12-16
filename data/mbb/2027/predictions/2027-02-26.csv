@@ -1,13 +1,13 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-26,10:00 PM,401911371,San José State,Grand Canyon,False,72.8,87.7,14.9,0.902,Grand Canyon,0.902,2026-12-15 10:56 PM,False,live,Scheduled,,,,,23,2253
+2027-02-26,10:00 PM,401911371,San José State,Grand Canyon,False,72.8,87.6,14.8,0.901,Grand Canyon,0.901,2026-12-15 11:53 PM,False,live,Scheduled,,,,,23,2253
 2027-02-26,11:00 PM,401902427,Auburn,Kentucky,False,74.5,70.2,-4.3,0.353,Auburn,0.647,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2,96
 2027-02-26,11:00 PM,401902430,Tennessee,Texas,False,68.2,76.9,8.7,0.775,Texas,0.775,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2633,251
 2027-02-26,11:00 PM,401917666,San Diego,Denver,False,72.9,64.9,-8.0,0.244,San Diego,0.756,2026-12-15 10:56 PM,False,live,Scheduled,,,,,301,2172
-2027-02-26,11:00 PM,401918231,Boston College,Stanford,False,64.0,65.2,1.2,0.542,Stanford,0.542,2026-12-15 09:56 PM,False,live,Scheduled,,,,,103,24
+2027-02-26,11:00 PM,401918231,Boston College,Stanford,False,64.0,65.3,1.2,0.542,Stanford,0.542,2026-12-15 11:53 PM,False,live,Scheduled,,,,,103,24
 2027-02-26,11:00 PM,401918233,Pittsburgh,Miami,False,71.9,77.3,5.4,0.68,Miami,0.68,2026-12-15 10:56 PM,False,live,Scheduled,,,,,221,2390
-2027-02-26,11:00 PM,401922752,Cincinnati,Texas Tech,False,61.6,66.9,5.3,0.678,Texas Tech,0.678,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2132,2641
+2027-02-26,11:00 PM,401922752,Cincinnati,Texas Tech,False,61.6,66.9,5.3,0.679,Texas Tech,0.679,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2132,2641
 2027-02-26,11:00 PM,401925658,Alabama A&M,Alabama State,False,70.0,68.4,-1.6,0.444,Alabama A&M,0.556,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2010,2011
-2027-02-26,11:00 PM,401925727,Southern,Bethune-Cookman,False,74.9,84.9,10.0,0.808,Bethune-Cookman,0.808,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2582,2065
+2027-02-26,11:00 PM,401925727,Southern,Bethune-Cookman,False,75.0,84.9,10.0,0.807,Bethune-Cookman,0.807,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2582,2065
 2027-02-26,11:00 PM,401925749,Arkansas-Pine Bluff,Mississippi Valley State,False,66.1,79.7,13.6,0.881,Mississippi Valley State,0.881,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2029,2400
 2027-02-26,11:00 PM,401925854,Maryland Eastern Shore,South Carolina State,False,55.5,64.7,9.2,0.789,South Carolina State,0.789,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2379,2569
 2027-02-26,11:00 PM,401928857,Morgan State,Howard,False,63.2,79.8,16.7,0.926,Howard,0.926,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2415,47
@@ -28,7 +28,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-26,6:30 PM,401912066,Louisiana,UL Monroe,False,65.9,65.4,-0.5,0.482,Louisiana,0.518,2026-12-15 10:56 PM,False,live,Scheduled,,,,,309,2433
 2027-02-26,7:00 PM,401912063,Georgia State,Georgia Southern,False,78.6,76.9,-1.7,0.442,Georgia State,0.558,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2247,290
 2027-02-26,7:00 PM,401921997,Michigan,Michigan State,False,79.1,84.9,5.8,0.693,Michigan State,0.693,2026-12-15 09:56 PM,False,live,Scheduled,,,,,130,127
-2027-02-26,7:30 PM,401912067,Louisiana Tech,Arkansas State,False,78.6,79.3,0.8,0.526,Arkansas State,0.526,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2348,2032
-2027-02-26,8:00 PM,401912065,Troy,Marshall,False,65.5,77.3,11.8,0.847,Marshall,0.847,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2653,276
+2027-02-26,7:30 PM,401912067,Louisiana Tech,Arkansas State,False,78.6,79.3,0.8,0.527,Arkansas State,0.527,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2348,2032
+2027-02-26,8:00 PM,401912065,Troy,Marshall,False,65.5,77.3,11.8,0.848,Marshall,0.848,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2653,276
 2027-02-26,8:00 PM,401912068,South Alabama,Southern Miss,False,76.6,74.7,-1.9,0.433,South Alabama,0.567,2026-12-15 10:56 PM,False,live,Scheduled,,,,,6,2572
 2027-02-26,8:00 PM,401920664,Villanova,Marquette,False,58.9,70.1,11.1,0.834,Marquette,0.834,2026-12-15 09:56 PM,False,live,Scheduled,,,,,222,269
