@@ -28,6 +28,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,1:30 PM,401917174,Lafayette,Penn State,False,70.3,81.6,11.3,0.837,Penn State,0.837,2026-12-15 08:55 PM,False,live,Scheduled,,,,,322,213
 2026-12-19,1:30 PM,401929203,Texas Southern,Texas State,False,63.6,88.9,25.4,0.986,Texas State,0.986,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2640,326
 2026-12-19,2:00 PM,401902286,Butler,Georgia Tech,True,89.7,79.3,-10.4,0.183,Butler,0.817,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2086,59
+2026-12-19,2:00 PM,401911953,Georgia Southern,Arkansas State,False,82.0,92.1,10.1,0.81,Arkansas State,0.81,2026-12-15 10:56 PM,False,live,Scheduled,,,,,290,2032
 2026-12-19,2:00 PM,401911954,James Madison,Southern Miss,False,83.1,75.6,-7.5,0.256,James Madison,0.744,2026-12-15 10:56 PM,False,live,Scheduled,,,,,256,2572
 2026-12-19,2:00 PM,401917957,Bellarmine,Austin Peay,False,68.8,67.3,-1.5,0.448,Bellarmine,0.552,2026-12-15 11:53 PM,False,live,Scheduled,,,,,91,2046
 2026-12-19,2:00 PM,401920207,VCU,Mississippi State,True,71.1,73.3,2.2,0.575,Mississippi State,0.575,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2670,344
@@ -72,7 +73,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,6:00 PM,401918964,NC State,Ole Miss,True,71.4,76.9,5.5,0.684,Ole Miss,0.684,2026-12-15 10:56 PM,False,live,Scheduled,,,,,152,145
 2026-12-19,6:00 PM,401921761,Sam Houston,Utah,False,74.8,69.8,-5.0,0.333,Sam Houston,0.667,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2534,254
 2026-12-19,6:30 PM,401917579,Washington State,Seattle U,True,68.2,73.2,5.0,0.668,Seattle U,0.668,2026-12-15 11:53 PM,False,live,Scheduled,,,,,265,2547
-2026-12-19,7:00 PM,401911953,Georgia Southern,Arkansas State,False,82.0,92.1,10.1,0.81,Arkansas State,0.81,2026-12-15 10:56 PM,False,live,Scheduled,,,,,290,2032
 2026-12-19,7:00 PM,401917580,Wyoming,Portland,False,79.0,66.5,-12.5,0.138,Wyoming,0.862,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2751,2501
 2026-12-19,7:00 PM,401917945,Central Arkansas,Oral Roberts,False,75.1,71.0,-4.0,0.363,Central Arkansas,0.637,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2110,198
 2026-12-19,7:00 PM,401920572,Villanova,Creighton,False,67.3,75.0,7.7,0.748,Creighton,0.748,2026-12-15 10:56 PM,False,live,Scheduled,,,,,222,156
