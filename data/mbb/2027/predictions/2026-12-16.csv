@@ -1,11 +1,11 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-16,5:00 PM,401906788,West Georgia,Georgia,False,66.9,92.9,26.0,0.988,Georgia,0.988,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2698,61
-2026-12-16,5:00 PM,401924708,Norfolk State,Columbia,False,63.8,81.2,17.4,0.935,Columbia,0.935,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2450,171
-2026-12-16,5:30 PM,401909521,Sacred Heart,Georgetown,False,77.9,98.1,20.1,0.96,Georgetown,0.96,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2529,46
-2026-12-16,5:30 PM,401911053,Akron,Buffalo,False,66.8,64.8,-2.0,0.43,Akron,0.57,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2006,2084
-2026-12-16,5:30 PM,401917180,UT Martin,Penn State,False,71.8,75.5,3.7,0.627,Penn State,0.627,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2630,213
-2026-12-16,5:30 PM,401920242,Dartmouth,Temple,False,77.4,84.6,7.2,0.734,Temple,0.734,2026-12-15 10:56 PM,False,live,Scheduled,,,,,159,218
-2026-12-16,5:30 PM,401926136,Saint Peter's,Rutgers,False,52.9,77.5,24.7,0.984,Rutgers,0.984,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2612,164
+2026-12-16,5:00 PM,401906788,West Georgia,Georgia,False,66.9,92.9,26.0,0.988,Georgia,0.988,2026-12-15 11:53 PM,True,live,In Progress,,,,,2698,61
+2026-12-16,5:00 PM,401924708,Norfolk State,Columbia,False,63.8,81.2,17.4,0.935,Columbia,0.935,2026-12-15 10:56 PM,True,live,Halftime,,,,,2450,171
+2026-12-16,5:30 PM,401909521,Sacred Heart,Georgetown,False,77.9,98.1,20.1,0.96,Georgetown,0.96,2026-12-15 10:56 PM,True,live,In Progress,,,,,2529,46
+2026-12-16,5:30 PM,401911053,Akron,Buffalo,False,66.8,64.8,-2.0,0.43,Akron,0.57,2026-12-15 10:56 PM,True,live,In Progress,,,,,2006,2084
+2026-12-16,5:30 PM,401917180,UT Martin,Penn State,False,71.8,75.5,3.7,0.627,Penn State,0.627,2026-12-15 10:56 PM,True,live,In Progress,,,,,2630,213
+2026-12-16,5:30 PM,401920242,Dartmouth,Temple,False,77.4,84.6,7.2,0.734,Temple,0.734,2026-12-15 10:56 PM,True,live,In Progress,,,,,159,218
+2026-12-16,5:30 PM,401926136,Saint Peter's,Rutgers,False,52.9,77.5,24.7,0.984,Rutgers,0.984,2026-12-15 10:56 PM,True,live,In Progress,,,,,2612,164
 2026-12-16,6:00 PM,401902285,South Carolina Upstate,Butler,False,63.8,89.1,25.3,0.986,Butler,0.986,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2908,2086
 2026-12-16,6:00 PM,401906766,Alabama,South Florida,False,93.9,89.4,-4.6,0.346,Alabama,0.654,2026-12-15 11:53 PM,False,live,Scheduled,,,,,333,58
 2026-12-16,6:00 PM,401909702,Jacksonville,Florida State,False,71.7,90.6,18.9,0.95,Florida State,0.95,2026-12-15 09:56 PM,False,live,Scheduled,,,,,294,52
