@@ -1,0 +1,341 @@
+"""Step 5 of each run: the small data files the website reads.
+
+Everything the site shows comes from the CSV files in data/. This script turns them into
+JSON files under site/data/, which the GitHub Pages deploy publishes along with the pages.
+Nothing here is saved back to the repository: the files are rebuilt from data/ on every run.
+
+  site/data/meta.json                         seasons, the default season, when the data was updated
+  site/data/<sport>/<season>/rankings.json    ratings (final for finished seasons)
+  site/data/<sport>/<season>/conf<id>.json    focus conference standings, bracket (current season)
+  site/data/<sport>/<season>/days.json        every game day with its game count
+  site/data/<sport>/<season>/days/<date>.json every game that day with predictions and results
+
+Finished seasons stay in the season picker for good, using their final ratings.csv.
+"""
+
+import csv
+import json
+import shutil
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from hareball import config, formats, publish, seasons, storage  # noqa: E402
+from hareball.standings import is_conference_game  # noqa: E402
+from build_standings import load_conference_overrides  # noqa: E402  (same folder)
+
+LOCAL = ZoneInfo(config.TIMEZONE)
+UTC = ZoneInfo("UTC")
+SITE_DATA = storage.ROOT / "site" / "data"
+
+# Games that start before this hour (Central) belong to the previous night's slate,
+# so a 10 PM Pacific tip stays with that evening's games.
+GAME_DAY_CUTOFF_HOUR = 5
+
+# Display names for ESPN conference ids. A conference id missing here shows ESPN's short code.
+CONFERENCE_NAMES = {
+    "1": "America East", "2": "ACC", "3": "A-10", "4": "Big East", "5": "Big Sky", "6": "Big South",
+    "7": "Big Ten", "8": "Big 12", "9": "Big West", "10": "CAA", "11": "C-USA", "12": "Ivy",
+    "13": "MAAC", "14": "MAC", "16": "MEAC", "18": "Missouri Valley", "19": "NEC", "20": "OVC",
+    "21": "Pac-12", "22": "Patriot", "23": "SEC", "24": "SoCon", "25": "Southland", "26": "SWAC",
+    "27": "Sun Belt", "29": "WCC", "30": "UAC", "44": "Mountain West", "45": "Horizon", "46": "ASUN",
+    "49": "Summit", "62": "American",
+}
+# Conferences that changed names: (conference id, last season with the old name) -> old name
+OLD_CONFERENCE_NAMES = {("30", 2026): "WAC"}
+
+# The five high-major conferences (by ESPN id); everyone else is a mid-major
+HIGH_MAJOR_IDS = {"2", "4", "7", "8", "23"}
+
+DROP_STATUSES = {"Postponed", "Canceled", "Cancelled", "Removed from ESPN schedule"}
+
+
+def conf_name(conf_id, season, fallback=""):
+    conf_id = str(conf_id or "")
+    for (cid, last), name in OLD_CONFERENCE_NAMES.items():
+        if cid == conf_id and season <= last:
+            return name
+    return CONFERENCE_NAMES.get(conf_id, fallback or conf_id)
+
+
+def read_csv(path):
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def is_true(v):
+    return v is True or str(v).strip().lower() in ("true", "1")
+
+
+def num(v, cast=float):
+    try:
+        return cast(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+
+
+def start_local(g):
+    try:
+        return datetime.strptime(f"{g['date_local']} {g['time_local']}", "%Y-%m-%d %I:%M %p").replace(tzinfo=LOCAL)
+    except (ValueError, KeyError):
+        return None
+
+
+def game_day(g):
+    """The slate a game belongs to (late-night tips stay with the evening before)."""
+    st = start_local(g)
+    if st is None:
+        return g.get("date_local", "")
+    return (st - timedelta(hours=GAME_DAY_CUTOFF_HOUR)).date().isoformat()
+
+
+def long_date(d):
+    return f"{d.strftime('%A, %B')} {d.day}"
+
+
+# ---------------------------------------------------------------- rankings
+
+def season_conferences(games):
+    """Each team's conference that season, from its own games (teams switch conferences over the years)."""
+    counts = {}
+    for g in games.values():
+        for s in ("home", "away"):
+            tid, cid = g.get(f"{s}_id"), g.get(f"{s}_conf_id")
+            if tid and cid:
+                counts.setdefault(tid, {}).setdefault(cid, 0)
+                counts[tid][cid] += 1
+    return {t: max(c, key=c.get) for t, c in counts.items()}
+
+
+def rankings_json(key, season, final, games):
+    sdir = storage.sport_dir(key) / str(season)
+    rows = read_csv(sdir / "ratings.csv")
+    confs = season_conferences(games)
+    meta_path = sdir / "ratings_meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    teams = []
+    for r in rows:
+        teams.append({
+            "rk": num(r["rank"], int), "id": r["team_id"], "team": r["team"],
+            "conf": conf_name(confs.get(r["team_id"], r["conf_id"]), season, r.get("conference", "")),
+            "w": num(r["d1_w"], int), "l": num(r["d1_l"], int),
+            "em": num(r["adj_em"]), "o": num(r["adj_o"]), "d": num(r["adj_d"]), "t": num(r["adj_t"]),
+            "prov": (not final) and is_true(r.get("provisional")),
+        })
+    for k, rev in (("o", True), ("d", False), ("t", True)):
+        for i, t in enumerate(sorted(teams, key=lambda x: (x[k] is None, -(x[k] or 0) if rev else (x[k] or 0)))):
+            t[k + "rank"] = i + 1
+    return {"season": season, "final": final, "published": bool(meta.get("published", final)),
+            "publish_date": meta.get("publish_date", ""), "teams": teams}
+
+
+def through_line(games):
+    """'through 18 of 40 games on Wednesday, Dec. 2' for the latest day with a finished game."""
+    by_day = {}
+    for g in games.values():
+        if not (g.get("home_d1") and g.get("away_d1")) or g.get("status") in DROP_STATUSES:
+            continue
+        if not g.get("on_schedule", True):
+            continue
+        by_day.setdefault(game_day(g), []).append(g)
+    done_days = [d for d, gs in by_day.items() if any(x.get("completed") for x in gs)]
+    if not done_days:
+        return None
+    d = max(done_days)
+    gs = by_day[d]
+    return {"date": d, "done": sum(1 for x in gs if x.get("completed")), "total": len(gs)}
+
+
+# ---------------------------------------------------------------- games by day
+
+def load_predictions(key, season):
+    out = {}
+    pdir = storage.sport_dir(key) / str(season) / "predictions"
+    if pdir.exists():
+        for p in sorted(pdir.glob("*.csv")):
+            for r in read_csv(p):
+                out[r["game_id"]] = r
+    return out
+
+
+class RankBook:
+    """Hareball ranks as of the morning of a given day (from the daily snapshots)."""
+
+    def __init__(self, key, season, current_rows):
+        self.dir = storage.sport_dir(key) / str(season) / "ratings_history"
+        self.dates = sorted(p.stem for p in self.dir.glob("*.csv")) if self.dir.exists() else []
+        self.current = {r["team_id"]: num(r["rank"], int) for r in current_rows}
+        self.cache = {}
+
+    def on(self, day):
+        prior = [d for d in self.dates if d < day]
+        if not prior:
+            return self.current
+        d = prior[-1]
+        if d not in self.cache:
+            self.cache[d] = {r["team_id"]: num(r["rank"], int) for r in read_csv(self.dir / f"{d}.csv")}
+        return self.cache[d]
+
+
+def game_json(g, pred, ranks, season, teams, published):
+    st = start_local(g)
+    side = {}
+    for s in ("away", "home"):
+        tid = g.get(f"{s}_id", "")
+        cid = g.get(f"{s}_conf_id") or teams.get(tid, {}).get("conf_id", "")
+        side[s] = {
+            "id": tid, "name": g.get(f"{s}_team", ""), "d1": bool(g.get(f"{s}_d1")),
+            "conf": conf_name(cid, season) if g.get(f"{s}_d1") else "Non-D-I",
+            "high": cid in HIGH_MAJOR_IDS,
+            "rk": ranks.get(tid) if g.get(f"{s}_d1") else None,
+            "ap": num(g.get(f"{s}_ap"), int),
+            "score": num(g.get(f"{s}_score"), int) if g.get("completed") else None,
+        }
+    out = {
+        "id": g["game_id"], "start": st.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ") if st else None,
+        "status": g.get("status", ""), "final": bool(g.get("completed")),
+        "neutral": bool(g.get("neutral_site")), "conf_game": bool(g.get("conference_game")),
+        "note": g.get("note", ""), "tv": g.get("tv", ""),
+        "away": side["away"], "home": side["home"],
+    }
+    if pred and published:
+        out["pred"] = {
+            "away": num(pred.get("away_pred")), "home": num(pred.get("home_pred")),
+            "home_wp": num(pred.get("home_win_prob")),
+            "locked": is_true(pred.get("locked")), "recalc": pred.get("source") == "recalculated",
+            "correct": None if pred.get("correct", "") == "" else is_true(pred.get("correct")),
+        }
+    return out
+
+
+def build_days(key, season, games, ratings_rows, teams, published, out_dir):
+    preds = load_predictions(key, season)
+    ranks = RankBook(key, season, ratings_rows)
+    by_day = {}
+    for g in games.values():
+        if g.get("status") in DROP_STATUSES or not g.get("on_schedule", True):
+            continue
+        if not (g.get("home_d1") or g.get("away_d1")):
+            continue
+        by_day.setdefault(game_day(g), []).append(g)
+    index = []
+    for d in sorted(by_day):
+        day_ranks = ranks.on(d)
+        gl = sorted(by_day[d], key=lambda g: (start_local(g) or datetime.max.replace(tzinfo=LOCAL), g["game_id"]))
+        rows = [game_json(g, preds.get(g["game_id"]), day_ranks, season, teams, published) for g in gl]
+        write_json(out_dir / "days" / f"{d}.json", {"date": d, "games": rows})
+        index.append({"date": d, "games": len(rows), "final": sum(1 for r in rows if r["final"])})
+    write_json(out_dir / "days.json", index)
+    return index
+
+
+# ---------------------------------------------------------------- conference page
+
+def conference_json(key, sport, season, games, teams):
+    conf = sport["focus_conference_id"]
+    sdir = storage.sport_dir(key) / str(season)
+    rows = read_csv(sdir / f"standings_conf{conf}.csv")
+    if not rows:
+        return None
+    members = {r["team_id"] for r in rows}
+    overrides = load_conference_overrides(key)
+    played = left = 0
+    last_played = ""
+    for g in games.values():
+        if g.get("status") in DROP_STATUSES:
+            continue
+        if not is_conference_game(g, members, overrides):
+            continue
+        if g.get("completed"):
+            played += 1
+            last_played = max(last_played, game_day(g))
+        else:
+            left += 1
+    standings = [{
+        "pos": num(r["position"], int), "id": r["team_id"], "team": r["team"],
+        "cw": num(r["conf_w"], int), "cl": num(r["conf_l"], int), "gb": r["games_back"],
+        "overall": r["overall"], "seed_note": r["seed_note"],
+        "note": r["tiebreaker"] if "Tied" in (r.get("tiebreaker") or "") else "",
+        "unresolved": is_true(r.get("unresolved")),
+    } for r in rows]
+    fmt = formats.tournament_format(key, conf, season)
+    bracket = []
+    if fmt:
+        seeds = {s["pos"]: s["team"] for s in standings}
+        for gid, rnd, top, bottom in fmt["games"]:
+            def slot(x):
+                return {"seed": x[1], "team": seeds.get(x[1], "")} if x[0] == "seed" else {"from": x[1]}
+            bracket.append({"id": gid, "round": rnd, "top": slot(top), "bottom": slot(bottom)})
+    return {
+        "season": season, "conf_id": conf, "name": sport["focus_conference_name"],
+        "played": played, "left": left, "through": last_played,
+        "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
+    }
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    now = datetime.now(LOCAL)
+    today = now.date()
+    if SITE_DATA.exists():
+        shutil.rmtree(SITE_DATA)
+    meta = {"updated": now.strftime("%Y-%m-%dT%H:%M:%S%z"), "sports": {}}
+    for key, sport in config.SPORTS.items():
+        if not sport.get("enabled"):
+            continue
+        teams = storage.load_teams(key)
+        cur = seasons.current_season(sport, today)
+        season_dirs = sorted((int(p.name) for p in storage.sport_dir(key).iterdir()
+                              if p.is_dir() and p.name.isdigit()), reverse=True)
+        season_list = []
+        for season in season_dirs:
+            sdir = storage.sport_dir(key) / str(season)
+            if not (sdir / "ratings.csv").exists():
+                continue
+            _, end = seasons.window(sport, season)
+            final = today > end
+            if season > cur:
+                continue
+            out_dir = SITE_DATA / key / str(season)
+            games = storage.load_games(key, season)
+            rk = rankings_json(key, season, final, games)
+            entry = {"season": season, "label": seasons.label(sport, season), "final": final,
+                     "published": rk["published"], "publish_date": rk["publish_date"],
+                     "teams": len(rk["teams"])}
+            write_json(out_dir / "rankings.json", rk)
+            if not final:
+                entry["through"] = through_line(games)
+                days = build_days(key, season, games, read_csv(sdir / "ratings.csv"), teams,
+                                  rk["published"], out_dir)
+                entry["days"] = len(days)
+                cj = conference_json(key, sport, season, games, teams)
+                if cj:
+                    write_json(out_dir / f"conf{sport['focus_conference_id']}.json", cj)
+                    entry["conference"] = sport["focus_conference_id"]
+            season_list.append(entry)
+        # Default view: the current season once its ratings are public, otherwise the latest final one
+        default = next((s["season"] for s in season_list if s["published"]), None)
+        if default is None and season_list:
+            default = season_list[0]["season"]
+        meta["sports"][key] = {"name": sport["name"], "current": cur, "default": default,
+                               "seasons": season_list, "today": today.isoformat(),
+                               "focus_conference": {"id": sport["focus_conference_id"],
+                                                    "name": sport["focus_conference_name"]},
+                               "high_major": sorted(conf_name(c, cur) for c in HIGH_MAJOR_IDS)}
+        print(f"[{sport['label']}] site data: {', '.join(s['label'] for s in season_list)}")
+    write_json(SITE_DATA / "meta.json", meta)
+
+
+if __name__ == "__main__":
+    main()

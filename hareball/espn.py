@@ -117,6 +117,7 @@ def parse_event(ev, season, d1_ids):
         "periods": status.get("period", "") if completed else "",
         "venue": (comp.get("venue") or {}).get("fullName", ""),
         "note": _first(notes, {}).get("headline", ""),
+        "tv": " / ".join(n for b in comp.get("broadcasts") or [] for n in b.get("names") or []),
     }
     for prefix, c in (("home", home), ("away", away)):
         t = c.get("team", {})
@@ -126,6 +127,9 @@ def parse_event(ev, season, d1_ids):
         row[f"{prefix}_conf_id"] = str(t.get("conferenceId", "") or "")
         row[f"{prefix}_d1"] = tid in d1_ids
         row[f"{prefix}_score"] = _score(c.get("score")) if completed else ""
+        # AP Top 25 rank at the time of the game (ESPN uses 99 for unranked)
+        ap = (c.get("curatedRank") or {}).get("current")
+        row[f"{prefix}_ap"] = ap if isinstance(ap, int) and 1 <= ap <= 25 else ""
     return row
 
 

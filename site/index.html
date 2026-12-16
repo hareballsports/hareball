@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hareball · Division I men's basketball rankings</title>
+<meta name="description" content="Hareball's adjusted efficiency ratings for every Division I men's basketball team, updated hourly.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hareball.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div class="title">
+      <h1>Division I rankings</h1>
+      <div class="row">
+        <label for="seasonpick" class="field">Season</label>
+        <select id="seasonpick"></select>
+        <span class="tag" id="final-tag" hidden>Final · archived</span>
+      </div>
+      <div class="muted" id="subtitle">Loading…</div>
+    </div>
+    <div class="row">
+      <label for="confpick" class="field">Conference page</label>
+      <select id="confpick">
+        <option value="">Choose a conference</option>
+        <option disabled>ACC (coming later)</option>
+        <option disabled>Big 12 (coming later)</option>
+        <option disabled>Big East (coming later)</option>
+        <option value="bigten.html">Big Ten</option>
+        <option disabled>SEC (coming later)</option>
+      </select>
+      <a class="btn primary" id="confgo" href="bigten.html">Go</a>
+    </div>
+  </div>
+  <div class="legend">
+    <span>Click any column heading to sort.</span>
+    <span id="prov-legend"><b style="color: var(--orange)">P</b> = provisional (fewer than 5 Division I games)</span>
+    <span>AdjEM = points per 100 possessions better than an average D-I team on a neutral floor</span>
+  </div>
+  <div id="notice" class="notice" hidden></div>
+  <div class="card" style="overflow: hidden">
+    <div class="table-wrap" style="max-height: 78vh">
+      <table class="rank-table">
+        <caption class="sr-only">Division I team ratings</caption>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="small muted" style="margin: 0">Small numbers are each team's national rank in that column. Ratings use Division I games only.</p>
+</main>
+<script>
+(function () {
+  HB.header('rankings');
+  const COLS = [
+    {key: 'rk', label: 'Rk', num: true},
+    {key: 'team', label: 'Team'},
+    {key: 'conf', label: 'Conf'},
+    {key: 'w', label: 'D-I record', num: true, desc: true},
+    {key: 'em', label: 'AdjEM', num: true, desc: true},
+    {key: 'o', label: 'AdjO', num: true, desc: true},
+    {key: 'd', label: 'AdjD', num: true},
+    {key: 't', label: 'Tempo', num: true, desc: true},
+  ];
+  const state = {sort: 'rk', asc: true, data: null, season: null};
+  const $ = id => document.getElementById(id);
+
+  $('confpick').addEventListener('change', e => { if (e.target.value) { $('confgo').href = e.target.value; location.href = e.target.value; } });
+
+  function renderHead() {
+    $('head').innerHTML = COLS.map(c => {
+      const on = c.key === state.sort;
+      const sort = on ? (state.asc ? 'ascending' : 'descending') : 'none';
+      return `<th scope="col" aria-sort="${sort}" style="text-align: ${c.num ? 'right' : 'left'}"><button type="button" data-k="${c.key}" style="text-align: ${c.num ? 'right' : 'left'}">${c.label}${on ? (state.asc ? ' ▲' : ' ▼') : ''}</button></th>`;
+    }).join('');
+    $('head').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const c = COLS.find(x => x.key === b.dataset.k);
+      if (state.sort === c.key) state.asc = !state.asc; else { state.sort = c.key; state.asc = !c.desc; }
+      render();
+    }));
+  }
+
+  function render() {
+    renderHead();
+    const d = state.data;
+    if (!d) return;
+    if (!d.published) {
+      $('body').innerHTML = `<tr><td colspan="8" class="empty">Ratings for this season go public on ${HB.longDay(d.publish_date)}.</td></tr>`;
+      return;
+    }
+    const col = COLS.find(c => c.key === state.sort);
+    const rows = d.teams.slice().sort((a, b) => {
+      const va = a[state.sort], vb = b[state.sort];
+      const cmp = col.num ? (va - vb) : String(va).localeCompare(String(vb));
+      return (state.asc ? cmp : -cmp) || a.rk - b.rk;
+    });
+    $('body').innerHTML = rows.map(r => `<tr>
+      <td class="num strong">${r.rk}</td>
+      <td style="font-weight: 600">${HB.esc(r.team)}${r.prov ? '<span class="prov" title="Provisional">P</span>' : ''}</td>
+      <td class="muted">${HB.esc(r.conf)}</td>
+      <td class="num">${r.w}-${r.l}</td>
+      <td class="num strong">${(r.em > 0 ? '+' : '') + HB.fmt1(r.em)}</td>
+      <td class="num">${HB.fmt1(r.o)} <span class="sub">${r.orank}</span></td>
+      <td class="num">${HB.fmt1(r.d)} <span class="sub">${r.drank}</span></td>
+      <td class="num">${HB.fmt1(r.t)} <span class="sub">${r.trank}</span></td></tr>`).join('');
+  }
+
+  function subtitle(s) {
+    if (s.final) {
+      return `${s.label} final rankings · after all postseason games · ${s.teams} teams`;
+    }
+    const t = s.through;
+    const thru = t ? `through ${t.done} of ${t.total} games on ${HB.longDay(t.date)}` : 'no games played yet';
+    return `${s.label} season · ${thru} · ${s.teams} teams · updated hourly`;
+  }
+
+  function show(season) {
+    HB.meta().then(m => {
+      const sp = m.sports[HB.SPORT];
+      const s = sp.seasons.find(x => x.season === season) || sp.seasons[0];
+      state.season = s.season;
+      $('seasonpick').value = String(s.season);
+      $('subtitle').textContent = subtitle(s);
+      $('final-tag').hidden = !s.final;
+      $('prov-legend').hidden = s.final;
+      HB.setParam('season', s.season === sp.default ? null : s.season);
+      return HB.load(`${s.season}/rankings.json`);
+    }).then(d => { state.data = d; render(); })
+      .catch(() => { $('body').innerHTML = '<tr><td colspan="8" class="empty">The rankings could not be loaded. Please try again in a minute.</td></tr>'; });
+  }
+
+  HB.meta().then(m => {
+    const sp = m.sports[HB.SPORT];
+    $('seasonpick').innerHTML = sp.seasons.map(s =>
+      `<option value="${s.season}">${s.label} (${s.final ? 'final' : 'current'})</option>`).join('');
+    $('seasonpick').addEventListener('change', e => show(Number(e.target.value)));
+    const cur = sp.seasons.find(s => s.season === sp.current);
+    if (cur && !cur.published) {
+      $('notice').hidden = false;
+      $('notice').textContent = `${cur.label} ratings go public on ${HB.longDay(cur.publish_date)}. Until then, here are last season's final rankings.`;
+    }
+    show(Number(HB.param('season')) || sp.default);
+    HB.footer(m);
+  });
+  renderHead();
+})();
+</script>
+</body>
+</html>

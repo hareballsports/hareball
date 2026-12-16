@@ -17,7 +17,7 @@ GAME_FIELDS = [
     "season_type", "neutral_site", "conference_game", "periods",
     "home_id", "home_team", "home_conf_id", "home_d1", "home_score",
     "away_id", "away_team", "away_conf_id", "away_d1", "away_score",
-    "venue", "note",
+    "venue", "note", "tv", "home_ap", "away_ap",
 ]
 
 BOX_FIELDS = [
