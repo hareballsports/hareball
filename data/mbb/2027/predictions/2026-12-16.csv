@@ -1,6 +1,5 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2026-12-16,5:00 PM,401906788,West Georgia,Georgia,False,66.9,92.9,26.0,0.988,Georgia,0.988,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2698,61
-2026-12-16,5:00 PM,401922256,Alabama State,West Florida,False,70.8,73.4,2.6,0.589,West Florida,0.589,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2011,2697
 2026-12-16,5:00 PM,401924708,Norfolk State,Columbia,False,63.8,81.2,17.4,0.935,Columbia,0.935,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2450,171
 2026-12-16,5:30 PM,401909521,Sacred Heart,Georgetown,False,77.9,98.1,20.1,0.96,Georgetown,0.96,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2529,46
 2026-12-16,5:30 PM,401911053,Akron,Buffalo,False,66.8,64.8,-2.0,0.43,Akron,0.57,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2006,2084
@@ -25,6 +24,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-16,6:00 PM,401921770,Northern Arizona,West Virginia,False,61.4,81.4,20.0,0.959,West Virginia,0.959,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2464,277
 2026-12-16,6:00 PM,401922236,UNC Asheville,Queens University,False,81.3,87.8,6.5,0.714,Queens University,0.714,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2427,2511
 2026-12-16,6:00 PM,401922243,Stetson,Wright State,False,67.1,86.4,19.3,0.953,Wright State,0.953,2026-12-15 10:56 PM,False,live,Scheduled,,,,,56,2750
+2026-12-16,6:00 PM,401922256,Alabama State,West Florida,False,70.8,73.4,2.6,0.589,West Florida,0.589,2026-12-15 11:53 PM,False,live,Scheduled,,,,,2011,2697
 2026-12-16,6:00 PM,401928816,Oakland,Toledo,False,72.0,81.0,9.0,0.784,Toledo,0.784,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2473,2649
 2026-12-16,6:30 PM,401920713,Lipscomb,Western Kentucky,False,70.1,89.6,19.4,0.955,Western Kentucky,0.955,2026-12-15 10:56 PM,False,live,Scheduled,,,,,288,98
 2026-12-16,6:30 PM,401920981,South Carolina State,Chattanooga,False,66.9,79.6,12.7,0.865,Chattanooga,0.865,2026-12-15 10:56 PM,False,live,Scheduled,,,,,2569,236
