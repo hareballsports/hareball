@@ -23,6 +23,7 @@
       <button type="button" class="btn icon" id="prev" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <div id="chips" class="row" style="gap: 8px"></div>
       <button type="button" class="btn icon" id="next" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="btn" id="today">Today</button>
     </div>
   </div>
   <div class="legend">
@@ -178,9 +179,10 @@
     if (!s) { $('timeline').innerHTML = '<div class="empty">The schedule isn\'t out yet.</div>'; return; }
     if (!s.published) { $('timeline').innerHTML = `<div class="empty">The viewing guide starts when ratings go public on ${HB.longDay(s.publish_date)}.</div>`; return; }
     state.season = s.season; state.teams = s.teams || 365;
-    return HB.load(`${s.season}/days.json`).then(days => { state.days = days; go(HB.param('date') || sp.today); });
+    return HB.load(`${s.season}/days.json`).then(days => { state.days = days; go(HB.param('date') || HB.today()); });
   }).catch(() => { $('timeline').innerHTML = '<div class="empty">The guide could not be loaded. Please try again in a minute.</div>'; });
 
+  $('today').addEventListener('click', () => go(HB.today()));
   $('prev').addEventListener('click', () => { const i = state.days.findIndex(x => x.date === state.day); if (i > 0) go(state.days[i - 1].date); });
   $('next').addEventListener('click', () => { const i = state.days.findIndex(x => x.date === state.day); if (i < state.days.length - 1) go(state.days[i + 1].date); });
 })();
