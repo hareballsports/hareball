@@ -239,7 +239,7 @@ class ConferenceStandings:
             return out
         for t in tied:
             self.unresolved.add(t)
-            self._add_note(t, "UNRESOLVED: needs NET rankings in the Sheet")
+            self._add_note(t, "UNRESOLVED: the higher NCAA NET ranking wins this tie (check the NET)")
         return sorted(tied, key=self.name)
 
     # ------------------------------------------------------------ output

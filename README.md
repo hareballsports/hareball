@@ -18,6 +18,9 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
    updates game predictions (locked at tip-off, never changed afterwards).
 5. The job saves any changed files in `data/` back to this repository.
 6. **`scripts/sync_sheet.py`** mirrors the data into the Google Sheet, rewriting only tabs that changed.
+7. **The website** is rebuilt and published (`.github/workflows/deploy-site.yml`): **`scripts/build_site.py`**
+   turns `data/` into small JSON files under `site/data/`, and the `site/` folder goes to GitHub Pages.
+   It also publishes on its own whenever the website code changes.
 
 Seasons are worked out from the date (`hareball/seasons.py`), so a new season starts on its own.
 
@@ -44,6 +47,8 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
 | `data/inputs/` | Copies of the Sheet tabs you edit by hand |
+| `site/` | The website: `index.html` (Rankings), `bigten.html`, `games.html`, `guide.html`, plus `assets/` |
+| `scripts/build_site.py` | Builds the website's data files (`site/data/`, never saved to the repository) |
 
 ## Common changes
 
@@ -56,3 +61,13 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 
 - `GOOGLE_CREDENTIALS`: the Google service account key (JSON)
 - `SHEET_ID`: the Google Sheet's id
+
+## Website (GitHub Pages)
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The site then lives at `https://<account>.github.io/<repository>/`.
+
+- **Finished seasons** stay in the Rankings page's season picker for good, using that season's final `ratings.csv`.
+- **Ratings go public** on the publish date in `hareball/config.py`; before that the site shows last season's final rankings.
+- **Late games** (tip-off before 5 AM Central) are listed with the previous evening's games.
+- **Publish by hand:** Actions → Publish website → Run workflow.
