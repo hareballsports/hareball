@@ -42,6 +42,14 @@ jobs:
       - name: Build the website's data files
         run: python scripts/build_site.py
 
+      - name: Make browsers load the newest page code
+        # Adds the code version to each page's script and style links, so a visitor's browser
+        # never mixes a new page with an old saved copy of the shared code.
+        run: |
+          v=$(git rev-parse --short HEAD)
+          sed -i -E "s#(assets/(common\.js|hareball\.css))\"#\1?v=$v\"#g" site/*.html
+          grep -o 'assets/[a-z]*\.\(js\|css\)?v=[0-9a-f]*' site/index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v4
