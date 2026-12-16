@@ -1,14 +1,14 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-01,11:00 PM,401902377,South Carolina,Florida,False,66.1,76.1,10.0,0.808,Florida,0.808,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2579,57
-2027-02-01,11:00 PM,401924889,UNLV,Air Force,False,96.8,82.6,-14.2,0.108,UNLV,0.892,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2439,2005
+2027-02-01,11:00 PM,401902377,South Carolina,Florida,False,66.1,76.0,9.9,0.806,Florida,0.806,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2579,57
+2027-02-01,11:00 PM,401924889,UNLV,Air Force,False,96.7,82.6,-14.2,0.109,UNLV,0.891,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2439,2005
 2027-02-01,5:30 PM,401930156,Holy Cross,Lafayette,False,63.1,78.4,15.3,0.909,Lafayette,0.909,2026-12-15 08:55 PM,False,live,Scheduled,,,,,107,322
-2027-02-01,6:00 PM,401918173,Miami,Duke,False,71.6,73.9,2.3,0.58,Duke,0.58,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2390,150
-2027-02-01,6:00 PM,401920833,Nicholls,SE Louisiana,False,67.5,73.7,6.2,0.704,SE Louisiana,0.704,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2447,2545
-2027-02-01,6:00 PM,401924987,Houston Christian,Incarnate Word,False,77.4,72.3,-5.1,0.327,Houston Christian,0.673,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2277,2916
-2027-02-01,6:30 PM,401920997,Lamar,East Texas A&M,False,86.4,81.7,-4.7,0.342,Lamar,0.658,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2320,2837
-2027-02-01,6:30 PM,401925041,McNeese,LSU New Orleans,False,82.7,71.9,-10.8,0.174,McNeese,0.826,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2377,2443
-2027-02-01,6:30 PM,401925085,Stephen F. Austin,Northwestern State,False,68.5,65.7,-2.8,0.403,Stephen F. Austin,0.597,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2617,2466
-2027-02-01,6:30 PM,401925695,Alcorn State,Grambling,False,70.9,84.0,13.1,0.873,Grambling,0.873,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2016,2755
-2027-02-01,7:00 PM,401925104,UT Rio Grande Valley,Texas A&M-Corpus Christi,False,67.5,71.6,4.1,0.639,Texas A&M-Corpus Christi,0.639,2026-12-15 08:55 PM,False,live,Scheduled,,,,,292,357
-2027-02-01,7:30 PM,401905272,Drexel,Stony Brook,False,62.7,69.5,6.8,0.721,Stony Brook,0.721,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2182,2619
-2027-02-01,8:00 PM,401920523,Kansas,Houston,False,72.0,77.0,5.0,0.669,Houston,0.669,2026-12-15 08:55 PM,False,live,Scheduled,,,,,2305,248
+2027-02-01,6:00 PM,401918173,Miami,Duke,False,71.6,73.9,2.4,0.582,Duke,0.582,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2390,150
+2027-02-01,6:00 PM,401920833,Nicholls,SE Louisiana,False,67.5,73.8,6.3,0.709,SE Louisiana,0.709,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2447,2545
+2027-02-01,6:00 PM,401924987,Houston Christian,Incarnate Word,False,77.5,72.3,-5.2,0.327,Houston Christian,0.673,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2277,2916
+2027-02-01,6:30 PM,401920997,Lamar,East Texas A&M,False,86.4,81.8,-4.6,0.343,Lamar,0.657,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2320,2837
+2027-02-01,6:30 PM,401925041,McNeese,LSU New Orleans,False,82.6,71.9,-10.8,0.175,McNeese,0.825,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2377,2443
+2027-02-01,6:30 PM,401925085,Stephen F. Austin,Northwestern State,False,68.5,65.9,-2.6,0.411,Stephen F. Austin,0.589,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2617,2466
+2027-02-01,6:30 PM,401925695,Alcorn State,Grambling,False,70.9,84.0,13.1,0.872,Grambling,0.872,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2016,2755
+2027-02-01,7:00 PM,401925104,UT Rio Grande Valley,Texas A&M-Corpus Christi,False,67.5,71.7,4.2,0.641,Texas A&M-Corpus Christi,0.641,2026-12-15 09:56 PM,False,live,Scheduled,,,,,292,357
+2027-02-01,7:30 PM,401905272,Drexel,Stony Brook,False,62.7,69.5,6.8,0.722,Stony Brook,0.722,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2182,2619
+2027-02-01,8:00 PM,401920523,Kansas,Houston,False,72.0,77.0,5.1,0.671,Houston,0.671,2026-12-15 09:56 PM,False,live,Scheduled,,,,,2305,248
