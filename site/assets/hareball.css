@@ -137,7 +137,6 @@ footer.site-foot { max-width: 1240px; margin: 0 auto; padding: 0 24px 40px; font
   .site-nav { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 2px; }
   .site-nav a { padding: 8px 9px; white-space: nowrap; font-size: 14px; }
   .site-nav .btn { white-space: nowrap; padding: 0 10px; font-size: 13px; }
-  .day-nav { flex-wrap: nowrap; }
   .day-nav #chips button:not([aria-pressed="true"]) { display: none; }
   .day-nav label.field { margin-left: 0 !important; }
   .day-nav .jl { display: none; }

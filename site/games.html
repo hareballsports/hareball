@@ -25,6 +25,7 @@
     <button type="button" class="btn icon" id="prev" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <div id="chips" class="row" style="gap: 8px"></div>
     <button type="button" class="btn icon" id="next" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="btn" id="today">Today</button>
     <label class="field" style="margin-left: 8px; font-weight: 400"><span class="jl">Jump to date</span> <input type="date" id="jump" aria-label="Jump to date"></label>
   </div>
   <div class="muted" id="summary" aria-live="polite"></div>
@@ -122,11 +123,12 @@
       if (!opts.some(o => o.value === state.filter)) state.filter = 'all';
       $('filter').innerHTML = opts.map(o => `<option value="${HB.esc(o.value)}"${o.value === state.filter ? ' selected' : ''}>${HB.esc(o.label)}</option>`).join('');
       $('jump').min = days[0].date; $('jump').max = days[days.length - 1].date;
-      go(HB.param('date') || sp.today);
+      go(HB.param('date') || HB.today());
     });
   }).catch(() => { $('games').innerHTML = '<div class="empty">Games could not be loaded. Please try again in a minute.</div>'; });
 
   $('filter').addEventListener('change', e => { state.filter = e.target.value; HB.setParam('show', state.filter === 'all' ? null : state.filter); render(); });
+  $('today').addEventListener('click', () => go(HB.today()));
   $('prev').addEventListener('click', () => { const i = state.days.findIndex(x => x.date === state.day); if (i > 0) go(state.days[i - 1].date); });
   $('next').addEventListener('click', () => { const i = state.days.findIndex(x => x.date === state.day); if (i < state.days.length - 1) go(state.days[i + 1].date); });
   $('jump').addEventListener('change', e => { if (e.target.value) go(e.target.value); });

@@ -95,6 +95,11 @@
       return (p.find(x => x.type === 'timeZoneName') || {}).value || 'your time';
     } catch (e) { return 'your time'; }
   }
+  // Today's slate in the visitor's own time zone; games before 5 AM still count as last night
+  function today() {
+    const d = new Date(Date.now() - 5 * 3600000);
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  }
   function addDays(iso, n) {
     const d = parseDay(iso); d.setDate(d.getDate() + n);
     return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
@@ -127,5 +132,5 @@
   function fmt1(x) { return x === null || x === undefined ? '' : Number(x).toFixed(1); }
 
   window.HB = {SPORT, header, footer, meta, load, esc, dayLabel, longDay, shortMonthDay, timeText, tzName, addDays,
-    param, setParam, confFilterOptions, matchesFilter, fmt1, parseDay};
+    param, setParam, today, confFilterOptions, matchesFilter, fmt1, parseDay};
 })();
