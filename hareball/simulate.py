@@ -1,6 +1,6 @@
-"""Simulated seasons for a conference: where each team can finish, and tournament odds.
+"""Inputs for the conference outlook: played games, remaining games and their win chances.
 
-How it works:
+How the outlook uses them (the counting itself lives in outlook.py):
   - Played conference games count as they happened.
   - Each remaining conference game is decided by a random draw using the model's win chance
     (the same chance shown on the Games page).
@@ -8,7 +8,6 @@ How it works:
     a tie that only the NCAA NET can break is ordered by Hareball rating.
   - The conference tournament is then played out on neutral courts with the same model.
     Tournament games that have already been played keep their real result.
-The counting itself lives in outlook.py.
 """
 
 import csv

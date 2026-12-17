@@ -1,4 +1,4 @@
-"""Step 2 of each run: mirror the data files into the Google Sheet.
+"""Step 7 of each run: mirror the data files into the Google Sheet.
 
 Only tabs whose contents changed are rewritten. Tabs you edit by hand
 (Settings, Overrides, Posting) are created once and never overwritten.

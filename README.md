@@ -2,6 +2,19 @@
 
 College sports by the numbers. Starting with Big Ten men's basketball.
 
+**The plain-English guide** (how it all fits together, how the numbers work, step-by-step recipes,
+settings and troubleshooting) is the [Hareball Guide](https://claude.ai/artifact/HhAAsKZ4wicezwny33pNu2).
+This README is the short version.
+
+## In one minute
+
+- Every hour a GitHub Actions job downloads games from ESPN, reads the tabs you type into in the
+  Google Sheet (NET Ranks, Overrides), rebuilds ratings, predictions, standings and the Big Ten outlook,
+  saves them in `data/`, mirrors them to the Sheet, and republishes the website.
+- You never need to run anything. You step in to type a NET rank, merge a pull request, or check a failed run
+  under **Actions**.
+- Every Python file and web page starts with a short note saying what it does.
+
 ## How the data job works
 
 A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
@@ -68,6 +81,11 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 - **Re-download everything:** Actions → Update data → Run workflow → tick "Full refresh".
 - **Change ratings settings or the publish date:** the `ratings` section in `hareball/config.py`.
 - **Add a sport:** add an entry to `SPORTS` in `hareball/config.py`.
+- **Break a tie with the NET:** type the ranks in the Sheet's NET Ranks tab.
+- **Count a game in the standings, or leave one out:** a row in the Sheet's Overrides tab
+  (`field` = `conference_game`, `value` = TRUE or FALSE).
+- **Move or turn off the late-season preview:** change or delete `outlook_preview` in `hareball/config.py`;
+  the next hourly run rebuilds it.
 
 ## Secrets (Settings → Secrets and variables → Actions)
 

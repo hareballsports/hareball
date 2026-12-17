@@ -1,4 +1,4 @@
-"""Step 2 of each run: rebuild conference standings from the game files.
+"""Step 3 of each run: rebuild conference standings from the game files.
 
 For each kept season and the focus conference (the Big Ten), this writes:
   data/<sport>/<season>/standings_conf<id>.csv          standings today (or final), with tiebreakers

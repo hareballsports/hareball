@@ -1,4 +1,4 @@
-"""Step 4 of each run: simulate the rest of the season for the focus conference (the Big Ten).
+"""Step 5 of each run: simulate the rest of the season for the focus conference (the Big Ten).
 
 Writes data/<sport>/<season>/outlook_conf<id>.json with, for every team:
   seed   % of simulated seasons finishing in each spot (seed 1 first)
@@ -52,7 +52,8 @@ def main():
         prev = sport.get("outlook_preview")
         if prev:
             path = storage.sport_dir(key) / str(prev["season"]) / f"outlook_preview_conf{conf}.json"
-            if not path.exists():
+            old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+            if old.get("as_of") != prev["as_of"]:   # built once per preview date (it never changes after)
                 games = storage.load_games(key, prev["season"])
                 write_if_changed(path, build(key, sport, prev["season"], games, as_of=prev["as_of"], n=n),
                                  f"[{sport['label']}] preview {prev['as_of']}")

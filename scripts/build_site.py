@@ -1,4 +1,4 @@
-"""Step 5 of each run: the small data files the website reads.
+"""Step 8 of each run (the Publish website workflow): the small data files the website reads.
 
 Everything the site shows comes from the CSV files in data/. This script turns them into
 JSON files under site/data/, which the GitHub Pages deploy publishes along with the pages.
