@@ -5,8 +5,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-01,4,275,Wisconsin,1,0
 2026-12-01,5,158,Nebraska,0,0
 2026-12-01,6,356,Illinois,0,0
-2026-12-01,7,135,Minnesota,0,0
-2026-12-01,8,30,USC,0,0
+2026-12-01,7,30,USC,0,0
+2026-12-01,8,135,Minnesota,0,0
 2026-12-01,9,127,Michigan State,0,0
 2026-12-01,10,213,Penn State,0,0
 2026-12-01,11,264,Washington,0,0
@@ -98,8 +98,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-06,7,120,Maryland,1,0
 2026-12-06,8,356,Illinois,0,0
 2026-12-06,9,213,Penn State,0,0
-2026-12-06,10,130,Michigan,0,0
-2026-12-06,11,194,Ohio State,1,1
+2026-12-06,10,194,Ohio State,1,1
+2026-12-06,11,130,Michigan,0,0
 2026-12-06,12,158,Nebraska,0,1
 2026-12-06,13,135,Minnesota,0,1
 2026-12-06,14,164,Rutgers,0,1
@@ -133,8 +133,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-08,6,120,Maryland,1,0
 2026-12-08,7,158,Nebraska,1,1
 2026-12-08,8,2294,Iowa,1,1
-2026-12-08,9,130,Michigan,0,0
-2026-12-08,10,194,Ohio State,1,1
+2026-12-08,9,194,Ohio State,1,1
+2026-12-08,10,130,Michigan,0,0
 2026-12-08,11,275,Wisconsin,1,1
 2026-12-08,12,2509,Purdue,1,1
 2026-12-08,13,135,Minnesota,0,2
@@ -146,15 +146,15 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-09,1,84,Indiana,2,0
 2026-12-09,2,30,USC,2,0
 2026-12-09,3,356,Illinois,1,0
-2026-12-09,4,127,Michigan State,2,0
-2026-12-09,5,26,UCLA,1,0
+2026-12-09,4,26,UCLA,1,0
+2026-12-09,5,127,Michigan State,2,0
 2026-12-09,6,158,Nebraska,1,1
 2026-12-09,7,2294,Iowa,1,1
 2026-12-09,8,164,Rutgers,1,1
 2026-12-09,9,194,Ohio State,1,1
 2026-12-09,10,275,Wisconsin,1,1
-2026-12-09,11,120,Maryland,1,1
-2026-12-09,12,2509,Purdue,1,1
+2026-12-09,11,2509,Purdue,1,1
+2026-12-09,12,120,Maryland,1,1
 2026-12-09,13,135,Minnesota,0,2
 2026-12-09,14,213,Penn State,0,1
 2026-12-09,15,264,Washington,0,1
@@ -164,15 +164,15 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-10,1,84,Indiana,2,0
 2026-12-10,2,30,USC,2,0
 2026-12-10,3,356,Illinois,1,0
-2026-12-10,4,127,Michigan State,2,0
-2026-12-10,5,26,UCLA,1,0
+2026-12-10,4,26,UCLA,1,0
+2026-12-10,5,127,Michigan State,2,0
 2026-12-10,6,158,Nebraska,1,1
 2026-12-10,7,164,Rutgers,1,1
 2026-12-10,8,2294,Iowa,1,1
 2026-12-10,9,194,Ohio State,1,1
 2026-12-10,10,275,Wisconsin,1,1
-2026-12-10,11,120,Maryland,1,1
-2026-12-10,12,2509,Purdue,1,1
+2026-12-10,11,2509,Purdue,1,1
+2026-12-10,12,120,Maryland,1,1
 2026-12-10,13,135,Minnesota,0,2
 2026-12-10,14,213,Penn State,0,1
 2026-12-10,15,264,Washington,0,1
@@ -182,8 +182,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-11,1,84,Indiana,2,0
 2026-12-11,2,30,USC,2,0
 2026-12-11,3,356,Illinois,1,0
-2026-12-11,4,127,Michigan State,2,0
-2026-12-11,5,26,UCLA,1,0
+2026-12-11,4,26,UCLA,1,0
+2026-12-11,5,127,Michigan State,2,0
 2026-12-11,6,158,Nebraska,1,1
 2026-12-11,7,164,Rutgers,1,1
 2026-12-11,8,2294,Iowa,1,1
@@ -199,8 +199,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-11,18,2483,Oregon,0,2
 2026-12-12,1,84,Indiana,2,0
 2026-12-12,2,356,Illinois,2,0
-2026-12-12,3,127,Michigan State,2,0
-2026-12-12,4,30,USC,2,0
+2026-12-12,3,30,USC,2,0
+2026-12-12,4,127,Michigan State,2,0
 2026-12-12,5,26,UCLA,1,0
 2026-12-12,6,2294,Iowa,1,1
 2026-12-12,7,164,Rutgers,1,1
@@ -218,8 +218,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-13,1,84,Indiana,2,0
 2026-12-13,2,30,USC,2,0
 2026-12-13,3,356,Illinois,2,0
-2026-12-13,4,127,Michigan State,2,0
-2026-12-13,5,26,UCLA,2,0
+2026-12-13,4,26,UCLA,2,0
+2026-12-13,5,127,Michigan State,2,0
 2026-12-13,6,2294,Iowa,1,1
 2026-12-13,7,164,Rutgers,1,1
 2026-12-13,8,120,Maryland,1,1
@@ -236,8 +236,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-14,1,84,Indiana,2,0
 2026-12-14,2,30,USC,2,0
 2026-12-14,3,356,Illinois,2,0
-2026-12-14,4,127,Michigan State,2,0
-2026-12-14,5,26,UCLA,2,0
+2026-12-14,4,26,UCLA,2,0
+2026-12-14,5,127,Michigan State,2,0
 2026-12-14,6,2294,Iowa,1,1
 2026-12-14,7,164,Rutgers,1,1
 2026-12-14,8,120,Maryland,1,1
@@ -254,8 +254,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-15,1,84,Indiana,2,0
 2026-12-15,2,30,USC,2,0
 2026-12-15,3,356,Illinois,2,0
-2026-12-15,4,127,Michigan State,2,0
-2026-12-15,5,26,UCLA,2,0
+2026-12-15,4,26,UCLA,2,0
+2026-12-15,5,127,Michigan State,2,0
 2026-12-15,6,2294,Iowa,1,1
 2026-12-15,7,164,Rutgers,1,1
 2026-12-15,8,120,Maryland,1,1
@@ -272,8 +272,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-16,1,84,Indiana,2,0
 2026-12-16,2,30,USC,2,0
 2026-12-16,3,356,Illinois,2,0
-2026-12-16,4,127,Michigan State,2,0
-2026-12-16,5,26,UCLA,2,0
+2026-12-16,4,26,UCLA,2,0
+2026-12-16,5,127,Michigan State,2,0
 2026-12-16,6,2294,Iowa,1,1
 2026-12-16,7,164,Rutgers,1,1
 2026-12-16,8,120,Maryland,1,1
@@ -282,8 +282,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-12-16,11,158,Nebraska,1,1
 2026-12-16,12,130,Michigan,1,1
 2026-12-16,13,275,Wisconsin,1,1
-2026-12-16,14,135,Minnesota,0,2
-2026-12-16,15,213,Penn State,0,2
+2026-12-16,14,213,Penn State,0,2
+2026-12-16,15,135,Minnesota,0,2
 2026-12-16,16,264,Washington,0,2
 2026-12-16,17,2483,Oregon,0,2
 2026-12-16,18,77,Northwestern,0,2
