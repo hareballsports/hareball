@@ -1,18 +1,11 @@
-"""Write tables to the Google Sheet and create the tabs you edit by hand.
+"""Open the Google Sheet, write the Status tab, and create the Overrides tab you edit by hand."""
 
-Each data tab is only rewritten when its contents actually changed. A hidden
-"_sync" tab remembers a fingerprint of what was last written, so if one run
-fails to update the Sheet, the next run notices and catches it up.
-"""
-
-import hashlib
 import json
 import os
 
 import gspread
 
 CHUNK_ROWS = 5000  # send big tables in pieces so no single request is too large
-SYNC_TAB = "_sync"
 
 
 def open_sheet(env_name):
@@ -43,10 +36,6 @@ def to_values(header, rows):
     return values
 
 
-def fingerprint(values):
-    return hashlib.sha1(json.dumps(values, default=str).encode("utf-8")).hexdigest()
-
-
 def write_values(sheet, title, values):
     """Replace a whole tab with these values (header first). For data tabs only."""
     ws, _ = _get_or_create(sheet, title, len(values), len(values[0]))
@@ -66,20 +55,3 @@ def ensure_table(sheet, title, header, starter_rows=()):
                   value_input_option="USER_ENTERED")
         ws.freeze(rows=1)
     return ws
-
-
-def read_sync(sheet):
-    try:
-        rows = sheet.worksheet(SYNC_TAB).get_all_values()
-    except gspread.WorksheetNotFound:
-        return {}
-    return {r[0]: r[1] for r in rows[1:] if len(r) >= 2}
-
-
-def write_sync(sheet, sync):
-    values = [["tab", "fingerprint"]] + sorted([k, v] for k, v in sync.items())
-    write_values(sheet, SYNC_TAB, values)
-    try:
-        sheet.worksheet(SYNC_TAB).hide()
-    except Exception:  # hiding is cosmetic; never fail a run over it
-        pass

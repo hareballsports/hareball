@@ -7,7 +7,7 @@
      1. head-to-head among the tied teams
      2. walk down the standings from the top: record vs each team (or tied group)
      3. record vs Division I opponents
-     4. NCAA NET (typed into the Sheet); without it, Hareball rating, flagged as unofficial */
+     4. NCAA NET (only if a rank file is added by hand); otherwise Hareball rating, flagged as unofficial */
 (function () {
   'use strict';
   const RATING_NOTE = 'ordered by Hareball rating (the official tiebreaker is the NCAA NET)';
@@ -166,7 +166,7 @@
         return out;
       }
 
-      // step 4: NCAA NET if typed into the Sheet, otherwise Hareball rating (flagged)
+      // step 4: NCAA NET if a rank was added by hand, otherwise Hareball rating (flagged)
       if (tied.every(t => this.net[t])) {
         const out = tied.slice().sort((a, b) => this.net[a] - this.net[b]);
         out.forEach(t => this.addNote(t, `NET rank ${this.net[t]}`));

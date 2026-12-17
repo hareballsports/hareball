@@ -24,7 +24,10 @@ from hareball.standings import ConferenceStandings, is_conference_game  # noqa: 
 
 
 def load_net_ranks(sport_key, season):
-    """NET ranks typed into the Sheet: {team_id: rank} for this season."""
+    """NET ranks from data/inputs/<sport>_net_ranks.csv: {team_id: rank} for this season.
+
+    The Sheet no longer has a NET Ranks tab (Taylor's choice, Dec. 2026): ties that reach the NET step
+    are ordered by Hareball rating with a note. This file is only read if someone adds it by hand."""
     path = storage.INPUTS_DIR / f"{sport_key}_net_ranks.csv"
     if not path.exists():
         return {}
