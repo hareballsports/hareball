@@ -9,9 +9,11 @@ This README is the short version.
 ## In one minute
 
 - Every hour a GitHub Actions job downloads games from ESPN, reads the tabs you type into in the
-  Google Sheet (NET Ranks, Overrides), rebuilds ratings, predictions, standings and the Big Ten outlook,
-  saves them in `data/`, mirrors them to the Sheet, and republishes the website.
-- You never need to run anything. You step in to type a NET rank, merge a pull request, or check a failed run
+  Google Sheet (Overrides), rebuilds ratings, predictions, standings and the Big Ten outlook,
+  saves them in `data/`, refreshes the Sheet's Status tab, and republishes the website.
+- The Sheet has just two tabs: **Overrides** (you type, rarely needed) and **Status** (the bot writes).
+  All the data lives in `data/`.
+- You never need to run anything. You step in to merge a pull request, or check a failed run
   under **Actions**.
 - Every Python file and web page starts with a short note saying what it does.
 
@@ -24,7 +26,7 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
    - **In season, 5 AM Central:** the whole current-season schedule and the team list.
    - **Offseason:** nothing, except a full check every Monday at 5 AM.
    - Box scores for finished Division I vs Division I games, a batch per run until caught up.
-2. **`scripts/pull_inputs.py`** copies the tabs you edit by hand (Settings, Overrides, NET Ranks) into `data/inputs/`.
+2. **`scripts/pull_inputs.py`** copies the Sheet's Overrides tab into `data/inputs/`.
 3. **`scripts/build_standings.py`** rebuilds Big Ten standings with the official tiebreakers, the daily
    standings history, the projected tournament bracket, and checks past seasons against the official seeds.
 4. **`scripts/build_ratings.py`** fits the ratings model, saves the daily ratings snapshot, and
@@ -34,7 +36,7 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
    scenario list at 10 or fewer); before that it plays out 10,000 simulated seasons. Each finish's
    tournament is worked out exactly. Saved as `outlook_conf<id>.json`.
 6. The job saves any changed files in `data/` back to this repository.
-7. **`scripts/sync_sheet.py`** mirrors the data into the Google Sheet, rewriting only tabs that changed.
+7. **`scripts/sync_sheet.py`** refreshes the Sheet's Status tab (last update, what the run did) and removes any other tab except Overrides.
 8. **The website** is rebuilt and published (`.github/workflows/deploy-site.yml`): **`scripts/build_site.py`**
    turns `data/` into small JSON files under `site/data/`, and the `site/` folder goes to GitHub Pages.
    It also publishes on its own whenever the website code changes.
@@ -49,7 +51,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/seasons.py` | Season dates and labels from the calendar |
 | `hareball/espn.py` | Downloads and tidies ESPN data |
 | `hareball/storage.py` | Reads and writes the CSV files in `data/` |
-| `hareball/sheets.py` | Writes to the Google Sheet |
+| `hareball/sheets.py` | Opens the Google Sheet and writes the Status tab |
 | `hareball/standings.py` | Standings and the official tiebreaker procedure |
 | `hareball/model.py` | The ratings model (adjusted efficiency, tempo, predictions) |
 | `hareball/publish.py` | When ratings go public each season |
@@ -70,7 +72,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/ratings.csv` | Latest ratings for every Division I team |
 | `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
-| `data/inputs/` | Copies of the Sheet tabs you edit by hand |
+| `data/inputs/` | A copy of the Sheet's Overrides tab |
 | `site/` | The website: `index.html` (Rankings), `bigten.html`, `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), plus `assets/` |
 | `scripts/site_teams.py` | Team page data (stats, four factors, schedule, rank history) and the prediction track record |
 | `scripts/build_site.py` | Builds the website's data files (`site/data/`, never saved to the repository) |
@@ -81,7 +83,6 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 - **Re-download everything:** Actions → Update data → Run workflow → tick "Full refresh".
 - **Change ratings settings or the publish date:** the `ratings` section in `hareball/config.py`.
 - **Add a sport:** add an entry to `SPORTS` in `hareball/config.py`.
-- **Break a tie with the NET:** type the ranks in the Sheet's NET Ranks tab.
 - **Count a game in the standings, or leave one out:** a row in the Sheet's Overrides tab
   (`field` = `conference_game`, `value` = TRUE or FALSE).
 - **Move or turn off the late-season preview:** change or delete `outlook_preview` in `hareball/config.py`;

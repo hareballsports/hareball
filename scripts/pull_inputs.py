@@ -1,4 +1,4 @@
-"""Step 2 of each run: copy the tabs you edit by hand from the Google Sheet into data/inputs/.
+"""Step 2 of each run: copy the Overrides tab from the Google Sheet into data/inputs/.
 
 Keeping a copy in the repository means:
   - later steps don't depend on the Sheet being reachable, and
@@ -36,9 +36,7 @@ def main():
         except Exception as err:  # keep going with the saved copies
             print(f"WARNING: couldn't open the Sheet ({err}); using saved inputs")
             continue
-        tabs = {"Settings": "settings.csv", "Overrides": "overrides.csv"}
-        for key, sport in members:
-            tabs[f"{sport['label']} NET Ranks"] = f"{key}_net_ranks.csv"
+        tabs = {"Overrides": "overrides.csv"}   # the only tab you type into
         for title, filename in tabs.items():
             try:
                 values = sheet.worksheet(title).get_all_values()

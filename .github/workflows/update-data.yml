@@ -39,7 +39,7 @@ jobs:
         env:
           FULL_REFRESH: ${{ inputs.full_refresh }}
 
-      - name: Copy your Sheet inputs (Settings, Overrides, NET Ranks)
+      - name: Copy your Overrides tab from the Sheet
         if: steps.fetch.outputs.skip != 'true'
         continue-on-error: true   # if the Sheet is unreachable, keep the saved copies
         run: python scripts/pull_inputs.py
@@ -73,7 +73,7 @@ jobs:
             git push
           fi
 
-      - name: Update the Google Sheet
+      - name: Update the Status tab in the Google Sheet
         if: always() && steps.fetch.outputs.skip != 'true'
         run: python scripts/sync_sheet.py
         env:

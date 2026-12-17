@@ -13,9 +13,9 @@ How the procedure is applied (from the 2025-26 Big Ten men's basketball seeding 
      that group's own tiebreakers). The first stop where the percentages differ separates them.
      A stop is skipped if any tied team didn't play there (2-0 is not better than 0-0).
   3. Winning percentage against all Division I opponents (regular season).
-  4. NET ranking from the previous week. We can't download the NET, so you can type it into the
-     Sheet when needed. Without it, the tie is ordered by Hareball rating (adjusted efficiency
-     margin) and flagged, with a note that the official tiebreaker is the NCAA NET.
+  4. NET ranking from the previous week. We can't download the NET, so the tie is ordered by
+     Hareball rating (adjusted efficiency margin) and flagged, with a note that the official
+     tiebreaker is the NCAA NET. (A rank file in data/inputs/ is still used if one is ever added.)
 
 Winning percentage decides comparisons even when the number of games differs
 (2-0 beats 3-1, but 2-0 does not beat 1-0).
@@ -239,7 +239,7 @@ class ConferenceStandings:
                 out += part if len(part) == 1 else self._break(part, above, below, 4)
             return out
 
-        # step 4: NET ranking (lower is better), typed into the Sheet
+        # step 4: NET ranking (lower is better), only if a rank file was added by hand
         if all(self.net_ranks.get(t) for t in tied):
             out = sorted(tied, key=lambda t: self.net_ranks[t])
             for t in out:
