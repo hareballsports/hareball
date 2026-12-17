@@ -24,14 +24,27 @@
       <button type="button" data-view="scenario" aria-pressed="false">My scenario</button>
     </div>
   </div>
+  <div class="tabs" role="tablist" aria-label="Sections" id="tabs">
+    <button type="button" role="tab" data-tab="standings" aria-selected="true">Standings &amp; odds</button>
+    <button type="button" role="tab" data-tab="bracket" aria-selected="false">Bracket</button>
+    <button type="button" role="tab" data-tab="picks" aria-selected="false" hidden>Scenario generator</button>
+    <button type="button" role="tab" data-tab="final" aria-selected="false" hidden>Final scenarios</button>
+  </div>
+  <div class="notice" id="preview-note" hidden></div>
   <div class="notice" id="scen-note" hidden></div>
 
-  <section class="card section" aria-labelledby="st-h">
+  <section class="card section" aria-labelledby="st-h" data-tab="standings">
     <div class="row" style="justify-content: space-between">
       <h2 id="st-h">Standings</h2>
-      <div class="seg" role="group" aria-label="Finish grid columns" id="grid-seg" hidden>
-        <button type="button" data-grid="seed" aria-pressed="true">Exact seed</button>
-        <button type="button" data-grid="bye" aria-pressed="false">Bye level</button>
+      <div class="row" style="gap: 8px">
+        <div class="seg" role="group" aria-label="Show odds or outcome counts" id="count-seg" hidden>
+          <button type="button" data-count="pct" aria-pressed="true">Odds</button>
+          <button type="button" data-count="n" aria-pressed="false">Outcomes</button>
+        </div>
+        <div class="seg" role="group" aria-label="Finish grid columns" id="grid-seg" hidden>
+          <button type="button" data-grid="seed" aria-pressed="true">Exact seed</button>
+          <button type="button" data-grid="bye" aria-pressed="false">Bye level</button>
+        </div>
       </div>
     </div>
     <div class="table-wrap">
@@ -43,7 +56,7 @@
     <div class="legend" id="st-legend"></div>
   </section>
 
-  <section class="card section" aria-labelledby="hist-h" id="hist-card" hidden>
+  <section class="card section" aria-labelledby="hist-h" id="hist-card" data-tab="standings" hidden>
     <div class="row" style="justify-content: space-between">
       <h2 id="hist-h">Standings over the season</h2>
       <label class="field">Highlight <select id="hist-team"><option value="">None (hover or click a line)</option></select></label>
@@ -52,7 +65,7 @@
     <div class="legend"><span>Each team's place in the standings at the end of every day of conference play (ties ordered by the tiebreakers).</span></div>
   </section>
 
-  <section class="card section" aria-labelledby="br-h">
+  <section class="card section" aria-labelledby="br-h" data-tab="bracket">
     <h2 id="br-h">Big Ten Tournament · if the season ended today</h2>
     <div class="table-wrap"><div class="bracket" id="bracket"></div></div>
     <div id="odds-wrap" hidden>
@@ -62,13 +75,31 @@
     </div>
   </section>
 
-  <section class="card section" aria-labelledby="sc-h" id="sc-section" hidden>
+  <section class="card section" aria-labelledby="fs-h" id="fs-section" data-tab="final" hidden>
+    <div class="row" style="justify-content: space-between; align-items: flex-start">
+      <div>
+        <h2 id="fs-h">Final scenarios</h2>
+        <div class="muted small" style="margin-top: 4px" id="fs-sub"></div>
+      </div>
+      <div class="row">
+        <label class="field">Team <select id="fs-team"><option value="">Any team</option></select></label>
+        <label class="field">Seed <select id="fs-seed"><option value="">Any seed</option></select></label>
+        <label class="field">Columns <select id="fs-cols"><option value="">All undecided seeds</option></select></label>
+        <label class="field">Sort <select id="fs-sort"><option value="p">Most likely first</option><option value="g">By results</option></select></label>
+      </div>
+    </div>
+    <div class="small muted" id="fs-count"></div>
+    <div class="table-wrap" style="max-height: 720px"><table class="scen-table" id="fs-table"></table></div>
+    <div class="legend"><span>Each row is one way the remaining games can go: first its chance (from the model's odds for each game), then the winner of each game, then the seeds that are still undecided, with the official tiebreakers. Pick a team and a seed to see every way it can happen.</span></div>
+  </section>
+
+  <section class="card section" aria-labelledby="sc-h" id="sc-section" data-tab="picks" hidden>
     <div class="row" style="justify-content: space-between; align-items: flex-start">
       <div>
         <h2 id="sc-h">Scenario generator · every conference game</h2>
         <div class="muted small" style="margin-top: 4px">Each game starts on the model's pick. Tap a team to make it the winner. Played games are locked. Your picks are saved in this browser.</div>
       </div>
-      <button type="button" class="btn primary" id="see-btn">See my standings and bracket</button>
+      <button type="button" class="btn primary" id="see-btn">See my bracket</button>
     </div>
     <div class="row">
       <label class="field">Team <select id="team-filter"><option value="">All teams</option></select></label>
@@ -101,7 +132,19 @@
 
   let C = null, S = null;                 // conference data, scenario data
   let view = HB.param('view') === 'scenario' ? 'scenario' : 'outlook';
-  let gridMode = 'seed', hidePlayed = false, teamFilter = '';
+  let gridMode = 'seed', countMode = 'pct', hidePlayed = false, teamFilter = '';
+  const PREVIEW = HB.param('preview') === '1';
+  let tab = HB.param('tab') || 'standings';
+  // Tabs: each section belongs to one; a section's own "hidden" (no data) still wins
+  function showTab(name, keepUrl) {
+    const btn = document.querySelector(`#tabs [data-tab="${name}"]`);
+    if (!btn || btn.hidden) name = 'standings';
+    tab = name;
+    document.querySelectorAll('#tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('main section[data-tab]').forEach(sec => sec.classList.toggle('off-tab', sec.dataset.tab !== name));
+    if (!keepUrl) HB.setParam('tab', name === 'standings' ? null : name);
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('[role="tab"]'); if (b) showTab(b.dataset.tab); });
   let picks = {}, shared = null;          // {gameId: 'h' | 'a'}
   let storeKey = '';
 
@@ -168,11 +211,29 @@
     return `background: rgba(var(--cell-rgb),${a.toFixed(2)}); color: ${a > 0.55 ? '#FFFFFF' : 'var(--cell-text)'}; font-weight: ${v >= 20 ? 700 : 500}`;
   }
 
+  // Clinch tags under a team's name (only certain ones)
+  function tagsFor(tm) {
+    const m = tm.marks || {}, out = [];
+    if (m.title === 'outright') out.push('Clinched the title');
+    else if (m.title === 'share') out.push('Clinched a share of the title');
+    if (m.seed1 === 'clinched') out.push('Clinched the #1 seed');
+    else if (m.top4 === 'clinched') out.push('Clinched a top-4 seed');
+    else if (m.top8 === 'clinched') out.push('Clinched a top-8 seed');
+    return out.map(t => `<span class="clinch">✓ ${t}</span>`).join('');
+  }
+  function cellHtml(c, band) {
+    if (c.lock) return `<td class="cell${band}" style="${cellStyle(100)}" title="Locked into this spot"><b>✓</b>${c.count ? ' ' + c.v.toLocaleString() : ''}</td>`;
+    if (c.out) return `<td class="cell${band} out" title="Can no longer finish here">✗</td>`;
+    if (c.count) return `<td class="cell${band}" style="${cellStyle(c.v ? Math.max(1, 100 * c.v / C.outlook.outcomes) : 0)}">${c.v ? c.v.toLocaleString() : ''}</td>`;
+    return `<td class="cell${band}" style="${cellStyle(c.v)}">${pctText(c.v, false)}</td>`;
+  }
+
   // ---------------------------------------------------------------- render: standings
   function renderStandings() {
     const scen = view === 'scenario' && S;
     const ol = C.outlook;
     $('grid-seg').hidden = scen || !ol;
+    $('count-seg').hidden = scen || !ol || !ol.exact;
     $('st-h').textContent = scen ? 'Final standings in your scenario' : ol ? 'Standings and where each team can finish' : 'Standings';
     let rows, cols = [];
     if (scen) {
@@ -185,12 +246,19 @@
           overall: st.overall[t].join('-'), note, unresolved: st.unresolved.has(t), cells: []};
       });
     } else {
-      const sure = ol && ol.games_left === 0;
       if (ol) cols = gridMode === 'seed' ? C.standings.map((_, i) => ({label: String(i + 1), from: i + 1, to: i + 1}))
         : bands();
+      const useCount = ol && ol.exact && countMode === 'n';
       rows = C.standings.map(r => {
-        const seed = ol && ol.teams[r.id] ? ol.teams[r.id].seed : [];
-        return Object.assign({}, r, {cells: cols.map(b => seed.slice(b.from - 1, b.to).reduce((a, x) => a + x, 0))});
+        const tm = ol && ol.teams[r.id];
+        const vals = tm ? (useCount ? tm.count : tm.seed) : [];
+        const lo = tm ? tm.possible[0] + 1 : 1, hi = tm ? tm.possible[1] + 1 : 99;
+        return Object.assign({}, r, {tags: tm ? tagsFor(tm) : '', cells: cols.map(b => {
+          const v = vals.slice(b.from - 1, b.to).reduce((a, x) => a + x, 0);
+          const out = b.to < lo || b.from > hi;            // can no longer finish here (certain)
+          const lock = lo >= b.from && hi <= b.to;         // certain to finish here
+          return {v, out, lock, count: useCount};
+        })});
       });
     }
     const band = gridMode === 'bye' ? ' band' : '';
@@ -200,13 +268,18 @@
       ${cols.map(c => `<th scope="col" class="cell${band}">${HB.esc(c.label)}</th>`).join('')}</tr>`;
     $('standings').innerHTML = rows.map(r => `<tr>
       <td class="num strong">${r.pos}</td>
-      <td class="stick teamcell"><div class="team">${r.id ? HB.teamLink(r.id, r.team) : HB.esc(r.team)}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}</td>
+      <td class="stick teamcell"><div class="team">${r.id ? (PREVIEW ? `<a class="tlink" href="${HB.teamUrl(r.id, C.season)}&preview=1">${HB.esc(r.team)}</a>` : HB.teamLink(r.id, r.team)) : HB.esc(r.team)}${r.tags || ''}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}</td>
       <td class="num strong">${r.cw}-${r.cl}</td>
       <td class="num muted">${HB.esc(r.gb)}</td>
       <td class="num muted${cols.length ? ' split' : ''}">${HB.esc(r.overall)}</td>
-      ${r.cells.map(v => `<td class="cell${band}" style="${cellStyle(v)}">${pctText(v, ol && ol.games_left === 0)}</td>`).join('')}</tr>`).join('');
+      ${r.cells.map(c => cellHtml(c, band)).join('')}</tr>`).join('');
     const legend = [];
-    if (!scen && ol) legend.push(`<span>Right side: % of ${ol.sims.toLocaleString()} simulated seasons finishing in each spot; darker = more likely. Blank = never happened in the simulations.</span>`);
+    if (!scen && ol) {
+      legend.push(ol.exact
+        ? `<span>Right side: chance of finishing in each spot, from all ${ol.outcomes.toLocaleString()} ways the last ${ol.games_left} games can go, weighted by the model's odds. Outcomes shows how many of those ways put the team there.</span>`
+        : `<span>Right side: % of ${ol.sims.toLocaleString()} simulated seasons finishing in each spot; darker = more likely.</span>`);
+      legend.push('<span><b style="color: var(--good)">✓</b> locked into this spot · <b style="color: var(--bad)">✗</b> can no longer finish here (both certain)</span>');
+    }
     legend.push('<span>Ties use the official Big Ten tiebreakers. Gray text under a team appears only when it\'s tied and explains the tiebreaker.</span>');
     legend.push('<span><b style="color: var(--orange)">Orange</b> = a tie only the NCAA NET ranking can officially break. Until then we order it by Hareball rating.</span>');
     $('st-legend').innerHTML = legend.join('');
@@ -274,7 +347,7 @@
         const t = i === cols.length - 1 && v && v < 10 ? (v < 0.05 ? '<0.1%' : v.toFixed(1) + '%') : fmtP(v);
         return `<td${i === cols.length - 1 ? ' class="champ"' : ''}>${t}</td>`;
       }).join('')}</tr>`).join('')}</tbody>`;
-    $('odds-legend').textContent = `Chance to reach each round, from the same ${ol.sims.toLocaleString()} simulated seasons, with every tournament game on a neutral court.`;
+    $('odds-legend').textContent = `Chance to reach each round, from the same ${ol.exact ? ol.outcomes.toLocaleString() + ' possible finishes' : ol.sims.toLocaleString() + ' simulated seasons'}, with every tournament game played out on a neutral court.`;
   }
 
   // ---------------------------------------------------------------- render: scenario generator
@@ -340,6 +413,77 @@
     renderPicks();
   }
 
+  // ---------------------------------------------------------------- final scenarios table
+  function chip(t) {
+    const col = C.colors[t] || '#5A6170';
+    const n = parseInt(col.slice(1), 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    const name = S.state.names[t] || t;
+    return `<span class="tchip" style="background: ${col}; color: ${lum > 0.6 ? '#1B1F2A' : '#FFFFFF'}" title="${HB.esc(name)}">${HB.esc(C.short[t] || name)}</span>`;
+  }
+  let fsReady = false;
+  function renderScenarios() {
+    const ol = C.outlook;
+    if (!ol || !ol.scenarios || !ol.scenarios.length) return;
+    const list = ol.scenarios, games = ol.remaining, n = C.standings.length;
+    $('fs-section').hidden = false;
+    document.querySelector('#tabs [data-tab="final"]').hidden = false;
+    // Seeds that are still undecided (different teams across scenarios)
+    const open = [];
+    for (let s = 0; s < n; s++) if (new Set(list.map(r => r.order[s])).size > 1) open.push(s);
+    if (!fsReady) {
+      fsReady = true;
+      const names = S.state.names;
+      const movers = [...new Set(open.flatMap(s => list.map(r => r.order[s])))].sort((a, b) => names[a] < names[b] ? -1 : 1);
+      $('fs-team').innerHTML += movers.map(t => `<option value="${t}">${HB.esc(names[t])}</option>`).join('');
+      $('fs-seed').innerHTML += open.map(s => `<option value="${s}">${s + 1}</option>`).join('');
+      $('fs-cols').innerHTML += bands().filter(b => open.some(s => s + 1 >= b.from && s + 1 <= b.to))
+        .map(b => `<option value="${b.from}-${b.to}">Seeds ${b.from === b.to ? b.from : b.from + '–' + b.to}</option>`).join('');
+      $('fs-sub').textContent = `All ${list.length.toLocaleString()} ways the last ${games.length} conference games can go, and the seeds each one produces.`;
+    }
+    const ft = $('fs-team').value, fsd = $('fs-seed').value;
+    // Team only: scenarios where that team's seed is still in play (all). Team + seed: that finish.
+    let rows = list;
+    if (ft && fsd !== '') rows = list.filter(r => r.order[Number(fsd)] === ft);
+    if ($('fs-sort').value === 'g') rows = rows.slice().sort((a, b) => a.w.join('') < b.w.join('') ? 1 : -1);
+    const total = rows.reduce((a, r) => a + r.p, 0);
+    // What has to happen for `team` to finish at seed `seed`: results that are the same in every such scenario
+    const names = S.state.names;
+    function summary(team, seed) {
+      const hit = list.filter(r => r.order[seed] === team);
+      const chance = hit.reduce((a, r) => a + r.p, 0);
+      const must = hit.length && hit.length < list.length
+        ? games.map((g, j) => (hit.every(r => r.w[j] === hit[0].w[j]) ? (hit[0].w[j] ? [g.h, g.a] : [g.a, g.h]) : null)).filter(Boolean) : [];
+      const needs = !hit.length ? '' : hit.length === list.length ? 'Locked in.'
+        : must.length ? `Needs: ${must.map(([w, l]) => `${HB.esc(names[w])} over ${HB.esc(names[l])}`).join(', ')}.` : 'Can happen several ways; no single result is required.';
+      return {n: hit.length, chance, needs};
+    }
+    const pctTxt = v => (v >= 99.95 ? '100' : v < 0.05 ? '<0.1' : v.toFixed(1)) + '%';
+    if (ft && fsd === '') {
+      // Team only: one line for every seed the team can still get, best first
+      const seedsFor = [...new Set(list.map(r => r.order.indexOf(ft)))].sort((x, y) => x - y);
+      $('fs-count').innerHTML = `<b>${HB.esc(names[ft])}</b> can finish ${seedsFor.length === 1 ? 'only' : 'in ' + seedsFor.length + ' spots'}:` +
+        '<ul class="seed-sum">' + seedsFor.map(sd => {
+          const x = summary(ft, sd);
+          return `<li><button type="button" class="linkish" data-seed="${sd}">${sd + 1} seed</button> in ${x.n.toLocaleString()} of ${list.length.toLocaleString()} scenarios (${pctTxt(x.chance)}). ${x.needs}</li>`;
+        }).join('') + '</ul>';
+      $('fs-count').querySelectorAll('[data-seed]').forEach(btn => btn.addEventListener('click', () => { $('fs-seed').value = btn.dataset.seed; renderScenarios(); }));
+    } else if (ft) {
+      const x = summary(ft, Number(fsd));
+      $('fs-count').innerHTML = x.n ? `<b>${HB.esc(names[ft])}</b> finishes as the ${Number(fsd) + 1} seed in ${x.n.toLocaleString()} of ${list.length.toLocaleString()} scenarios (${pctTxt(x.chance)}). ${x.needs}`
+        : `${HB.esc(names[ft])} can't finish as the ${Number(fsd) + 1} seed.`;
+    } else {
+      $('fs-count').textContent = `Showing ${rows.length.toLocaleString()} of ${list.length.toLocaleString()} scenarios. Pick a team to see every seed it can still get and what each one needs.`;
+    }
+    const range = $('fs-cols').value ? $('fs-cols').value.split('-').map(Number) : null;
+    const seedCols = open.filter(s => !range || (s + 1 >= range[0] && s + 1 <= range[1]));
+    const head = `<thead><tr><th scope="col">#</th><th scope="col">Chance</th>${games.map(g => `<th scope="col" title="${HB.esc(S.state.names[g.a])} at ${HB.esc(S.state.names[g.h])}">${HB.dayLabel(g.d, {weekday: 'short'})}<br>${HB.esc(C.short[g.a] || '')} @ ${HB.esc(C.short[g.h] || '')}</th>`).join('')}
+      ${seedCols.map((s, i) => `<th scope="col"${i === 0 ? ' class="bl"' : ''}>Seed ${s + 1}</th>`).join('')}</tr></thead>`;
+    const mark = t => (ft && t === ft ? ' class="me"' : '');
+    const body = rows.slice(0, 1024).map((r, i) => `<tr><td class="muted">${i + 1}</td><td class="num strong">${r.p < 0.05 ? '<0.1' : r.p.toFixed(1)}%</td>${games.map((g, j) => `<td>${chip(r.w[j] ? g.h : g.a)}</td>`).join('')}
+      ${seedCols.map((s, k) => `<td${k === 0 ? ' class="bl"' : ''}><span${mark(r.order[s])}>${chip(r.order[s])}</span></td>`).join('')}</tr>`).join('');
+    $('fs-table').innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+
   // ---------------------------------------------------------------- standings over the season
   function historyChart() {
     const h = C.history;
@@ -373,6 +517,21 @@
     document.querySelectorAll('#grid-seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.grid === gridMode)));
     renderStandings();
   });
+  $('count-seg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    countMode = b.dataset.count;
+    document.querySelectorAll('#count-seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.count === countMode)));
+    renderStandings();
+  });
+  ['fs-seed', 'fs-sort', 'fs-cols'].forEach(id => $(id).addEventListener('change', renderScenarios));
+  $('fs-team').addEventListener('change', () => {
+    const t = $('fs-team').value, list = C.outlook.scenarios;
+    const seeds = t ? [...new Set(list.map(r => r.order.indexOf(t)))].sort((x, y) => x - y)
+      : [...Array(C.standings.length).keys()].filter(sd => new Set(list.map(r => r.order[sd])).size > 1);
+    $('fs-seed').innerHTML = '<option value="">' + (t ? 'Every possible seed' : 'Any seed') + '</option>' +
+      seeds.map(sd => `<option value="${sd}">${sd + 1}</option>`).join('');
+    renderScenarios();
+  });
   $('weeks').addEventListener('click', e => {
     const b = e.target.closest('button[data-g]'); if (!b) return;
     const g = S.left.find(x => x.id === b.dataset.g);
@@ -396,10 +555,11 @@
   });
   $('see-btn').addEventListener('click', () => {
     view = 'scenario'; HB.setParam('view', 'scenario'); renderAll();
+    showTab('bracket');
     window.scrollTo({top: 0, behavior: 'smooth'});
   });
   $('share-btn').addEventListener('click', () => {
-    const url = location.origin + location.pathname + '?view=scenario#picks=' + encode(picks);
+    const url = location.origin + location.pathname + '?view=scenario' + (PREVIEW ? '&preview=1' : '') + '#picks=' + encode(picks);
     $('share-box').hidden = false;
     $('share-url').value = url;
     $('share-url').select();
@@ -411,20 +571,27 @@
   // ---------------------------------------------------------------- load
   HB.meta().then(m => {
     const sp = m.sports[HB.SPORT];
-    const s = sp.seasons.find(x => x.season === sp.current && x.conference) || sp.seasons.find(x => x.conference);
+    const pv = PREVIEW && sp.seasons.find(x => x.preview);
+    const s = pv || sp.seasons.find(x => x.season === sp.current && x.conference) || sp.seasons.find(x => x.conference);
     HB.footer(m);
     if (!s) throw new Error('no conference data');
-    return HB.load(`${s.season}/conf${s.conference}.json`).then(c => {
+    const file = pv ? `${s.season}/conf${sp.focus_conference.id}_preview.json` : `${s.season}/conf${s.conference}.json`;
+    return HB.load(file).then(c => {
       C = c; S = c.scenario || null;
       document.title = `Hareball · ${c.name} standings, odds and scenarios`;
       $('title').textContent = c.name;
       const total = c.played + c.left;
       $('subtitle').textContent = `${s.label} · ${c.played} of ${total} conference games played` +
         (c.through ? ` · through ${HB.longDay(c.through)}` : '') +
-        (c.outlook ? ` · ${c.outlook.sims.toLocaleString()} simulated seasons` : '');
+        (c.outlook ? (c.outlook.exact ? ` · all ${c.outlook.outcomes.toLocaleString()} possible outcomes checked` : ` · ${c.outlook.sims.toLocaleString()} simulated seasons`) : '');
+      if (pv) {
+        $('preview-note').hidden = false;
+        $('preview-note').innerHTML = `<b>Preview:</b> the ${HB.esc(c.label)} ${HB.esc(c.name)} as it stood after ${HB.longDay(c.through)}, with ${c.left} conference games left. This is how the late-season features (exact odds, clinch marks and the final scenarios table) will look this season. <a href="bigten.html">Back to this season</a>`;
+      }
       if (S) {
-        storeKey = `hb-picks-${HB.SPORT}-${c.season}-${c.conf_id}`;
+        storeKey = `hb-picks-${HB.SPORT}-${c.season}-${c.conf_id}${pv ? '-preview' : ''}`;
         $('sc-section').hidden = false;
+        document.querySelector('#tabs [data-tab="picks"]').hidden = false;
         $('view-seg').hidden = false;
         const names = S.state.names;
         $('team-filter').innerHTML += S.state.members.slice().sort((a, b) => names[a] < names[b] ? -1 : 1)
@@ -436,7 +603,9 @@
         view = 'outlook';
       }
       renderAll();
+      renderScenarios();
       historyChart();
+      showTab(view === 'scenario' && tab === 'standings' ? 'standings' : tab, true);
     });
   }).catch(err => {
     console.error(err);

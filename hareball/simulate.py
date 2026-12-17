@@ -8,8 +8,7 @@ How it works:
     a tie that only the NCAA NET can break is ordered by Hareball rating.
   - The conference tournament is then played out on neutral courts with the same model.
     Tournament games that have already been played keep their real result.
-This is repeated many times (10,000 by default) and we count how often each thing happens.
-The random draws start from a fixed seed, so the same data always gives the same numbers.
+The counting itself lives in outlook.py.
 """
 
 import csv
@@ -22,7 +21,6 @@ from . import formats, storage
 from .standings import ConferenceStandings, is_conference_game
 
 DROP_STATUSES = {"Postponed", "Canceled", "Cancelled", "Removed"}
-DEFAULT_SIMS = 10_000
 
 
 def _read_csv(path):
@@ -60,7 +58,7 @@ class Model:
         return win_prob(self.margin(a, b, a_home), self.sigma)
 
 
-def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None):
+def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None, as_of=None):
     """Everything the simulation and the scenario sandbox need for one season.
 
     Returns a dict with: base (ConferenceStandings of played games), remaining (list of
@@ -69,6 +67,13 @@ def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None)
     conf = sport["focus_conference_id"]
     sdir = storage.sport_dir(key) / str(season)
     ratings_rows = _read_csv(sdir / "ratings.csv")
+    if as_of:
+        # Look back: pretend the season stopped at the end of `as_of` (used for previews and tests)
+        games = {gid: (dict(g, completed=False, home_score="", away_score="")
+                       if g.get("date_local", "") > as_of else g) for gid, g in games.items()}
+        snaps = sorted(p for p in (sdir / "ratings_history").glob("*.csv") if p.stem <= as_of)
+        if snaps:
+            ratings_rows = _read_csv(snaps[-1])
     meta_path = sdir / "ratings_meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     model = Model(ratings_rows, meta)
@@ -114,92 +119,8 @@ def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None)
             h, a = g["home_id"], g["away_id"]
             tourney[frozenset((h, a))] = h if int(g["home_score"]) > int(g["away_score"]) else a
 
-    return {"base": base, "remaining": remaining, "played": played, "model": model,
+    return {"base": base, "remaining": remaining, "played": played, "model": model, "games": games,
             "fmt": formats.tournament_format(key, conf, season), "tourney_results": tourney}
-
-
-def play_bracket(fmt, seeds, pick):
-    """Play the bracket. seeds: team ids, seed 1 first. pick(a, b) -> winner.
-    Returns (reached, champion): reached[team] = last round index the team played in."""
-    winners, reached = {}, {}
-    for gid, rnd, top, bottom in fmt["games"]:
-        teams = []
-        for slot in (top, bottom):
-            if slot[0] == "seed":
-                teams.append(seeds[slot[1] - 1] if slot[1] <= len(seeds) else None)
-            else:
-                teams.append(winners.get(slot[1]))
-        a, b = teams
-        for t in (a, b):
-            if t is not None:
-                reached[t] = rnd
-        if a is None or b is None:
-            winners[gid] = a or b
-            continue
-        winners[gid] = pick(a, b)
-    champion = winners.get(fmt["games"][-1][0])
-    return reached, champion
-
-
-def run(inputs, n=DEFAULT_SIMS, seed=2027):
-    """Simulate n seasons. Returns {"seed_counts": {team: [count per seed]},
-    "round_counts": {team: [count reached per round] + [champion count]}, "sims": n}."""
-    base, remaining, model, fmt = inputs["base"], inputs["remaining"], inputs["model"], inputs["fmt"]
-    tourney = inputs["tourney_results"]
-    teams = sorted(base.members)
-    size = len(teams)
-    rounds = len(fmt["round_names"]) if fmt else 0
-    seed_counts = {t: [0] * size for t in teams}
-    round_counts = {t: [0] * (rounds + 1) for t in teams}
-
-    import numpy as np  # only needed here, so the website build doesn't need numpy
-
-    rng = np.random.default_rng(seed)
-    p_home = np.array([g["p_home"] for g in remaining], dtype=float)
-    draws = rng.random((n, len(remaining))) < p_home  # True = home team wins
-    t_draws = rng.random((n, max(len(fmt["games"]) if fmt else 0, 1)))
-
-    # Neutral-court chances for every pair, computed once
-    pair = {}
-    for a in teams:
-        for b in teams:
-            if a != b:
-                pair[(a, b)] = model.p(a, b, 0)
-
-    base.with_notes = False
-    no_games = not remaining
-    fixed_order = base.order() if no_games else None
-
-    for i in range(n):
-        if no_games:
-            order = fixed_order
-        else:
-            results = [(g["home"], g["away"]) if draws[i, j] else (g["away"], g["home"])
-                       for j, g in enumerate(remaining)]
-            st = base.with_results(results)
-            order = st.order()
-        for pos, t in enumerate(order):
-            seed_counts[t][pos] += 1
-        if fmt:
-            k = [0]
-            row = t_draws[i]
-
-            def pick(a, b):
-                real = tourney.get(frozenset((a, b)))
-                j = k[0]
-                k[0] += 1
-                if real:
-                    return real
-                return a if row[j] < pair[(a, b)] else b
-
-            reached, champ = play_bracket(fmt, order, pick)
-            for t, r in reached.items():
-                for rr in range(r + 1):
-                    round_counts[t][rr] += 1
-            if champ:
-                round_counts[champ][rounds] += 1
-    base.with_notes = True
-    return {"seed_counts": seed_counts, "round_counts": round_counts, "sims": n}
 
 
 def engine_state(st):

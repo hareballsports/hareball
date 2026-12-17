@@ -24,6 +24,7 @@
     <a class="chip" id="conf" hidden></a>
     <span class="muted" id="sub"></span>
   </div>
+  <div class="notice" id="preview-note" hidden></div>
   <div class="tiles" id="tiles"></div>
 
   <div class="two-col">
@@ -44,6 +45,25 @@
       <a href="bigten.html" id="ol-link" style="font-weight: 600; text-decoration: none">Full standings and scenarios →</a>
     </section>
   </div>
+
+  <section class="card section" aria-labelledby="pa-h" id="path-card" hidden>
+    <div class="row" style="justify-content: space-between">
+      <h2 id="pa-h">Path to the finish</h2>
+      <span class="small muted" id="pa-sub"></span>
+    </div>
+    <div id="pa-marks" class="row" style="gap: 6px"></div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div>
+        <h3 class="small muted strong" style="margin: 0 0 6px; text-transform: uppercase; letter-spacing: .5px">Their own games</h3>
+        <div class="table-wrap"><table class="path-table" id="pa-mine"></table></div>
+      </div>
+      <div>
+        <h3 class="small muted strong" style="margin: 0 0 6px; text-transform: uppercase; letter-spacing: .5px">Root for</h3>
+        <div class="table-wrap"><table class="path-table" id="pa-root"></table></div>
+      </div>
+    </div>
+    <div class="legend"><span id="pa-legend"></span></div>
+  </section>
 
   <section class="card section" aria-labelledby="rk-h" id="rank-card" hidden>
     <div class="row" style="justify-content: space-between">
@@ -120,7 +140,8 @@
     $('outlook-card').hidden = false;
     $('ol-h').textContent = `${o.conf_name} outlook`;
     $('ol-link').textContent = `Full ${o.conf_name} standings and scenarios →`;
-    $('ol-sub').textContent = `From ${o.sims.toLocaleString()} simulated seasons`;
+    $('ol-sub').innerHTML = (o.exact ? `From all ${o.outcomes.toLocaleString()} possible outcomes` : `From ${o.sims.toLocaleString()} simulated seasons`) +
+      (o.marks ? ' ' + marksHtml(o) : '');
     let best = 0;
     o.seed.forEach((v, i) => { if (v > o.seed[best]) best = i; });
     const top4 = o.seed.slice(0, 4).reduce((a, b) => a + b, 0);
@@ -131,6 +152,57 @@
     const max = Math.max(...o.seed, 1);
     $('bars').setAttribute('aria-label', o.seed.map((v, i) => `${ord(i + 1)} seed ${fmtP(v)}`).join(', '));
     $('bars').innerHTML = o.seed.map((v, i) => `<div class="bar" title="${ord(i + 1)} seed: ${fmtP(v)}"><i style="height: ${(v / max * 100).toFixed(1)}%"></i><span>${i + 1}</span></div>`).join('');
+  }
+
+  function marksHtml(tm) {
+    const m = tm.marks || {}, out = [];
+    if (m.title === 'outright') out.push('Clinched the title');
+    else if (m.title === 'share') out.push('Clinched a share of the title');
+    if (m.seed1 === 'clinched') out.push('Clinched the #1 seed');
+    else if (m.top4 === 'clinched') out.push('Clinched a top-4 seed');
+    else if (m.top8 === 'clinched') out.push('Clinched a top-8 seed');
+    return out.map(x => `<span class="clinch" style="margin-left: 0">✓ ${x}</span>`).join('');
+  }
+
+  // Late-season paths: what each remaining game does to this team's average seed and key odds
+  function paths(t, c) {
+    const ol = c.outlook, tm = ol && ol.teams[t.id], pa = ol && ol.paths && ol.paths[t.id];
+    if (!tm || !pa) return;
+    const mine = pa.mine || [];
+    if (!c.preview && mine.length > 10) return;          // shown for the last few weeks only
+    $('path-card').hidden = false;
+    const names = c.scenario.state.names, games = {};
+    ol.remaining.forEach(g => { games[g.id] = g; });
+    const lo = tm.possible[0] + 1, hi = tm.possible[1] + 1;
+    $('pa-sub').textContent = `${mine.length} conference game${mine.length === 1 ? '' : 's'} left · can finish ${lo === hi ? lo : lo + '–' + hi}`;
+    $('pa-marks').innerHTML = marksHtml(tm);
+    // The milestone most in doubt for this team (closest to a coin flip)
+    const now = {seed1: tm.seed[0], top4: tm.seed.slice(0, 4).reduce((a, b) => a + b, 0), top8: tm.seed.slice(0, 8).reduce((a, b) => a + b, 0)};
+    const MIL = [['seed1', '#1 seed', 1], ['top4', 'Top 4', 2], ['top8', 'Top 8', 3]];
+    const open = MIL.filter(x => now[x[0]] > 0.05 && now[x[0]] < 99.95).sort((a, b) => Math.abs(now[a[0]] - 50) - Math.abs(now[b[0]] - 50));
+    const mil = open[0] || null;
+    const f2 = v => v.toFixed(1), fp = v => (v < 0.5 && v > 0 ? '<1%' : v > 99.5 && v < 100 ? '>99%' : Math.round(v) + '%');
+    const milHead = mil ? `<th scope="col">${mil[1]}</th>` : '';
+    const milCell = arr => (mil ? `<td>${fp(arr[mil[2]])}</td>` : '');
+    const vs = g => `${HB.esc(names[g.a])} @ ${HB.esc(names[g.h])}`;
+    $('pa-mine').innerHTML = `<thead><tr><th scope="col" class="l">Game</th><th scope="col">Win chance</th><th scope="col" class="bl">If win: avg. seed</th>${milHead}<th scope="col" class="bl">If loss: avg. seed</th>${milHead}</tr></thead><tbody>` +
+      mine.map(e => {
+        const g = games[e.id], home = g.h === t.id;
+        const w = home ? e.h : e.a, l = home ? e.a : e.h, p = home ? g.p : 1 - g.p;
+        return `<tr><td class="l">${HB.dayLabel(g.d, {weekday: 'short', month: 'short', day: 'numeric'})} · ${home ? 'vs' : '@'} ${HB.esc(names[home ? g.a : g.h])}</td><td>${Math.round(p * 100)}%</td>
+          <td class="bl strong">${f2(w[0])}</td>${milCell(w)}<td class="bl">${f2(l[0])}</td>${milCell(l)}</tr>`;
+      }).join('') + '</tbody>';
+    const root = pa.root || [];
+    $('pa-root').innerHTML = root.length ? `<thead><tr><th scope="col" class="l">Game</th><th scope="col" class="l">Root for</th><th scope="col" class="bl">Avg. seed if so</th>${milHead}<th scope="col" class="bl">If not</th>${milHead}</tr></thead><tbody>` +
+      root.map(e => {
+        const g = games[e.id], homeGood = e.h[0] < e.a[0];
+        const good = homeGood ? e.h : e.a, bad = homeGood ? e.a : e.h;
+        return `<tr><td class="l">${HB.dayLabel(g.d, {weekday: 'short', month: 'short', day: 'numeric'})} · ${vs(g)}</td><td class="l strong">${HB.esc(names[homeGood ? g.h : g.a])}</td>
+          <td class="bl strong">${f2(good[0])}</td>${milCell(good)}<td class="bl">${f2(bad[0])}</td>${milCell(bad)}</tr>`;
+      }).join('') + '</tbody>' : '<tbody><tr><td class="muted">No other game changes this team\'s finish.</td></tr></tbody>';
+    $('pa-legend').textContent = `Avg. seed = the team's expected finishing spot (lower is better) if that result happens, averaged over every way the other games can go (weighted by the model's odds).` +
+      (mil ? ` ${mil[1]} = chance of finishing ${mil[0] === 'seed1' ? 'first' : 'in the ' + mil[1].toLowerCase()} (now ${fp(now[mil[0]])}).` : '') +
+      ` Root for lists the other games that move this team the most.`;
   }
 
   function rankChart(t) {
@@ -198,9 +270,26 @@
     $('season').innerHTML = sp.seasons.map(x => `<option value="${x.season}"${x.season === s.season ? ' selected' : ''}>${x.label}${x.final ? ' (final)' : ''}</option>`).join('');
     $('season').addEventListener('change', e => { location.href = HB.teamUrl(id, Number(e.target.value) === sp.current ? '' : e.target.value); });
     if (!id) throw new Error('no team');
+    const preview = HB.param('preview') === '1' && s.preview;
     return HB.load(`${s.season}/teams/${id}.json`).then(t => {
       const season = s.season === sp.current ? '' : s.season;
-      header(t, sp, s); tiles(t); stats(t); outlook(t); rankChart(t); schedule(t, season);
+      header(t, sp, s); tiles(t); stats(t); rankChart(t); schedule(t, season);
+      const focus = sp.focus_conference && t.conf_id === sp.focus_conference.id;
+      if (!focus || (!s.conference && !preview)) { outlook(t); return; }
+      const file = preview ? `${s.season}/conf${sp.focus_conference.id}_preview.json` : `${s.season}/conf${s.conference}.json`;
+      return HB.load(file).then(c => {
+        const tm = c.outlook && c.outlook.teams[t.id];
+        if (tm) {
+          t.outlook = Object.assign({}, tm, {sims: c.outlook.exact ? null : c.outlook.sims, exact: c.outlook.exact,
+            outcomes: c.outlook.outcomes, conf_name: c.name});
+        }
+        outlook(t);
+        paths(t, c);
+        if (preview) {
+          $('preview-note').hidden = false;
+          $('preview-note').innerHTML = `<b>Preview:</b> ${HB.esc(c.name)} outlook and path as of ${HB.longDay(c.through)}, ${HB.esc(c.label)}, with ${c.left} conference games left. <a href="${HB.teamUrl(t.id)}">Back to this season</a>`;
+        }
+      }).catch(() => outlook(t));
     });
   }).catch(e => {
     console.error(e);
