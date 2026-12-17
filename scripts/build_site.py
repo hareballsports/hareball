@@ -288,6 +288,7 @@ def conference_json(key, sport, season, games, teams, as_of=None):
         "season": season, "label": seasons.label(sport, season), "conf_id": conf, "name": sport["focus_conference_name"],
         "played": played, "left": left, "through": as_of or last_played, "preview": bool(as_of),
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
+        "tourney": inputs["tourney_games"],
         "colors": {t: "#" + (teams.get(t, {}).get("color") or "5A6170") for t in members},
         "short": {t: teams.get(t, {}).get("abbreviation") or "" for t in members},
     }

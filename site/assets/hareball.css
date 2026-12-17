@@ -90,6 +90,12 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .bracket .slot + .slot { border-top: 1px solid var(--border); }
 .bracket .seed { width: 18px; text-align: right; font-weight: 700; color: var(--muted); flex: none; }
 .bracket .tbd { color: var(--muted); }
+.bracket .nm { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bracket .sc { font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+.bracket .won .nm { font-weight: 800; }
+.bracket .lost .nm, .bracket .lost .sc { color: var(--muted); font-weight: 500; }
+.odds-out td { color: var(--muted); }
+.out-tag { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; }
 .bracket svg { position: absolute; inset: 0; pointer-events: none; }
 .bracket svg path { stroke: var(--border); fill: none; stroke-width: 1.5; }
 
