@@ -55,6 +55,10 @@ jobs:
         if: always() && steps.fetch.outputs.skip != 'true'
         run: python scripts/build_ratings.py
 
+      - name: Simulate the rest of the season (10,000 times)
+        if: always() && steps.fetch.outputs.skip != 'true'
+        run: python scripts/simulate_season.py
+
       - name: Save data files to the repository
         if: always()        # save whatever was built, even if a later part failed
         run: |

@@ -42,6 +42,27 @@ def load_net_ranks(sport_key, season):
 seasons_label_cache = {}
 
 
+def load_ratings(sport_key, season, day=None):
+    """Hareball ratings {team_id: adj_em}, used to order ties only the NET can break.
+    With a day, use the latest snapshot on or before it (falls back to the current ratings)."""
+    sdir = storage.sport_dir(sport_key) / str(season)
+    path = sdir / "ratings.csv"
+    if day:
+        snaps = sorted(p for p in (sdir / "ratings_history").glob("*.csv") if p.stem <= day)
+        if snaps:
+            path = snaps[-1]
+    if not path.exists():
+        return {}
+    out = {}
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            try:
+                out[row["team_id"]] = float(row["adj_em"])
+            except (KeyError, ValueError, TypeError):
+                continue
+    return out
+
+
 def load_conference_overrides(sport_key):
     """Overrides tab rows with field 'conference_game': {game_id: True/False}."""
     path = storage.INPUTS_DIR / "overrides.csv"
@@ -100,7 +121,9 @@ def main():
             opts["conference_overrides"] = load_conference_overrides(key)
 
             # ---- standings now (or final)
-            st = ConferenceStandings(games, conf, names=names, net_ranks=net, conf_name=sport["focus_conference_name"], **opts)
+            ratings = load_ratings(key, season)
+            st = ConferenceStandings(games, conf, names=names, net_ranks=net, ratings=ratings,
+                                     conf_name=sport["focus_conference_name"], **opts)
             rows = st.table()
             for r in rows:
                 r["seed_note"] = formats.seed_note(fmt, r["position"]) if fmt else ""
@@ -128,6 +151,7 @@ def main():
                 while d <= last_day:
                     ds = d.isoformat()
                     day = ConferenceStandings(games, conf, names=names, through_date=ds, net_ranks=net,
+                                             ratings=load_ratings(key, season, ds),
                                              conf_name=sport["focus_conference_name"], **opts)
                     for pos, t in enumerate(day.order(), start=1):
                         history.append({"date": ds, "position": pos, "team_id": t, "team": day.name(t),
@@ -159,7 +183,7 @@ def main():
                 print(f"[{sport['label']}] WARNING {label}: teams without {expected_games} conference games: {', '.join(short)}")
             unresolved = [r["team"] for r in rows if r["unresolved"]]
             if unresolved:
-                print(f"[{sport['label']}] {label}: ties needing NET rankings: {', '.join(unresolved)}")
+                print(f"[{sport['label']}] {label}: NET-only ties (ordered by Hareball rating): {', '.join(unresolved)}")
             print(f"[{sport['label']}] {label}: standings built ({len(rows)} teams, {len(history)} history rows)")
 
     storage.RUN_DIR.mkdir(exist_ok=True)

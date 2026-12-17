@@ -1,0 +1,120 @@
+"""Check that the website's tiebreaker code (site/assets/standings.js) matches the Python code.
+
+Builds thousands of random finishes, orders each one in Python and in JavaScript (needs Node),
+and compares the order, the notes and the flagged ties. Run: python tests/standings_check.py
+"""
+
+import json
+import random
+import subprocess
+import sys
+import tempfile
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from hareball import config, formats, simulate, storage  # noqa: E402
+from build_standings import load_conference_overrides  # noqa: E402
+
+JS = r"""
+const {Standings} = require(process.argv[2]);
+const cases = JSON.parse(require('fs').readFileSync(process.argv[3], 'utf8'));
+const out = cases.map(c => {
+  const s = new Standings(c.state).withResults(c.results);
+  const order = s.order();
+  return {order, notes: order.map(t => s.notes[t]), unresolved: order.filter(t => s.unresolved.has(t))};
+});
+require('fs').writeFileSync(process.argv[4], JSON.stringify(out));
+"""
+
+
+def cases_for(key, sport, season, through, n, rng, p_mode):
+    conf = sport["focus_conference_id"]
+    games = storage.load_games(key, season)
+    rows = [g for g in games.values() if conf in (g["home_conf_id"], g["away_conf_id"])]
+    overrides = load_conference_overrides(key)
+    # Pretend the season stopped on `through`: later conference games become picks
+    hidden = {}
+    for gid, g in games.items():
+        hidden[gid] = dict(g)
+        if g.get("date_local", "") > through:
+            hidden[gid]["completed"] = False
+    inputs = simulate.conference_inputs(key, sport, season, hidden, overrides=overrides)
+    base = inputs["base"]
+    members = sorted(base.members)
+    out = []
+    for i in range(n):
+        # Some cases have a few NET ranks typed in, some have no ratings for one team
+        net = {t: rng.randint(1, 120) for t in members} if i % 10 == 0 else {}
+        if i % 10 == 1:
+            net = {t: rng.randint(1, 120) for t in rng.sample(members, 6)}
+        ratings = dict(base.ratings)
+        if i % 13 == 0 and ratings:
+            ratings.pop(rng.choice(members), None)
+        if i % 7 == 0:  # equal ratings for everyone: falls back to names
+            ratings = {t: 10.0 for t in members}
+        results = []
+        # Half the cases stop part-way through (like the real standings during the season)
+        left = inputs["remaining"] if i % 2 else inputs["remaining"][:rng.randint(0, len(inputs["remaining"]))]
+        for g in left:
+            p = 0.5 if p_mode == "coin" else g["p_home"]
+            results.append((g["home"], g["away"]) if rng.random() < p else (g["away"], g["home"]))
+        py = base.with_results([])
+        py.net_ranks, py.ratings, py.restart_when_two_remain = net, ratings, (i % 5 == 0)
+        if i % 3 == 2:  # same D-I record for everyone, so more ties reach the NET step
+            py.d1 = {t: [10, 2] for t in members}
+        state = simulate.engine_state(py)
+        state["net"], state["ratings"] = net, ratings
+        py = py.with_results(results)
+        order = py.order()
+        out.append({"state": state, "results": results,
+                    "expect": {"order": order, "notes": [py.notes[t] for t in order],
+                               "unresolved": [t for t in order if t in py.unresolved]}})
+    return out
+
+
+def main():
+    rng = random.Random(7)
+    key, sport = "mbb", config.SPORTS["mbb"]
+    cases = []
+    # Last season, stopped at different points; this season as it stands
+    for through in ("2025-12-31", "2026-01-20", "2026-02-10", "2026-02-28", "2026-03-08"):
+        cases += cases_for(key, sport, 2026, through, 600, rng, "coin")
+        cases += cases_for(key, sport, 2026, through, 300, rng, "model")
+    # The real 2025-26 final standings must match the official Big Ten seeds
+    official = formats.OFFICIAL_SEEDS["mbb"]["7"][2026]
+    final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026),
+                                       overrides=load_conference_overrides(key))["base"]
+    cases.append({"state": simulate.engine_state(final), "results": [], "official": official,
+                  "expect": {"order": final.order(), "notes": [], "unresolved": []}})
+    cases[-1]["expect"]["notes"] = [final.notes[t] for t in cases[-1]["expect"]["order"]]
+    cases[-1]["expect"]["unresolved"] = [t for t in cases[-1]["expect"]["order"] if t in final.unresolved]
+    cases += cases_for(key, sport, 2027, date.today().isoformat(), 1500, rng, "coin")
+    cases += cases_for(key, sport, 2027, date.today().isoformat(), 500, rng, "model")
+    with tempfile.TemporaryDirectory() as tmp:
+        cpath, opath, jpath = Path(tmp, "cases.json"), Path(tmp, "out.json"), Path(tmp, "run.js")
+        cpath.write_text(json.dumps([{"state": c["state"], "results": c["results"]} for c in cases]))
+        jpath.write_text(JS)
+        subprocess.run(["node", str(jpath), str(ROOT / "site/assets/standings.js"), str(cpath), str(opath)], check=True)
+        got = json.loads(opath.read_text())
+    seeds_ok = [o for o in cases if "official" in o]
+    for o in seeds_ok:
+        js = next(g for c, g in zip(cases, got) if c is o)
+        names = [o["state"]["names"][t] for t in js["order"]]
+        print(f"2025-26 official seeds (website code): {sum(a == b for a, b in zip(names, o['official']))}/18 match")
+    bad = [i for i, (c, g) in enumerate(zip(cases, got)) if c["expect"] != g]
+    ties = sum(1 for c in cases if any(c["expect"]["notes"]))
+    flagged = sum(1 for c in cases if any("NET" in n for n in c["expect"]["notes"]))
+    print(f"{len(cases)} seasons checked ({ties} with ties, {flagged} needing the NET step): "
+          f"{len(cases) - len(bad)} match, {len(bad)} differ")
+    for i in bad[:3]:
+        print("Python:", cases[i]["expect"])
+        print("JS:    ", got[i])
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

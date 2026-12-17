@@ -1,0 +1,189 @@
+/* Hareball conference standings with the Big Ten's official tiebreakers.
+   This is a line-for-line copy of hareball/standings.py (the Python version the data job uses),
+   so scenario picks on the website are ordered exactly like the real standings.
+   The two are tested against each other on thousands of random seasons (tests/standings_check.py).
+
+   Steps for teams tied on conference winning percentage:
+     1. head-to-head among the tied teams
+     2. walk down the standings from the top: record vs each team (or tied group)
+     3. record vs Division I opponents
+     4. NCAA NET (typed into the Sheet); without it, Hareball rating, flagged as unofficial */
+(function () {
+  'use strict';
+  const RATING_NOTE = 'ordered by Hareball rating (the official tiebreaker is the NCAA NET)';
+
+  // Winning percentages are compared exactly as fractions: [wins, games]
+  const pct = (w, l) => (w + l ? [w, w + l] : null);
+  const cmp = (a, b) => a[0] * b[1] - b[0] * a[1];      // > 0 when a is better
+  const rec = (w, l) => `${w}-${l}`;
+  const byStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);   // same order as Python's sorted()
+
+  function Standings(d) {
+    // d: {members, names, wins, losses, h2h: {"a|b": [w, l]}, d1, overall, net, ratings, restartTwo}
+    this.members = d.members.slice();
+    this.names = d.names || {};
+    this.wins = Object.assign({}, d.wins);
+    this.losses = Object.assign({}, d.losses);
+    this.h2h = {};
+    for (const k in d.h2h) this.h2h[k] = d.h2h[k].slice();
+    this.d1 = {}; this.overall = {};
+    for (const t of this.members) {
+      this.d1[t] = (d.d1[t] || [0, 0]).slice();
+      this.overall[t] = (d.overall[t] || [0, 0]).slice();
+    }
+    this.net = d.net || {};
+    this.ratings = d.ratings || {};
+    this.restartTwo = !!d.restartTwo;
+    this.withNotes = true;
+    this.notes = {};
+    this.unresolved = new Set();
+  }
+
+  Standings.prototype = {
+    name(t) { return this.names[t] || t; },
+    clone() { return new Standings(this); },
+    /* Add conference results [[winner, loser], ...]; each also counts as a D-I game. */
+    withResults(results) {
+      const c = this.clone();
+      c.withNotes = this.withNotes;
+      for (const [w, l] of results) {
+        c.wins[w]++; c.losses[l]++;
+        (c.h2h[w + '|' + l] = c.h2h[w + '|' + l] || [0, 0])[0]++;
+        (c.h2h[l + '|' + w] = c.h2h[l + '|' + w] || [0, 0])[1]++;
+        c.d1[w][0]++; c.d1[l][1]++;
+        c.overall[w][0]++; c.overall[l][1]++;
+      }
+      return c;
+    },
+    confPct(t) { return pct(this.wins[t], this.losses[t]) || [1, 2]; },  // 0-0 sorts with .500 teams
+    recordVs(t, opponents) {
+      let w = 0, l = 0;
+      for (const o of opponents) {
+        if (o === t) continue;
+        const r = this.h2h[t + '|' + o];
+        if (r) { w += r[0]; l += r[1]; }
+      }
+      return [w, l];
+    },
+    unitName(unit) {
+      const names = [...unit].map(t => this.name(t)).sort(byStr);
+      return names.length === 1 ? names[0] : 'the tied group of ' + names.join(', ');
+    },
+    /* Split teams into groups with equal value, best first; teams inside a group by id. */
+    partition(teams, key) {
+      const vals = teams.map(t => ({t, v: key(t)}));
+      vals.sort((a, b) => cmp(b.v, a.v));
+      const groups = [];
+      for (const x of vals) {
+        const g = groups[groups.length - 1];
+        if (g && cmp(g.v, x.v) === 0) g.teams.push(x.t);
+        else groups.push({v: x.v, teams: [x.t]});
+      }
+      return groups.map(g => g.teams.sort(byStr));
+    },
+    addNote(t, text) {
+      if (!this.withNotes) return;
+      this.notes[t] = (this.notes[t] ? this.notes[t] + '; ' : '') + text;
+    },
+
+    order() {
+      this.notes = {};
+      this.members.forEach(t => { this.notes[t] = ''; });
+      this.unresolved = new Set();
+      if (!this.members.some(t => this.wins[t] || this.losses[t])) {
+        return this.members.slice().sort((a, b) => byStr(this.name(a), this.name(b)));
+      }
+      const groups = this.partition(this.members, t => this.confPct(t));
+      const result = [];
+      groups.forEach((grp, i) => {
+        if (grp.length === 1) { result.push(grp[0]); return; }
+        const w = this.wins[grp[0]], l = this.losses[grp[0]];
+        for (const t of grp) {
+          const others = grp.filter(o => o !== t).map(o => this.name(o)).sort(byStr).join(', ');
+          this.addNote(t, `Tied at ${rec(w, l)} with ${others}`);
+        }
+        const above = groups.slice(0, i).map(g => new Set(g));
+        const below = groups.slice(i + 1).map(g => new Set(g));
+        result.push(...this.brk(grp, above, below, 1, 0));
+      });
+      return result;
+    },
+
+    brk(tied, above, below, step, walkFrom) {
+      tied = tied.slice();
+      if (tied.length === 1) return tied;
+
+      if (step === 1) {
+        const tiedSet = new Set(tied), recs = {};
+        tied.forEach(t => { recs[t] = this.recordVs(t, tiedSet); });
+        if (tied.some(t => recs[t][0] + recs[t][1] === 0)) return this.brk(tied, above, below, 2, 0);
+        const parts = this.partition(tied, t => pct(...recs[t]));
+        if (parts.length === 1) return this.brk(tied, above, below, 2, 0);
+        const out = [];
+        parts.forEach((part, i) => {
+          part.forEach(t => this.addNote(t, `head-to-head among tied teams ${rec(...recs[t])}`));
+          if (part.length === 1) out.push(part[0]);
+          else {
+            const subAbove = above.concat(out.map(x => new Set([x])));
+            const subBelow = parts.slice(i + 1).map(p => new Set(p)).concat(below);
+            out.push(...this.brk(part, subAbove, subBelow, 2, 0));
+          }
+        });
+        return out;
+      }
+
+      if (step === 2) {
+        const stops = above.concat(below), tiedSet = new Set(tied);
+        for (let si = walkFrom; si < stops.length; si++) {
+          const unit = new Set([...stops[si]].filter(x => !tiedSet.has(x)));
+          if (!unit.size) continue;
+          const recs = {};
+          tied.forEach(t => { recs[t] = this.recordVs(t, unit); });
+          if (tied.some(t => recs[t][0] + recs[t][1] === 0)) continue;
+          const parts = this.partition(tied, t => pct(...recs[t]));
+          if (parts.length === 1) continue;
+          const out = [];
+          for (const part of parts) {
+            part.forEach(t => this.addNote(t, `record vs ${this.unitName(unit)} ${rec(...recs[t])}`));
+            if (part.length === 1) out.push(part[0]);
+            else if (part.length === 2 && tied.length > 2 && this.restartTwo) out.push(...this.brk(part, above, below, 1, 0));
+            else out.push(...this.brk(part, above, below, 2, si + 1));
+          }
+          return out;
+        }
+        return this.brk(tied, above, below, 3, 0);
+      }
+
+      if (step === 3) {
+        const parts = this.partition(tied, t => pct(...this.d1[t]) || [0, 1]);
+        if (parts.length === 1) return this.brk(tied, above, below, 4, 0);
+        const out = [];
+        for (const part of parts) {
+          part.forEach(t => this.addNote(t, `record vs Division I ${rec(...this.d1[t])}`));
+          if (part.length === 1) out.push(part[0]);
+          else out.push(...this.brk(part, above, below, 4, 0));
+        }
+        return out;
+      }
+
+      // step 4: NCAA NET if typed into the Sheet, otherwise Hareball rating (flagged)
+      if (tied.every(t => this.net[t])) {
+        const out = tied.slice().sort((a, b) => this.net[a] - this.net[b]);
+        out.forEach(t => this.addNote(t, `NET rank ${this.net[t]}`));
+        return out;
+      }
+      tied.forEach(t => this.unresolved.add(t));
+      if (tied.every(t => t in this.ratings)) {
+        const out = tied.slice().sort((a, b) => (this.ratings[b] - this.ratings[a]) || byStr(this.name(a), this.name(b)));
+        out.forEach(t => this.addNote(t, RATING_NOTE));
+        return out;
+      }
+      tied.forEach(t => this.addNote(t, 'UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)'));
+      return tied.slice().sort((a, b) => byStr(this.name(a), this.name(b)));
+    },
+  };
+
+  const api = {Standings, RATING_NOTE};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else window.HBStandings = api;
+})();

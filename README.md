@@ -16,9 +16,12 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
    standings history, the projected tournament bracket, and checks past seasons against the official seeds.
 4. **`scripts/build_ratings.py`** fits the ratings model, saves the daily ratings snapshot, and
    updates game predictions (locked at tip-off, never changed afterwards).
-5. The job saves any changed files in `data/` back to this repository.
-6. **`scripts/sync_sheet.py`** mirrors the data into the Google Sheet, rewriting only tabs that changed.
-7. **The website** is rebuilt and published (`.github/workflows/deploy-site.yml`): **`scripts/build_site.py`**
+5. **`scripts/simulate_season.py`** plays out the rest of the Big Ten season 10,000 times with the model's
+   win chances and the official tiebreakers, then the conference tournament, and saves where each team
+   finished and how far it went (`outlook_conf<id>.json`).
+6. The job saves any changed files in `data/` back to this repository.
+7. **`scripts/sync_sheet.py`** mirrors the data into the Google Sheet, rewriting only tabs that changed.
+8. **The website** is rebuilt and published (`.github/workflows/deploy-site.yml`): **`scripts/build_site.py`**
    turns `data/` into small JSON files under `site/data/`, and the `site/` folder goes to GitHub Pages.
    It also publishes on its own whenever the website code changes.
 
@@ -36,6 +39,9 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/standings.py` | Standings and the official tiebreaker procedure |
 | `hareball/model.py` | The ratings model (adjusted efficiency, tempo, predictions) |
 | `hareball/publish.py` | When ratings go public each season |
+| `hareball/simulate.py` | Simulated seasons: finish odds and tournament odds |
+| `site/assets/standings.js` | The tiebreakers again, in JavaScript, for the scenario generator (kept identical to `standings.py`) |
+| `tests/standings_check.py` | Checks that `standings.js` and `standings.py` agree on thousands of random seasons (needs Node) |
 | `hareball/formats.py` | Tournament brackets, official seeds for testing, tiebreaker reading options |
 | `data/<sport>/<season>/games.csv` | Every game: schedule, status and scores |
 | `data/<sport>/<season>/team_box.csv` | One row per team per game: box score stats |
@@ -43,6 +49,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/standings_conf<id>.csv` | Standings today (or final), with tiebreaker notes |
 | `data/<sport>/<season>/standings_history_conf<id>.csv` | Standings as of every day of the season |
 | `data/<sport>/<season>/bracket_conf<id>.csv` | Tournament bracket if the season ended today |
+| `data/<sport>/<season>/outlook_conf<id>.json` | Simulated-season odds: each finishing spot and tournament round |
 | `data/<sport>/<season>/ratings.csv` | Latest ratings for every Division I team |
 | `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
