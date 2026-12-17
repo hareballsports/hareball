@@ -288,17 +288,36 @@
   // ---------------------------------------------------------------- render: bracket and odds
   function renderBracket() {
     const scen = view === 'scenario' && S;
-    let seeds;
+    let ids;
     if (scen) {
-      const {st, order} = scenarioResult();
-      seeds = order.map(t => st.name(t));
+      ids = scenarioResult().order;
     } else {
-      seeds = C.standings.map(r => r.team);
+      ids = C.standings.map(r => r.id);
     }
-    $('br-h').textContent = `${C.name} Tournament · ${scen ? 'your scenario' : 'if the season ended today'}`;
-    const games = {};
-    C.bracket.forEach(g => { games[g.id] = g; });
+    const nameOf = {};
+    C.standings.forEach(r => { nameOf[r.id] = r.team; });
+    const seedOf = {};
+    ids.forEach((t, i) => { seedOf[t] = i + 1; });
+    // Tournament games already played: winners move on to their next slot
+    const played = {};
+    (C.tourney || []).forEach(g => { played[[g.h, g.a].sort().join('|')] = g; });
+    const games = {}, who = {}, res = {};
+    C.bracket.forEach(g => {
+      games[g.id] = g;
+      const sides = [g.top, g.bottom].map(s => s.from ? (res[s.from] || {}).winner : ids[s.seed - 1]);
+      who[g.id] = sides;
+      const r = sides[0] && sides[1] && played[[sides[0], sides[1]].sort().join('|')];
+      if (r) {
+        const score = {[r.h]: r.hs, [r.a]: r.as};
+        res[g.id] = {winner: r.hs > r.as ? r.h : r.a, score};
+      }
+    });
     const final = C.bracket[C.bracket.length - 1];
+    const champ = (res[final.id] || {}).winner;
+    const anyPlayed = Object.keys(res).length > 0;
+    const when = scen ? 'your scenario' : champ ? `${nameOf[champ]} won the tournament`
+      : anyPlayed ? 'results so far' : C.left ? 'if the season ended today' : 'final seeding';
+    $('br-h').textContent = `${C.name} Tournament · ${when}`;
     const unit = 92, colW = 192, boxW = 170, top0 = 30, boxH = 66;
     let leaf = 0;
     const y = {};
@@ -313,13 +332,17 @@
     }
     place(final);
     const px = g => ({x: g.round * colW, y: top0 + y[g.id] * unit});
-    const slot = s => s.from
-      ? `<div class="slot"><span class="seed"></span><span class="tbd">Winner of ${HB.esc(s.from)}</span></div>`
-      : `<div class="slot"><span class="seed">${s.seed}</span><span style="font-weight: 600">${HB.esc(seeds[s.seed - 1] || '')}</span></div>`;
+    const slot = (g, i) => {
+      const s = i ? g.bottom : g.top, t = who[g.id][i], r = res[g.id];
+      if (!t) return `<div class="slot"><span class="seed"></span><span class="tbd">Winner of ${HB.esc(s.from)}</span></div>`;
+      const cls = r ? (r.winner === t ? ' won' : ' lost') : '';
+      const sc = r ? `<span class="sc">${r.score[t]}</span>` : '';
+      return `<div class="slot${cls}"><span class="seed">${seedOf[t] || ''}</span><span class="nm">${HB.esc(nameOf[t] || '')}</span>${sc}</div>`;
+    };
     const heads = C.rounds.map((r, i) => `<div class="round-head" style="left: ${i * colW}px">${HB.esc(r)}</div>`).join('');
     const boxes = C.bracket.map(g => {
       const p = px(g);
-      return `<div class="game" style="left: ${p.x}px; top: ${p.y}px" aria-label="${HB.esc(g.id)}">${slot(g.top)}${slot(g.bottom)}</div>`;
+      return `<div class="game${res[g.id] ? ' done' : ''}" style="left: ${p.x}px; top: ${p.y}px" aria-label="${HB.esc(g.id)}">${slot(g, 0)}${slot(g, 1)}</div>`;
     }).join('');
     const lines = C.bracket.flatMap(g => [g.top, g.bottom].filter(s => s.from).map(s => {
       const a = px(games[s.from]), b = px(g);
@@ -339,15 +362,19 @@
     const cols = [['Quarterfinals', idx('Quarterfinals')], ['Semifinals', idx('Semifinals')],
       ['Final', idx('Championship')], ['Champion', C.rounds.length]].filter(c => c[1] >= 0);
     const fmtP = v => (!v ? '–' : v < 0.5 ? '<1%' : v >= 99.5 && v < 100 ? '>99%' : Math.round(v) + '%');
+    const out = new Set(Object.values(res).map(r => Object.keys(r.score).find(t => t !== r.winner)));
     const rows = C.standings.map(r => ({id: r.id, team: r.team, v: (ol.teams[r.id] || {rounds: []}).rounds}))
       .sort((a, b) => (b.v[C.rounds.length] - a.v[C.rounds.length]) || (b.v[cols[0][1]] - a.v[cols[0][1]]));
     $('odds').innerHTML = `<thead><tr><th scope="col">Team</th>${cols.map(c => `<th scope="col">${c[0]}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(r => `<tr><td class="strong">${HB.teamLink(r.id, r.team)}</td>${cols.map((c, i) => {
+      <tbody>${rows.map(r => `<tr${out.has(r.id) ? ' class="odds-out"' : ''}><td class="strong">${HB.teamLink(r.id, r.team)}${out.has(r.id) ? '<span class="out-tag">Out</span>' : ''}</td>${cols.map((c, i) => {
         const v = r.v[c[1]] || 0;
         const t = i === cols.length - 1 && v && v < 10 ? (v < 0.05 ? '<0.1%' : v.toFixed(1) + '%') : fmtP(v);
         return `<td${i === cols.length - 1 ? ' class="champ"' : ''}>${t}</td>`;
       }).join('')}</tr>`).join('')}</tbody>`;
-    $('odds-legend').textContent = `Chance to reach each round, from the same ${ol.exact ? ol.outcomes.toLocaleString() + ' possible finishes' : ol.sims.toLocaleString() + ' simulated seasons'}, with every tournament game played out on a neutral court.`;
+    $('odds-legend').textContent = anyPlayed
+      ? 'Chance to reach each round. Finished tournament games count as played, and every game still to come is played out on a neutral court.'
+      : !C.left ? 'Chance to reach each round from the final seeding, with every tournament game played out on a neutral court.'
+      : `Chance to reach each round, from the same ${ol.exact ? ol.outcomes.toLocaleString() + ' possible finishes' : ol.sims.toLocaleString() + ' simulated seasons'}, with every tournament game played out on a neutral court.`;
   }
 
   // ---------------------------------------------------------------- render: scenario generator
@@ -423,7 +450,7 @@
   let fsReady = false;
   function renderScenarios() {
     const ol = C.outlook;
-    if (!ol || !ol.scenarios || !ol.scenarios.length) return;
+    if (!ol || !ol.scenarios || !ol.scenarios.length || !C.left) return;   // nothing left to decide
     const list = ol.scenarios, games = ol.remaining, n = C.standings.length;
     $('fs-section').hidden = false;
     document.querySelector('#tabs [data-tab="final"]').hidden = false;
@@ -583,7 +610,7 @@
       const total = c.played + c.left;
       $('subtitle').textContent = `${s.label} · ${c.played} of ${total} conference games played` +
         (c.through ? ` · through ${HB.longDay(c.through)}` : '') +
-        (c.outlook ? (c.outlook.exact ? ` · all ${c.outlook.outcomes.toLocaleString()} possible outcomes checked` : ` · ${c.outlook.sims.toLocaleString()} simulated seasons`) : '');
+        (!c.left ? ' · regular season complete' : c.outlook ? (c.outlook.exact ? ` · all ${c.outlook.outcomes.toLocaleString()} possible outcomes checked` : ` · ${c.outlook.sims.toLocaleString()} simulated seasons`) : '');
       if (pv) {
         $('preview-note').hidden = false;
         $('preview-note').innerHTML = `<b>Preview:</b> the ${HB.esc(c.label)} ${HB.esc(c.name)} as it stood after ${HB.longDay(c.through)}, with ${c.left} conference games left. This is how the late-season features (exact odds, clinch marks and the final scenarios table) will look this season. <a href="bigten.html">Back to this season</a>`;

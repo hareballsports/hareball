@@ -63,7 +63,8 @@ def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None,
 
     Returns a dict with: base (ConferenceStandings of played games), remaining (list of
     {game_id, date, home, away, neutral, p_home}), played (list of conference games played),
-    model (Model), fmt (tournament format or None), tourney_results ({frozenset: winner_id})."""
+    model (Model), fmt (tournament format or None), tourney_results ({frozenset: winner_id}),
+    tourney_games (conference tournament games played, with scores)."""
     conf = sport["focus_conference_id"]
     sdir = storage.sport_dir(key) / str(season)
     ratings_rows = _read_csv(sdir / "ratings.csv")
@@ -112,15 +113,17 @@ def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None,
                           "neutral": neutral, "p_home": round(p, 3)})
 
     # Conference tournament games already played: {frozenset(team ids): winner}
-    tourney = {}
+    tourney, tourney_games = {}, []
     own = re.compile(rf"{re.escape(sport['focus_conference_name'])}.*(tournament|championship)", re.IGNORECASE)
     for g in rows:
         if g["completed"] and str(g["home_score"]) != "" and own.search(g.get("note", "") or ""):
             h, a = g["home_id"], g["away_id"]
-            tourney[frozenset((h, a))] = h if int(g["home_score"]) > int(g["away_score"]) else a
+            hs, as_ = int(g["home_score"]), int(g["away_score"])
+            tourney[frozenset((h, a))] = h if hs > as_ else a
+            tourney_games.append({"d": g.get("date_local", ""), "h": h, "a": a, "hs": hs, "as": as_})
 
     return {"base": base, "remaining": remaining, "played": played, "model": model, "games": games,
-            "fmt": formats.tournament_format(key, conf, season), "tourney_results": tourney}
+            "fmt": formats.tournament_format(key, conf, season), "tourney_results": tourney, "tourney_games": tourney_games}
 
 
 def engine_state(st):
