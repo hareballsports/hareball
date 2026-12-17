@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from hareball import config, formats, publish, seasons, simulate, storage  # noqa: E402
 from hareball.standings import is_conference_game  # noqa: E402
+import site_teams  # noqa: E402  (same folder)
 from build_standings import load_conference_overrides, load_net_ranks, seasons_label_cache  # noqa: E402  (same folder)
 
 LOCAL = ZoneInfo(config.TIMEZONE)
@@ -276,7 +277,11 @@ def conference_json(key, sport, season, games, teams):
             def slot(x):
                 return {"seed": x[1], "team": seeds.get(x[1], "")} if x[0] == "seed" else {"from": x[1]}
             bracket.append({"id": gid, "round": rnd, "top": slot(top), "bottom": slot(bottom)})
+    hist = {}
+    for r in read_csv(sdir / f"standings_history_conf{conf}.csv"):
+        hist.setdefault(r["date"], {})[r["team_id"]] = num(r["position"], int)
     out = {
+        "history": {"dates": sorted(hist), "pos": {t: [hist[d].get(t) for d in sorted(hist)] for t in members}},
         "season": season, "conf_id": conf, "name": sport["focus_conference_name"],
         "played": played, "left": left, "through": last_played,
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
@@ -333,6 +338,18 @@ def main():
                      "published": rk["published"], "publish_date": rk["publish_date"],
                      "teams": len(rk["teams"])}
             write_json(out_dir / "rankings.json", rk)
+            preds = load_predictions(key, season)
+            meta_path = sdir / "ratings_meta.json"
+            outlook_path = sdir / f"outlook_conf{sport['focus_conference_id']}.json"
+            ctx = {"key": key, "season": season, "games": games, "preds": preds, "rankings": rk,
+                   "drop_statuses": DROP_STATUSES, "season_confs": season_conferences(games),
+                   "ratings_meta": json.loads(meta_path.read_text()) if meta_path.exists() else {},
+                   "outlook": json.loads(outlook_path.read_text()) if outlook_path.exists() and not final else None,
+                   "focus_name": sport["focus_conference_name"]}
+            entry["team_pages"] = site_teams.build_teams(ctx, out_dir)
+            if rk["published"]:
+                write_json(out_dir / "track.json", site_teams.track_record(preds, rk["publish_date"]))
+                entry["track"] = True
             if not final:
                 entry["through"] = through_line(games)
                 days = build_days(key, season, games, read_csv(sdir / "ratings.csv"), teams,

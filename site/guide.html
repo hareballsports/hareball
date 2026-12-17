@@ -144,7 +144,7 @@
       return `<tr><td class="strong">${g.n}</td>
         <td style="white-space: nowrap"><span class="${r >= 0 ? 'r' + r : ''}"><span class="swatch"></span></span>${r >= 0 ? ROWS[r] : 'not shown (overlap)'}</td>
         <td class="muted">${HB.timeText(g.start)}</td>
-        <td style="font-weight: 600"><span class="small muted">${g.away.rk}</span> ${HB.esc(g.away.name)} ${at(g)} <span class="small muted">${g.home.rk}</span> ${HB.esc(g.home.name)}</td>
+        <td style="font-weight: 600"><span class="small muted">${g.away.rk}</span> ${HB.teamLink(g.away.id, g.away.name)} ${at(g)} <span class="small muted">${g.home.rk}</span> ${HB.teamLink(g.home.id, g.home.name)}</td>
         <td class="strong">${Math.round(g.ws)}</td><td>${g.avg.toFixed(1)}</td>
         <td class="muted">${HB.esc(spread(g))} · ${Math.round(g.fav * 100)}%</td>
         <td class="muted">${HB.esc(g.tv)}</td></tr>`;

@@ -101,7 +101,7 @@
     });
     $('body').innerHTML = rows.map(r => `<tr>
       <td class="num strong">${r.rk}</td>
-      <td style="font-weight: 600">${HB.esc(r.team)}${r.prov ? '<span class="prov" title="Provisional">P</span>' : ''}</td>
+      <td style="font-weight: 600">${HB.teamLink(r.id, r.team, d.final ? d.season : '')}${r.prov ? '<span class="prov" title="Provisional">P</span>' : ''}</td>
       <td class="muted">${HB.esc(r.conf)}</td>
       <td class="num">${r.w}-${r.l}</td>
       <td class="num strong">${(r.em > 0 ? '+' : '') + HB.fmt1(r.em)}</td>

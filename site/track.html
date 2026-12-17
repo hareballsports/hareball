@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hareball · Prediction track record</title>
+<meta name="description" content="How Hareball's game predictions have done: winners picked, average miss, and how often favorites won at each confidence level.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hareball.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div class="title">
+      <h1>Track record</h1>
+      <div class="muted" id="subtitle">Loading…</div>
+    </div>
+    <label class="field">Season <select id="season"></select></label>
+  </div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="two-col">
+    <section class="card section" aria-labelledby="wk-h">
+      <h2 id="wk-h">By week</h2>
+      <div class="table-wrap"><table class="odds-table" id="weeks" style="width: 100%"></table></div>
+    </section>
+    <section class="card section" aria-labelledby="cf-h">
+      <h2 id="cf-h">When the model was this sure…</h2>
+      <div class="muted small">How often the favorite won, grouped by the model's chance for the favorite before tip-off. A well-calibrated model's favorites win about as often as it said.</div>
+      <div class="table-wrap"><table class="odds-table" id="conf" style="width: 100%"></table></div>
+    </section>
+  </div>
+  <p class="small muted" style="margin: 0" id="rules"></p>
+</main>
+<script>
+(function () {
+  HB.header('track');
+  const $ = id => document.getElementById(id);
+  const pc = (a, b) => (b ? (100 * a / b).toFixed(1) + '%' : '–');
+
+  HB.meta().then(m => {
+    HB.footer(m);
+    const sp = m.sports[HB.SPORT];
+    const list = sp.seasons.filter(s => s.track);
+    const want = Number(HB.param('season')) || (list[0] && list[0].season);
+    const s = list.find(x => x.season === want) || list[0];
+    if (!s) throw new Error('none');
+    $('season').innerHTML = list.map(x => `<option value="${x.season}"${x.season === s.season ? ' selected' : ''}>${x.label}${x.final ? ' (final)' : ''}</option>`).join('');
+    $('season').addEventListener('change', e => { HB.setParam('season', e.target.value); location.reload(); });
+    return HB.load(`${s.season}/track.json`).then(t => {
+      const L = t.totals.live, R = t.totals.recalculated;
+      $('subtitle').textContent = `${s.label} · every prediction made before tip-off since ratings went public on ${HB.shortMonthDay(t.publish_date)}`;
+      $('tiles').innerHTML = [
+        ['Winners picked', pc(L.correct, L.games), `${L.correct} of ${L.games} games`],
+        ['Average miss', L.miss == null ? '–' : L.miss.toFixed(1), 'points off the final margin'],
+        ['Filled in afterward', pc(R.correct, R.games), `${R.correct} of ${R.games} games · avg. miss ${R.miss == null ? '–' : R.miss.toFixed(1)}`],
+      ].map(k => `<div class="card tile"><span class="k">${k[0]}</span><span class="v">${k[1]}</span><span class="r">${k[2]}</span></div>`).join('');
+      $('weeks').innerHTML = `<thead><tr><th scope="col">Week of</th><th scope="col">Games</th><th scope="col">Winners</th><th scope="col">Avg. miss</th></tr></thead><tbody>` +
+        t.weeks.filter(w => w.live.games).map(w => `<tr><td class="strong">${HB.shortMonthDay(w.week)}</td><td>${w.live.games}</td>
+          <td>${w.live.correct} <span class="small muted">(${pc(w.live.correct, w.live.games)})</span></td><td>${w.live.miss.toFixed(1)}</td></tr>`).join('') + '</tbody>';
+      $('conf').innerHTML = `<thead><tr><th scope="col">Model's chance</th><th scope="col">Games</th><th scope="col">Favorite won</th><th scope="col">Model said</th></tr></thead><tbody>` +
+        t.confidence.map(b => `<tr><td class="strong">${b.lo}–${b.hi === 100 ? 100 : b.hi - 1}%</td><td>${b.games}</td>
+          <td>${pc(b.wins, b.games)}</td><td class="muted">${b.expected == null ? '–' : b.expected.toFixed(1) + '%'}</td></tr>`).join('') + '</tbody>';
+      $('rules').textContent = 'Counted: Division I games with a prediction locked at tip-off. "Filled in afterward" are games that started before we had a live prediction for them (for example, a game added late); we predicted them afterward using only ratings from the day before, and keep them out of the main record. Average miss = the gap between the predicted and actual margin, in points.';
+    });
+  }).catch(e => { console.error(e); $('subtitle').textContent = 'The track record starts once ratings go public.'; });
+})();
+</script>
+</body>
+</html>

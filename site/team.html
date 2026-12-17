@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hareball · Team</title>
+<meta name="description" content="Hareball team page: ratings, stats, schedule, results and predictions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hareball.css">
+<script src="assets/common.js"></script>
+<script src="assets/charts.js"></script>
+</head>
+<body>
+<main>
+  <div class="row" style="justify-content: space-between">
+    <a href="index.html" id="back" style="font-size: 14px; font-weight: 600; text-decoration: none">← Rankings</a>
+    <label class="field">Season <select id="season"></select></label>
+  </div>
+  <div class="team-head">
+    <h1 id="name">Loading…</h1>
+    <a class="chip" id="conf" hidden></a>
+    <span class="muted" id="sub"></span>
+  </div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="two-col">
+    <section class="card section" aria-labelledby="ts-h" id="stats-card" hidden>
+      <h2 id="ts-h">Team stats <span class="small muted" style="font-weight: 500" id="ts-sub">· Division I games · small number = national rank</span></h2>
+      <div class="table-wrap"><table class="stat-table" id="stats"></table></div>
+      <div class="legend">
+        <span class="key"><i style="background: var(--good-soft)"></i>top 60 nationally</span>
+        <span class="key"><i style="background: var(--bad-soft)"></i>bottom 60</span>
+      </div>
+    </section>
+    <section class="card section" aria-labelledby="ol-h" id="outlook-card" hidden>
+      <h2 id="ol-h">Outlook</h2>
+      <div class="muted small" id="ol-sub"></div>
+      <div class="mini-tiles" id="ol-tiles"></div>
+      <div class="small muted strong" style="text-transform: uppercase; letter-spacing: .5px; margin-top: 4px">Chance of each seed</div>
+      <div class="bars" id="bars" role="img"></div>
+      <a href="bigten.html" id="ol-link" style="font-weight: 600; text-decoration: none">Full standings and scenarios →</a>
+    </section>
+  </div>
+
+  <section class="card section" aria-labelledby="rk-h" id="rank-card" hidden>
+    <div class="row" style="justify-content: space-between">
+      <h2 id="rk-h">Hareball rank over the season</h2>
+      <span class="small muted" id="rk-sub"></span>
+    </div>
+    <div class="chart" id="rank-chart"></div>
+    <table class="sr-only" id="rank-table"></table>
+  </section>
+
+  <section class="card section" aria-labelledby="sr-h">
+    <h2 id="sr-h">Schedule and results</h2>
+    <div class="table-wrap"><table class="sched" id="sched"></table></div>
+    <div class="legend" style="justify-content: space-between">
+      <span>Line = predicted margin (negative = favored). Win % = the model's chance before tip-off. AdjO/AdjD = that game's efficiency adjusted for the opponent and court. <span class="dot" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span> conference game.</span>
+      <span class="strong" style="color: var(--text)" id="proj"></span>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  HB.header('');
+  const $ = id => document.getElementById(id);
+  const id = HB.param('id');
+  const pct1 = v => (v == null ? '–' : v.toFixed(1));
+  const fmtP = v => (!v ? '0%' : v < 0.5 ? '<1%' : v >= 99.5 && v < 100 ? '>99%' : Math.round(v) + '%');
+  const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th');
+
+  function header(t, sp, s) {
+    document.title = `Hareball · ${t.team}`;
+    $('name').textContent = t.team;
+    if (t.conf) {
+      $('conf').hidden = false;
+      $('conf').textContent = t.conf;
+      if (!s.final && sp.focus_conference && t.conf_id === sp.focus_conference.id) $('conf').href = 'bigten.html';
+      else $('conf').removeAttribute('href');
+    }
+    const parts = [];
+    if (t.published && t.rating.rk) parts.push(`#${t.rating.rk} of ${t.n}`);
+    parts.push(`${t.record[0]}-${t.record[1]}` + (t.conf_record[0] + t.conf_record[1] ? ` (${t.conf_record[0]}-${t.conf_record[1]} ${t.conf})` : ''));
+    if (t.projected) parts.push(`projected ${t.projected[0]}-${t.projected[1]}` + (t.projected_conf ? ` (${t.projected_conf[0]}-${t.projected_conf[1]} ${t.conf})` : ''));
+    if (!t.published) parts.push(`ratings go public ${HB.shortMonthDay(s.publish_date)}`);
+    $('sub').textContent = parts.join(' · ');
+    $('back').href = 'index.html' + (s.final ? `?season=${s.season}` : '');
+  }
+
+  function tiles(t) {
+    if (!t.published) { $('tiles').innerHTML = ''; return; }
+    const r = t.rating;
+    const sign = v => (v > 0 ? '+' : '') + v.toFixed(1);
+    const list = [['AdjEM', sign(r.em), `#${r.rk} nationally`], ['Adj. offense', r.o.toFixed(1), `#${r.orank} nationally`],
+      ['Adj. defense', r.d.toFixed(1), `#${r.drank} nationally`], ['Tempo', r.t.toFixed(1), `#${r.trank} fastest`]];
+    $('tiles').innerHTML = list.map(k => `<div class="card tile"><span class="k">${k[0]}</span><span class="v">${k[1]}</span><span class="r">${k[2]}</span></div>`).join('');
+  }
+
+  function stats(t) {
+    if (!t.stats) return;
+    $('stats-card').hidden = false;
+    const n = t.stats_n;
+    const cls = (rk, shade) => (!shade || !rk ? '' : rk <= 60 ? 'g' : rk > n - 60 ? 'b' : '');
+    let sec = '', rows = '';
+    if (t.published) rows += `<tr><th scope="row">Adj. tempo</th><td>${t.rating.t.toFixed(1)}<small>${t.rating.trank}</small></td><td></td></tr>`;
+    t.stats.forEach(s => {
+      if (s.section !== sec) { sec = s.section; rows += `<tr class="sec"><td colspan="3">${HB.esc(sec)}</td></tr>`; }
+      rows += `<tr><th scope="row">${HB.esc(s.label)}</th><td class="${cls(s.or, s.shade)}">${pct1(s.o)}<small>${s.or || ''}</small></td>` +
+        `<td class="${cls(s.dr, s.shade)}">${pct1(s.d)}<small>${s.dr || ''}</small></td></tr>`;
+    });
+    $('stats').innerHTML = `<thead><tr><th scope="col">Category</th><th scope="col">Offense</th><th scope="col">Defense</th></tr></thead><tbody>${rows}</tbody>`;
+  }
+
+  function outlook(t) {
+    const o = t.outlook;
+    if (!o) return;
+    $('outlook-card').hidden = false;
+    $('ol-h').textContent = `${o.conf_name} outlook`;
+    $('ol-link').textContent = `Full ${o.conf_name} standings and scenarios →`;
+    $('ol-sub').textContent = `From ${o.sims.toLocaleString()} simulated seasons`;
+    let best = 0;
+    o.seed.forEach((v, i) => { if (v > o.seed[best]) best = i; });
+    const top4 = o.seed.slice(0, 4).reduce((a, b) => a + b, 0);
+    const champ = o.rounds[o.rounds.length - 1];
+    $('ol-tiles').innerHTML = [['Most likely seed', `${best + 1} <small class="small muted" style="font-family: Inter">(${fmtP(o.seed[best])})</small>`],
+      ['#1 seed', fmtP(o.seed[0])], ['Top 4 (bye to quarters)', fmtP(top4)], [`Wins ${o.conf_name} Tournament`, champ < 10 && champ ? (champ < 0.05 ? '<0.1%' : champ.toFixed(1) + '%') : fmtP(champ)]]
+      .map(k => `<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+    const max = Math.max(...o.seed, 1);
+    $('bars').setAttribute('aria-label', o.seed.map((v, i) => `${ord(i + 1)} seed ${fmtP(v)}`).join(', '));
+    $('bars').innerHTML = o.seed.map((v, i) => `<div class="bar" title="${ord(i + 1)} seed: ${fmtP(v)}"><i style="height: ${(v / max * 100).toFixed(1)}%"></i><span>${i + 1}</span></div>`).join('');
+  }
+
+  function rankChart(t) {
+    const h = t.history;
+    if (!h || h.length < 2) return;
+    $('rank-card').hidden = false;
+    const ranks = h.map(p => p[1]);
+    const lo = Math.min(...ranks), hiR = Math.max(...ranks);
+    const span = Math.max(10, hiR - lo);
+    const stepTo = span > 120 ? 50 : span > 50 ? 20 : span > 20 ? 10 : 5;
+    const yMin = Math.max(1, Math.floor((lo - span * 0.1) / stepTo) * stepTo || 1);
+    const yMax = Math.ceil((hiR + span * 0.1) / stepTo) * stepTo;
+    const ticks = [];
+    for (let v = yMin === 1 ? stepTo : yMin; v <= yMax; v += stepTo) ticks.push(v);
+    if (yMin === 1) ticks.unshift(1);
+    const now = h[h.length - 1], first = h[0];
+    $('rk-sub').textContent = `#${first[1]} on ${HB.shortMonthDay(first[0])} → #${now[1]} on ${HB.shortMonthDay(now[0])}`;
+    HB.lineChart($('rank-chart'), {
+      dates: h.map(p => p[0]), invert: true, yMin, yMax, yTicks: ticks, yFmt: v => '#' + v,
+      series: [{id: t.id, name: t.team, vals: ranks}], height: 240,
+      label: `${t.team} Hareball rank by day, from #${first[1]} to #${now[1]}`,
+      tip: i => `<b>#${h[i][1]}</b> · ${HB.dayLabel(h[i][0])}<br><span class="muted">AdjEM ${h[i][2] > 0 ? '+' : ''}${h[i][2].toFixed(1)}</span>`,
+    });
+    $('rank-table').innerHTML = '<caption>Rank by day</caption><tr><th>Date</th><th>Rank</th><th>AdjEM</th></tr>' +
+      h.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('');
+  }
+
+  function schedule(t, season) {
+    const head = `<thead><tr><th colspan="8"></th><th colspan="5" class="bl" style="text-align: center">Offense</th><th colspan="5" class="bl" style="text-align: center">Defense</th></tr>
+      <tr><th class="l">Date</th><th></th><th class="l">Opponent</th><th class="l">Result / line</th><th>Win %</th><th>Record</th><th>AdjO</th><th>AdjD</th>
+      <th class="bl">Eff</th><th>eFG</th><th>TO%</th><th>OR%</th><th>FTR</th><th class="bl">Eff</th><th>eFG</th><th>TO%</th><th>OR%</th><th>FTR</th></tr></thead>`;
+    const f = v => (v == null ? '' : v.toFixed(1));
+    const four = s => (s ? ['eff', 'efg', 'to', 'orb', 'ftr'].map((k, i) => `<td${i === 0 ? ' class="bl"' : ''}>${f(s[k])}</td>`).join('')
+      : '<td class="bl"></td><td></td><td></td><td></td><td></td>');
+    const wpCell = wp => {
+      if (wp == null) return '';
+      const a = (0.08 + Math.abs(wp - 0.5) * 1.2).toFixed(2);
+      const bg = wp >= 0.5 ? `rgba(var(--cell-rgb),${a})` : 'var(--chip)';
+      return `<span class="wpc" style="background: ${bg}">${wp >= 0.995 ? ">99" : wp < 0.005 ? "<1" : Math.round(wp * 100)}%</span>`;
+    };
+    const body = t.schedule.map(g => {
+      const done = !!g.res;
+      const opp = g.opp_d1 ? HB.teamLink(g.opp, g.opp_name, season) : `${HB.esc(g.opp_name)} <span class="small muted">(non-D-I)</span>`;
+      let res = '';
+      if (done) {
+        res = `<span class="${g.res === 'W' ? 'res-w' : 'res-l'}">${g.res} ${g.score[0]}-${g.score[1]}${g.ot ? (g.ot > 1 ? ` (${g.ot}OT)` : ' (OT)') : ''}</span>`;
+      } else if (g.pred) {
+        const line = g.pred[1] - g.pred[0];
+        res = `Proj. ${Math.round(g.pred[0])}-${Math.round(g.pred[1])} · ${line > 0 ? '+' : ''}${line.toFixed(1)}`;
+      }
+      return `<tr class="${done ? '' : 'upcoming'}" title="${HB.esc(g.note)}">
+        <td class="l">${HB.dayLabel(g.d, {month: 'short', day: 'numeric'})}</td><td class="site">${g.site === 'H' ? 'vs' : g.site === 'A' ? '@' : 'N'}</td>
+        <td class="l"><span class="ork">${g.opp_rk || ''}</span>${opp}${g.conf ? '<span class="dot" title="Conference game"></span>' : ''}</td>
+        <td class="l">${res}</td><td>${wpCell(g.wp)}</td><td>${g.rec || ''}</td><td>${f(g.ao)}</td><td>${f(g.ad)}</td>${four(g.o)}${four(g.x)}</tr>`;
+    }).join('');
+    $('sched').innerHTML = head + `<tbody>${body}</tbody>`;
+    $('proj').textContent = t.projected ? `Projected record: ${t.projected[0]}-${t.projected[1]}` + (t.projected_conf ? ` (${t.projected_conf[0]}-${t.projected_conf[1]} ${t.conf})` : '') : '';
+  }
+
+  HB.meta().then(m => {
+    HB.footer(m);
+    const sp = m.sports[HB.SPORT];
+    const want = Number(HB.param('season')) || sp.default;
+    const s = sp.seasons.find(x => x.season === want) || sp.seasons[0];
+    $('season').innerHTML = sp.seasons.map(x => `<option value="${x.season}"${x.season === s.season ? ' selected' : ''}>${x.label}${x.final ? ' (final)' : ''}</option>`).join('');
+    $('season').addEventListener('change', e => { location.href = HB.teamUrl(id, Number(e.target.value) === sp.current ? '' : e.target.value); });
+    if (!id) throw new Error('no team');
+    return HB.load(`${s.season}/teams/${id}.json`).then(t => {
+      const season = s.season === sp.current ? '' : s.season;
+      header(t, sp, s); tiles(t); stats(t); outlook(t); rankChart(t); schedule(t, season);
+    });
+  }).catch(e => {
+    console.error(e);
+    $('name').textContent = 'Team not found';
+    $('sub').textContent = 'This team has no page for this season. Try another season, or pick a team from the Rankings.';
+  });
+})();
+</script>
+</body>
+</html>

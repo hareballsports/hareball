@@ -67,7 +67,7 @@
     const homeWins = g.final && g.home.score > g.away.score;
     const line = (side, s, wp, pts) => {
       const lost = g.final && ((side === 'home') !== homeWins);
-      return `<span class="tm${lost ? ' lost' : ''}">${side === 'home' ? (g.neutral ? 'vs ' : 'at ') : ''}${s.ap ? `<span class="rk">${s.ap}</span>` : ''}${HB.esc(s.name)}</span>` +
+      return `<span class="tm${lost ? ' lost' : ''}">${side === 'home' ? (g.neutral ? 'vs ' : 'at ') : ''}${s.ap ? `<span class="rk">${s.ap}</span>` : ''}${s.d1 ? HB.teamLink(s.id, s.name) : HB.esc(s.name)}</span>` +
         `<span class="pct">${wp === null ? '' : wp < 0.005 ? '<1%' : wp > 0.995 ? '>99%' : Math.round(wp * 100) + '%'}</span>` +
         `<span class="pts${g.final ? '' : ' pred'}">${pts === null || pts === undefined ? '' : pts}</span>`;
     };

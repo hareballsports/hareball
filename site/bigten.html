@@ -43,6 +43,15 @@
     <div class="legend" id="st-legend"></div>
   </section>
 
+  <section class="card section" aria-labelledby="hist-h" id="hist-card" hidden>
+    <div class="row" style="justify-content: space-between">
+      <h2 id="hist-h">Standings over the season</h2>
+      <label class="field">Highlight <select id="hist-team"><option value="">Hover a line</option></select></label>
+    </div>
+    <div class="chart" id="hist-chart"></div>
+    <div class="legend"><span>Each team's place in the standings at the end of every day of conference play (ties ordered by the tiebreakers).</span></div>
+  </section>
+
   <section class="card section" aria-labelledby="br-h">
     <h2 id="br-h">Big Ten Tournament · if the season ended today</h2>
     <div class="table-wrap"><div class="bracket" id="bracket"></div></div>
@@ -82,6 +91,7 @@
   </section>
 </main>
 <script src="assets/standings.js"></script>
+<script src="assets/charts.js"></script>
 <script>
 (function () {
   HB.header('bigten');
@@ -171,7 +181,7 @@
       rows = order.map((t, i) => {
         const gb = ((st.wins[lead] - st.wins[t]) + (st.losses[t] - st.losses[lead])) / 2;
         const note = /Tied/.test(st.notes[t] || '') ? st.notes[t] : '';
-        return {pos: i + 1, team: st.name(t), cw: st.wins[t], cl: st.losses[t], gb: gb ? String(gb) : '-',
+        return {pos: i + 1, id: t, team: st.name(t), cw: st.wins[t], cl: st.losses[t], gb: gb ? String(gb) : '-',
           overall: st.overall[t].join('-'), note, unresolved: st.unresolved.has(t), cells: []};
       });
     } else {
@@ -190,7 +200,7 @@
       ${cols.map(c => `<th scope="col" class="cell${band}">${HB.esc(c.label)}</th>`).join('')}</tr>`;
     $('standings').innerHTML = rows.map(r => `<tr>
       <td class="num strong">${r.pos}</td>
-      <td class="stick teamcell"><div class="team">${HB.esc(r.team)}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}</td>
+      <td class="stick teamcell"><div class="team">${r.id ? HB.teamLink(r.id, r.team) : HB.esc(r.team)}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}</td>
       <td class="num strong">${r.cw}-${r.cl}</td>
       <td class="num muted">${HB.esc(r.gb)}</td>
       <td class="num muted${cols.length ? ' split' : ''}">${HB.esc(r.overall)}</td>
@@ -256,10 +266,10 @@
     const cols = [['Quarterfinals', idx('Quarterfinals')], ['Semifinals', idx('Semifinals')],
       ['Final', idx('Championship')], ['Champion', C.rounds.length]].filter(c => c[1] >= 0);
     const fmtP = v => (!v ? '–' : v < 0.5 ? '<1%' : v >= 99.5 && v < 100 ? '>99%' : Math.round(v) + '%');
-    const rows = C.standings.map(r => ({team: r.team, v: (ol.teams[r.id] || {rounds: []}).rounds}))
+    const rows = C.standings.map(r => ({id: r.id, team: r.team, v: (ol.teams[r.id] || {rounds: []}).rounds}))
       .sort((a, b) => (b.v[C.rounds.length] - a.v[C.rounds.length]) || (b.v[cols[0][1]] - a.v[cols[0][1]]));
     $('odds').innerHTML = `<thead><tr><th scope="col">Team</th>${cols.map(c => `<th scope="col">${c[0]}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(r => `<tr><td class="strong">${HB.esc(r.team)}</td>${cols.map((c, i) => {
+      <tbody>${rows.map(r => `<tr><td class="strong">${HB.teamLink(r.id, r.team)}</td>${cols.map((c, i) => {
         const v = r.v[c[1]] || 0;
         const t = i === cols.length - 1 && v && v < 10 ? (v < 0.05 ? '<0.1%' : v.toFixed(1) + '%') : fmtP(v);
         return `<td${i === cols.length - 1 ? ' class="champ"' : ''}>${t}</td>`;
@@ -328,6 +338,27 @@
     renderStandings();
     renderBracket();
     renderPicks();
+  }
+
+  // ---------------------------------------------------------------- standings over the season
+  function historyChart() {
+    const h = C.history;
+    if (!h || h.dates.length < 2) return;
+    $('hist-card').hidden = false;
+    const names = {};
+    C.standings.forEach(r => { names[r.id] = r.team; });
+    const n = C.standings.length;
+    const series = C.standings.map(r => ({id: r.id, name: r.team, vals: h.pos[r.id] || []}));
+    $('hist-team').innerHTML += C.standings.slice().sort((a, b) => (a.team < b.team ? -1 : 1))
+      .map(r => `<option value="${r.id}">${HB.esc(r.team)}</option>`).join('');
+    const opts = {
+      dates: h.dates, invert: true, yMin: 1, yMax: n, yTicks: [1, 4, 8, 12, 16, n].filter((v, i, a) => v <= n && a.indexOf(v) === i),
+      series, endLabels: true, height: 440, highlight: null,
+      label: `${C.name} standings position by day for every team`,
+      tip: (i, s2) => `<b>${HB.esc(s2.name)}</b> · ${s2.vals[i]}${['th', 'st', 'nd', 'rd'][(s2.vals[i] % 100 > 10 && s2.vals[i] % 100 < 14) ? 0 : s2.vals[i] % 10] || 'th'}<br><span class="muted">${HB.dayLabel(h.dates[i])}</span>`,
+    };
+    const ch = HB.lineChart($('hist-chart'), opts);
+    $('hist-team').addEventListener('change', e => ch.redraw({highlight: e.target.value || null}));
   }
 
   // ---------------------------------------------------------------- events
@@ -402,6 +433,7 @@
         view = 'outlook';
       }
       renderAll();
+      historyChart();
     });
   }).catch(err => {
     console.error(err);
