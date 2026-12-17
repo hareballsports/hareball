@@ -1,4 +1,4 @@
-"""Step 3 of each run: ratings, daily snapshots and game predictions.
+"""Step 4 of each run: ratings, daily snapshots and game predictions.
 
 For each kept season this writes (under data/<sport>/<season>/):
   ratings.csv                    latest ratings for every Division I team

@@ -1,4 +1,4 @@
-"""Step 0 of each run: copy the tabs you edit by hand from the Google Sheet into data/inputs/.
+"""Step 2 of each run: copy the tabs you edit by hand from the Google Sheet into data/inputs/.
 
 Keeping a copy in the repository means:
   - later steps don't depend on the Sheet being reachable, and

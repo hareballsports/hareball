@@ -1,3 +1,8 @@
+"""A one-off check that GitHub can reach the Google Sheet (Actions -> Test connection -> Run workflow).
+
+It logs in with the GOOGLE_CREDENTIALS secret, opens the Sheet named by SHEET_ID, and writes a test note.
+"""
+
 import json
 import os
 from datetime import datetime
