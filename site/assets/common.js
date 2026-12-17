@@ -6,6 +6,7 @@
     {href: 'bigten.html', label: 'Big Ten', key: 'bigten'},
     {href: 'games.html', label: 'Games', key: 'games'},
     {href: 'guide.html', label: 'Viewing guide', key: 'guide'},
+    {href: 'track.html', label: 'Track record', key: 'track'},
   ];
   const LOGO = '<svg viewBox="56 18 128 164" width="34" height="44" aria-hidden="true">' +
     '<g transform="translate(92 70) rotate(-12)"><ellipse class="stroke" rx="16" ry="44" fill="#A98467" stroke-width="7"/><path d="M-11.4 -31A16 44 0 0 1 11.4 -31Z" fill="#1B1F2A"/></g>' +
@@ -140,8 +141,14 @@
     if (f === 'top25') return !!(a.ap || h.ap);
     return a.conf === f || h.conf === f;
   }
+  // Link to a team's page (season left off = the current season)
+  function teamUrl(id, season) { return `team.html?id=${encodeURIComponent(id)}` + (season ? `&season=${season}` : ''); }
+  function teamLink(id, name, season, cls) {
+    if (!id) return esc(name);
+    return `<a class="tlink${cls ? ' ' + cls : ''}" href="${teamUrl(id, season)}">${esc(name)}</a>`;
+  }
   function fmt1(x) { return x === null || x === undefined ? '' : Number(x).toFixed(1); }
 
   window.HB = {SPORT, header, footer, meta, load, esc, dayLabel, longDay, shortMonthDay, timeText, tzName, addDays,
-    param, setParam, today, updatedText, confFilterOptions, matchesFilter, fmt1, parseDay};
+    param, setParam, today, updatedText, confFilterOptions, matchesFilter, fmt1, parseDay, teamUrl, teamLink};
 })();

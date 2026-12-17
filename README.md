@@ -54,7 +54,8 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
 | `data/inputs/` | Copies of the Sheet tabs you edit by hand |
-| `site/` | The website: `index.html` (Rankings), `bigten.html`, `games.html`, `guide.html`, plus `assets/` |
+| `site/` | The website: `index.html` (Rankings), `bigten.html`, `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), plus `assets/` |
+| `scripts/site_teams.py` | Team page data (stats, four factors, schedule, rank history) and the prediction track record |
 | `scripts/build_site.py` | Builds the website's data files (`site/data/`, never saved to the repository) |
 
 ## Common changes
