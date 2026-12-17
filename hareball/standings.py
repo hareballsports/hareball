@@ -13,8 +13,9 @@ How the procedure is applied (from the 2025-26 Big Ten men's basketball seeding 
      that group's own tiebreakers). The first stop where the percentages differ separates them.
      A stop is skipped if any tied team didn't play there (2-0 is not better than 0-0).
   3. Winning percentage against all Division I opponents (regular season).
-  4. NET ranking from the previous week. We can't download the NET, so you type it into the
-     Sheet when needed. If it's missing, the tie is shown as UNRESOLVED.
+  4. NET ranking from the previous week. We can't download the NET, so you can type it into the
+     Sheet when needed. Without it, the tie is ordered by Hareball rating (adjusted efficiency
+     margin) and flagged, with a note that the official tiebreaker is the NCAA NET.
 
 Winning percentage decides comparisons even when the number of games differs
 (2-0 beats 3-1, but 2-0 does not beat 1-0).
@@ -51,6 +52,9 @@ STEP_NAMES = {
     4: "NET ranking",
 }
 
+RATING_NOTE = "ordered by Hareball rating (the official tiebreaker is the NCAA NET)"
+
+
 
 def _pct(w, l):
     return Fraction(w, w + l) if w + l else None
@@ -62,7 +66,7 @@ def _rec_text(w, l):
 
 class ConferenceStandings:
     def __init__(self, games, conf_id, names=None, through_date=None, net_ranks=None, conf_name="",
-                 restart_when_two_remain=False, conference_overrides=None):
+                 restart_when_two_remain=False, conference_overrides=None, ratings=None):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -71,6 +75,8 @@ class ConferenceStandings:
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         own_tourney = re.compile(rf"{re.escape(conf_name)}.*(tournament|championship)", re.IGNORECASE) if conf_name else None
         self.net_ranks = net_ranks or {}
+        self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
+        self.with_notes = True
         self.names = dict(names or {})
         self.warnings = []
 
@@ -147,6 +153,8 @@ class ConferenceStandings:
         return [sorted(t for t in teams if key(t) == v) for v in values]
 
     def _add_note(self, t, text):
+        if not self.with_notes:
+            return
         self.notes[t] = (self.notes[t] + "; " if self.notes[t] else "") + text
 
     # ------------------------------------------------------------ ordering
@@ -154,7 +162,7 @@ class ConferenceStandings:
         """Return team ids in standings order (seed 1 first)."""
         self.notes = {t: "" for t in self.members}
         self.unresolved = set()
-        if not any(self.wins.values()):
+        if not any(self.wins.values()) and not any(self.losses.values()):
             return sorted(self.members, key=self.name)  # no conference games yet
         groups = self._partition(self.members, self.conf_pct)
         result = []
@@ -237,10 +245,39 @@ class ConferenceStandings:
             for t in out:
                 self._add_note(t, f"NET rank {self.net_ranks[t]}")
             return out
+        # No NET typed in: order by Hareball rating and flag it, since the NET is the official rule
         for t in tied:
             self.unresolved.add(t)
-            self._add_note(t, "UNRESOLVED: the higher NCAA NET ranking wins this tie (check the NET)")
+        if all(t in self.ratings for t in tied):
+            out = sorted(tied, key=lambda t: (-self.ratings[t], self.name(t)))
+            for t in out:
+                self._add_note(t, RATING_NOTE)
+            return out
+        for t in tied:
+            self._add_note(t, "UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)")
         return sorted(tied, key=self.name)
+
+    # ------------------------------------------------------------ simulations
+    def with_results(self, results):
+        """A copy with extra conference results added: [(winner, loser), ...]. Used for
+        simulations and scenarios; every conference game also counts toward the D-I record."""
+        c = object.__new__(ConferenceStandings)
+        c.__dict__.update(self.__dict__)
+        c.wins, c.losses = dict(self.wins), dict(self.losses)
+        c.h2h = {k: list(v) for k, v in self.h2h.items()}
+        c.d1 = {t: list(v) for t, v in self.d1.items()}
+        c.overall = {t: list(v) for t, v in self.overall.items()}
+        c.notes, c.unresolved = {t: "" for t in self.members}, set()
+        for w, l in results:
+            c.wins[w] += 1
+            c.losses[l] += 1
+            c.h2h.setdefault((w, l), [0, 0])[0] += 1
+            c.h2h.setdefault((l, w), [0, 0])[1] += 1
+            c.d1[w][0] += 1
+            c.d1[l][1] += 1
+            c.overall[w][0] += 1
+            c.overall[l][1] += 1
+        return c
 
     # ------------------------------------------------------------ output
     def table(self):

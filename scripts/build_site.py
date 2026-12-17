@@ -23,9 +23,9 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import config, formats, publish, seasons, storage  # noqa: E402
+from hareball import config, formats, publish, seasons, simulate, storage  # noqa: E402
 from hareball.standings import is_conference_game  # noqa: E402
-from build_standings import load_conference_overrides  # noqa: E402  (same folder)
+from build_standings import load_conference_overrides, load_net_ranks, seasons_label_cache  # noqa: E402  (same folder)
 
 LOCAL = ZoneInfo(config.TIMEZONE)
 UTC = ZoneInfo("UTC")
@@ -276,11 +276,30 @@ def conference_json(key, sport, season, games, teams):
             def slot(x):
                 return {"seed": x[1], "team": seeds.get(x[1], "")} if x[0] == "seed" else {"from": x[1]}
             bracket.append({"id": gid, "round": rnd, "top": slot(top), "bottom": slot(bottom)})
-    return {
+    out = {
         "season": season, "conf_id": conf, "name": sport["focus_conference_name"],
         "played": played, "left": left, "through": last_played,
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
     }
+
+    # Simulated seasons (finish grid and tournament odds), from the hourly data job
+    outlook_path = sdir / f"outlook_conf{conf}.json"
+    if outlook_path.exists():
+        ol = json.loads(outlook_path.read_text(encoding="utf-8"))
+        out["outlook"] = {"sims": ol["sims"], "games_left": ol.get("games_left"), "updated": ol.get("updated", ""), "teams": ol["teams"]}
+
+    # Scenario sandbox: played-game counts for the standings engine, plus every conference game
+    seasons_label_cache[season] = seasons.label(sport, season)
+    inputs = simulate.conference_inputs(key, sport, season, games, net_ranks=load_net_ranks(key, season),
+                                        overrides=overrides)
+    out["scenario"] = {
+        "state": simulate.engine_state(inputs["base"]),
+        "played": [{"id": g["game_id"], "d": g["date"], "h": g["home"], "a": g["away"], "n": g["neutral"],
+                    "hs": g["hs"], "as": g["as"]} for g in inputs["played"]],
+        "left": [{"id": g["game_id"], "d": g["date"], "h": g["home"], "a": g["away"], "n": g["neutral"],
+                  "p": g["p_home"]} for g in inputs["remaining"]],
+    }
+    return out
 
 
 # ---------------------------------------------------------------- main
