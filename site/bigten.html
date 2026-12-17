@@ -99,7 +99,7 @@
         <h2 id="sc-h">Scenario generator · every conference game</h2>
         <div class="muted small" style="margin-top: 4px">Each game starts on the model's pick. Tap a team to make it the winner. Played games are locked. Your picks are saved in this browser.</div>
       </div>
-      <button type="button" class="btn primary" id="see-btn">See my standings and bracket</button>
+      <button type="button" class="btn primary" id="see-btn">See my bracket</button>
     </div>
     <div class="row">
       <label class="field">Team <select id="team-filter"><option value="">All teams</option></select></label>
@@ -529,7 +529,7 @@
   });
   $('see-btn').addEventListener('click', () => {
     view = 'scenario'; HB.setParam('view', 'scenario'); renderAll();
-    showTab('standings');
+    showTab('bracket');
     window.scrollTo({top: 0, behavior: 'smooth'});
   });
   $('share-btn').addEventListener('click', () => {
