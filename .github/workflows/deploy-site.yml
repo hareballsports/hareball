@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -58,4 +58,23 @@ jobs:
 
       - name: Publish to GitHub Pages
         id: deploy
+        continue-on-error: true   # GitHub sometimes can't see the upload for a few seconds; retried below
+        uses: actions/deploy-pages@v4
+
+      - name: Wait, then publish again if GitHub couldn't find the upload
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - name: Publish to GitHub Pages (second try)
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait longer, then publish a last time
+        if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 120
+
+      - name: Publish to GitHub Pages (last try)
+        if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v4
