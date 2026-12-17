@@ -446,16 +446,34 @@
     if (ft && fsd !== '') rows = list.filter(r => r.order[Number(fsd)] === ft);
     if ($('fs-sort').value === 'g') rows = rows.slice().sort((a, b) => a.w.join('') < b.w.join('') ? 1 : -1);
     const total = rows.reduce((a, r) => a + r.p, 0);
-    let needs = '';
-    if (ft && fsd !== '' && rows.length && rows.length < list.length) {
-      // Results that are the same in every matching scenario = what has to happen
-      const names = S.state.names;
-      const must = games.map((g, j) => (rows.every(r => r.w[j] === rows[0].w[j]) ? (rows[0].w[j] ? [g.h, g.a] : [g.a, g.h]) : null)).filter(Boolean);
-      needs = must.length ? ` It needs: ${must.map(([w, l]) => `${names[w]} over ${names[l]}`).join(', ')}.` : ' No single result is required.';
+    // What has to happen for `team` to finish at seed `seed`: results that are the same in every such scenario
+    const names = S.state.names;
+    function summary(team, seed) {
+      const hit = list.filter(r => r.order[seed] === team);
+      const chance = hit.reduce((a, r) => a + r.p, 0);
+      const must = hit.length && hit.length < list.length
+        ? games.map((g, j) => (hit.every(r => r.w[j] === hit[0].w[j]) ? (hit[0].w[j] ? [g.h, g.a] : [g.a, g.h]) : null)).filter(Boolean) : [];
+      const needs = !hit.length ? '' : hit.length === list.length ? 'Locked in.'
+        : must.length ? `Needs: ${must.map(([w, l]) => `${HB.esc(names[w])} over ${HB.esc(names[l])}`).join(', ')}.` : 'Can happen several ways; no single result is required.';
+      return {n: hit.length, chance, needs};
     }
-    $('fs-count').textContent = (ft && fsd !== '' ? `${S.state.names[ft]} finishes as the ${Number(fsd) + 1} seed in ` : 'Showing ') +
-      `${rows.length.toLocaleString()} of ${list.length.toLocaleString()} scenarios` +
-      (rows.length < list.length ? ` (together a ${total >= 99.95 ? '100' : total.toFixed(1)}% chance).` : '.') + needs;
+    const pctTxt = v => (v >= 99.95 ? '100' : v < 0.05 ? '<0.1' : v.toFixed(1)) + '%';
+    if (ft && fsd === '') {
+      // Team only: one line for every seed the team can still get, best first
+      const seedsFor = [...new Set(list.map(r => r.order.indexOf(ft)))].sort((x, y) => x - y);
+      $('fs-count').innerHTML = `<b>${HB.esc(names[ft])}</b> can finish ${seedsFor.length === 1 ? 'only' : 'in ' + seedsFor.length + ' spots'}:` +
+        '<ul class="seed-sum">' + seedsFor.map(sd => {
+          const x = summary(ft, sd);
+          return `<li><button type="button" class="linkish" data-seed="${sd}">${sd + 1} seed</button> in ${x.n.toLocaleString()} of ${list.length.toLocaleString()} scenarios (${pctTxt(x.chance)}). ${x.needs}</li>`;
+        }).join('') + '</ul>';
+      $('fs-count').querySelectorAll('[data-seed]').forEach(btn => btn.addEventListener('click', () => { $('fs-seed').value = btn.dataset.seed; renderScenarios(); }));
+    } else if (ft) {
+      const x = summary(ft, Number(fsd));
+      $('fs-count').innerHTML = x.n ? `<b>${HB.esc(names[ft])}</b> finishes as the ${Number(fsd) + 1} seed in ${x.n.toLocaleString()} of ${list.length.toLocaleString()} scenarios (${pctTxt(x.chance)}). ${x.needs}`
+        : `${HB.esc(names[ft])} can't finish as the ${Number(fsd) + 1} seed.`;
+    } else {
+      $('fs-count').textContent = `Showing ${rows.length.toLocaleString()} of ${list.length.toLocaleString()} scenarios. Pick a team to see every seed it can still get and what each one needs.`;
+    }
     const range = $('fs-cols').value ? $('fs-cols').value.split('-').map(Number) : null;
     const seedCols = open.filter(s => !range || (s + 1 >= range[0] && s + 1 <= range[1]));
     const head = `<thead><tr><th scope="col">#</th><th scope="col">Chance</th>${games.map(g => `<th scope="col" title="${HB.esc(S.state.names[g.a])} at ${HB.esc(S.state.names[g.h])}">${HB.dayLabel(g.d, {weekday: 'short'})}<br>${HB.esc(C.short[g.a] || '')} @ ${HB.esc(C.short[g.h] || '')}</th>`).join('')}
@@ -505,7 +523,15 @@
     document.querySelectorAll('#count-seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.count === countMode)));
     renderStandings();
   });
-  ['fs-team', 'fs-seed', 'fs-sort', 'fs-cols'].forEach(id => $(id).addEventListener('change', renderScenarios));
+  ['fs-seed', 'fs-sort', 'fs-cols'].forEach(id => $(id).addEventListener('change', renderScenarios));
+  $('fs-team').addEventListener('change', () => {
+    const t = $('fs-team').value, list = C.outlook.scenarios;
+    const seeds = t ? [...new Set(list.map(r => r.order.indexOf(t)))].sort((x, y) => x - y)
+      : [...Array(C.standings.length).keys()].filter(sd => new Set(list.map(r => r.order[sd])).size > 1);
+    $('fs-seed').innerHTML = '<option value="">' + (t ? 'Every possible seed' : 'Any seed') + '</option>' +
+      seeds.map(sd => `<option value="${sd}">${sd + 1}</option>`).join('');
+    renderScenarios();
+  });
   $('weeks').addEventListener('click', e => {
     const b = e.target.closest('button[data-g]'); if (!b) return;
     const g = S.left.find(x => x.id === b.dataset.g);

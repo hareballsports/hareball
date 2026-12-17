@@ -283,3 +283,5 @@ a.tlink:hover, a.tlink:focus-visible { color: var(--teal); text-decoration: unde
 .tabs [role="tab"][aria-selected="true"] { color: var(--teal); border-bottom-color: var(--teal); }
 .tabs [role="tab"]:hover { color: var(--text); }
 section.off-tab { display: none !important; }
+.seed-sum { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--text); }
+.linkish { border: 0; background: none; padding: 0; color: var(--teal); font-weight: 700; cursor: pointer; text-decoration: underline; font-size: inherit; }
