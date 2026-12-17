@@ -43,34 +43,53 @@
     return (a + h) / 2;
   }
 
+  const LOCK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const GAME_HOURS = 4;   // a game that tipped more than this long ago without a final is "awaiting final"
+
+  // Upcoming, live or final. Uses the clock, so a game shows as started the moment it tips,
+  // even before the next hourly update.
+  function phase(g) {
+    if (g.final) return 'final';
+    const started = g.start && Date.now() >= new Date(g.start).getTime();
+    const espnLive = g.status && !['Scheduled', ''].includes(g.status);
+    if (!started && !espnLive) return 'upcoming';
+    if (started && Date.now() - new Date(g.start).getTime() > GAME_HOURS * 3600000) return 'awaiting';
+    return 'live';
+  }
+
   function card(g) {
-    const p = g.pred;
-    const live = !g.final && g.status && g.status !== 'Scheduled';
-    const top = (g.final ? 'Final' : live ? `<span class="live">${HB.esc(g.status)}</span>` : HB.timeText(g.start)) +
-      (g.conf_game && g.away.conf === g.home.conf ? ' · ' + HB.esc(g.home.conf) : '') +
+    const p = g.pred, ph = phase(g);
+    const when = ph === 'final' ? 'Final'
+      : ph === 'live' ? `<span class="live-tag">LIVE</span> ${HB.timeText(g.start)} tip`
+      : ph === 'awaiting' ? 'Awaiting final score' : HB.timeText(g.start);
+    const top = when + (g.conf_game && g.away.conf === g.home.conf ? ' · ' + HB.esc(g.home.conf) : '') +
       (g.note ? ' · ' + HB.esc(g.note) : '') + (g.neutral ? ' · neutral' : '');
-    const lock = !p ? (g.away.d1 && g.home.d1 ? '' : 'No prediction (non-Division I)')
-      : p.recalc ? 'Recalculated' : p.locked ? 'Locked at tip-off' : 'Updates until tip-off';
     const homeWins = g.final && g.home.score > g.away.score;
-    const line = (side, s, wp, pts, other) => {
+    const line = (side, s, wp, pts) => {
       const lost = g.final && ((side === 'home') !== homeWins);
       return `<span class="tm${lost ? ' lost' : ''}">${side === 'home' ? (g.neutral ? 'vs ' : 'at ') : ''}${s.ap ? `<span class="rk">${s.ap}</span>` : ''}${HB.esc(s.name)}</span>` +
         `<span class="pct">${wp === null ? '' : wp < 0.005 ? '<1%' : wp > 0.995 ? '>99%' : Math.round(wp * 100) + '%'}</span>` +
-        `<span class="pts">${pts === null || pts === undefined ? '' : pts}</span>`;
+        `<span class="pts${g.final ? '' : ' pred'}">${pts === null || pts === undefined ? '' : pts}</span>`;
     };
     const hw = p ? p.home_wp : null;
     const aPts = g.final ? g.away.score : p ? HB.fmt1(p.away) : '';
     const hPts = g.final ? g.home.score : p ? HB.fmt1(p.home) : '';
-    let foot = '';
+    let foot;
     if (p) {
-      const homeFav = p.home >= p.away;
-      const fav = homeFav ? g.home.name : g.away.name;
-      const txt = `${g.final ? 'Predicted' : 'Prediction'}: ${HB.esc(fav)} ${HB.fmt1(Math.max(p.home, p.away))}-${HB.fmt1(Math.min(p.home, p.away))}`;
-      const verdict = g.final && p.correct !== null ? (p.correct ? '<span class="good">Correct pick</span>' : '<span class="bad">Missed</span>') : '';
-      foot = `<div class="foot"><span class="muted">${txt}</span>${verdict}</div>`;
+      const fav = p.home >= p.away ? g.home.name : g.away.name;
+      const label = ph === 'upcoming' ? 'Prediction' : 'Predicted';
+      const txt = `${label}: ${HB.esc(fav)} ${HB.fmt1(Math.max(p.home, p.away))}-${HB.fmt1(Math.min(p.home, p.away))}` +
+        (p.recalc ? ' (recalculated)' : '');
+      const right = ph === 'final'
+        ? (p.correct === null ? '' : p.correct ? '<span class="good">Correct pick</span>' : '<span class="bad">Missed</span>')
+        : ph === 'upcoming' ? '<span class="muted">Updates until tip-off</span>'
+        : `<span class="locked">${LOCK} Locked at tip-off</span>`;
+      foot = `<div class="foot"><span class="muted">${txt}</span>${right}</div>`;
+    } else {
+      foot = `<div class="foot"><span class="muted">${g.away.d1 && g.home.d1 ? 'No prediction' : 'No prediction (non-Division I opponent)'}</span></div>`;
     }
-    return `<article class="game-card">
-      <div class="top"><span class="status">${top}</span><span>${lock}${g.tv ? (lock ? ' · ' : '') + HB.esc(g.tv) : ''}</span></div>
+    return `<article class="game-card${ph === 'live' ? ' is-live' : ''}">
+      <div class="top"><span class="status">${top}</span><span>${HB.esc(g.tv)}</span></div>
       <div class="lines">${line('away', g.away, hw === null ? null : 1 - hw, aPts)}${line('home', g.home, hw, hPts)}</div>${foot}</article>`;
   }
 
@@ -82,7 +101,8 @@
     const finals = list.filter(g => g.final && g.pred && g.pred.correct !== null);
     const right = finals.filter(g => g.pred.correct).length;
     $('summary').textContent = `${HB.longDay(d.date)} · ${list.length} game${list.length === 1 ? '' : 's'}` +
-      (finals.length ? ` · favorites won ${right} of ${finals.length}` : '');
+      (finals.length ? ` · favorites won ${right} of ${finals.length}` : '') +
+      (state.updated ? ` · results updated ${state.updated}` : '');
     $('games').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">No games match this filter on this day.</div>';
   }
 
@@ -113,6 +133,7 @@
   HB.meta().then(m => {
     const sp = m.sports[HB.SPORT];
     HB.footer(m);
+    state.updated = HB.updatedText(m);
     const s = sp.seasons.find(x => x.season === sp.current && x.days) || sp.seasons.find(x => x.days);
     if (!s) { $('games').innerHTML = '<div class="empty">The schedule isn\'t out yet.</div>'; return; }
     state.season = s.season;
@@ -128,6 +149,7 @@
   }).catch(() => { $('games').innerHTML = '<div class="empty">Games could not be loaded. Please try again in a minute.</div>'; });
 
   $('filter').addEventListener('change', e => { state.filter = e.target.value; HB.setParam('show', state.filter === 'all' ? null : state.filter); render(); });
+  setInterval(render, 60000);   // games flip to LIVE at tip-off without a reload
   $('today').addEventListener('click', () => go(HB.today()));
   $('prev').addEventListener('click', () => { const i = state.days.findIndex(x => x.date === state.day); if (i > 0) go(state.days[i - 1].date); });
   $('next').addEventListener('click', () => { const i = state.days.findIndex(x => x.date === state.day); if (i < state.days.length - 1) go(state.days[i + 1].date); });

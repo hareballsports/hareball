@@ -49,12 +49,23 @@
     applyTheme(currentTheme());
   }
 
+  function updatedDate(meta) {
+    const up = meta && meta.updated ? new Date(meta.updated.replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) : null;
+    return up && !isNaN(up) ? up : null;
+  }
+  // "5:45 PM" today, or "Dec 15, 5:45 PM" on another day
+  function updatedText(meta) {
+    const up = updatedDate(meta);
+    if (!up) return '';
+    const same = up.toDateString() === new Date().toDateString();
+    return up.toLocaleString(undefined, same ? {hour: 'numeric', minute: '2-digit'} : {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+  }
   function footer(meta) {
     const f = document.createElement('footer');
     f.className = 'site-foot';
-    const up = meta && meta.updated ? new Date(meta.updated.replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) : null;
+    const up = updatedDate(meta);
     f.textContent = 'Data from ESPN. Ratings use Division I games only.' +
-      (up && !isNaN(up) ? ` Updated ${up.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}.` : '');
+      (up ? ` Updated ${up.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}.` : '');
     document.body.appendChild(f);
   }
 
@@ -132,5 +143,5 @@
   function fmt1(x) { return x === null || x === undefined ? '' : Number(x).toFixed(1); }
 
   window.HB = {SPORT, header, footer, meta, load, esc, dayLabel, longDay, shortMonthDay, timeText, tzName, addDays,
-    param, setParam, today, confFilterOptions, matchesFilter, fmt1, parseDay};
+    param, setParam, today, updatedText, confFilterOptions, matchesFilter, fmt1, parseDay};
 })();
