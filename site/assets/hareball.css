@@ -276,3 +276,10 @@ a.tlink:hover, a.tlink:focus-visible { color: var(--teal); text-decoration: unde
 .path-table td { padding: 6px; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }
 .path-table .l { text-align: left; }
 .path-table .bl { border-left: 1px solid var(--border); }
+
+/* page tabs */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tabs [role="tab"] { min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 15px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs [role="tab"][aria-selected="true"] { color: var(--teal); border-bottom-color: var(--teal); }
+.tabs [role="tab"]:hover { color: var(--text); }
+section.off-tab { display: none !important; }

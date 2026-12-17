@@ -24,10 +24,16 @@
       <button type="button" data-view="scenario" aria-pressed="false">My scenario</button>
     </div>
   </div>
+  <div class="tabs" role="tablist" aria-label="Sections" id="tabs">
+    <button type="button" role="tab" data-tab="standings" aria-selected="true">Standings &amp; odds</button>
+    <button type="button" role="tab" data-tab="bracket" aria-selected="false">Bracket</button>
+    <button type="button" role="tab" data-tab="final" aria-selected="false" hidden>Final scenarios</button>
+    <button type="button" role="tab" data-tab="picks" aria-selected="false" hidden>Scenario generator</button>
+  </div>
   <div class="notice" id="preview-note" hidden></div>
   <div class="notice" id="scen-note" hidden></div>
 
-  <section class="card section" aria-labelledby="st-h">
+  <section class="card section" aria-labelledby="st-h" data-tab="standings">
     <div class="row" style="justify-content: space-between">
       <h2 id="st-h">Standings</h2>
       <div class="row" style="gap: 8px">
@@ -50,7 +56,7 @@
     <div class="legend" id="st-legend"></div>
   </section>
 
-  <section class="card section" aria-labelledby="hist-h" id="hist-card" hidden>
+  <section class="card section" aria-labelledby="hist-h" id="hist-card" data-tab="standings" hidden>
     <div class="row" style="justify-content: space-between">
       <h2 id="hist-h">Standings over the season</h2>
       <label class="field">Highlight <select id="hist-team"><option value="">None (hover or click a line)</option></select></label>
@@ -59,7 +65,7 @@
     <div class="legend"><span>Each team's place in the standings at the end of every day of conference play (ties ordered by the tiebreakers).</span></div>
   </section>
 
-  <section class="card section" aria-labelledby="br-h">
+  <section class="card section" aria-labelledby="br-h" data-tab="bracket">
     <h2 id="br-h">Big Ten Tournament · if the season ended today</h2>
     <div class="table-wrap"><div class="bracket" id="bracket"></div></div>
     <div id="odds-wrap" hidden>
@@ -69,7 +75,7 @@
     </div>
   </section>
 
-  <section class="card section" aria-labelledby="fs-h" id="fs-section" hidden>
+  <section class="card section" aria-labelledby="fs-h" id="fs-section" data-tab="final" hidden>
     <div class="row" style="justify-content: space-between; align-items: flex-start">
       <div>
         <h2 id="fs-h">Final scenarios</h2>
@@ -87,7 +93,7 @@
     <div class="legend"><span>Each row is one way the remaining games can go: first its chance (from the model's odds for each game), then the winner of each game, then the seeds that are still undecided, with the official tiebreakers. Pick a team and a seed to see every way it can happen.</span></div>
   </section>
 
-  <section class="card section" aria-labelledby="sc-h" id="sc-section" hidden>
+  <section class="card section" aria-labelledby="sc-h" id="sc-section" data-tab="picks" hidden>
     <div class="row" style="justify-content: space-between; align-items: flex-start">
       <div>
         <h2 id="sc-h">Scenario generator · every conference game</h2>
@@ -128,6 +134,17 @@
   let view = HB.param('view') === 'scenario' ? 'scenario' : 'outlook';
   let gridMode = 'seed', countMode = 'pct', hidePlayed = false, teamFilter = '';
   const PREVIEW = HB.param('preview') === '1';
+  let tab = HB.param('tab') || 'standings';
+  // Tabs: each section belongs to one; a section's own "hidden" (no data) still wins
+  function showTab(name, keepUrl) {
+    const btn = document.querySelector(`#tabs [data-tab="${name}"]`);
+    if (!btn || btn.hidden) name = 'standings';
+    tab = name;
+    document.querySelectorAll('#tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('main section[data-tab]').forEach(sec => sec.classList.toggle('off-tab', sec.dataset.tab !== name));
+    if (!keepUrl) HB.setParam('tab', name === 'standings' ? null : name);
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('[role="tab"]'); if (b) showTab(b.dataset.tab); });
   let picks = {}, shared = null;          // {gameId: 'h' | 'a'}
   let storeKey = '';
 
@@ -409,6 +426,7 @@
     if (!ol || !ol.scenarios || !ol.scenarios.length) return;
     const list = ol.scenarios, games = ol.remaining, n = C.standings.length;
     $('fs-section').hidden = false;
+    document.querySelector('#tabs [data-tab="final"]').hidden = false;
     // Seeds that are still undecided (different teams across scenarios)
     const open = [];
     for (let s = 0; s < n; s++) if (new Set(list.map(r => r.order[s])).size > 1) open.push(s);
@@ -511,6 +529,7 @@
   });
   $('see-btn').addEventListener('click', () => {
     view = 'scenario'; HB.setParam('view', 'scenario'); renderAll();
+    showTab('standings');
     window.scrollTo({top: 0, behavior: 'smooth'});
   });
   $('share-btn').addEventListener('click', () => {
@@ -546,6 +565,7 @@
       if (S) {
         storeKey = `hb-picks-${HB.SPORT}-${c.season}-${c.conf_id}${pv ? '-preview' : ''}`;
         $('sc-section').hidden = false;
+        document.querySelector('#tabs [data-tab="picks"]').hidden = false;
         $('view-seg').hidden = false;
         const names = S.state.names;
         $('team-filter').innerHTML += S.state.members.slice().sort((a, b) => names[a] < names[b] ? -1 : 1)
@@ -559,6 +579,7 @@
       renderAll();
       renderScenarios();
       historyChart();
+      showTab(view === 'scenario' && tab === 'standings' ? 'standings' : tab, true);
     });
   }).catch(err => {
     console.error(err);
