@@ -16,9 +16,10 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
    standings history, the projected tournament bracket, and checks past seasons against the official seeds.
 4. **`scripts/build_ratings.py`** fits the ratings model, saves the daily ratings snapshot, and
    updates game predictions (locked at tip-off, never changed afterwards).
-5. **`scripts/simulate_season.py`** plays out the rest of the Big Ten season 10,000 times with the model's
-   win chances and the official tiebreakers, then the conference tournament, and saves where each team
-   finished and how far it went (`outlook_conf<id>.json`).
+5. **`scripts/simulate_season.py`** works out the Big Ten outlook (`hareball/outlook.py`): with 20 or fewer
+   conference games left it checks every possible outcome (exact odds, certain clinch marks, and the full
+   scenario list at 10 or fewer); before that it plays out 10,000 simulated seasons. Each finish's
+   tournament is worked out exactly. Saved as `outlook_conf<id>.json`.
 6. The job saves any changed files in `data/` back to this repository.
 7. **`scripts/sync_sheet.py`** mirrors the data into the Google Sheet, rewriting only tabs that changed.
 8. **The website** is rebuilt and published (`.github/workflows/deploy-site.yml`): **`scripts/build_site.py`**
@@ -39,7 +40,9 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/standings.py` | Standings and the official tiebreaker procedure |
 | `hareball/model.py` | The ratings model (adjusted efficiency, tempo, predictions) |
 | `hareball/publish.py` | When ratings go public each season |
-| `hareball/simulate.py` | Simulated seasons: finish odds and tournament odds |
+| `hareball/simulate.py` | Inputs for the outlook: played games, remaining games and their win chances |
+| `hareball/outlook.py` | Finish odds, tournament odds, clinch marks, paths and the final-scenarios list |
+| `tests/outlook_check.py` | Checks that clinch and elimination marks are never wrong, day by day through 2025-26 |
 | `site/assets/standings.js` | The tiebreakers again, in JavaScript, for the scenario generator (kept identical to `standings.py`) |
 | `tests/standings_check.py` | Checks that `standings.js` and `standings.py` agree on thousands of random seasons (needs Node) |
 | `hareball/formats.py` | Tournament brackets, official seeds for testing, tiebreaker reading options |
@@ -49,7 +52,8 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/standings_conf<id>.csv` | Standings today (or final), with tiebreaker notes |
 | `data/<sport>/<season>/standings_history_conf<id>.csv` | Standings as of every day of the season |
 | `data/<sport>/<season>/bracket_conf<id>.csv` | Tournament bracket if the season ended today |
-| `data/<sport>/<season>/outlook_conf<id>.json` | Simulated-season odds: each finishing spot and tournament round |
+| `data/<sport>/<season>/outlook_conf<id>.json` | Outlook: odds for each finishing spot and tournament round, clinch marks, paths |
+| `data/mbb/2026/outlook_preview_conf7.json` | The late-season preview (2025-26 as of Mar. 5), shown at `bigten.html?preview=1` |
 | `data/<sport>/<season>/ratings.csv` | Latest ratings for every Division I team |
 | `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |

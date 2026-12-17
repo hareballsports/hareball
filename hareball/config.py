@@ -19,6 +19,9 @@ SPORTS = {
         "season_named_by": "end_year",
         "focus_conference_id": "7",          # ESPN's id for the Big Ten
         "focus_conference_name": "Big Ten",
+        # Shows the late-season features (exact odds, clinch marks, scenario table) on a past season
+        # at bigten.html?preview=1 while the current season is too early for them. Remove to turn off.
+        "outlook_preview": {"season": 2026, "as_of": "2026-03-05"},
         "sheet_env": "SHEET_ID",             # which GitHub secret holds this sport's Google Sheet id
         "box_scores": True,
         "ratings": {

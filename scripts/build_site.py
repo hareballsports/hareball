@@ -242,26 +242,28 @@ def build_days(key, season, games, ratings_rows, teams, published, out_dir):
 
 # ---------------------------------------------------------------- conference page
 
-def conference_json(key, sport, season, games, teams):
+def conference_json(key, sport, season, games, teams, as_of=None):
+    """Standings, bracket, outlook and scenario data for the conference page.
+    With as_of, the season is shown as it stood at the end of that day (the late-season preview)."""
     conf = sport["focus_conference_id"]
     sdir = storage.sport_dir(key) / str(season)
-    rows = read_csv(sdir / f"standings_conf{conf}.csv")
+    overrides = load_conference_overrides(key)
+    seasons_label_cache[season] = seasons.label(sport, season)
+    inputs = simulate.conference_inputs(key, sport, season, games, net_ranks=load_net_ranks(key, season),
+                                        overrides=overrides, as_of=as_of)
+    base = inputs["base"]
+    fmt = formats.tournament_format(key, conf, season)
+    if as_of:
+        rows = base.table()
+        for r in rows:
+            r["seed_note"] = formats.seed_note(fmt, r["position"]) if fmt else ""
+    else:
+        rows = read_csv(sdir / f"standings_conf{conf}.csv")
     if not rows:
         return None
     members = {r["team_id"] for r in rows}
-    overrides = load_conference_overrides(key)
-    played = left = 0
-    last_played = ""
-    for g in games.values():
-        if g.get("status") in DROP_STATUSES:
-            continue
-        if not is_conference_game(g, members, overrides):
-            continue
-        if g.get("completed"):
-            played += 1
-            last_played = max(last_played, game_day(g))
-        else:
-            left += 1
+    played, left = len(inputs["played"]), len(inputs["remaining"])
+    last_played = max((g["date"] for g in inputs["played"]), default="")
     standings = [{
         "pos": num(r["position"], int), "id": r["team_id"], "team": r["team"],
         "cw": num(r["conf_w"], int), "cl": num(r["conf_l"], int), "gb": r["games_back"],
@@ -269,7 +271,6 @@ def conference_json(key, sport, season, games, teams):
         "note": r["tiebreaker"] if "Tied" in (r.get("tiebreaker") or "") else "",
         "unresolved": is_true(r.get("unresolved")),
     } for r in rows]
-    fmt = formats.tournament_format(key, conf, season)
     bracket = []
     if fmt:
         seeds = {s["pos"]: s["team"] for s in standings}
@@ -279,26 +280,29 @@ def conference_json(key, sport, season, games, teams):
             bracket.append({"id": gid, "round": rnd, "top": slot(top), "bottom": slot(bottom)})
     hist = {}
     for r in read_csv(sdir / f"standings_history_conf{conf}.csv"):
+        if as_of and r["date"] > as_of:
+            continue
         hist.setdefault(r["date"], {})[r["team_id"]] = num(r["position"], int)
     out = {
         "history": {"dates": sorted(hist), "pos": {t: [hist[d].get(t) for d in sorted(hist)] for t in members}},
-        "season": season, "conf_id": conf, "name": sport["focus_conference_name"],
-        "played": played, "left": left, "through": last_played,
+        "season": season, "label": seasons.label(sport, season), "conf_id": conf, "name": sport["focus_conference_name"],
+        "played": played, "left": left, "through": as_of or last_played, "preview": bool(as_of),
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
+        "colors": {t: "#" + (teams.get(t, {}).get("color") or "5A6170") for t in members},
+        "short": {t: teams.get(t, {}).get("abbreviation") or "" for t in members},
     }
 
-    # Simulated seasons (finish grid and tournament odds), from the hourly data job
-    outlook_path = sdir / f"outlook_conf{conf}.json"
+    # Outlook (finish grid, tournament odds, clinch marks, paths, scenarios), from the hourly data job
+    outlook_path = sdir / (f"outlook_preview_conf{conf}.json" if as_of else f"outlook_conf{conf}.json")
     if outlook_path.exists():
         ol = json.loads(outlook_path.read_text(encoding="utf-8"))
-        out["outlook"] = {"sims": ol["sims"], "games_left": ol.get("games_left"), "updated": ol.get("updated", ""), "teams": ol["teams"]}
+        if "exact" in ol and (not as_of or ol.get("as_of") == as_of):
+            out["outlook"] = {k: ol.get(k) for k in ("exact", "outcomes", "sims", "games_left", "teams",
+                                                     "paths", "scenarios", "remaining")}
 
     # Scenario sandbox: played-game counts for the standings engine, plus every conference game
-    seasons_label_cache[season] = seasons.label(sport, season)
-    inputs = simulate.conference_inputs(key, sport, season, games, net_ranks=load_net_ranks(key, season),
-                                        overrides=overrides)
     out["scenario"] = {
-        "state": simulate.engine_state(inputs["base"]),
+        "state": simulate.engine_state(base),
         "played": [{"id": g["game_id"], "d": g["date"], "h": g["home"], "a": g["away"], "n": g["neutral"],
                     "hs": g["hs"], "as": g["as"]} for g in inputs["played"]],
         "left": [{"id": g["game_id"], "d": g["date"], "h": g["home"], "a": g["away"], "n": g["neutral"],
@@ -359,6 +363,12 @@ def main():
                 if cj:
                     write_json(out_dir / f"conf{sport['focus_conference_id']}.json", cj)
                     entry["conference"] = sport["focus_conference_id"]
+            prev = sport.get("outlook_preview")
+            if prev and prev["season"] == season:
+                pj = conference_json(key, sport, season, games, teams, as_of=prev["as_of"])
+                if pj and pj.get("outlook"):
+                    write_json(out_dir / f"conf{sport['focus_conference_id']}_preview.json", pj)
+                    entry["preview"] = prev["as_of"]
             season_list.append(entry)
         # Default view: the current season once its ratings are public, otherwise the latest final one
         default = next((s["season"] for s in season_list if s["published"]), None)
