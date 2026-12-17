@@ -46,7 +46,7 @@
   <section class="card section" aria-labelledby="hist-h" id="hist-card" hidden>
     <div class="row" style="justify-content: space-between">
       <h2 id="hist-h">Standings over the season</h2>
-      <label class="field">Highlight <select id="hist-team"><option value="">Hover a line</option></select></label>
+      <label class="field">Highlight <select id="hist-team"><option value="">None (hover or click a line)</option></select></label>
     </div>
     <div class="chart" id="hist-chart"></div>
     <div class="legend"><span>Each team's place in the standings at the end of every day of conference play (ties ordered by the tiebreakers).</span></div>
@@ -357,6 +357,7 @@
       label: `${C.name} standings position by day for every team`,
       tip: (i, s2) => `<b>${HB.esc(s2.name)}</b> · ${s2.vals[i]}${['th', 'st', 'nd', 'rd'][(s2.vals[i] % 100 > 10 && s2.vals[i] % 100 < 14) ? 0 : s2.vals[i] % 10] || 'th'}<br><span class="muted">${HB.dayLabel(h.dates[i])}</span>`,
     };
+    opts.onPick = id => { $('hist-team').value = id || ''; };
     const ch = HB.lineChart($('hist-chart'), opts);
     $('hist-team').addEventListener('change', e => ch.redraw({highlight: e.target.value || null}));
   }
@@ -368,7 +369,9 @@
   });
   $('grid-seg').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    gridMode = b.dataset.grid; renderStandings();
+    gridMode = b.dataset.grid;
+    document.querySelectorAll('#grid-seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.grid === gridMode)));
+    renderStandings();
   });
   $('weeks').addEventListener('click', e => {
     const b = e.target.closest('button[data-g]'); if (!b) return;

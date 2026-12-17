@@ -6,7 +6,8 @@
      opts.yMin, opts.yMax, opts.yTicks         y range and tick values
      opts.endLabels  write each series' name at its last point
      opts.highlight  id of the series to draw in color (others gray) when there are several
-     opts.tip(i, s)  tooltip HTML for point i of series s
+     opts.tip(i, s)  tooltip HTML for point i of series s (the highlighted series, if one is picked)
+     opts.onPick(id) called when a line is clicked to highlight it (null = cleared)
      opts.label      text for screen readers */
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
@@ -66,7 +67,9 @@
         const i = Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / iw) * (n - 1))));
         // the series closest to the pointer at this date (or the only one)
         let best = null, bd = Infinity;
-        o.series.forEach(s => {
+        const locked = o.highlight != null && o.series.find(s => s.id === o.highlight && s.vals[i] != null);
+        if (locked) { best = locked; bd = 0; }
+        if (!locked) o.series.forEach(s => {
           const v = s.vals[i];
           if (v == null) return;
           const d = Math.abs(y(v) - py);
@@ -87,7 +90,26 @@
         if (many && o.highlight == null && hi !== null) { hi = null; g.innerHTML = lines(); }
       }
       area.addEventListener('pointermove', move);
-      area.addEventListener('pointerdown', move);
+      // Click (or tap) a line to keep it highlighted; click it again to let go
+      area.addEventListener('click', ev => {
+        if (!many) return;
+        const r = svg.getBoundingClientRect();
+        const px = (ev.clientX - r.left) * (W / r.width), py = (ev.clientY - r.top) * (H / r.height);
+        const i = Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / iw) * (n - 1))));
+        let best = null, bd = Infinity;
+        o.series.forEach(s => {
+          const v = s.vals[i];
+          if (v == null) return;
+          const d = Math.abs(y(v) - py);
+          if (d < bd) { bd = d; best = s; }
+        });
+        if (!best) return;
+        o.highlight = o.highlight === best.id ? null : best.id;
+        hi = o.highlight;
+        g.innerHTML = lines();
+        if (o.onPick) o.onPick(o.highlight);
+        move(ev);
+      });
       area.addEventListener('pointerleave', leave);
     }
     draw();
