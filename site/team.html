@@ -29,7 +29,7 @@
   <div class="notice" id="preview-note" hidden></div>
   <div class="tiles" id="tiles"></div>
   <section class="card section" aria-labelledby="po-h" id="post-card" hidden>
-    <h2 id="po-h">Postseason</h2>
+    <h2 id="po-h">Tournaments</h2>
     <div id="post-list" style="display: flex; flex-direction: column; gap: 14px"></div>
   </section>
 
@@ -243,13 +243,13 @@
     if (!list.length) return;
     $('post-list').innerHTML = list.map(e => {
       const what = e.seed ? `${ord(e.seed)} seed${e.region ? ', ' + HB.esc(e.region) + ' region' : ''}` : '';
-      const status = e.champion ? '<b class="good">Champion</b>' : e.alive ? '' : '<span class="muted">Eliminated</span>';
-      const url = `postseason.html?${season ? 'season=' + season + '&' : ''}t=${e.key}${e.region ? '&r=' + encodeURIComponent(e.region) : ''}`;
+      const status = e.champion ? '<b class="good">Champion</b>' : e.alive ? '' : `<span class="muted">${e.lost_in ? 'Lost in ' + HB.esc(e.lost_in.replace(/^(\d)(st|nd|rd|th) Round$/i, (m, n) => ['', 'first', 'second', 'third'][n] ? ['', 'First', 'Second', 'Third'][n] + ' round' : m)) : 'Eliminated'}</span>`;
+      const url = e.key === 'conf' ? e.link : `postseason.html?${season ? 'season=' + season + '&' : ''}t=${e.key}${e.region ? '&r=' + encodeURIComponent(e.region) : ''}`;
       const reach = (e.reach || []).length ? `<div class="mini-tiles" style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))">` +
         e.reach.map(([k, v]) => `<div><span>${HB.esc(k)}</span><b>${fmtP(v)}</b></div>`).join('') + '</div>' : '';
       return `<div style="display: flex; flex-direction: column; gap: 8px">
         <div class="row" style="justify-content: space-between"><div><b>${HB.esc(e.name)}</b>${what ? ' · ' + what : ''}${status ? ' · ' + status : ''}</div>
-        <a href="${url}" style="font-weight: 600; text-decoration: none">Bracket →</a></div>
+        ${url ? `<a href="${url}" style="font-weight: 600; text-decoration: none">Bracket →</a>` : ''}</div>
         ${reach ? `<div class="small muted strong" style="text-transform: uppercase; letter-spacing: .5px">Chance to reach</div>${reach}` : ''}</div>`;
     }).join('');
   }

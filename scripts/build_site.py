@@ -361,17 +361,35 @@ def postseason_json(key, sport, season, games, teams, final, as_of=None, ratings
             "teams": {t: {"name": names.get(t) or teams.get(t, {}).get("team", ""), "rk": rank.get(t)} for t in ids if t}}
 
 
-def team_postseason(pj):
-    """{team_id: [what the team page shows for each tournament the team is in]}."""
+def team_postseason(pj, games=None, sport=None, season=None, final=False):
+    """{team_id: [what the team page shows for each tournament the team is in]}:
+    the conference tournament first, then any postseason tournament."""
     out = {}
+    if games:
+        focus = sport["focus_conference_id"]
+        seeds = {r["team_id"]: num(r["position"], int)
+                 for r in read_csv(storage.sport_dir(sport["key"]) / str(season) / f"standings_conf{focus}.csv")}
+        for tid, e in postseason.conference_tourney_results(list(games.values())).items():
+            entry = {"key": "conf", "name": e["name"], "alive": e["alive"], "champion": e["champion"],
+                     "lost_in": e.get("lost_in")}
+            if e["conf_id"] == focus:
+                entry["seed"] = seeds.get(tid)
+                entry["link"] = "bigten.html?" + (f"season={season}&" if final else "") + "tab=bracket"
+            out.setdefault(tid, []).append(entry)
     if not pj:
         return out
+    lost_in = {}
+    for g in sorted(games.values() if games else [], key=postseason.sort_key):
+        t = postseason.tournament_of(g)
+        if t and g.get("completed") and len(postseason.ids_of(g)) == 2:
+            loser = [x for x in postseason.ids_of(g) if x != postseason.winner(g)][0]
+            lost_in[(t["key"], loser)] = postseason.round_label(g["note"])
     for t in pj["tournaments"]:
         if t["kind"] == "ncaa":
             alive = {o["id"]: o for o in t["odds"]}
             for tid in t["seeds"]:
                 e = {"key": t["key"], "name": t["name"], "seed": t["seeds"][tid], "region": t["team_region"].get(tid),
-                     "alive": tid in alive, "champion": t["champion"] == tid}
+                     "alive": tid in alive, "champion": t["champion"] == tid, "lost_in": lost_in.get((t["key"], tid))}
                 if tid in alive and not t["champion"]:
                     e["reach"] = [[c, alive[tid]["r"][i]] for i, c in enumerate(t["cols"]) if t["show"][i]]
                 out.setdefault(tid, []).append(e)
@@ -383,7 +401,8 @@ def team_postseason(pj):
                     for sl in gm["slots"]:
                         field.update([sl["id"]] if "id" in sl else sl.get("ids", []))
             for tid in field:
-                e = {"key": t["key"], "name": t["name"], "alive": tid in alive, "champion": t["champion"] == tid}
+                e = {"key": t["key"], "name": t["name"], "alive": tid in alive, "champion": t["champion"] == tid,
+                     "lost_in": lost_in.get((t["key"], tid))}
                 if tid in alive and not t["champion"]:
                     o = alive[tid]
                     e["reach"] = ([["Next game", o["next"]]] if o["next"] is not None else []) + \
@@ -431,7 +450,7 @@ def main():
                 write_json(out_dir / "postseason.json", pj)
                 entry["postseason"] = [t["key"] for t in pj["tournaments"]]
             ctx = {"key": key, "season": season, "games": games, "preds": preds, "rankings": rk,
-                   "postseason": team_postseason(pj), "conf_label": lambda cid, s=season: conf_name(cid, s),
+                   "postseason": team_postseason(pj, games, dict(sport, key=key), season, final), "conf_label": lambda cid, s=season: conf_name(cid, s),
                    "drop_statuses": DROP_STATUSES, "season_confs": season_conferences(games),
                    "ratings_meta": json.loads(meta_path.read_text()) if meta_path.exists() else {},
                    "outlook": json.loads(outlook_path.read_text()) if outlook_path.exists() and not final else None,

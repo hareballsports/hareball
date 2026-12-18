@@ -70,6 +70,40 @@ def tag(g, conf_name):
     return None
 
 
+def round_label(note):
+    """The round part of a game's note, e.g. "Quarterfinal" or "Sweet 16"."""
+    if " - " in note:
+        return note.split(" - ")[-1].strip()
+    return open_round(note)
+
+
+def conference_tourney_results(games):
+    """{team_id: {"conf_id", "name", "games", "alive", "champion", "lost_in"}} from each conference's own tournament."""
+    by_conf = {}
+    for g in games:
+        if is_conf_tourney(g) and g.get("on_schedule", True):
+            by_conf.setdefault(g["home_conf_id"], []).append(g)
+    out = {}
+    for conf, gs in by_conf.items():
+        gs.sort(key=sort_key)
+        played = [g for g in gs if g.get("completed") and len(ids_of(g)) == 2]
+        title = gs[-1] if gs and ("final" in round_label(gs[-1]["note"]).lower() or "championship" in round_label(gs[-1]["note"]).lower()) else None
+        champ = winner(title) if title is not None and title.get("completed") and len(ids_of(title)) == 2 else None
+        name = re.split(r" - ", gs[0]["note"])[0].strip() if gs else ""
+        for g in gs:
+            for t in ids_of(g):
+                e = out.setdefault(t, {"conf_id": conf, "name": name, "games": 0, "alive": True, "champion": t == champ})
+                if g in played:
+                    e["games"] += 1
+                    if winner(g) != t:
+                        e["alive"], e["lost_in"] = False, round_label(g["note"])
+        if champ:
+            for t, e in out.items():
+                if e["conf_id"] == conf and t != champ:
+                    e["alive"] = False
+    return out
+
+
 def is_tourney_day_game(g):
     return bool(tournament_of(g) or is_conf_tourney(g))
 
