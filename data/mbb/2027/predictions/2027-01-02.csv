@@ -1,6 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-02,11:00 AM,401902306,Kentucky,Oklahoma,False,69.3,69.3,-0.0,0.5,Kentucky,0.5,2026-12-17 10:59 PM,False,live,Scheduled,,,,,96,201
 2027-01-02,11:00 AM,401905219,Towson,Campbell,False,70.7,69.0,-1.7,0.441,Towson,0.559,2026-12-17 09:59 PM,False,live,Scheduled,,,,,119,2097
+2027-01-02,11:00 AM,401913273,New Hampshire,UMass Lowell,False,60.5,67.2,6.7,0.72,UMass Lowell,0.72,2026-12-17 09:59 PM,False,live,Scheduled,,,,,160,2349
 2027-01-02,11:00 AM,401918105,Georgia Tech,Syracuse,False,73.8,89.6,15.7,0.914,Syracuse,0.914,2026-12-17 09:59 PM,False,live,Scheduled,,,,,59,183
 2027-01-02,11:00 AM,401920585,Seton Hall,Xavier,False,68.2,68.8,0.5,0.518,Xavier,0.518,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2550,2752
 2027-01-02,11:00 AM,401921893,Ohio State,Iowa,False,72.6,75.0,2.4,0.583,Iowa,0.583,2026-12-17 10:59 PM,False,live,Scheduled,,,,,194,2294
@@ -33,7 +34,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-02,1:00 PM,401911968,Troy,James Madison,False,64.3,75.7,11.5,0.841,James Madison,0.841,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2653,256
 2027-01-02,1:00 PM,401911970,Louisiana Tech,Old Dominion,False,60.3,64.7,4.4,0.649,Old Dominion,0.649,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2348,295
 2027-01-02,1:00 PM,401913272,Vermont,Binghamton,False,70.2,70.9,0.7,0.523,Binghamton,0.523,2026-12-17 09:59 PM,False,live,Scheduled,,,,,261,2066
-2027-01-02,1:00 PM,401913273,New Hampshire,UMass Lowell,False,60.5,67.2,6.7,0.72,UMass Lowell,0.72,2026-12-17 09:59 PM,False,live,Scheduled,,,,,160,2349
 2027-01-02,1:00 PM,401917912,West Georgia,Bellarmine,False,70.4,78.7,8.3,0.765,Bellarmine,0.765,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2698,91
 2027-01-02,1:00 PM,401918103,Miami,Pittsburgh,False,75.2,74.4,-0.8,0.472,Miami,0.528,2026-12-17 09:59 PM,False,live,Scheduled,,,,,2390,221
 2027-01-02,1:00 PM,401919596,Central Connecticut,Chicago State,False,60.2,67.1,6.9,0.726,Chicago State,0.726,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2115,2130
