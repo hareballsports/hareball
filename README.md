@@ -27,6 +27,7 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
    - **Offseason:** nothing, except a full check every Monday at 5 AM.
    - Box scores for finished Division I vs Division I games, a batch per run until caught up.
 2. **`scripts/pull_inputs.py`** copies the Sheet's Overrides tab into `data/inputs/`.
+   Then **`scripts/save_brackets.py`** saves any NIT/Crown/CBI bracket typed there (see below).
 3. **`scripts/build_standings.py`** rebuilds Big Ten standings with the official tiebreakers, the daily
    standings history, the projected tournament bracket, and checks past seasons against the official seeds.
 4. **`scripts/build_ratings.py`** fits the ratings model, saves the daily ratings snapshot, and
@@ -63,6 +64,10 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/formats.py` | Tournament brackets, official seeds for testing, tiebreaker reading options |
 | `data/<sport>/<season>/games.csv` | Every game: schedule, status and scores |
 | `data/<sport>/<season>/team_box.csv` | One row per team per game: box score stats |
+| `data/<sport>/<season>/bracket_<nit/crown/cbi>.json` | NIT, Crown or CBI bracket typed in the Overrides tab, saved once every name matched |
+| `hareball/bracket_input.py` | Reads typed NIT/Crown/CBI brackets and matches team names |
+| `scripts/save_brackets.py` | Saves typed brackets each run and reports problems to the Status tab |
+| `tests/brackets_check.py` | Checks typed brackets against 2025-26 (name matching, every finished game placed, odds add up) |
 | `data/<sport>/<season>/ncaa_bracket.json` | NCAA Tournament bracket order from ESPN (which regions meet in the Final Four), saved once a season |
 | `data/<sport>/teams.csv` | Team list with conference and colors |
 | `data/<sport>/<season>/standings_conf<id>.csv` | Standings today (or final), with tiebreaker notes |
@@ -94,6 +99,16 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
   in the Overrides tab with `field` = `final_four`, `value` like `East-South`, `game_id` left blank, does the same.
   With neither, Final and Champion odds average the three possible pairings. Once the Final Four games are set,
   ESPN's games take over. To read the page again (say ESPN fixed a mistake), delete that file.
+- **Give the NIT, Crown or CBI a full bracket** (ESPN publishes none, so otherwise the page goes round by round):
+  a row in the Overrides tab with `sport` = `mbb`, `game_id` blank, `field` = `bracket_nit` (or `bracket_crown`,
+  `bracket_cbi`), and `value` = the teams from the top of the bracket to the bottom, separated by commas, with `bye`
+  for an empty spot. ESPN's short name, full name, abbreviation (SFA) or team id all work; capitals, periods and
+  St./State/Saint don't matter. Names only count if ESPN lists that team in the tournament's games, so enter it
+  once ESPN shows the first-round games. If any name doesn't match exactly one team, nothing is saved and the
+  Status tab says which name and suggests spellings; until a bracket is saved, the Status tab also lists every
+  team in the tournament with the spellings that work. Once saved (`data/<sport>/<season>/bracket_<key>.json`)
+  the row can be deleted; editing the row saves the new version. If a finished game ever doesn't fit the saved
+  bracket, the page goes back to round by round.
 - **Move or turn off the postseason preview:** change or delete `postseason_preview` in `hareball/config.py`
   (shown at `postseason.html?preview=1`).
 - **Move or turn off the late-season preview:** change or delete `outlook_preview` in `hareball/config.py`;

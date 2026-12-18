@@ -1,8 +1,8 @@
 """Step 7 of each run: refresh the Status tab in the Google Sheet.
 
 The Sheet keeps only two tabs:
-  - Overrides: rows you type to count a game in the conference standings or leave it out
-    (created once, never overwritten).
+  - Overrides: rows you type (count a game in the conference standings or leave it out, the
+    Final Four pairing, NIT/Crown/CBI brackets); created once, never overwritten.
   - Status: when data last updated and what the last run did (rewritten every run).
 All data lives in the repository's data/ folder; the Sheet is no longer a mirror of it.
 Any other tab is removed.
@@ -60,6 +60,7 @@ def main():
                 if r.get("recalculated_games"):
                     status.append([f"{L} {r['season']} recalculated predictions: winners picked",
                                    f"{r['recalculated_winner_pct']}% of {r['recalculated_games']} (avg miss {r['recalculated_avg_miss']} pts)"])
+            status += storage.load_json_run("brackets_status.json") or []
             checks = storage.load_json_run("standings_checks.json") or {}
             for c in checks.values():
                 if c["sport"] in dict(members):
