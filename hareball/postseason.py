@@ -6,9 +6,11 @@ Everything here is worked out from the games ESPN lists, so nothing needs typing
     is cancelled) simply doesn't show.
   - NCAA Tournament: ESPN gives each team's seed and region, so the whole bracket is known from
     Selection Sunday. Round-by-round odds are exact (every outcome weighed by the ratings model),
-    on neutral courts. The one thing ESPN doesn't say is which regions meet in the Final Four:
-    until those games are set, type it in the Overrides tab (field final_four, value like
-    "East-South"); without it, Final and Champion odds average the three possible pairings.
+    on neutral courts. The scoreboard doesn't say which regions meet in the Final Four, so the
+    data job reads it from ESPN's bracket page once, after Selection Sunday, and saves it
+    (data/<sport>/<season>/ncaa_bracket.json; never fetched again that season). If that page
+    can't be read, type it in the Overrides tab (field final_four, value like "East-South");
+    without either, Final and Champion odds average the three possible pairings.
   - NIT, Crown, CBI: ESPN gives no seeds or bracket, only each game once it's scheduled. The page
     shows the games round by round (winners line up next to their next game once it's set), each
     team's chance to win its next game, and title odds once the last four teams are paired up.
@@ -224,12 +226,21 @@ def ncaa(ctx, games, overrides=None):
     done = {frozenset(ids_of(g)): g for g in rows if ctx.done(g) and len(ids_of(g)) == 2}
     by_pair = {frozenset(ids_of(g)): g for g in rows if len(ids_of(g)) == 2}
 
-    # Final Four pairing: from the semifinal games once set, else the Overrides tab, else unknown
+    # Final Four pairing: from the semifinal games once set, else ESPN's bracket page (saved once
+    # per season by the data job), else the Overrides tab, else unknown
     pairing = None
     semis = [g for g in rows if ncaa_round(g["note"]) == 4 and len(ids_of(g)) == 2]
     if len(semis) == 2:
         pairing = [tuple(region.get(t) for t in ids_of(g)) for g in sorted(semis, key=sort_key)]
-    elif overrides and overrides.get("final_four"):
+    elif overrides and overrides.get("_quarters"):
+        # Saved from ESPN's bracket page: quarters 1 and 2 meet, then 3 and 4
+        quarter = []
+        for ids in overrides["_quarters"]:
+            seen = [region[t] for t in ids if t in region]
+            quarter.append(max(set(seen), key=seen.count) if seen else None)
+        if sorted(q for q in quarter if q) == sorted(regions):
+            pairing = [(quarter[0], quarter[1]), (quarter[2], quarter[3])]
+    if not pairing and overrides and overrides.get("final_four"):
         a, b = [x.strip().title() for x in overrides["final_four"].replace("/", "-").split("-")][:2]
         if a in regions and b in regions and a != b:
             rest = [r for r in regions if r not in (a, b)]
@@ -352,9 +363,13 @@ def ncaa(ctx, games, overrides=None):
         addr({t: q * w for t, q in _play(ctx, done, by_pair, s1, s2).items()}, 6)
     if pairing:
         semis_boxes = []
-        for pr in pairing:
+        semi_ids = list((overrides or {}).get("_semis") or [])
+        for i, pr in enumerate(pairing):
             dA, dB = reg_win[pr[0]], reg_win[pr[1]]
-            b = box(dA, dB, find_row(None, 4, list(dA) + list(dB)), 4)
+            row = find_row(None, 4, list(dA) + list(dB))
+            if not row and i < len(semi_ids):  # still TBD: ESPN's bracket page said which game this is
+                row = next((g for g in unmatched.get((None, 4), []) if g["game_id"] == semi_ids[i]), None)
+            b = box(dA, dB, row, 4)
             b["labels"] = [f"{pr[0]} winner", f"{pr[1]} winner"]
             semis_boxes.append(b)
         s1 = _play(ctx, done, by_pair, reg_win[pairing[0][0]], reg_win[pairing[0][1]])
@@ -472,6 +487,104 @@ def open_bracket(ctx, t, games):
             "started": bool(done)}
 
 
+def bracket_round_names(n):
+    """Names for n rounds, e.g. 5 -> First Round, Second Round, Quarterfinals, Semifinals, Championship."""
+    tail = ["Quarterfinals", "Semifinals", "Championship"][-n:] if n <= 3 else ["Quarterfinals", "Semifinals", "Championship"]
+    head = ["First Round", "Second Round", "Third Round", "Fourth Round"][:max(0, n - 3)]
+    return head + tail
+
+
+def fixed_bracket(ctx, t, games, slots):
+    """A tournament whose bracket was typed in the Overrides tab (see bracket_input.py).
+    Same page as the round-by-round view, but every future game is placed, with exact odds to reach
+    each round. Returns None if ESPN's games don't fit the bracket (then the round-by-round view shows)."""
+    rows = [g for g in games if (tournament_of(g) or {}).get("key") == t["key"] and g.get("on_schedule", True)]
+    if not rows or not slots:
+        return None
+    if {x for g in rows for x in ids_of(g)} - {s for s in slots if s}:
+        return None  # ESPN lists a team the bracket doesn't have
+    done = {frozenset(ids_of(g)): g for g in rows if ctx.done(g) and len(ids_of(g)) == 2}
+    by_pair = {frozenset(ids_of(g)): g for g in rows if len(ids_of(g)) == 2}
+    pool = sorted(rows, key=sort_key)
+    used = set()
+
+    def find_row(A, B):
+        """The ESPN game for this bracket spot: both teams, or one known team and a TBD."""
+        for g in pool:
+            ids = ids_of(g)
+            if g["game_id"] in used or not ids:
+                continue
+            if (len(ids) == 2 and ((ids[0] in A and ids[1] in B) or (ids[0] in B and ids[1] in A))) or \
+                    (len(ids) == 1 and ids[0] in A + B and len(A if ids[0] in A else B) == 1):
+                used.add(g["game_id"])
+                return g
+        return None
+
+    R = len(slots).bit_length() - 1
+    names = bracket_round_names(R)
+    level = [{s: 1.0} if s else {} for s in slots]
+    reach = {s: [0.0] * R for s in slots if s}
+    cols = []
+    for k in range(R):
+        boxes, nxt = [], []
+        for i in range(0, len(level), 2):
+            dA, dB = level[i], level[i + 1]
+            A = [x for x, q in dA.items() if q > 1e-9]
+            B = [x for x, q in dB.items() if q > 1e-9]
+            if not dA or not dB:  # a bye: the other side moves on
+                d = dA or dB
+                nxt.append(d)
+                boxes.append({"bye": True, "when": None, "tv": "", "slots": [{"ids": sorted(d, key=lambda x: -d[x])}, {"ids": []}],
+                              "labels": ["", "Bye"]})
+                continue
+            row = find_row(A, B)
+            win = _play(ctx, done, by_pair, dA, dB)
+            nxt.append(win)
+            b = {"when": start_utc(row) if row else None, "tv": (row or {}).get("tv", ""), "slots": []}
+            fin = done.get(frozenset((A[0], B[0]))) if len(A) == 1 and len(B) == 1 else None
+            if fin:
+                b["final"] = True
+                b["slots"] = [{"id": x, "score": score(fin, x), "won": winner(fin) == x} for x in (A[0], B[0])]
+            else:
+                for ids in (A, B):
+                    ids = sorted(ids, key=lambda x: -win.get(x, 0))
+                    sl = {"ids": ids, "p": round(sum(win.get(x, 0) for x in ids) * 100, 1)}
+                    if row and len(ids) == 1 and not row.get("neutral_site") and row.get("home_id") == ids[0]:
+                        sl["home"] = True
+                    b["slots"].append(sl)
+                if len(A) == 1 and len(B) == 1:
+                    m = ctx.margin(A[0], B[0], site_for(row, A[0]))
+                    b["pick"] = {"side": 0 if m >= 0 else 1, "by": round(abs(m), 1)}
+                else:
+                    b["likely"] = [max(A, key=lambda x: dA[x]), max(B, key=lambda x: dB[x])]
+            boxes.append(b)
+        for d in nxt:
+            for x, q in d.items():
+                reach[x][k] += q
+        cols.append({"name": names[k], "games": boxes})
+        level = nxt
+    if any(g["game_id"] not in used for g in done.values()):
+        return None  # a finished game that doesn't fit the bracket: the typed bracket must be wrong
+
+    lost = {x for g in done.values() for x in ids_of(g) if winner(g) != x}
+    alive = [x for x in reach if x not in lost]
+    nxt_game = {}
+    for g in rows:
+        ids = ids_of(g)
+        if len(ids) == 2 and not ctx.done(g):
+            p_home = ctx.p(g["home_id"], g["away_id"], 0 if g.get("neutral_site") else 1)
+            nxt_game[g["home_id"]], nxt_game[g["away_id"]] = p_home, 1 - p_home
+    odds = [{"id": x, "r": [round(q * 100, 2) for q in reach[x]],
+             "next": round(nxt_game[x] * 100, 1) if x in nxt_game else None,
+             "title": round(reach[x][-1] * 100, 2)} for x in alive]
+    odds.sort(key=lambda o: [-v for v in reversed(o["r"])])
+    show = [any(o["r"][i] < 99.95 for o in odds) for i in range(R - 1)] + [True]
+    champ = alive[0] if len(alive) == 1 and done else None
+    return {"key": t["key"], "name": t["name"], "kind": "fixed", "views": {"Bracket": cols}, "odds": odds,
+            "cols": names[1:] + ["Champion"], "show": show, "title_known": True,
+            "field": len(reach), "alive": len(alive), "champion": champ, "started": bool(done)}
+
+
 def as_it_stood(games, as_of):
     """Copies of the postseason games as ESPN listed them at the end of as_of (for the preview):
     later games lose any team that still had to win a game after that day, and nothing after it is final."""
@@ -495,7 +608,7 @@ def build(ctx, games, overrides=None):
     if n:
         out.append(n)
     for t in TOURNAMENTS[1:]:
-        o = open_bracket(ctx, t, games)
+        o = fixed_bracket(ctx, t, games, (overrides or {}).get("_bracket_" + t["key"])) or open_bracket(ctx, t, games)
         if o:
             out.append(o)
     return out

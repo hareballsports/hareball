@@ -49,6 +49,10 @@ jobs:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
 
+      - name: Save NIT / Crown / CBI brackets typed in the Overrides tab
+        if: always() && steps.fetch.outputs.skip != 'true'
+        run: python scripts/save_brackets.py
+
       - name: Build standings and tiebreakers
         if: always() && steps.fetch.outputs.skip != 'true'
         run: python scripts/build_standings.py

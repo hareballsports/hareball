@@ -342,7 +342,16 @@ def postseason_json(key, sport, season, games, teams, final, as_of=None, ratings
             names[g[f"{s}_id"]] = g[f"{s}_team"]
     ctx = postseason.Ctx(model, names, as_of)
     rows = list(games.values()) if not as_of else postseason.as_it_stood(games.values(), as_of)
-    tours = postseason.build(ctx, rows, load_overrides(key))
+    overrides = load_overrides(key)
+    saved = sdir / "ncaa_bracket.json"
+    if saved.exists():
+        found = json.loads(saved.read_text())
+        overrides["_quarters"], overrides["_semis"] = found.get("quarters"), found.get("semis")
+    for tkey in ("nit", "crown", "cbi"):  # brackets typed in the Overrides tab, saved by save_brackets.py
+        typed = sdir / f"bracket_{tkey}.json"
+        if typed.exists():
+            overrides["_bracket_" + tkey] = json.loads(typed.read_text()).get("slots")
+    tours = postseason.build(ctx, rows, overrides)
     if not tours:
         return None
     ids = set()
@@ -405,8 +414,11 @@ def team_postseason(pj, games=None, sport=None, season=None, final=False):
                      "lost_in": lost_in.get((t["key"], tid))}
                 if tid in alive and not t["champion"]:
                     o = alive[tid]
-                    e["reach"] = ([["Next game", o["next"]]] if o["next"] is not None else []) + \
-                        ([["Champion", o["title"]]] if o["title"] is not None else [])
+                    if t.get("cols"):  # bracket known: chance to reach each round
+                        e["reach"] = [[c, o["r"][i]] for i, c in enumerate(t["cols"]) if t["show"][i]]
+                    else:
+                        e["reach"] = ([["Next game", o["next"]]] if o["next"] is not None else []) + \
+                            ([["Champion", o["title"]]] if o["title"] is not None else [])
                 out.setdefault(tid, []).append(e)
     return out
 

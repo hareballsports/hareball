@@ -91,7 +91,8 @@
         `<span class="sc${g.final ? '' : ' p'}">${right}</span></div>`;
     }).join('');
     let l1, l2 = '';
-    if (g.final) l1 = 'Final' + (g.when ? ' · ' + day(g.when) : '');
+    if (g.bye) l1 = 'Bye: moves on to the next round';
+    else if (g.final) l1 = 'Final' + (g.when ? ' · ' + day(g.when) : '');
     else {
       l1 = g.when ? `${day(g.when)} · ${HB.timeText(g.when)}` : 'Time to be set';
       if (g.tv) l1 += ' · ' + HB.esc(g.tv.replace(/ \/ /g, '/'));
@@ -149,6 +150,16 @@
       $('od-legend').innerHTML = `<span>${gone ? `The ${gone} eliminated teams are left off, and rounds every remaining team is sure to reach drop off. ` : ''}` +
         `Every game still to play is worked out on a neutral court with Hareball ratings, and finished games count as played. Odds are exact, not simulated.</span>` +
         (T.pairing_known ? '' : '<span>Which regions meet in the Final Four isn\'t set yet, so Final and Champion odds average the three possible pairings.</span>');
+    } else if (T.cols) {
+      // Bracket typed in the Overrides tab: chance to reach each round
+      const cols = T.cols.map((c, i) => [c, i]).filter(([, i]) => T.show[i]);
+      $('od-h').textContent = 'Chance to reach each round';
+      $('odds').innerHTML = `<thead><tr><th>Team</th><th>Hareball rank</th>${cols.map(([c]) => `<th>${HB.esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+        rows.map(o => `<tr><td>${link(o.id)}</td><td class="muted">${(P.teams[o.id] || {}).rk ? '#' + P.teams[o.id].rk : ''}</td>` +
+          cols.map(([c, i]) => i === T.cols.length - 1 ? `<td><span class="champ-cell" style="${shade(o.r[i])}">${pct(o.r[i])}</span></td>` : `<td>${pct(o.r[i])}</td>`).join('') + '</tr>').join('') + '</tbody>';
+      const gone = T.field - T.alive;
+      $('od-legend').innerHTML = `<span>${gone ? `The ${gone} eliminated teams are left off, and rounds every remaining team is sure to reach drop off. ` : ''}` +
+        `Odds are exact: every game still to play is weighed with Hareball ratings, with home court where ESPN lists a game on a team's own floor (neutral for games not scheduled yet).</span>`;
     } else {
       $('od-h').textContent = T.title_known ? 'Chance to win' : 'Chance to win the next game';
       $('odds').innerHTML = `<thead><tr><th>Team</th><th>Hareball rank</th><th>Next game</th>${T.title_known ? '<th>Champion</th>' : ''}</tr></thead><tbody>` +

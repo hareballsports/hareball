@@ -17,6 +17,8 @@ SPORTS = {
         "season_start": (11, 1),
         "season_end": (4, 15),
         "season_named_by": "end_year",
+        # Read the Final Four pairing from ESPN's NCAA Tournament bracket page, once a season
+        "ncaa_bracket": True,
         "focus_conference_id": "7",          # ESPN's id for the Big Ten
         "focus_conference_name": "Big Ten",
         # Shows the late-season features (exact odds, clinch marks, scenario table) on a past season
