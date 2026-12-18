@@ -6,7 +6,7 @@ Nothing here is saved back to the repository: the files are rebuilt from data/ o
 
   site/data/meta.json                         seasons, the default season, when the data was updated
   site/data/<sport>/<season>/rankings.json    ratings (final for finished seasons)
-  site/data/<sport>/<season>/conf<id>.json    focus conference standings, bracket (current season)
+  site/data/<sport>/<season>/conf<id>.json    focus conference standings, bracket (final for past seasons)
   site/data/<sport>/<season>/days.json        every game day with its game count
   site/data/<sport>/<season>/days/<date>.json every game that day with predictions and results
   site/data/<sport>/<season>/postseason.json  NCAA Tournament, NIT, Crown, CBI brackets and odds
@@ -445,10 +445,15 @@ def main():
                 days = build_days(key, season, games, read_csv(sdir / "ratings.csv"), teams,
                                   rk["published"], out_dir)
                 entry["days"] = len(days)
-                cj = conference_json(key, sport, season, games, teams)
-                if cj:
-                    write_json(out_dir / f"conf{sport['focus_conference_id']}.json", cj)
-                    entry["conference"] = sport["focus_conference_id"]
+            # Conference page: live for the current season; final standings, chart and bracket for past ones
+            cj = conference_json(key, sport, season, games, teams)
+            if cj:
+                if final:
+                    cj.pop("scenario", None)   # every game is played: nothing left to pick
+                    cj.pop("outlook", None)
+                    cj["final"] = True
+                write_json(out_dir / f"conf{sport['focus_conference_id']}.json", cj)
+                entry["conference"] = sport["focus_conference_id"]
             pprev = sport.get("postseason_preview")
             if pprev and pprev["season"] == season:
                 hist = sdir / "ratings_history"
