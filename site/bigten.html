@@ -361,23 +361,29 @@
     const ol = C.outlook;
     $('odds-wrap').hidden = scen || !ol;
     if (scen || !ol) return;
-    const idx = name => C.rounds.indexOf(name);
-    const cols = [['Quarterfinals', idx('Quarterfinals')], ['Semifinals', idx('Semifinals')],
-      ['Final', idx('Championship')], ['Champion', C.rounds.length]].filter(c => c[1] >= 0);
+    // Same rules as the Postseason page: eliminated teams drop off (and teams that can't make the
+    // tournament), and a round's column drops off once every team left is sure to reach it.
     const fmtP = v => (!v ? '–' : v < 0.5 ? '<1%' : v >= 99.5 && v < 100 ? '>99%' : Math.round(v) + '%');
     const out = new Set(Object.values(res).map(r => Object.keys(r.score).find(t => t !== r.winner)));
+    const champIdx = C.rounds.length;
     const rows = C.standings.map(r => ({id: r.id, team: r.team, v: (ol.teams[r.id] || {rounds: []}).rounds}))
-      .sort((a, b) => (b.v[C.rounds.length] - a.v[C.rounds.length]) || (b.v[cols[0][1]] - a.v[cols[0][1]]));
+      .filter(r => !out.has(r.id) && (r.v[0] || 0) > 0)
+      .sort((a, b) => { for (let i = champIdx; i >= 0; i--) { const d = (b.v[i] || 0) - (a.v[i] || 0); if (Math.abs(d) > 1e-9) return d; } return 0; });
+    const name = i => i === champIdx ? 'Champion' : C.rounds[i] === 'Championship' ? 'Final' : C.rounds[i];
+    const cols = C.rounds.map((r, i) => [name(i), i]).filter(([, i]) => rows.some(r => (r.v[i] || 0) < 99.95))
+      .concat([['Champion', champIdx]]);
+    if (!rows.length || champ) { $('odds-wrap').hidden = true; return; }
     $('odds').innerHTML = `<thead><tr><th scope="col">Team</th>${cols.map(c => `<th scope="col">${c[0]}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(r => `<tr${out.has(r.id) ? ' class="odds-out"' : ''}><td class="strong">${HB.teamLink(r.id, r.team, C.final ? C.season : "")}${out.has(r.id) ? '<span class="out-tag">Out</span>' : ''}</td>${cols.map((c, i) => {
+      <tbody>${rows.map(r => `<tr><td class="strong">${HB.teamLink(r.id, r.team, C.final ? C.season : "")}</td>${cols.map((c, i) => {
         const v = r.v[c[1]] || 0;
         const t = i === cols.length - 1 && v && v < 10 ? (v < 0.05 ? '<0.1%' : v.toFixed(1) + '%') : fmtP(v);
         return `<td${i === cols.length - 1 ? ' class="champ"' : ''}>${t}</td>`;
       }).join('')}</tr>`).join('')}</tbody>`;
-    $('odds-legend').textContent = anyPlayed
+    const gone = C.standings.length - rows.length;
+    $('odds-legend').textContent = (gone ? `${gone === 1 ? 'The team that is out is' : `The ${gone} teams that are out are`} left off, and rounds every remaining team is sure to reach drop off. ` : 'Rounds every team is sure to reach drop off. ') + (anyPlayed
       ? 'Chance to reach each round. Finished tournament games count as played, and every game still to come is played out on a neutral court.'
       : !C.left ? 'Chance to reach each round from the final seeding, with every tournament game played out on a neutral court.'
-      : `Chance to reach each round, from the same ${ol.exact ? ol.outcomes.toLocaleString() + ' possible finishes' : ol.sims.toLocaleString() + ' simulated seasons'}, with every tournament game played out on a neutral court.`;
+      : `Chance to reach each round, from the same ${ol.exact ? ol.outcomes.toLocaleString() + ' possible finishes' : ol.sims.toLocaleString() + ' simulated seasons'}, with every tournament game played out on a neutral court.`);
   }
 
   // ---------------------------------------------------------------- render: scenario generator
