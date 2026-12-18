@@ -1,12 +1,12 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-19,11:00 PM,401902410,Vanderbilt,Texas A&M,False,87.4,79.1,-8.3,0.236,Vanderbilt,0.764,2026-12-18 03:48 PM,False,live,Scheduled,,,,,238,245
-2027-02-19,11:00 PM,401902412,Arkansas,Kentucky,False,73.7,75.2,1.5,0.551,Kentucky,0.551,2026-12-18 03:48 PM,False,live,Scheduled,,,,,8,96
+2027-02-19,11:00 PM,401902410,Vanderbilt,Texas A&M,False,87.4,79.1,-8.3,0.237,Vanderbilt,0.763,2026-12-18 05:44 PM,False,live,Scheduled,,,,,238,245
+2027-02-19,11:00 PM,401902412,Arkansas,Kentucky,False,73.8,75.2,1.5,0.551,Kentucky,0.551,2026-12-18 05:44 PM,False,live,Scheduled,,,,,8,96
 2027-02-19,11:00 PM,401911149,Eastern Michigan,Akron,False,59.5,68.7,9.2,0.788,Akron,0.788,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2199,2006
-2027-02-19,11:00 PM,401911489,Wyoming,San José State,False,80.0,72.5,-7.5,0.256,Wyoming,0.744,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2751,23
-2027-02-19,11:00 PM,401917657,San Diego,Portland,False,77.9,68.0,-9.8,0.197,San Diego,0.803,2026-12-18 03:48 PM,False,live,Scheduled,,,,,301,2501
-2027-02-19,11:00 PM,401922736,Kansas,Arizona,False,83.5,85.2,1.7,0.558,Arizona,0.558,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2305,12
+2027-02-19,11:00 PM,401911489,Wyoming,San José State,False,79.9,72.4,-7.5,0.258,Wyoming,0.742,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2751,23
+2027-02-19,11:00 PM,401917657,San Diego,Portland,False,77.9,68.1,-9.8,0.197,San Diego,0.803,2026-12-18 05:44 PM,False,live,Scheduled,,,,,301,2501
+2027-02-19,11:00 PM,401922736,Kansas,Arizona,False,83.5,85.1,1.6,0.556,Arizona,0.556,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2305,12
 2027-02-19,11:00 PM,401922740,West Virginia,Baylor,False,71.6,69.4,-2.2,0.423,West Virginia,0.577,2026-12-18 03:48 PM,False,live,Scheduled,,,,,277,239
-2027-02-19,11:00 PM,401925732,Bethune-Cookman,Alabama A&M,False,75.0,70.4,-4.6,0.345,Bethune-Cookman,0.655,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2065,2010
+2027-02-19,11:00 PM,401925732,Bethune-Cookman,Alabama A&M,False,75.0,70.4,-4.6,0.344,Bethune-Cookman,0.656,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2065,2010
 2027-02-19,11:00 PM,401925747,Mississippi Valley State,Texas Southern,False,73.1,75.8,2.6,0.591,Texas Southern,0.591,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2400,2640
 2027-02-19,4:00 PM,401927303,Saint Joseph's,Dayton,False,69.7,71.5,1.9,0.564,Dayton,0.564,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2603,2168
 2027-02-19,5:00 PM,401924880,Saint Peter's,Sacred Heart,False,67.1,70.0,2.9,0.6,Sacred Heart,0.6,2026-12-17 08:57 PM,False,live,Scheduled,,,,,2612,2529
@@ -17,7 +17,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-19,6:00 PM,401920943,Mount St. Mary's,Marist,False,60.3,66.3,6.0,0.699,Marist,0.699,2026-12-17 09:59 PM,False,live,Scheduled,,,,,116,2368
 2027-02-19,6:00 PM,401921229,Iona,Manhattan,False,69.1,67.1,-2.0,0.432,Iona,0.568,2026-12-18 03:48 PM,False,live,Scheduled,,,,,314,2363
 2027-02-19,6:00 PM,401924874,Rider,Siena,False,78.6,100.2,21.6,0.97,Siena,0.97,2026-12-17 08:57 PM,False,live,Scheduled,,,,,2520,2561
-2027-02-19,6:00 PM,401927304,Saint Louis,VCU,False,79.1,82.3,3.2,0.611,VCU,0.611,2026-12-18 03:48 PM,False,live,Scheduled,,,,,139,2670
+2027-02-19,6:00 PM,401927304,Saint Louis,VCU,False,79.0,82.2,3.2,0.609,VCU,0.609,2026-12-18 05:44 PM,False,live,Scheduled,,,,,139,2670
 2027-02-19,6:30 PM,401919303,Cleveland State,Green Bay,False,68.9,76.8,7.9,0.753,Green Bay,0.753,2026-12-17 10:59 PM,False,live,Scheduled,,,,,325,2739
 2027-02-19,7:00 PM,401919302,IU Indianapolis,Milwaukee,False,78.1,79.1,1.0,0.534,Milwaukee,0.534,2026-12-18 03:48 PM,False,live,Scheduled,,,,,85,270
 2027-02-19,7:00 PM,401921796,Indiana,Wisconsin,False,79.8,68.9,-11.0,0.17,Indiana,0.83,2026-12-18 03:48 PM,False,live,Scheduled,,,,,84,275

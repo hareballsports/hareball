@@ -1,8 +1,8 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-01-29,11:00 PM,401902364,Auburn,Alabama,False,86.1,84.5,-1.7,0.442,Auburn,0.558,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2,333
+2027-01-29,11:00 PM,401902364,Auburn,Alabama,False,86.2,84.5,-1.7,0.443,Auburn,0.557,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2,333
 2027-01-29,11:00 PM,401902369,Florida,Tennessee,False,72.0,69.2,-2.9,0.402,Florida,0.598,2026-12-18 03:48 PM,False,live,Scheduled,,,,,57,2633
 2027-01-29,11:00 PM,401912715,Illinois,North Carolina,True,100.3,80.6,-19.7,0.043,Illinois,0.957,2026-12-17 10:59 PM,False,live,Scheduled,,,,,356,153
-2027-01-29,11:00 PM,401918170,Duke,Clemson,False,75.3,64.5,-10.8,0.173,Duke,0.827,2026-12-17 10:59 PM,False,live,Scheduled,,,,,150,228
+2027-01-29,11:00 PM,401918170,Duke,Clemson,False,75.2,64.3,-10.9,0.173,Duke,0.827,2026-12-18 05:44 PM,False,live,Scheduled,,,,,150,228
 2027-01-29,11:00 PM,401921947,Ohio State,Michigan,False,85.9,86.9,1.0,0.535,Michigan,0.535,2026-12-18 03:48 PM,False,live,Scheduled,,,,,194,130
 2027-01-29,11:00 PM,401921948,Purdue,Michigan State,False,66.7,72.3,5.6,0.688,Michigan State,0.688,2026-12-17 09:59 PM,False,live,Scheduled,,,,,2509,127
 2027-01-29,11:00 PM,401922571,Belmont,Southern Illinois,False,72.8,77.6,4.8,0.662,Southern Illinois,0.662,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2057,79
@@ -17,13 +17,13 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-29,6:00 PM,401911122,Miami (OH),Ohio,False,87.4,85.3,-2.2,0.426,Miami (OH),0.574,2026-12-18 03:48 PM,False,live,Scheduled,,,,,193,195
 2027-01-29,6:00 PM,401911324,Brown,Dartmouth,False,70.8,76.6,5.8,0.694,Dartmouth,0.694,2026-12-18 03:48 PM,False,live,Scheduled,,,,,225,159
 2027-01-29,6:00 PM,401911414,Cornell,Pennsylvania,False,84.5,90.4,5.9,0.697,Pennsylvania,0.697,2026-12-18 03:48 PM,False,live,Scheduled,,,,,172,219
-2027-01-29,6:00 PM,401920365,Yale,Harvard,False,62.1,60.7,-1.5,0.45,Yale,0.55,2026-12-18 03:48 PM,False,live,Scheduled,,,,,43,108
-2027-01-29,6:00 PM,401920392,Canisius,Saint Peter's,False,57.8,67.2,9.4,0.792,Saint Peter's,0.792,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2099,2612
+2027-01-29,6:00 PM,401920365,Yale,Harvard,False,62.2,60.7,-1.5,0.449,Yale,0.551,2026-12-18 05:44 PM,False,live,Scheduled,,,,,43,108
+2027-01-29,6:00 PM,401920392,Canisius,Saint Peter's,False,57.8,67.2,9.3,0.792,Saint Peter's,0.792,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2099,2612
 2027-01-29,6:00 PM,401920938,Merrimack,Mount St. Mary's,False,67.7,60.5,-7.2,0.265,Merrimack,0.735,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2771,116
 2027-01-29,6:00 PM,401921203,Iona,Marist,False,60.7,57.8,-2.9,0.401,Iona,0.599,2026-12-18 01:54 PM,False,live,Scheduled,,,,,314,2368
 2027-01-29,6:00 PM,401924713,Columbia,Princeton,False,71.1,72.7,1.6,0.556,Princeton,0.556,2026-12-17 09:59 PM,False,live,Scheduled,,,,,171,163
 2027-01-29,6:00 PM,401924790,Niagara,Manhattan,False,73.2,78.1,5.0,0.667,Manhattan,0.667,2026-12-17 10:59 PM,False,live,Scheduled,,,,,315,2363
 2027-01-29,6:00 PM,401924867,Quinnipiac,Siena,False,80.9,96.0,15.1,0.906,Siena,0.906,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2514,2561
 2027-01-29,6:00 PM,401924873,Sacred Heart,Rider,False,81.2,78.6,-2.6,0.41,Sacred Heart,0.59,2026-12-17 09:59 PM,False,live,Scheduled,,,,,2529,2520
-2027-01-29,7:00 PM,401920624,UConn,St. John's,False,74.8,77.4,2.7,0.592,St. John's,0.592,2026-12-18 03:48 PM,False,live,Scheduled,,,,,41,2599
-2027-01-29,8:00 PM,401905721,North Dakota State,North Dakota,False,81.3,84.9,3.6,0.624,North Dakota,0.624,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2449,155
+2027-01-29,7:00 PM,401920624,UConn,St. John's,False,74.8,77.5,2.7,0.593,St. John's,0.593,2026-12-18 05:44 PM,False,live,Scheduled,,,,,41,2599
+2027-01-29,8:00 PM,401905721,North Dakota State,North Dakota,False,81.2,84.9,3.6,0.624,North Dakota,0.624,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2449,155
