@@ -20,6 +20,9 @@ _session.headers["User-Agent"] = "Mozilla/5.0 (Hareball data updater)"
 
 LOCAL_TZ = ZoneInfo(config.TIMEZONE)
 
+# How ESPN labels NCAA Tournament games, e.g. "NCAA Men's Basketball Championship - East Region - 1st Round"
+NCAA_NOTE = "NCAA Men's Basketball Championship"
+
 
 def get_json(url, params=None, tries=4):
     """Fetch a URL and return its JSON. Retries a few times; returns None on 404."""
@@ -119,6 +122,7 @@ def parse_event(ev, season, d1_ids):
         "note": _first(notes, {}).get("headline", ""),
         "tv": " / ".join(n for b in comp.get("broadcasts") or [] for n in b.get("names") or []),
     }
+    ncaa = row["note"].startswith(NCAA_NOTE)
     for prefix, c in (("home", home), ("away", away)):
         t = c.get("team", {})
         tid = str(t.get("id", ""))
@@ -127,9 +131,16 @@ def parse_event(ev, season, d1_ids):
         row[f"{prefix}_conf_id"] = str(t.get("conferenceId", "") or "")
         row[f"{prefix}_d1"] = tid in d1_ids
         row[f"{prefix}_score"] = _score(c.get("score")) if completed else ""
-        # AP Top 25 rank at the time of the game (ESPN uses 99 for unranked)
-        ap = (c.get("curatedRank") or {}).get("current")
-        row[f"{prefix}_ap"] = ap if isinstance(ap, int) and 1 <= ap <= 25 else ""
+        # ESPN's "curated rank" is the AP Top 25 rank at the time of the game (99 = unranked),
+        # except in NCAA Tournament games, where it holds the team's tournament seed instead.
+        rank = (c.get("curatedRank") or {}).get("current")
+        rank = rank if isinstance(rank, int) else None
+        if ncaa:
+            row[f"{prefix}_ap"] = ""
+            row[f"{prefix}_seed"] = rank if rank and 1 <= rank <= 16 else ""
+        else:
+            row[f"{prefix}_ap"] = rank if rank and 1 <= rank <= 25 else ""
+            row[f"{prefix}_seed"] = ""
     return row
 
 

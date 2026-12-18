@@ -22,6 +22,9 @@ SPORTS = {
         # Shows the late-season features (exact odds, clinch marks, scenario table) on a past season
         # at bigten.html?preview=1 while the current season is too early for them. Remove to turn off.
         "outlook_preview": {"season": 2026, "as_of": "2026-03-05"},
+        # Same idea for the Postseason page: postseason.html?preview=1 shows a past tournament
+        # as it stood at the end of that day. Remove to turn off.
+        "postseason_preview": {"season": 2026, "as_of": "2026-03-22"},
         "sheet_env": "SHEET_ID",             # which GitHub secret holds this sport's Google Sheet id
         "box_scores": True,
         "ratings": {

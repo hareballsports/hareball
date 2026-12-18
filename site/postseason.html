@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- Postseason page: one tab per tournament ESPN lists (NCAA Tournament, NIT, College Basketball Crown, CBI),
+     each with its bracket (times, TV and picks in every game) and the chance of each team reaching each round.
+     Data comes from site/data/<sport>/<season>/postseason.json, built by scripts/build_site.py with
+     hareball/postseason.py. postseason.html?preview=1 shows last season's tournament as it stood mid-way. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hareball · Postseason</title>
+<meta name="description" content="NCAA Tournament, NIT, College Basketball Crown and CBI brackets with Hareball's picks and each team's chance to reach every round.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hareball.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div class="title">
+      <h1>Postseason</h1>
+      <div class="muted" id="subtitle">Loading…</div>
+    </div>
+    <label class="field">Season <select id="season"></select></label>
+  </div>
+  <div class="notice" id="preview-note" hidden></div>
+  <div class="tabs" role="tablist" aria-label="Tournament" id="tabs"></div>
+  <div class="notice" id="champ-note" hidden></div>
+
+  <section class="card section" aria-labelledby="br-h" id="bracket-card">
+    <div class="row" style="justify-content: space-between">
+      <h2 id="br-h">Bracket</h2>
+      <div class="seg" role="group" aria-label="Part of the bracket" id="region-seg" hidden></div>
+    </div>
+    <div class="table-wrap"><div id="bracket"></div></div>
+    <div class="legend" id="br-legend"></div>
+  </section>
+
+  <section class="card section" aria-labelledby="od-h" id="odds-card">
+    <h2 id="od-h">Chance to reach each round</h2>
+    <div class="table-wrap"><table class="odds-table ps-odds" id="odds"></table></div>
+    <div><button type="button" class="btn" id="more" hidden></button></div>
+    <div class="legend" id="od-legend"></div>
+  </section>
+</main>
+<script>
+(function () {
+  HB.header('postseason');
+  const $ = id => document.getElementById(id);
+  const PREVIEW = HB.param('preview') === '1';
+  let P = null, T = null, region = HB.param('r'), showAll = false, seasonParam = '';
+
+  const pct = v => v === null || v === undefined ? '–' : v >= 99.95 ? '100%' : v >= 99.5 ? '>99%' : v < 0.05 ? '–' : v < 1 ? '<1%' : v < 10 ? v.toFixed(1) + '%' : Math.round(v) + '%';
+  const nameOf = id => (P.teams[id] || {}).name || '';
+  const seedOf = id => T.seeds ? T.seeds[id] : '';
+  const link = id => HB.teamLink(id, nameOf(id), seasonParam);
+  const day = utc => new Date(utc).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
+
+  // Dates a column's games are played, e.g. "Mar 19-20"
+  function colDates(games) {
+    const ds = games.filter(g => g.when).map(g => new Date(g.when)).sort((a, b) => a - b);
+    if (!ds.length) return '';
+    const f = d => d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+    const a = f(ds[0]), b = f(ds[ds.length - 1]);
+    return a === b ? a : a.split(' ')[0] === b.split(' ')[0] ? `${a}-${b.split(' ')[1]}` : `${a} - ${b}`;
+  }
+
+  function slotName(s, label) {
+    if (s.id) return link(s.id);
+    const ids = s.ids || [];
+    if (ids.length === 1) return link(ids[0]);
+    if (ids.length === 2) return ids.map(link).join(' / ');
+    return `<span class="tbd">${HB.esc(label || 'To be decided')}</span>`;
+  }
+  function slotSeed(s) {
+    if (!T.seeds) return '';
+    const ids = s.id ? [s.id] : s.ids || [];
+    const seeds = [...new Set(ids.map(seedOf))];
+    return ids.length && ids.length <= 2 && seeds.length === 1 ? seeds[0] : '';
+  }
+  function sideName(s) { return (s.id ? [s.id] : s.ids || []).map(nameOf).join(' / '); }
+
+  // One game: two team rows, then when/TV and Hareball's pick (or the final score)
+  function gameBox(g) {
+    const rows = g.slots.map((s, i) => {
+      const cls = g.final ? (s.won ? 'won' : 'lost') : '';
+      const right = g.final ? s.score : g.pick && s.p !== undefined ? pct(s.p) : '';
+      return `<div class="slot ${cls}"><span class="seed">${slotSeed(s)}</span><span class="nm">${slotName(s, (g.labels || [])[i])}${s.home ? ' <span class="home-mark">home</span>' : ''}</span>` +
+        `<span class="sc${g.final ? '' : ' p'}">${right}</span></div>`;
+    }).join('');
+    let l1, l2 = '';
+    if (g.final) l1 = 'Final' + (g.when ? ' · ' + day(g.when) : '');
+    else {
+      l1 = g.when ? `${day(g.when)} · ${HB.timeText(g.when)}` : 'Time to be set';
+      if (g.tv) l1 += ' · ' + HB.esc(g.tv.replace(/ \/ /g, '/'));
+      if (g.pick) l2 = `Pick: ${HB.esc(sideName(g.slots[g.pick.side]))} by ${g.pick.by.toFixed(1)}`;
+      else if (g.likely) l2 = `Likeliest: ${HB.esc(nameOf(g.likely[0]))} vs. ${HB.esc(nameOf(g.likely[1]))}`;
+    }
+    return `<div class="pgame">${rows}<div class="foot"><span>${l1}</span>${l2 ? `<b>${l2}</b>` : ''}</div></div>`;
+  }
+
+  function drawBracket() {
+    const views = T.views;
+    const keys = Object.keys(views);
+    if (!region || !views[region]) {
+      // Start where the action is: the Opening Round before it's played, otherwise the first region
+      const orView = views['Opening Round'];
+      region = T.kind === 'ncaa' ? (orView && orView[0].games.some(g => !g.final) ? 'Opening Round' : T.regions[0]) : keys[0];
+    }
+    const seg = $('region-seg');
+    seg.hidden = keys.length < 2;
+    const order = T.kind === 'ncaa' ? (views['Opening Round'] ? ['Opening Round'] : []).concat(T.regions, ['Final Four']) : keys;
+    seg.innerHTML = order.map(k => `<button type="button" data-r="${HB.esc(k)}" aria-pressed="${k === region}">${HB.esc(k)}</button>`).join('');
+    seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { region = b.dataset.r; HB.setParam('r', region); drawBracket(); }));
+    $('br-h').textContent = 'Bracket' + (T.kind === 'ncaa' ? ' · ' + (T.regions.includes(region) ? region + ' region' : region) : '');
+    const cols = views[region];
+    if (region === 'Opening Round') {
+      $('bracket').innerHTML = `<div class="ps-col-head">Opening Round <span>${colDates(cols[0].games)}</span></div><div class="or-grid">` +
+        cols[0].games.map(g => `<div>${gameBox(g)}<div class="small muted feeds">Winner plays ${g.feeds.seed} ${HB.esc(nameOf(g.feeds.opp))} · ${HB.esc(g.feeds.region)}</div></div>`).join('') + '</div>';
+    } else {
+      const tall = Math.max(...cols.map(c => c.games.length));
+      $('bracket').innerHTML = `<div class="ps-bracket" style="grid-template-columns: repeat(${cols.length}, minmax(200px, 1fr)); min-width: ${cols.length * 214}px">` +
+        cols.map(c => `<div class="ps-col"><div class="ps-col-head">${HB.esc(c.name)} <span>${colDates(c.games)}</span></div>
+          <div class="ps-board" style="height: ${Math.max(tall * 108, 240)}px">${c.games.map(gameBox).join('')}</div></div>`).join('') + '</div>';
+    }
+    $('br-legend').innerHTML = `<span>Finished games show the score, and the winner moves on. Games still to play show each team's chance to win, Hareball's pick and the TV channel. Times are in your time zone (${HB.tzName()}).</span>` +
+      (T.kind === 'ncaa' ? '<span>All NCAA Tournament games are on neutral courts.</span>' : '<span>Games on a team\'s own floor are marked “home”, and the win chances count the home-court edge.</span>');
+  }
+
+  function drawOdds() {
+    const card = $('odds-card');
+    if (T.champion || !T.odds.length) { card.hidden = true; return; }
+    card.hidden = false;
+    const rows = showAll ? T.odds : T.odds.slice(0, 16);
+    const more = $('more');
+    more.hidden = T.odds.length <= 16;
+    more.textContent = showAll ? 'Show top 16' : `Show all ${T.odds.length} teams`;
+    more.onclick = () => { showAll = !showAll; drawOdds(); };
+    const shade = v => `background: rgba(var(--cell-rgb), ${(0.08 + Math.min(1, (v || 0) / 25) * 0.45).toFixed(2)})`;
+    if (T.kind === 'ncaa') {
+      const cols = T.cols.map((c, i) => [c, i]).filter(([, i]) => T.show[i]);
+      $('od-h').textContent = 'Chance to reach each round';
+      $('odds').innerHTML = `<thead><tr><th>Team</th><th>Region</th><th>Hareball rank</th>${cols.map(([c]) => `<th>${c}</th>`).join('')}</tr></thead><tbody>` +
+        rows.map(o => `<tr><td><span class="seedn">${o.seed || ''}</span>${link(o.id)}</td><td class="muted l">${HB.esc(o.region || '')}</td><td class="muted">${(P.teams[o.id] || {}).rk ? '#' + P.teams[o.id].rk : ''}</td>` +
+          cols.map(([c, i]) => i === 6 ? `<td><span class="champ-cell" style="${shade(o.r[i])}">${pct(o.r[i])}</span></td>` : `<td>${pct(o.r[i])}</td>`).join('') + '</tr>').join('') + '</tbody>';
+      const gone = T.field - T.alive;
+      $('od-legend').innerHTML = `<span>${gone ? `The ${gone} eliminated teams are left off, and rounds every remaining team is sure to reach drop off. ` : ''}` +
+        `Every game still to play is worked out on a neutral court with Hareball ratings, and finished games count as played. Odds are exact, not simulated.</span>` +
+        (T.pairing_known ? '' : '<span>Which regions meet in the Final Four isn\'t set yet, so Final and Champion odds average the three possible pairings.</span>');
+    } else {
+      $('od-h').textContent = T.title_known ? 'Chance to win' : 'Chance to win the next game';
+      $('odds').innerHTML = `<thead><tr><th>Team</th><th>Hareball rank</th><th>Next game</th>${T.title_known ? '<th>Champion</th>' : ''}</tr></thead><tbody>` +
+        rows.map(o => `<tr><td>${link(o.id)}</td><td class="muted">${(P.teams[o.id] || {}).rk ? '#' + P.teams[o.id].rk : ''}</td><td>${o.next === null ? '<span class="muted">Not set yet</span>' : pct(o.next)}</td>` +
+          (T.title_known ? `<td><span class="champ-cell" style="${shade(o.title)}">${pct(o.title)}</span></td>` : '') + '</tr>').join('') + '</tbody>';
+      $('od-legend').innerHTML = `<span>The ${HB.esc(T.name)} doesn't publish its full bracket in the data Hareball uses, so title odds appear once the last four teams are paired up. Until then this shows each team's chance in its next game.</span>`;
+    }
+  }
+
+  function subtitle() {
+    const t = T;
+    let s = `${P.label} · `;
+    if (t.champion) s += `${nameOf(t.champion)} won the ${t.name}`;
+    else if (!t.started) s += `${t.field} teams in the ${t.name}`;
+    else s += `${t.alive} of ${t.field} teams left in the ${t.name}`;
+    $('subtitle').textContent = s;
+    const cn = $('champ-note');
+    cn.hidden = !t.champion;
+    if (t.champion) cn.innerHTML = `<b>${link(t.champion)}</b> won the ${P.label} ${HB.esc(t.name)}.`;
+  }
+
+  function show(key) {
+    T = P.tournaments.find(t => t.key === key) || P.tournaments[0];
+    HB.setParam('t', T.key === P.tournaments[0].key ? '' : T.key);
+    $('tabs').querySelectorAll('[role="tab"]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === T.key)));
+    showAll = false;
+    subtitle(); drawBracket(); drawOdds();
+  }
+
+  HB.meta().then(m => {
+    HB.footer(m);
+    const sp = m.sports[HB.SPORT];
+    const withPost = sp.seasons.filter(x => x.postseason);
+    const pv = PREVIEW && sp.seasons.find(x => x.postseason_preview);
+    const want = Number(HB.param('season'));
+    const s = pv || withPost.find(x => x.season === want) || withPost[0];
+    if (!s) {
+      $('subtitle').textContent = 'The postseason page opens on Selection Sunday, once the NCAA Tournament bracket is out.';
+      $('bracket-card').hidden = $('odds-card').hidden = true;
+      $('season').parentNode.hidden = true;
+      return;
+    }
+    seasonParam = s.season === sp.current ? '' : s.season;
+    $('season').innerHTML = withPost.map(x => `<option value="${x.season}"${x.season === s.season ? ' selected' : ''}>${x.label}</option>`).join('');
+    $('season').addEventListener('change', e => { location.href = 'postseason.html' + (Number(e.target.value) === withPost[0].season ? '' : '?season=' + e.target.value); });
+    return HB.load(`${s.season}/${pv ? 'postseason_preview' : 'postseason'}.json`).then(p => {
+      P = p;
+      if (pv) {
+        $('preview-note').hidden = false;
+        $('preview-note').innerHTML = `<b>Preview:</b> the ${HB.esc(p.label)} postseason as it stood after ${HB.longDay(p.as_of)}. This is how the page will look during this season's tournaments. <a href="postseason.html">Back to the postseason page</a>`;
+      }
+      $('tabs').innerHTML = p.tournaments.map(t => `<button type="button" role="tab" data-t="${t.key}" aria-selected="false">${HB.esc(t.name)}</button>`).join('');
+      $('tabs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { region = null; HB.setParam('r', ''); show(b.dataset.t); }));
+      show(HB.param('t') || p.tournaments[0].key);
+    });
+  }).catch(e => {
+    console.error(e);
+    $('subtitle').textContent = 'Could not load the postseason data. Try again in a minute.';
+  });
+})();
+</script>
+</body>
+</html>

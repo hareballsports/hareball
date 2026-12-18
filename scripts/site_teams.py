@@ -11,7 +11,7 @@ as the ratings model: FGA - ORB + TO + 0.475 x FTA.
 import json
 from datetime import date, timedelta
 
-from hareball import storage
+from hareball import postseason, storage
 
 # Season stats: (key, label, section, offense is better when higher?, shade good/bad?)
 STATS = [
@@ -230,6 +230,7 @@ def build_teams(ctx, out_dir):
                    "opp_name": g.get(f"{o}_team", ""), "opp_d1": bool(g.get(f"{o}_d1")),
                    "opp_rk": rk.get(opp, {}).get("rk") if g.get(f"{o}_d1") else None,
                    "conf": same_conf, "note": g.get("note", ""),
+                   "tag": (postseason.tag(g, ctx["conf_label"]) or {}).get("t"),
                    "wp": None if wp is None else round(wp, 3)}
             if p and str(p.get("home_pred", "")) != "":
                 mine, theirs = (p["home_pred"], p["away_pred"]) if s == "home" else (p["away_pred"], p["home_pred"])
@@ -280,6 +281,8 @@ def build_teams(ctx, out_dir):
                              "o": r1(st["o"][k]), "or": sranks[tid]["o"].get(k),
                              "d": r1(st["d"][k]), "dr": sranks[tid]["d"].get(k)} for k, lab, sec, _, shade in STATS]
             out["stats_n"] = len(stats)
+        if ctx.get("postseason", {}).get(tid):
+            out["postseason"] = ctx["postseason"][tid]
         if history.get(tid):
             out["history"] = history[tid]
         outlook = ctx.get("outlook")
