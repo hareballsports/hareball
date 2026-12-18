@@ -318,4 +318,11 @@ section.off-tab { display: none !important; }
 .ptag { display: inline-block; margin-left: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; padding: 1px 6px; border-radius: 4px; vertical-align: middle; white-space: nowrap; }
 .ptag.post { color: var(--rasp); background: var(--rasp-soft); }
 .ptag.conf { color: var(--teal); background: var(--teal-soft); }
+a.ptag { text-decoration: none; cursor: pointer; }
+a.ptag:hover { filter: brightness(0.95); text-decoration: underline; }
+.ptag.out { opacity: .6; }
+.ptag.champ { color: #6B4E00; background: #F7E3A1; border: 1px solid #D9B44A; }
+.ptag .crown { width: 12px; height: 9px; margin-right: 3px; vertical-align: -1px; fill: currentColor; }
+:root[data-theme="dark"] .ptag.champ { color: #F5D06A; background: rgba(245,208,106,0.16); border-color: rgba(245,208,106,0.5); }
+@media (max-width: 640px) { .ptag .champ-word { display: none; } }
 .pgame .home-mark { font-size: 10.5px; font-weight: 600; color: var(--muted); }

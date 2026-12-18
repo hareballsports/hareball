@@ -423,6 +423,29 @@ def team_postseason(pj, games=None, sport=None, season=None, final=False):
     return out
 
 
+def rankings_post(tp, season):
+    """{team_id: [tag]} for the Rankings page: one tag per postseason tournament (not conference
+    tournaments). Each tag: short name, champion / out flags, hover text and its bracket link."""
+    short = {t["key"]: t["short"] for t in postseason.TOURNAMENTS}
+    nice = {"1st Round": "First round", "2nd Round": "Second round", "3rd Round": "Third round"}
+    out = {}
+    for tid, entries in tp.items():
+        for e in entries:
+            if e["key"] == "conf":
+                continue
+            bits = [e["name"]]
+            if e.get("seed"):
+                bits.append(f"{e['seed']} seed" + (f", {e['region']}" if e.get("region") else ""))
+            bits.append("Champion" if e["champion"] else
+                        f"Lost in {nice.get(e['lost_in'], e['lost_in'])}" if e.get("lost_in") else
+                        "Still alive" if e["alive"] else "Out")
+            out.setdefault(tid, []).append({
+                "k": e["key"], "s": short[e["key"]], "ch": bool(e["champion"]),
+                "out": not e["alive"] and not e["champion"], "d": " · ".join(bits),
+                "url": f"postseason.html?season={season}&t={e['key']}"})
+    return out
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -461,8 +484,12 @@ def main():
             if pj:
                 write_json(out_dir / "postseason.json", pj)
                 entry["postseason"] = [t["key"] for t in pj["tournaments"]]
+            tp = team_postseason(pj, games, dict(sport, key=key), season, final)
+            post_tags = rankings_post(tp, season)
+            if post_tags:  # tags on the Rankings page (kept for good on past seasons)
+                write_json(out_dir / "rankings.json", dict(rk, post=post_tags))
             ctx = {"key": key, "season": season, "games": games, "preds": preds, "rankings": rk,
-                   "postseason": team_postseason(pj, games, dict(sport, key=key), season, final), "conf_label": lambda cid, s=season: conf_name(cid, s),
+                   "postseason": tp, "conf_label": lambda cid, s=season: conf_name(cid, s),
                    "drop_statuses": DROP_STATUSES, "season_confs": season_conferences(games),
                    "ratings_meta": json.loads(meta_path.read_text()) if meta_path.exists() else {},
                    "outlook": json.loads(outlook_path.read_text()) if outlook_path.exists() and not final else None,
