@@ -8,7 +8,7 @@ This README is the short version.
 
 ## In one minute
 
-- Every hour a GitHub Actions job downloads games from ESPN, reads the tabs you type into in the
+- Every hour (every 15 minutes on conference and postseason tournament days) a GitHub Actions job downloads games from ESPN, reads the tabs you type into in the
   Google Sheet (Overrides), rebuilds ratings, predictions, standings and the Big Ten outlook,
   saves them in `data/`, refreshes the Sheet's Status tab, and republishes the website.
 - The Sheet has just two tabs: **Overrides** (you type, rarely needed) and **Status** (the bot writes).
@@ -73,7 +73,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
 | `data/inputs/` | A copy of the Sheet's Overrides tab |
-| `site/` | The website: `index.html` (Rankings), `bigten.html`, `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), plus `assets/` |
+| `site/` | The website: `index.html` (Rankings), `bigten.html`, `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), `postseason.html` (NCAA Tournament, NIT, Crown, CBI; in the menu from Selection Sunday), plus `assets/` |
 | `scripts/site_teams.py` | Team page data (stats, four factors, schedule, rank history) and the prediction track record |
 | `scripts/build_site.py` | Builds the website's data files (`site/data/`, never saved to the repository) |
 
@@ -85,6 +85,13 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 - **Add a sport:** add an entry to `SPORTS` in `hareball/config.py`.
 - **Count a game in the standings, or leave one out:** a row in the Sheet's Overrides tab
   (`field` = `conference_game`, `value` = TRUE or FALSE).
+- **Make the Postseason page appear right after the bracket reveal:** Actions → Update data → Run workflow
+  (otherwise the next hourly run picks it up).
+- **Tell the site which regions meet in the Final Four:** a row in the Overrides tab with `field` = `final_four`,
+  `value` like `East-South`, `game_id` left blank. Until then, Final and Champion odds average the three possible
+  pairings. Once the Final Four games are set, ESPN's games take over.
+- **Move or turn off the postseason preview:** change or delete `postseason_preview` in `hareball/config.py`
+  (shown at `postseason.html?preview=1`).
 - **Move or turn off the late-season preview:** change or delete `outlook_preview` in `hareball/config.py`;
   the next hourly run rebuilds it.
 

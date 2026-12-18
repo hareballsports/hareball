@@ -6,6 +6,9 @@ When it runs (the workflow starts it every hour; this script decides what to do)
     to catch postponements, new tournament games and time changes.
   - Offseason: does nothing except one full check on Monday at 5 AM (new schedules appear
     over the summer and fall), plus a small "heartbeat" so GitHub keeps the job switched on.
+  - Tournament days: the workflow also starts every 15 minutes. Those extra runs only go ahead
+    on a day with a conference tournament or postseason game (NCAA, NIT, Crown, CBI) on the
+    schedule; any other day they stop within seconds.
   - Manual run: an hourly-style check in season, a full check in the offseason.
     Tick "full refresh" to re-download everything for every kept season.
 
@@ -20,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import config, espn, seasons, storage  # noqa: E402
+from hareball import config, espn, postseason, seasons, storage  # noqa: E402
 
 
 def same_row(a, b, fields):
@@ -48,6 +51,18 @@ def heartbeat(today):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"{today.isoformat()} last heartbeat (keeps GitHub's schedule switched on)\n",
                         encoding="utf-8")
+
+
+QUICK_SCHEDULE = "2,32,47 * * * *"   # must match the extra cron line in .github/workflows/update-data.yml
+
+
+def tournament_day(sport_key, sport, today_local, today_espn):
+    """True when today's slate (or last night's, still finishing) has a tournament game."""
+    games = storage.load_games(sport_key, seasons.current_season(sport, today_local))
+    days = {today_espn.isoformat(), (today_espn - timedelta(days=1)).isoformat()}
+    return any(g.get("date_local") in days and postseason.is_tourney_day_game(g)
+               and not (g.get("completed") and g.get("date_local") != today_espn.isoformat())
+               for g in games.values())
 
 
 def update_sport(key, sport, *, full, schedule_refresh, today_espn, today_local):
@@ -231,6 +246,17 @@ def main():
 
     sports = {k: s for k, s in config.SPORTS.items() if s.get("enabled")}
     active = {k: seasons.in_season(s, today_local) for k, s in sports.items()}
+
+    # The 15-minute runs go ahead only on tournament days, and only for sports with games today
+    if os.environ.get("SCHEDULE", "").strip() == QUICK_SCHEDULE and not (full or manual):
+        busy = {k for k, s in sports.items() if active[k] and tournament_day(k, s, today_local, today_espn)}
+        if not busy:
+            print("15-minute check: no tournament games today, so nothing to do until the hourly update.")
+            write_output(skip="true", changed="false")
+            return
+        sports = {k: s for k, s in sports.items() if k in busy}
+        refresh_hour = weekly = False   # the daily full refresh stays with the hourly run
+        print("15-minute check: tournament games today, updating", ", ".join(s["label"] for s in sports.values()))
 
     if not (full or manual or weekly or any(active.values())):
         print("Offseason for every sport: nothing to do this hour.")

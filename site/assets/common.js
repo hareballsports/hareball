@@ -42,6 +42,17 @@
         <button type="button" class="btn" id="theme-btn" aria-label="Switch light or dark mode"></button>
       </nav></div>`;
     document.body.prepend(el);
+    // The Postseason link shows once this season's tournaments are on ESPN's schedule (from Selection Sunday)
+    meta().then(m => {
+      const sp = m.sports[SPORT];
+      const cur = sp && sp.seasons.find(x => x.season === sp.current);
+      if (!(cur && cur.postseason) && active !== 'postseason') return;
+      const a = document.createElement('a');
+      a.href = 'postseason.html';
+      a.textContent = 'Postseason';
+      if (active === 'postseason') a.setAttribute('aria-current', 'page');
+      el.querySelector('.site-nav').insertBefore(a, document.getElementById('theme-btn'));
+    }).catch(() => {});
     document.getElementById('theme-btn').addEventListener('click', () => {
       const t = currentTheme() === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('hb-theme', t); } catch (e) { /* private mode */ }

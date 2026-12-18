@@ -28,6 +28,10 @@
   </div>
   <div class="notice" id="preview-note" hidden></div>
   <div class="tiles" id="tiles"></div>
+  <section class="card section" aria-labelledby="po-h" id="post-card" hidden>
+    <h2 id="po-h">Postseason</h2>
+    <div id="post-list" style="display: flex; flex-direction: column; gap: 14px"></div>
+  </section>
 
   <div class="two-col">
     <section class="card section" aria-labelledby="ts-h" id="stats-card" hidden>
@@ -80,7 +84,7 @@
     <h2 id="sr-h">Schedule and results</h2>
     <div class="table-wrap"><table class="sched" id="sched"></table></div>
     <div class="legend" style="justify-content: space-between">
-      <span>Line = predicted margin (negative = favored). Win % = the model's chance before tip-off. AdjO/AdjD = that game's efficiency adjusted for the opponent and court. <span class="dot" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span> conference game.</span>
+      <span>Line = predicted margin (negative = favored). Win % = the model's chance before tip-off. AdjO/AdjD = that game's efficiency adjusted for the opponent and court. <span class="dot" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span> conference game. Tags mark conference tournament games (<span class="ptag conf" style="margin-left: 0">Big Ten Tourney</span>) and postseason games (<span class="ptag post" style="margin-left: 0">NCAA</span>, NIT, Crown, CBI).</span>
       <span class="strong" style="color: var(--text)" id="proj"></span>
     </div>
   </section>
@@ -232,6 +236,24 @@
       h.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('');
   }
 
+  // Each postseason tournament the team is in: seed, and the chance of reaching each round still to come
+  function postseason(t, season) {
+    const list = t.postseason || [];
+    $('post-card').hidden = !list.length;
+    if (!list.length) return;
+    $('post-list').innerHTML = list.map(e => {
+      const what = e.seed ? `${ord(e.seed)} seed${e.region ? ', ' + HB.esc(e.region) + ' region' : ''}` : '';
+      const status = e.champion ? '<b class="good">Champion</b>' : e.alive ? '' : '<span class="muted">Eliminated</span>';
+      const url = `postseason.html?${season ? 'season=' + season + '&' : ''}t=${e.key}${e.region ? '&r=' + encodeURIComponent(e.region) : ''}`;
+      const reach = (e.reach || []).length ? `<div class="mini-tiles" style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))">` +
+        e.reach.map(([k, v]) => `<div><span>${HB.esc(k)}</span><b>${fmtP(v)}</b></div>`).join('') + '</div>' : '';
+      return `<div style="display: flex; flex-direction: column; gap: 8px">
+        <div class="row" style="justify-content: space-between"><div><b>${HB.esc(e.name)}</b>${what ? ' · ' + what : ''}${status ? ' · ' + status : ''}</div>
+        <a href="${url}" style="font-weight: 600; text-decoration: none">Bracket →</a></div>
+        ${reach ? `<div class="small muted strong" style="text-transform: uppercase; letter-spacing: .5px">Chance to reach</div>${reach}` : ''}</div>`;
+    }).join('');
+  }
+
   function schedule(t, season) {
     const head = `<thead><tr><th colspan="8"></th><th colspan="5" class="bl" style="text-align: center">Offense</th><th colspan="5" class="bl" style="text-align: center">Defense</th></tr>
       <tr><th class="l">Date</th><th></th><th class="l">Opponent</th><th class="l">Result / line</th><th>Win %</th><th>Record</th><th>AdjO</th><th>AdjD</th>
@@ -257,7 +279,7 @@
       }
       return `<tr class="${done ? '' : 'upcoming'}" title="${HB.esc(g.note)}">
         <td class="l">${HB.dayLabel(g.d, {month: 'short', day: 'numeric'})}</td><td class="site">${g.site === 'H' ? 'vs' : g.site === 'A' ? '@' : 'N'}</td>
-        <td class="l"><span class="ork">${g.opp_rk || ''}</span>${opp}${g.conf ? '<span class="dot" title="Conference game"></span>' : ''}</td>
+        <td class="l"><span class="ork">${g.opp_rk || ''}</span>${opp}${g.conf ? '<span class="dot" title="Conference game"></span>' : ''}${g.tag ? `<span class="ptag ${g.tag.endsWith('Tourney') ? 'conf' : 'post'}" title="${HB.esc(g.note)}">${HB.esc(g.tag)}</span>` : ''}</td>
         <td class="l">${res}</td><td>${wpCell(g.wp)}</td><td>${g.rec || ''}</td><td>${f(g.ao)}</td><td>${f(g.ad)}</td>${four(g.o)}${four(g.x)}</tr>`;
     }).join('');
     $('sched').innerHTML = head + `<tbody>${body}</tbody>`;
@@ -275,7 +297,7 @@
     const preview = HB.param('preview') === '1' && s.preview;
     return HB.load(`${s.season}/teams/${id}.json`).then(t => {
       const season = s.season === sp.current ? '' : s.season;
-      header(t, sp, s); tiles(t); stats(t); rankChart(t); schedule(t, season);
+      header(t, sp, s); tiles(t); postseason(t, season); stats(t); rankChart(t); schedule(t, season);
       const focus = sp.focus_conference && t.conf_id === sp.focus_conference.id;
       if (!focus || (!s.conference && !preview)) { outlook(t); return; }
       const file = preview ? `${s.season}/conf${sp.focus_conference.id}_preview.json` : `${s.season}/conf${s.conference}.json`;

@@ -9,6 +9,7 @@ Nothing here is saved back to the repository: the files are rebuilt from data/ o
   site/data/<sport>/<season>/conf<id>.json    focus conference standings, bracket (current season)
   site/data/<sport>/<season>/days.json        every game day with its game count
   site/data/<sport>/<season>/days/<date>.json every game that day with predictions and results
+  site/data/<sport>/<season>/postseason.json  NCAA Tournament, NIT, Crown, CBI brackets and odds
 
 Finished seasons stay in the season picker for good, using their final ratings.csv.
 """
@@ -23,7 +24,8 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import config, formats, publish, seasons, simulate, storage  # noqa: E402
+from hareball import config, formats, postseason, publish, seasons, simulate, storage  # noqa: E402
+from hareball.simulate import Model  # noqa: E402
 from hareball.standings import is_conference_game  # noqa: E402
 import site_teams  # noqa: E402  (same folder)
 from build_standings import load_conference_overrides, load_net_ranks, seasons_label_cache  # noqa: E402  (same folder)
@@ -209,6 +211,9 @@ def game_json(g, pred, ranks, season, teams, published):
         "note": g.get("note", ""), "tv": g.get("tv", ""),
         "away": side["away"], "home": side["home"],
     }
+    tg = postseason.tag(g, lambda cid: conf_name(cid, season))
+    if tg:
+        out["tag"] = tg["t"]
     if pred and published:
         out["pred"] = {
             "away": num(pred.get("away_pred")), "home": num(pred.get("home_pred")),
@@ -312,6 +317,81 @@ def conference_json(key, sport, season, games, teams, as_of=None):
     return out
 
 
+# ---------------------------------------------------------------- postseason page
+
+def load_overrides(key):
+    """{field: value} for rows of the Overrides tab that aren't about one game (e.g. final_four)."""
+    out = {}
+    for r in read_csv(storage.INPUTS_DIR / "overrides.csv"):
+        if (r.get("sport") or key).strip().lower() == key and not (r.get("game_id") or "").strip() and r.get("field"):
+            out[r["field"].strip().lower()] = (r.get("value") or "").strip()
+    return out
+
+
+def postseason_json(key, sport, season, games, teams, final, as_of=None, ratings_rows=None):
+    """Every postseason tournament ESPN lists for the season, or None before Selection Sunday."""
+    sdir = storage.sport_dir(key) / str(season)
+    rat = ratings_rows if ratings_rows is not None else read_csv(sdir / "ratings.csv")
+    meta_path = sdir / "ratings_meta.json"
+    if not rat or not meta_path.exists():
+        return None
+    model = Model(rat, json.loads(meta_path.read_text()))
+    names = {}
+    for g in games.values():
+        for s in ("home", "away"):
+            names[g[f"{s}_id"]] = g[f"{s}_team"]
+    ctx = postseason.Ctx(model, names, as_of)
+    rows = list(games.values()) if not as_of else postseason.as_it_stood(games.values(), as_of)
+    tours = postseason.build(ctx, rows, load_overrides(key))
+    if not tours:
+        return None
+    ids = set()
+    for t in tours:
+        for v in t["views"].values():
+            for col in v:
+                for gm in col["games"]:
+                    for sl in gm["slots"]:
+                        ids.update([sl["id"]] if "id" in sl else sl.get("ids", []))
+                    ids.update(gm.get("likely", []))
+                    if gm.get("feeds", {}).get("opp"):
+                        ids.add(gm["feeds"]["opp"])
+    rank = {r["team_id"]: num(r["rank"], int) for r in rat}
+    return {"season": season, "label": seasons.label(sport, season), "final": final, "as_of": as_of,
+            "tournaments": tours,
+            "teams": {t: {"name": names.get(t) or teams.get(t, {}).get("team", ""), "rk": rank.get(t)} for t in ids if t}}
+
+
+def team_postseason(pj):
+    """{team_id: [what the team page shows for each tournament the team is in]}."""
+    out = {}
+    if not pj:
+        return out
+    for t in pj["tournaments"]:
+        if t["kind"] == "ncaa":
+            alive = {o["id"]: o for o in t["odds"]}
+            for tid in t["seeds"]:
+                e = {"key": t["key"], "name": t["name"], "seed": t["seeds"][tid], "region": t["team_region"].get(tid),
+                     "alive": tid in alive, "champion": t["champion"] == tid}
+                if tid in alive and not t["champion"]:
+                    e["reach"] = [[c, alive[tid]["r"][i]] for i, c in enumerate(t["cols"]) if t["show"][i]]
+                out.setdefault(tid, []).append(e)
+        else:
+            alive = {o["id"]: o for o in t["odds"]}
+            field = set()
+            for col in t["views"]["Bracket"]:
+                for gm in col["games"]:
+                    for sl in gm["slots"]:
+                        field.update([sl["id"]] if "id" in sl else sl.get("ids", []))
+            for tid in field:
+                e = {"key": t["key"], "name": t["name"], "alive": tid in alive, "champion": t["champion"] == tid}
+                if tid in alive and not t["champion"]:
+                    o = alive[tid]
+                    e["reach"] = ([["Next game", o["next"]]] if o["next"] is not None else []) + \
+                        ([["Champion", o["title"]]] if o["title"] is not None else [])
+                out.setdefault(tid, []).append(e)
+    return out
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -346,7 +426,12 @@ def main():
             preds = load_predictions(key, season)
             meta_path = sdir / "ratings_meta.json"
             outlook_path = sdir / f"outlook_conf{sport['focus_conference_id']}.json"
+            pj = postseason_json(key, sport, season, games, teams, final)
+            if pj:
+                write_json(out_dir / "postseason.json", pj)
+                entry["postseason"] = [t["key"] for t in pj["tournaments"]]
             ctx = {"key": key, "season": season, "games": games, "preds": preds, "rankings": rk,
+                   "postseason": team_postseason(pj), "conf_label": lambda cid, s=season: conf_name(cid, s),
                    "drop_statuses": DROP_STATUSES, "season_confs": season_conferences(games),
                    "ratings_meta": json.loads(meta_path.read_text()) if meta_path.exists() else {},
                    "outlook": json.loads(outlook_path.read_text()) if outlook_path.exists() and not final else None,
@@ -364,6 +449,16 @@ def main():
                 if cj:
                     write_json(out_dir / f"conf{sport['focus_conference_id']}.json", cj)
                     entry["conference"] = sport["focus_conference_id"]
+            pprev = sport.get("postseason_preview")
+            if pprev and pprev["season"] == season:
+                hist = sdir / "ratings_history"
+                day_after = (date.fromisoformat(pprev["as_of"]) + timedelta(days=1)).isoformat()
+                snap = next((hist / f"{d}.csv" for d in (day_after, pprev["as_of"]) if (hist / f"{d}.csv").exists()), None)
+                pv = postseason_json(key, sport, season, games, teams, False, as_of=pprev["as_of"],
+                                     ratings_rows=read_csv(snap) if snap else None)
+                if pv:
+                    write_json(out_dir / "postseason_preview.json", pv)
+                    entry["postseason_preview"] = pprev["as_of"]
             prev = sport.get("outlook_preview")
             if prev and prev["season"] == season:
                 pj = conference_json(key, sport, season, games, teams, as_of=prev["as_of"])
