@@ -342,7 +342,12 @@ def postseason_json(key, sport, season, games, teams, final, as_of=None, ratings
             names[g[f"{s}_id"]] = g[f"{s}_team"]
     ctx = postseason.Ctx(model, names, as_of)
     rows = list(games.values()) if not as_of else postseason.as_it_stood(games.values(), as_of)
-    tours = postseason.build(ctx, rows, load_overrides(key))
+    overrides = load_overrides(key)
+    saved = sdir / "ncaa_bracket.json"
+    if saved.exists():
+        found = json.loads(saved.read_text())
+        overrides["_quarters"], overrides["_semis"] = found.get("quarters"), found.get("semis")
+    tours = postseason.build(ctx, rows, overrides)
     if not tours:
         return None
     ids = set()

@@ -63,6 +63,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/formats.py` | Tournament brackets, official seeds for testing, tiebreaker reading options |
 | `data/<sport>/<season>/games.csv` | Every game: schedule, status and scores |
 | `data/<sport>/<season>/team_box.csv` | One row per team per game: box score stats |
+| `data/<sport>/<season>/ncaa_bracket.json` | NCAA Tournament bracket order from ESPN (which regions meet in the Final Four), saved once a season |
 | `data/<sport>/teams.csv` | Team list with conference and colors |
 | `data/<sport>/<season>/standings_conf<id>.csv` | Standings today (or final), with tiebreaker notes |
 | `data/<sport>/<season>/standings_history_conf<id>.csv` | Standings as of every day of the season |
@@ -87,9 +88,12 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
   (`field` = `conference_game`, `value` = TRUE or FALSE).
 - **Make the Postseason page appear right after the bracket reveal:** Actions → Update data → Run workflow
   (otherwise the next hourly run picks it up).
-- **Tell the site which regions meet in the Final Four:** a row in the Overrides tab with `field` = `final_four`,
-  `value` like `East-South`, `game_id` left blank. Until then, Final and Champion odds average the three possible
-  pairings. Once the Final Four games are set, ESPN's games take over.
+- **Which regions meet in the Final Four:** automatic. The first run after Selection Sunday reads it from ESPN's
+  bracket page and saves it to `data/<sport>/<season>/ncaa_bracket.json`; it never checks that page again that
+  season. If the Actions log says "NCAA bracket page not readable yet", it tries again next run. As a backup, a row
+  in the Overrides tab with `field` = `final_four`, `value` like `East-South`, `game_id` left blank, does the same.
+  With neither, Final and Champion odds average the three possible pairings. Once the Final Four games are set,
+  ESPN's games take over. To read the page again (say ESPN fixed a mistake), delete that file.
 - **Move or turn off the postseason preview:** change or delete `postseason_preview` in `hareball/config.py`
   (shown at `postseason.html?preview=1`).
 - **Move or turn off the late-season preview:** change or delete `outlook_preview` in `hareball/config.py`;

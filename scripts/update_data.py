@@ -15,6 +15,7 @@ When it runs (the workflow starts it every hour; this script decides what to do)
 Seasons are worked out from the date, so a new season starts on its own.
 """
 
+import json
 import os
 import sys
 from datetime import date, datetime, timedelta
@@ -141,6 +142,8 @@ def update_sport(key, sport, *, full, schedule_refresh, today_espn, today_local)
             not same_row(before.get(gid), g, storage.GAME_FIELDS) for gid, g in games.items())
         if games_changed:
             storage.save_games(key, season, games)
+        if season == current and save_ncaa_bracket(key, sport, season, games):
+            changed = True
 
         # ---- box scores for finished Division I vs Division I games
         added = removed = 0
@@ -233,6 +236,29 @@ def update_sport(key, sport, *, full, schedule_refresh, today_espn, today_local)
         storage.save_teams(key, teams)
 
     return changed or teams_changed, report
+
+
+def save_ncaa_bracket(key, sport, season, games):
+    """Once per season: read which regions meet in the Final Four from ESPN's bracket page.
+    Only tried once ESPN lists seeded NCAA Tournament games, and never again once saved."""
+    if not sport.get("ncaa_bracket"):
+        return False
+    path = storage.sport_dir(key) / str(season) / "ncaa_bracket.json"
+    if path.exists():
+        return False
+    if not any((postseason.tournament_of(g) or {}).get("key") == "ncaa" and str(g.get("home_seed", "")).strip()
+               for g in games.values()):
+        return False
+    found = espn.fetch_ncaa_bracket(sport, season)
+    if not found:
+        print(f"[{sport['label']}] NCAA bracket page not readable yet; will try again next run")
+        return False
+    saved = datetime.now(ZoneInfo(config.TIMEZONE)).strftime("%Y-%m-%d %H:%M")
+    path.write_text("{\n" + f'  "season": {season},\n  "saved": "{saved}",\n'
+                    + f'  "semis": {json.dumps(found["semis"])},\n  "quarters": [\n'
+                    + ",\n".join("    " + json.dumps(q) for q in found["quarters"]) + "\n  ]\n}\n")
+    print(f"[{sport['label']}] Saved the NCAA Tournament bracket order (Final Four pairing)")
+    return True
 
 
 def main():

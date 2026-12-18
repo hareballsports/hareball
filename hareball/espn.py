@@ -144,6 +144,41 @@ def parse_event(ev, season, d1_ids):
     return row
 
 
+# ---------------------------------------------------------------- NCAA Tournament bracket page
+
+def fetch_ncaa_bracket(sport, season):
+    """ESPN's NCAA Tournament bracket page, boiled down to what the scoreboard doesn't say:
+    {"quarters": team ids in each quarter of the bracket, top to bottom (quarters 1 and 2 meet in
+    one Final Four game, 3 and 4 in the other), "semis": ESPN game ids of those two games}.
+    Returns None if the page can't be read."""
+    import json as _json
+    import re as _re
+    url = f"https://www.espn.com/{sport['espn_path'].split('/')[-1]}/bracket/_/season/{season}"
+    try:
+        resp = _session.get(url, timeout=30)
+        m = _re.search(r"window\['__espnfitt__'\]=(\{.*?\});</script>", resp.text, _re.S)
+        bracket = _json.loads(m.group(1))["page"]["content"]["bracket"]
+    except (requests.RequestException, AttributeError, KeyError, TypeError, ValueError):
+        return None
+    if str(bracket.get("id")) != "22":   # ESPN's id for the NCAA Tournament
+        return None
+    first = min((r["id"] for r in bracket.get("rounds", []) if r.get("numMatchups") == 32), default=None)
+    blocks = [[], [], [], []]
+    for mu in bracket.get("matchups", []):
+        loc = mu.get("bracketLocation")
+        if mu.get("roundId") != first or not isinstance(loc, int) or not 1 <= loc <= 32:
+            continue
+        for side in ("competitorOne", "competitorTwo"):
+            tid = str((mu.get(side) or {}).get("id") or "")
+            if tid and not tid.startswith("-"):
+                blocks[(loc - 1) // 8].append(tid)
+    if not all(blocks):
+        return None
+    semis = {mu.get("bracketLocation"): str(mu.get("id") or "") for mu in bracket.get("matchups", [])
+             if mu.get("roundId") == first + 4}
+    return {"quarters": blocks, "semis": [semis.get(1, ""), semis.get(2, "")]}
+
+
 # ---------------------------------------------------------------- box scores (basketball)
 
 # ESPN stat name -> our column name(s). "Made-Attempted" stats split into two columns.

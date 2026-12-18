@@ -6,9 +6,11 @@ Everything here is worked out from the games ESPN lists, so nothing needs typing
     is cancelled) simply doesn't show.
   - NCAA Tournament: ESPN gives each team's seed and region, so the whole bracket is known from
     Selection Sunday. Round-by-round odds are exact (every outcome weighed by the ratings model),
-    on neutral courts. The one thing ESPN doesn't say is which regions meet in the Final Four:
-    until those games are set, type it in the Overrides tab (field final_four, value like
-    "East-South"); without it, Final and Champion odds average the three possible pairings.
+    on neutral courts. The scoreboard doesn't say which regions meet in the Final Four, so the
+    data job reads it from ESPN's bracket page once, after Selection Sunday, and saves it
+    (data/<sport>/<season>/ncaa_bracket.json; never fetched again that season). If that page
+    can't be read, type it in the Overrides tab (field final_four, value like "East-South");
+    without either, Final and Champion odds average the three possible pairings.
   - NIT, Crown, CBI: ESPN gives no seeds or bracket, only each game once it's scheduled. The page
     shows the games round by round (winners line up next to their next game once it's set), each
     team's chance to win its next game, and title odds once the last four teams are paired up.
@@ -224,12 +226,21 @@ def ncaa(ctx, games, overrides=None):
     done = {frozenset(ids_of(g)): g for g in rows if ctx.done(g) and len(ids_of(g)) == 2}
     by_pair = {frozenset(ids_of(g)): g for g in rows if len(ids_of(g)) == 2}
 
-    # Final Four pairing: from the semifinal games once set, else the Overrides tab, else unknown
+    # Final Four pairing: from the semifinal games once set, else ESPN's bracket page (saved once
+    # per season by the data job), else the Overrides tab, else unknown
     pairing = None
     semis = [g for g in rows if ncaa_round(g["note"]) == 4 and len(ids_of(g)) == 2]
     if len(semis) == 2:
         pairing = [tuple(region.get(t) for t in ids_of(g)) for g in sorted(semis, key=sort_key)]
-    elif overrides and overrides.get("final_four"):
+    elif overrides and overrides.get("_quarters"):
+        # Saved from ESPN's bracket page: quarters 1 and 2 meet, then 3 and 4
+        quarter = []
+        for ids in overrides["_quarters"]:
+            seen = [region[t] for t in ids if t in region]
+            quarter.append(max(set(seen), key=seen.count) if seen else None)
+        if sorted(q for q in quarter if q) == sorted(regions):
+            pairing = [(quarter[0], quarter[1]), (quarter[2], quarter[3])]
+    if not pairing and overrides and overrides.get("final_four"):
         a, b = [x.strip().title() for x in overrides["final_four"].replace("/", "-").split("-")][:2]
         if a in regions and b in regions and a != b:
             rest = [r for r in regions if r not in (a, b)]
@@ -352,9 +363,13 @@ def ncaa(ctx, games, overrides=None):
         addr({t: q * w for t, q in _play(ctx, done, by_pair, s1, s2).items()}, 6)
     if pairing:
         semis_boxes = []
-        for pr in pairing:
+        semi_ids = list((overrides or {}).get("_semis") or [])
+        for i, pr in enumerate(pairing):
             dA, dB = reg_win[pr[0]], reg_win[pr[1]]
-            b = box(dA, dB, find_row(None, 4, list(dA) + list(dB)), 4)
+            row = find_row(None, 4, list(dA) + list(dB))
+            if not row and i < len(semi_ids):  # still TBD: ESPN's bracket page said which game this is
+                row = next((g for g in unmatched.get((None, 4), []) if g["game_id"] == semi_ids[i]), None)
+            b = box(dA, dB, row, 4)
             b["labels"] = [f"{pr[0]} winner", f"{pr[1]} winner"]
             semis_boxes.append(b)
         s1 = _play(ctx, done, by_pair, reg_win[pairing[0][0]], reg_win[pairing[0][1]])

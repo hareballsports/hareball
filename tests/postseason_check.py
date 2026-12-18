@@ -44,6 +44,17 @@ def main():
                 print(f"    {t['name']}: title odds add to {total:.1f}% {'OK' if ok else 'WRONG'}")
     final = postseason.build(postseason.Ctx(Model(list(csv.DictReader((sdir / 'ratings.csv').open())), meta), {}),
                              list(games.values()))
+    # The Final Four pairing saved from ESPN's bracket page, before the semifinals were set
+    saved = json.loads((sdir / "ncaa_bracket.json").read_text())
+    ctx = postseason.Ctx(Model(list(csv.DictReader((sdir / "ratings.csv").open())), meta), {}, "2026-03-20")
+    n = postseason.build(ctx, postseason.as_it_stood(games.values(), "2026-03-20"),
+                         {"_quarters": saved["quarters"], "_semis": saved["semis"]})[0]
+    semis = n["views"]["Final Four"][0]["games"]
+    got = [g["labels"] for g in semis]
+    ok = n["pairing_known"] and got == [["East winner", "South winner"], ["West winner", "Midwest winner"]] \
+        and all(g["when"] for g in semis)
+    bad += not ok
+    print("Saved Final Four pairing:", got, "OK" if ok else "WRONG")
     champs = {t["key"]: t["champion"] for t in final}
     print("Champions:", champs)
     bad += champs.get("ncaa") != "130"  # Michigan won the 2026 NCAA Tournament
