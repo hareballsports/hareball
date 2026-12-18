@@ -21,6 +21,7 @@
       <h1 id="title">Big Ten</h1>
       <div class="muted" id="subtitle">Loading…</div>
     </div>
+    <label class="field">Season <select id="season"></select></label>
     <div class="seg big" role="group" aria-label="What to show" id="view-seg" hidden>
       <button type="button" data-view="outlook" aria-pressed="true">Current outlook</button>
       <button type="button" data-view="scenario" aria-pressed="false">My scenario</button>
@@ -270,7 +271,7 @@
       ${cols.map(c => `<th scope="col" class="cell${band}">${HB.esc(c.label)}</th>`).join('')}</tr>`;
     $('standings').innerHTML = rows.map(r => `<tr>
       <td class="num strong">${r.pos}</td>
-      <td class="stick teamcell"><div class="team">${r.id ? (PREVIEW ? `<a class="tlink" href="${HB.teamUrl(r.id, C.season)}&preview=1">${HB.esc(r.team)}</a>` : HB.teamLink(r.id, r.team)) : HB.esc(r.team)}${r.tags || ''}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}</td>
+      <td class="stick teamcell"><div class="team">${r.id ? (PREVIEW ? `<a class="tlink" href="${HB.teamUrl(r.id, C.season)}&preview=1">${HB.esc(r.team)}</a>` : HB.teamLink(r.id, r.team, C.final ? C.season : "")) : HB.esc(r.team)}${r.tags || ''}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}</td>
       <td class="num strong">${r.cw}-${r.cl}</td>
       <td class="num muted">${HB.esc(r.gb)}</td>
       <td class="num muted${cols.length ? ' split' : ''}">${HB.esc(r.overall)}</td>
@@ -368,7 +369,7 @@
     const rows = C.standings.map(r => ({id: r.id, team: r.team, v: (ol.teams[r.id] || {rounds: []}).rounds}))
       .sort((a, b) => (b.v[C.rounds.length] - a.v[C.rounds.length]) || (b.v[cols[0][1]] - a.v[cols[0][1]]));
     $('odds').innerHTML = `<thead><tr><th scope="col">Team</th>${cols.map(c => `<th scope="col">${c[0]}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(r => `<tr${out.has(r.id) ? ' class="odds-out"' : ''}><td class="strong">${HB.teamLink(r.id, r.team)}${out.has(r.id) ? '<span class="out-tag">Out</span>' : ''}</td>${cols.map((c, i) => {
+      <tbody>${rows.map(r => `<tr${out.has(r.id) ? ' class="odds-out"' : ''}><td class="strong">${HB.teamLink(r.id, r.team, C.final ? C.season : "")}${out.has(r.id) ? '<span class="out-tag">Out</span>' : ''}</td>${cols.map((c, i) => {
         const v = r.v[c[1]] || 0;
         const t = i === cols.length - 1 && v && v < 10 ? (v < 0.05 ? '<0.1%' : v.toFixed(1) + '%') : fmtP(v);
         return `<td${i === cols.length - 1 ? ' class="champ"' : ''}>${t}</td>`;
@@ -601,18 +602,28 @@
   HB.meta().then(m => {
     const sp = m.sports[HB.SPORT];
     const pv = PREVIEW && sp.seasons.find(x => x.preview);
-    const s = pv || sp.seasons.find(x => x.season === sp.current && x.conference) || sp.seasons.find(x => x.conference);
+    const withConf = sp.seasons.filter(x => x.conference);
+    const want = Number(HB.param('season'));
+    const s = pv || withConf.find(x => x.season === want) || withConf.find(x => x.season === sp.current) || withConf[0];
     HB.footer(m);
     if (!s) throw new Error('no conference data');
+    // Season picker: past seasons show the final standings, standings chart and bracket
+    $('season').innerHTML = withConf.map(x => `<option value="${x.season}"${x.season === s.season ? ' selected' : ''}>${x.label}${x.final ? ' (final)' : ''}</option>`).join('');
+    $('season').addEventListener('change', e => {
+      const v = Number(e.target.value);
+      location.href = 'bigten.html' + (v === (withConf.find(x => x.season === sp.current) || withConf[0]).season ? '' : '?season=' + v);
+    });
+    if (pv) $('season').parentNode.hidden = true;
     const file = pv ? `${s.season}/conf${sp.focus_conference.id}_preview.json` : `${s.season}/conf${s.conference}.json`;
     return HB.load(file).then(c => {
       C = c; S = c.scenario || null;
       document.title = `Hareball · ${c.name} standings, odds and scenarios`;
       $('title').textContent = c.name;
       const total = c.played + c.left;
-      $('subtitle').textContent = `${s.label} · ${c.played} of ${total} conference games played` +
+      $('subtitle').textContent = c.final ? `${s.label} · final standings · ${total} conference games` : `${s.label} · ${c.played} of ${total} conference games played` +
         (c.through ? ` · through ${HB.longDay(c.through)}` : '') +
         (!c.left ? ' · regular season complete' : c.outlook ? (c.outlook.exact ? ` · all ${c.outlook.outcomes.toLocaleString()} possible outcomes checked` : ` · ${c.outlook.sims.toLocaleString()} simulated seasons`) : '');
+      if (c.final) document.querySelector('#tabs [data-tab="standings"]').textContent = 'Final standings';
       if (pv) {
         $('preview-note').hidden = false;
         $('preview-note').innerHTML = `<b>Preview:</b> the ${HB.esc(c.label)} ${HB.esc(c.name)} as it stood after ${HB.longDay(c.through)}, with ${c.left} conference games left. This is how the late-season features (exact odds, clinch marks and the final scenarios table) will look this season. <a href="bigten.html">Back to this season</a>`;
