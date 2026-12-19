@@ -13,6 +13,8 @@
   'use strict';
   const RATING_NOTE = 'ordered by Hareball rating (the official tiebreaker is the NCAA NET)';
   const DRAW_NOTE = 'ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)';
+  const STANDIN_NOTE = "ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)";
+  const LAST_NOTES = {net: RATING_NOTE, draw: DRAW_NOTE, standin: STANDIN_NOTE};
 
   // Winning percentages are compared exactly as fractions: [wins, games]
   const pct = (w, l) => (w + l ? [w, w + l] : null);
@@ -241,15 +243,15 @@
       tied.forEach(t => this.unresolved.add(t));
       if (tied.every(t => t in this.ratings)) {
         const out = tied.slice().sort((a, b) => (this.ratings[b] - this.ratings[a]) || byStr(this.name(a), this.name(b)));
-        out.forEach(t => this.addNote(t, this.lastResort === 'net' ? RATING_NOTE : DRAW_NOTE));
+        out.forEach(t => this.addNote(t, LAST_NOTES[this.lastResort] || RATING_NOTE));
         return out;
       }
-      tied.forEach(t => this.addNote(t, this.lastResort === 'net' ? 'UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)' : 'UNRESOLVED: decided by a coin flip or drawing'));
+      tied.forEach(t => this.addNote(t, ({net: 'UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)', draw: 'UNRESOLVED: decided by a coin flip or drawing'})[this.lastResort] || 'UNRESOLVED: no rating to fall back on'));
       return tied.slice().sort((a, b) => byStr(this.name(a), this.name(b)));
     },
   };
 
-  const api = {Standings, RATING_NOTE, DRAW_NOTE};
+  const api = {Standings, RATING_NOTE, DRAW_NOTE, STANDIN_NOTE};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.HBStandings = api;
 })();

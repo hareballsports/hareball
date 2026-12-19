@@ -288,11 +288,14 @@
         : `<span>Right side: % of ${ol.sims.toLocaleString()} simulated seasons finishing in each spot; darker = more likely.</span>`);
       legend.push('<span><b style="color: var(--good)">✓</b> locked into this spot · <b style="color: var(--bad)">✗</b> can no longer finish here (both certain)</span>');
     }
+    const lastWord = C.last_resort === 'draw' ? 'coin flip or drawing' : 'NCAA NET';
     legend.push(C.official_tiebreakers
-      ? `<span>Ties use the official ${HB.esc(C.name)} tiebreakers. Gray text under a team appears only when it's tied and explains the tiebreaker.</span>`
+      ? `<span><b>Tiebreakers:</b> the official ${HB.esc(C.name)} order is ${HB.esc(C.tiebreak_summary || 'in the conference rules')}. We can't know the ${lastWord} ahead of time, so Hareball rating decides that step. Gray text under a team appears only when it's tied and explains the tiebreaker.</span>`
       : `<span><b>Tiebreakers:</b> the ${HB.esc(C.name)}'s official tiebreakers haven't been added yet, so ties use a stand-in: head-to-head, then record against the standings from the top down, then record against Division I teams, then Hareball rating. Gray text under a team explains a tie.</span>`);
     if (!C.bracket.length) legend.push(`<span>The ${HB.esc(C.name)} Tournament bracket and tournament odds will appear here once the tournament's format is added.</span>`);
-    legend.push('<span><b style="color: var(--orange)">Orange</b> = a tie only the NCAA NET ranking can officially break. Until then we order it by Hareball rating.</span>');
+    legend.push(C.last_resort === 'standin' || !C.official_tiebreakers
+      ? '<span><b style="color: var(--orange)">Orange</b> = a tie the stand-in steps can\'t break, ordered by Hareball rating.</span>'
+      : `<span><b style="color: var(--orange)">Orange</b> = a tie only the ${lastWord} can officially break. Until then we order it by Hareball rating.</span>`);
     $('st-legend').innerHTML = legend.join('');
   }
 
