@@ -32,8 +32,12 @@
     <span>Watch score = 70% team quality (average Hareball rank) + 30% closeness (win chance near 50/50). Each block is about two hours.</span>
     <span id="summary" style="font-weight: 600; color: var(--text)" aria-live="polite"></span>
   </div>
-  <section class="card" id="tl-scroll" aria-label="Timeline" style="padding: 16px 16px 20px; overflow-x: auto">
-    <div class="timeline" id="timeline"><div class="empty">Loading…</div></div>
+  <section class="card" aria-label="Timeline" style="padding: 16px 0 20px 16px; position: relative; overflow: hidden">
+    <!-- Row names sit outside the scrolling area, so they stay perfectly still while the games scroll under them -->
+    <div class="tl-labels" id="tl-labels"></div>
+    <div id="tl-scroll" style="overflow-x: auto; padding-right: 16px">
+      <div class="timeline" id="timeline"><div class="empty">Loading…</div></div>
+    </div>
   </section>
   <section class="card section" aria-labelledby="all-h">
     <h2 id="all-h">The day's games by watch score</h2>
@@ -51,15 +55,10 @@
   HB.header('guide');
   const $ = id => document.getElementById(id);
   $('tz').textContent = 'in ' + HB.tzName();
-  // Row names (Must Watch, ...) stay at the left edge while the timeline scrolls sideways to later games
-  function pinLabels() {
-    const x = $('tl-scroll').scrollLeft;
-    document.querySelectorAll('#timeline .row-label').forEach(l => {
-      l.style.transform = `translateX(${x}px)`;
-      l.classList.toggle('pinned', x > 0);
-    });
-  }
-  document.getElementById('tl-scroll').addEventListener('scroll', pinLabels, {passive: true});
+  // A soft edge on the row names once later games have scrolled under them
+  document.getElementById('tl-scroll').addEventListener('scroll', e => {
+    document.getElementById('tl-labels').classList.toggle('pinned', e.target.scrollLeft > 0);
+  }, {passive: true});
   const ROWS = ['Must Watch', 'Second Monitor', 'Keep an Eye on the Score', 'For the Sickos'];
   const BLOCK_MIN = 120;            // a game takes about two hours
   const state = {days: [], day: null, season: null, teams: 365};
@@ -113,7 +112,7 @@
       : '';
     $('games-link').href = `games.html?date=${d.date}`;
     if (!scored.length) {
-      $('timeline').style.width = ''; $('timeline').style.height = '';
+      $('timeline').style.width = ''; $('timeline').style.height = ''; $('tl-labels').innerHTML = '';
       $('timeline').innerHTML = '<div class="empty">No Division I games with predictions on this day.</div>';
       $('list').innerHTML = '';
       return;
@@ -131,12 +130,14 @@
       const label = ((hh + 11) % 12 + 1) + (hh < 12 ? ' AM' : ' PM');
       html += `<div class="hour" style="left: ${xOf(h * 60)}px"><span>${label}</span></div>`;
     }
+    let labels = '';
     ROWS.forEach((name, r) => {
       const n = rows[r].length;
-      html += `<div class="band" style="top: ${top0 + r * rowH - 4}px"></div>` +
-        `<div class="row-label r${r}" style="top: ${top0 + r * rowH}px"><b style="color: var(--row)">${name}</b>` +
+      html += `<div class="band" style="top: ${top0 + r * rowH - 4}px"></div>`;
+      labels += `<div class="row-label r${r}" style="top: ${top0 + r * rowH}px"><b style="color: var(--row)">${name}</b>` +
         `<span>${n ? n + (n === 1 ? ' game' : ' games') : 'no games fit'}</span></div>`;
     });
+    $('tl-labels').innerHTML = labels;
     rows.forEach((row, r) => row.forEach(g => {
       const score = g.final ? ` · Final ${g.away.score}-${g.home.score}` : '';
       html += `<a class="block r${r}" href="games.html?date=${d.date}" style="left: ${xOf(minOf(g))}px; top: ${top0 + r * rowH}px; width: ${2 * pxPerH - 8}px; background: var(--row-bg); border-left-color: var(--row)">
@@ -149,7 +150,6 @@
     el.style.width = (xOf(endH * 60) + 20) + 'px';
     el.style.height = (top0 + 4 * rowH + 10) + 'px';
     el.innerHTML = html;
-    pinLabels();
 
     $('list').innerHTML = scored.map(g => {
       const r = shown.has(g) ? shown.get(g) : -1;
