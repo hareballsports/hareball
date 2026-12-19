@@ -67,6 +67,8 @@ STEP_NAMES = {
 }
 
 RATING_NOTE = "ordered by Hareball rating (the official tiebreaker is the NCAA NET)"
+# Conferences whose last resort is a coin flip or drawing (we can't know it ahead of time)
+DRAW_NOTE = "ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)"
 
 
 
@@ -80,12 +82,21 @@ def _rec_text(w, l):
 
 class ConferenceStandings:
     def __init__(self, games, conf_id, names=None, through_date=None, net_ranks=None, conf_name="",
-                 restart_when_two_remain=False, conference_overrides=None, ratings=None):
+                 restart_when_two_remain=False, conference_overrides=None, ratings=None,
+                 restart_always=False, use_d1=True, last_resort="net"):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
         # should those two restart at head-to-head? The 2025-26 rules don't say so; default is no.
         self.restart_when_two_remain = restart_when_two_remain
+        # Other conferences' rules (set in formats.TIEBREAK_OPTIONS):
+        #   restart_always: once a step separates some of the tied teams, each group still tied starts
+        #     over at head-to-head (e.g. the ACC: "reapply these steps among the remaining teams")
+        #   use_d1: step 3, record against Division I opponents (the Big Ten has it; the ACC doesn't)
+        #   last_resort: "net" (NCAA NET, the Big Ten) or "draw" (coin flip / drawing, the ACC)
+        self.restart_always = restart_always
+        self.use_d1 = use_d1
+        self.last_resort = last_resort
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -213,7 +224,7 @@ class ConferenceStandings:
                 else:
                     sub_above = above + [{x} for x in out]
                     sub_below = [set(p) for p in parts[i + 1:]] + below
-                    out += self._break(part, sub_above, sub_below, 2)
+                    out += self._break(part, sub_above, sub_below, 1 if self.restart_always else 2)
             return out
 
         if step == 2:
@@ -234,6 +245,8 @@ class ConferenceStandings:
                         self._add_note(t, f"record vs {self._unit_name(unit)} {_rec_text(*recs[t])}")
                     if len(part) == 1:
                         out.append(part[0])
+                    elif self.restart_always:
+                        out += self._break(part, above, below, 1)
                     elif len(part) == 2 and len(tied) > 2 and self.restart_when_two_remain:
                         out += self._break(part, above, below, 1)
                     else:
@@ -242,6 +255,8 @@ class ConferenceStandings:
             return self._break(tied, above, below, 3)
 
         if step == 3:
+            if not self.use_d1:
+                return self._break(tied, above, below, 4)
             parts = self._partition(tied, lambda t: _pct(*self.d1[t]) or Fraction(0))
             if len(parts) == 1:
                 return self._break(tied, above, below, 4)
@@ -253,7 +268,7 @@ class ConferenceStandings:
             return out
 
         # step 4: NET ranking (lower is better), only if a rank file was added by hand
-        if all(self.net_ranks.get(t) for t in tied):
+        if self.last_resort == "net" and all(self.net_ranks.get(t) for t in tied):
             out = sorted(tied, key=lambda t: self.net_ranks[t])
             for t in out:
                 self._add_note(t, f"NET rank {self.net_ranks[t]}")
@@ -264,10 +279,11 @@ class ConferenceStandings:
         if all(t in self.ratings for t in tied):
             out = sorted(tied, key=lambda t: (-self.ratings[t], self.name(t)))
             for t in out:
-                self._add_note(t, RATING_NOTE)
+                self._add_note(t, RATING_NOTE if self.last_resort == "net" else DRAW_NOTE)
             return out
         for t in tied:
-            self._add_note(t, "UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)")
+            self._add_note(t, "UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)"
+                           if self.last_resort == "net" else "UNRESOLVED: decided by a coin flip or drawing")
         return sorted(tied, key=self.name)
 
     # ------------------------------------------------------------ simulations

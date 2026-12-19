@@ -12,6 +12,7 @@
 (function () {
   'use strict';
   const RATING_NOTE = 'ordered by Hareball rating (the official tiebreaker is the NCAA NET)';
+  const DRAW_NOTE = 'ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)';
 
   // Winning percentages are compared exactly as fractions: [wins, games]
   const pct = (w, l) => (w + l ? [w, w + l] : null);
@@ -35,6 +36,11 @@
     this.net = d.net || {};
     this.ratings = d.ratings || {};
     this.restartTwo = !!d.restartTwo;
+    // Other conferences' rules (see standings.py): restart at head-to-head after any split,
+    // skip the Division I step, and the last resort (NET or a coin flip / drawing)
+    this.restartAlways = !!d.restartAlways;
+    this.useD1 = d.useD1 !== false;
+    this.lastResort = d.lastResort || 'net';
     this.withNotes = true;
     this.notes = {};
     this.unresolved = new Set();
@@ -127,7 +133,7 @@
           else {
             const subAbove = above.concat(out.map(x => new Set([x])));
             const subBelow = parts.slice(i + 1).map(p => new Set(p)).concat(below);
-            out.push(...this.brk(part, subAbove, subBelow, 2, 0));
+            out.push(...this.brk(part, subAbove, subBelow, this.restartAlways ? 1 : 2, 0));
           }
         });
         return out;
@@ -147,6 +153,7 @@
           for (const part of parts) {
             part.forEach(t => this.addNote(t, `record vs ${this.unitName(unit)} ${rec(...recs[t])}`));
             if (part.length === 1) out.push(part[0]);
+            else if (this.restartAlways) out.push(...this.brk(part, above, below, 1, 0));
             else if (part.length === 2 && tied.length > 2 && this.restartTwo) out.push(...this.brk(part, above, below, 1, 0));
             else out.push(...this.brk(part, above, below, 2, si + 1));
           }
@@ -156,6 +163,7 @@
       }
 
       if (step === 3) {
+        if (!this.useD1) return this.brk(tied, above, below, 4, 0);
         const parts = this.partition(tied, t => pct(...this.d1[t]) || [0, 1]);
         if (parts.length === 1) return this.brk(tied, above, below, 4, 0);
         const out = [];
@@ -168,7 +176,7 @@
       }
 
       // step 4: NCAA NET if a rank was added by hand, otherwise Hareball rating (flagged)
-      if (tied.every(t => this.net[t])) {
+      if (this.lastResort === 'net' && tied.every(t => this.net[t])) {
         const out = tied.slice().sort((a, b) => this.net[a] - this.net[b]);
         out.forEach(t => this.addNote(t, `NET rank ${this.net[t]}`));
         return out;
@@ -176,15 +184,15 @@
       tied.forEach(t => this.unresolved.add(t));
       if (tied.every(t => t in this.ratings)) {
         const out = tied.slice().sort((a, b) => (this.ratings[b] - this.ratings[a]) || byStr(this.name(a), this.name(b)));
-        out.forEach(t => this.addNote(t, RATING_NOTE));
+        out.forEach(t => this.addNote(t, this.lastResort === 'net' ? RATING_NOTE : DRAW_NOTE));
         return out;
       }
-      tied.forEach(t => this.addNote(t, 'UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)'));
+      tied.forEach(t => this.addNote(t, this.lastResort === 'net' ? 'UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)' : 'UNRESOLVED: decided by a coin flip or drawing'));
       return tied.slice().sort((a, b) => byStr(this.name(a), this.name(b)));
     },
   };
 
-  const api = {Standings, RATING_NOTE};
+  const api = {Standings, RATING_NOTE, DRAW_NOTE};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.HBStandings = api;
 })();

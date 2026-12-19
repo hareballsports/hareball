@@ -86,6 +86,9 @@ def main():
     # Other conferences use the same engine (stand-in rules until their own are added)
     for conf in ("2", "23", "12", "30", "46"):
         cases += cases_for(key, sport, 2026, "2026-02-20", 200, rng, "coin", conf)
+    # ACC rules (restart after every split, no Division I step, coin-flip last resort)
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
+        cases += cases_for(key, sport, 2026, through, 400, rng, "coin", "2")
     # The real 2025-26 final standings must match the official Big Ten seeds
     official = formats.OFFICIAL_SEEDS["mbb"]["7"][2026]
     final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026), "7",

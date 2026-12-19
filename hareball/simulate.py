@@ -133,4 +133,5 @@ def engine_state(st):
         "net": {t: r for t, r in st.net_ranks.items() if t in st.members},
         "ratings": {t: r for t, r in st.ratings.items() if t in st.members},
         "restartTwo": st.restart_when_two_remain,
+        "restartAlways": st.restart_always, "useD1": st.use_d1, "lastResort": st.last_resort,
     }
