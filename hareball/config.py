@@ -19,11 +19,14 @@ SPORTS = {
         "season_named_by": "end_year",
         # Read the Final Four pairing from ESPN's NCAA Tournament bracket page, once a season
         "ncaa_bracket": True,
-        "focus_conference_id": "7",          # ESPN's id for the Big Ten
-        "focus_conference_name": "Big Ten",
+        # The high-major conferences (ESPN ids: ACC, Big East, Big Ten, Big 12, SEC). Used for the
+        # Conferences page boxplot, the Rankings filter and the viewing guide's "For the Sickos" row.
+        # To add one (say the Pac-12, id "21"), add its id here.
+        "high_major": ["2", "4", "7", "8", "23"],
         # Shows the late-season features (exact odds, clinch marks, scenario table) on a past season
-        # at bigten.html?preview=1 while the current season is too early for them. Remove to turn off.
-        "outlook_preview": {"season": 2026, "as_of": "2026-03-05"},
+        # at conference.html?c=big-ten&preview=1 while the current season is too early for them.
+        # "conferences" lists which conference pages get the preview. Remove to turn off.
+        "outlook_preview": {"season": 2026, "as_of": "2026-03-05", "conferences": ["7"]},
         # Same idea for the Postseason page: postseason.html?preview=1 shows a past tournament
         # as it stood at the end of that day. Remove to turn off.
         "postseason_preview": {"season": 2026, "as_of": "2026-03-22"},

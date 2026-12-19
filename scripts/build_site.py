@@ -6,7 +6,8 @@ Nothing here is saved back to the repository: the files are rebuilt from data/ o
 
   site/data/meta.json                         seasons, the default season, when the data was updated
   site/data/<sport>/<season>/rankings.json    ratings (final for finished seasons)
-  site/data/<sport>/<season>/conf<id>.json    focus conference standings, bracket (final for past seasons)
+  site/data/<sport>/<season>/conf<id>.json    each conference's standings, bracket, outlook (final for past seasons)
+  site/data/<sport>/<season>/conferences.json  the Conferences page: one card per conference + team ratings for the boxplot
   site/data/<sport>/<season>/days.json        every game day with its game count
   site/data/<sport>/<season>/days/<date>.json every game that day with predictions and results
   site/data/<sport>/<season>/postseason.json  NCAA Tournament, NIT, Crown, CBI brackets and odds
@@ -24,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import config, formats, postseason, publish, seasons, simulate, storage  # noqa: E402
+from hareball import conferences, config, formats, postseason, publish, seasons, simulate, storage  # noqa: E402
 from hareball.simulate import Model  # noqa: E402
 from hareball.standings import is_conference_game  # noqa: E402
 import site_teams  # noqa: E402  (same folder)
@@ -38,30 +39,14 @@ SITE_DATA = storage.ROOT / "site" / "data"
 # so a 10 PM Pacific tip stays with that evening's games.
 GAME_DAY_CUTOFF_HOUR = 5
 
-# Display names for ESPN conference ids. A conference id missing here shows ESPN's short code.
-CONFERENCE_NAMES = {
-    "1": "America East", "2": "ACC", "3": "A-10", "4": "Big East", "5": "Big Sky", "6": "Big South",
-    "7": "Big Ten", "8": "Big 12", "9": "Big West", "10": "CAA", "11": "C-USA", "12": "Ivy",
-    "13": "MAAC", "14": "MAC", "16": "MEAC", "18": "Missouri Valley", "19": "NEC", "20": "OVC",
-    "21": "Pac-12", "22": "Patriot", "23": "SEC", "24": "SoCon", "25": "Southland", "26": "SWAC",
-    "27": "Sun Belt", "29": "WCC", "30": "UAC", "44": "Mountain West", "45": "Horizon", "46": "ASUN",
-    "49": "Summit", "62": "American",
-}
-# Conferences that changed names: (conference id, last season with the old name) -> old name
-OLD_CONFERENCE_NAMES = {("30", 2026): "WAC"}
-
-# The five high-major conferences (by ESPN id); everyone else is a mid-major
-HIGH_MAJOR_IDS = {"2", "4", "7", "8", "23"}
+# Conference names live in hareball/conferences.py; the high-major list is a setting in config.py
+HIGH_MAJOR_IDS = set(config.SPORTS["mbb"].get("high_major", []))
 
 DROP_STATUSES = {"Postponed", "Canceled", "Cancelled", "Removed from ESPN schedule"}
 
 
 def conf_name(conf_id, season, fallback=""):
-    conf_id = str(conf_id or "")
-    for (cid, last), name in OLD_CONFERENCE_NAMES.items():
-        if cid == conf_id and season <= last:
-            return name
-    return CONFERENCE_NAMES.get(conf_id, fallback or conf_id)
+    return conferences.name(conf_id, season, fallback)
 
 
 def read_csv(path):
@@ -247,14 +232,13 @@ def build_days(key, season, games, ratings_rows, teams, published, out_dir):
 
 # ---------------------------------------------------------------- conference page
 
-def conference_json(key, sport, season, games, teams, as_of=None):
-    """Standings, bracket, outlook and scenario data for the conference page.
+def conference_json(key, sport, season, games, teams, conf, as_of=None):
+    """Standings, bracket, outlook and scenario data for one conference's page.
     With as_of, the season is shown as it stood at the end of that day (the late-season preview)."""
-    conf = sport["focus_conference_id"]
     sdir = storage.sport_dir(key) / str(season)
     overrides = load_conference_overrides(key)
     seasons_label_cache[season] = seasons.label(sport, season)
-    inputs = simulate.conference_inputs(key, sport, season, games, net_ranks=load_net_ranks(key, season),
+    inputs = simulate.conference_inputs(key, sport, season, games, conf, net_ranks=load_net_ranks(key, season),
                                         overrides=overrides, as_of=as_of)
     base = inputs["base"]
     fmt = formats.tournament_format(key, conf, season)
@@ -290,7 +274,9 @@ def conference_json(key, sport, season, games, teams, as_of=None):
         hist.setdefault(r["date"], {})[r["team_id"]] = num(r["position"], int)
     out = {
         "history": {"dates": sorted(hist), "pos": {t: [hist[d].get(t) for d in sorted(hist)] for t in members}},
-        "season": season, "label": seasons.label(sport, season), "conf_id": conf, "name": sport["focus_conference_name"],
+        "season": season, "label": seasons.label(sport, season), "conf_id": conf, "name": conf_name(conf, season),
+        "full_name": conferences.full_name(conf, season), "slug": conferences.slug(conf),
+        "official_tiebreakers": conferences.official_tiebreakers(key, conf),
         "played": played, "left": left, "through": as_of or last_played, "preview": bool(as_of),
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
         "tourney": inputs["tourney_games"],
@@ -315,6 +301,36 @@ def conference_json(key, sport, season, games, teams, as_of=None):
                   "p": g["p_home"]} for g in inputs["remaining"]],
     }
     return out
+
+
+def hub_entry(cj, rk, season_confs, games, final):
+    """One card on the Conferences page, plus the team ratings behind its boxplot."""
+    cid = cj["conf_id"]
+    members = [t for t in rk["teams"] if season_confs.get(t["id"]) == cid and t["em"] is not None]
+    st = cj["standings"]
+    e = {"id": cid, "name": cj["name"], "full_name": cj["full_name"], "slug": cj["slug"],
+         "high": cid in HIGH_MAJOR_IDS, "teams": len(st), "played": cj["played"], "total": cj["played"] + cj["left"],
+         "bracket": bool(cj["rounds"]), "official": bool(cj["official_tiebreakers"]),
+         "em": sorted(([t["id"], t["team"], t["em"], t["rk"]] for t in members), key=lambda x: -x[2])}
+    if members:
+        b = max(members, key=lambda t: t["em"])
+        e["best"] = {"id": b["id"], "team": b["team"], "rk": b["rk"], "em": b["em"]}
+    if st and cj["played"]:
+        top = [r for r in st if (r["cw"], r["cl"]) == (st[0]["cw"], st[0]["cl"])]
+        e["leader"] = {"id": st[0]["id"], "team": st[0]["team"], "rec": f"{st[0]['cw']}-{st[0]['cl']}", "tied": len(top) - 1}
+    ol = cj.get("outlook")
+    if ol and cj["left"]:
+        tt = ol["teams"]
+        t = max(tt, key=lambda x: tt[x]["title"][0])
+        e["title_fav"] = {"id": t, "team": cj["scenario"]["state"]["names"].get(t, ""), "pct": tt[t]["title"][0]}
+        if cj["rounds"]:
+            t = max(tt, key=lambda x: tt[x]["rounds"][-1])
+            e["tourney_fav"] = {"id": t, "team": cj["scenario"]["state"]["names"].get(t, ""), "pct": tt[t]["rounds"][-1]}
+    champ = next((tid for tid, r in postseason.conference_tourney_results(
+        [g for g in games.values() if g.get("home_conf_id") == cid]).items() if r["champion"]), None)
+    if champ:
+        e["tourney_champ"] = {"id": champ, "team": next((r["team"] for r in st if r["id"] == champ), "")}
+    return e
 
 
 # ---------------------------------------------------------------- postseason page
@@ -375,15 +391,18 @@ def team_postseason(pj, games=None, sport=None, season=None, final=False):
     the conference tournament first, then any postseason tournament."""
     out = {}
     if games:
-        focus = sport["focus_conference_id"]
-        seeds = {r["team_id"]: num(r["position"], int)
-                 for r in read_csv(storage.sport_dir(sport["key"]) / str(season) / f"standings_conf{focus}.csv")}
+        seeds = {}
         for tid, e in postseason.conference_tourney_results(list(games.values())).items():
             entry = {"key": "conf", "name": e["name"], "alive": e["alive"], "champion": e["champion"],
                      "lost_in": e.get("lost_in")}
-            if e["conf_id"] == focus:
-                entry["seed"] = seeds.get(tid)
-                entry["link"] = "bigten.html?" + (f"season={season}&" if final else "") + "tab=bracket"
+            cid = e["conf_id"]
+            if formats.tournament_format(sport["key"], cid, season):   # bracket added: seed + link to it
+                if cid not in seeds:
+                    seeds[cid] = {r["team_id"]: num(r["position"], int) for r in read_csv(
+                        storage.sport_dir(sport["key"]) / str(season) / f"standings_conf{cid}.csv")}
+                entry["seed"] = seeds[cid].get(tid)
+                entry["link"] = (f"conference.html?c={conferences.slug(cid)}&" + (f"season={season}&" if final else "")
+                                 + "tab=bracket")
             out.setdefault(tid, []).append(entry)
     if not pj:
         return out
@@ -479,7 +498,14 @@ def main():
             write_json(out_dir / "rankings.json", rk)
             preds = load_predictions(key, season)
             meta_path = sdir / "ratings_meta.json"
-            outlook_path = sdir / f"outlook_conf{sport['focus_conference_id']}.json"
+            season_confs = season_conferences(games)
+            conf_ids = conferences.in_season(games.values())
+            outlooks = {}
+            if not final:
+                for cid in conf_ids:
+                    op = sdir / f"outlook_conf{cid}.json"
+                    if op.exists():
+                        outlooks[cid] = json.loads(op.read_text())
             pj = postseason_json(key, sport, season, games, teams, final)
             if pj:
                 write_json(out_dir / "postseason.json", pj)
@@ -490,10 +516,9 @@ def main():
                 write_json(out_dir / "rankings.json", dict(rk, post=post_tags))
             ctx = {"key": key, "season": season, "games": games, "preds": preds, "rankings": rk,
                    "postseason": tp, "conf_label": lambda cid, s=season: conf_name(cid, s),
-                   "drop_statuses": DROP_STATUSES, "season_confs": season_conferences(games),
+                   "drop_statuses": DROP_STATUSES, "season_confs": season_confs,
                    "ratings_meta": json.loads(meta_path.read_text()) if meta_path.exists() else {},
-                   "outlook": json.loads(outlook_path.read_text()) if outlook_path.exists() and not final else None,
-                   "focus_name": sport["focus_conference_name"]}
+                   "outlooks": outlooks}
             entry["team_pages"] = site_teams.build_teams(ctx, out_dir)
             if rk["published"]:
                 write_json(out_dir / "track.json", site_teams.track_record(preds, rk["publish_date"]))
@@ -503,15 +528,21 @@ def main():
                 days = build_days(key, season, games, read_csv(sdir / "ratings.csv"), teams,
                                   rk["published"], out_dir)
                 entry["days"] = len(days)
-            # Conference page: live for the current season; final standings, chart and bracket for past ones
-            cj = conference_json(key, sport, season, games, teams)
-            if cj:
+            # Conference pages: live for the current season; final standings, chart and bracket for past ones
+            hub, entry["conferences"] = [], []
+            for cid in conf_ids:
+                cj = conference_json(key, sport, season, games, teams, cid)
+                if not cj:
+                    continue
                 if final:
                     cj.pop("scenario", None)   # every game is played: nothing left to pick
                     cj.pop("outlook", None)
                     cj["final"] = True
-                write_json(out_dir / f"conf{sport['focus_conference_id']}.json", cj)
-                entry["conference"] = sport["focus_conference_id"]
+                write_json(out_dir / f"conf{cid}.json", cj)
+                entry["conferences"].append({"id": cid, "name": cj["name"], "slug": cj["slug"]})
+                hub.append(hub_entry(cj, rk, season_confs, games, final))
+            if hub:
+                write_json(out_dir / "conferences.json", {"season": season, "final": final, "conferences": hub})
             pprev = sport.get("postseason_preview")
             if pprev and pprev["season"] == season:
                 hist = sdir / "ratings_history"
@@ -524,10 +555,12 @@ def main():
                     entry["postseason_preview"] = pprev["as_of"]
             prev = sport.get("outlook_preview")
             if prev and prev["season"] == season:
-                pj = conference_json(key, sport, season, games, teams, as_of=prev["as_of"])
-                if pj and pj.get("outlook"):
-                    write_json(out_dir / f"conf{sport['focus_conference_id']}_preview.json", pj)
-                    entry["preview"] = prev["as_of"]
+                for cid in prev.get("conferences", []):
+                    pj = conference_json(key, sport, season, games, teams, cid, as_of=prev["as_of"])
+                    if pj and pj.get("outlook"):
+                        write_json(out_dir / f"conf{cid}_preview.json", pj)
+                        entry["preview"] = prev["as_of"]
+                        entry.setdefault("preview_conferences", []).append(conferences.slug(cid))
             season_list.append(entry)
         # Default view: the current season once its ratings are public, otherwise the latest final one
         default = next((s["season"] for s in season_list if s["published"]), None)
@@ -535,8 +568,7 @@ def main():
             default = season_list[0]["season"]
         meta["sports"][key] = {"name": sport["name"], "current": cur, "default": default,
                                "seasons": season_list, "today": today.isoformat(),
-                               "focus_conference": {"id": sport["focus_conference_id"],
-                                                    "name": sport["focus_conference_name"]},
+                               "high_major_ids": sorted(HIGH_MAJOR_IDS, key=int),
                                "high_major": sorted(conf_name(c, cur) for c in HIGH_MAJOR_IDS)}
         print(f"[{sport['label']}] site data: {', '.join(s['label'] for s in season_list)}")
     write_json(SITE_DATA / "meta.json", meta)

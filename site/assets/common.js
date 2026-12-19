@@ -3,7 +3,7 @@
   const SPORT = 'mbb';
   const NAV = [
     {href: 'index.html', label: 'Rankings', key: 'rankings'},
-    {href: 'bigten.html', label: 'Big Ten', key: 'bigten'},
+    {href: 'conferences.html', label: 'Conferences', key: 'conferences'},
     {href: 'games.html', label: 'Games', key: 'games'},
     {href: 'guide.html', label: 'Viewing guide', key: 'guide'},
     {href: 'track.html', label: 'Track record', key: 'track'},
@@ -83,10 +83,12 @@
 
   // ---- data
   let metaPromise = null;
+  let highNames = ['ACC', 'Big 12', 'Big East', 'Big Ten', 'SEC'];   // replaced by the setting in meta.json
   function meta() {
     if (!metaPromise) {
       metaPromise = fetch('data/meta.json?t=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'})
-        .then(r => { if (!r.ok) throw new Error('meta'); return r.json(); });
+        .then(r => { if (!r.ok) throw new Error('meta'); return r.json(); })
+        .then(m => { const sp = m.sports && m.sports[SPORT]; if (sp && sp.high_major) highNames = sp.high_major; return m; });
     }
     return metaPromise;
   }
@@ -140,7 +142,7 @@
   function isHigh(side) { return !!side.high; }
   function confFilterOptions(confs) {
     return [{value: 'all', label: 'All Division I'},
-      {value: 'high', label: 'High major (ACC, Big 12, Big East, Big Ten, SEC)'},
+      {value: 'high', label: `High major (${highNames.join(', ')})`},
       {value: 'mid', label: 'Mid major (all other conferences)'},
       {value: 'top25', label: 'Top 25 (AP poll)'}].concat(confs.map(c => ({value: c, label: c})));
   }
@@ -153,6 +155,7 @@
     return a.conf === f || h.conf === f;
   }
   // Link to a team's page (season left off = the current season)
+  function confUrl(slug, season) { return `conference.html?c=${encodeURIComponent(slug)}` + (season ? `&season=${season}` : ''); }
   function teamUrl(id, season) { return `team.html?id=${encodeURIComponent(id)}` + (season ? `&season=${season}` : ''); }
   // CSS classes for a game/team tag: conference tournaments teal, each postseason tournament its own color
   function tagClass(tag) {
@@ -167,5 +170,5 @@
   function fmt1(x) { return x === null || x === undefined ? '' : Number(x).toFixed(1); }
 
   window.HB = {SPORT, header, footer, meta, load, esc, dayLabel, longDay, shortMonthDay, timeText, tzName, addDays,
-    param, setParam, today, updatedText, confFilterOptions, matchesFilter, fmt1, parseDay, teamUrl, teamLink, tagClass};
+    param, setParam, today, updatedText, confFilterOptions, matchesFilter, fmt1, parseDay, confUrl, teamUrl, teamLink, tagClass};
 })();

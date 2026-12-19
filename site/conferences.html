@@ -1,0 +1,268 @@
+<!doctype html>
+<!-- Conferences page: a boxplot of every conference's team ratings, then one card per conference
+     (leader, regular-season title favorite, tournament favorite, best team) linking to its page.
+     Data: site/data/<sport>/<season>/conferences.json, built by scripts/build_site.py.
+     Which conferences count as High Major is one setting in hareball/config.py ("high_major"). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hareball · Conferences</title>
+<meta name="description" content="Every Division I men's basketball conference: how strong each one is, who leads, and who's favored to win the title and the tournament.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hareball.css">
+<script src="assets/common.js"></script>
+<style>
+  .bp-wrap { position: relative; padding-left: 150px; padding-right: 10px; }
+  .bp-ticks { position: relative; height: 22px; font-size: 11.5px; color: var(--muted); }
+  .bp-ticks span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .bp-rows { position: relative; }
+  .bp-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  .bp-grid.zero { background: var(--muted); opacity: .6; }
+  .bp-row { position: relative; height: 36px; outline: none; cursor: default; }
+  .bp-rows.many .bp-row { height: 26px; }
+  .bp-row:focus-visible { box-shadow: inset 0 0 0 2px var(--teal); border-radius: 6px; }
+  .bp-name { position: absolute; left: -150px; width: 140px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bp-name a { color: inherit; text-decoration: none; }
+  .bp-name a:hover { text-decoration: underline; }
+  .bp-row.bold .bp-name { font-weight: 800; }
+  .bp-wh { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--muted); }
+  .bp-cap { position: absolute; top: 50%; height: 10px; margin-top: -5px; width: 2px; background: var(--muted); }
+  .bp-box { position: absolute; top: 50%; height: 22px; margin-top: -11px; background: rgba(var(--cell-rgb), .16); border: 2px solid var(--teal); border-radius: 4px; box-sizing: border-box; }
+  .bp-rows.many .bp-box { height: 16px; margin-top: -8px; }
+  .bp-row.on .bp-box { background: rgba(var(--cell-rgb), .34); }
+  .bp-med { position: absolute; top: 50%; height: 22px; margin-top: -11px; width: 3px; margin-left: -1px; background: var(--text); border-radius: 2px; }
+  .bp-rows.many .bp-med { height: 16px; margin-top: -8px; }
+  .bp-out { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; border: 2px solid var(--teal); background: var(--surface); box-sizing: border-box; }
+  .bp-detail { min-height: 40px; font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--surface2); }
+  .views { flex-wrap: wrap; }
+  .views button { min-height: 34px; padding: 0 11px; font-size: 13px; }
+  .cmp { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+  .cmp select { min-height: 36px; font-size: 13px; padding: 0 8px; border-radius: 8px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .ccard { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); text-decoration: none; }
+  .ccard:hover { border-color: var(--teal); }
+  .ccard .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ccard .nm { font-size: 20px; font-weight: 800; }
+  .ccard .srk { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .ccard dl { display: grid; grid-template-columns: 118px 1fr; row-gap: 8px; column-gap: 10px; font-size: 14px; margin: 0; }
+  .ccard dt { color: var(--muted); font-weight: 600; }
+  .ccard dd { margin: 0; }
+  .ccard .pct { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: 12.5px; }
+  .ccard .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+  .ccard .open { font-weight: 700; color: var(--teal); white-space: nowrap; }
+  #q { min-height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 12px; font: inherit; font-size: 14px; width: 230px; }
+  @media (max-width: 640px) {
+    .bp-wrap { padding-left: 96px; }
+    .bp-name { left: -96px; width: 88px; font-size: 12px; }
+    .cards { grid-template-columns: 1fr; }
+    #q { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <div class="title">
+      <h1>Conferences</h1>
+      <div class="muted" id="subtitle">Loading…</div>
+    </div>
+    <label class="field">Season <select id="season"></select></label>
+  </div>
+
+  <section class="card section" aria-labelledby="bp-h">
+    <div class="row" style="justify-content: space-between">
+      <div>
+        <h2 id="bp-h">How strong is each conference?</h2>
+        <div class="muted small" style="margin-top: 3px">Spread of its teams' Hareball ratings (AdjEM). 0 = an average Division I team.</div>
+      </div>
+      <div class="seg views" role="group" aria-label="Which conferences" id="views"></div>
+    </div>
+    <div class="cmp" id="cmp" hidden></div>
+    <div class="bp-wrap">
+      <div class="bp-ticks" id="ticks"></div>
+      <div class="bp-rows" id="rows"></div>
+    </div>
+    <div class="bp-detail" id="detail" aria-live="polite">Hover or tab to a conference to see its numbers.</div>
+    <div class="legend"><span id="bp-legend"></span></div>
+  </section>
+
+  <div class="row" style="justify-content: space-between; margin-top: 4px">
+    <h2 style="margin: 0; font-size: 18px">All conferences</h2>
+    <div class="row" style="gap: 10px">
+      <span class="small strong muted">Sort</span>
+      <div class="seg" role="group" aria-label="Sort conferences" id="sort">
+        <button type="button" data-sort="strength" aria-pressed="true">Strongest first</button>
+        <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+      </div>
+      <input type="search" id="q" aria-label="Find a conference or team" placeholder="Find a conference or team">
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="empty muted" id="none" hidden style="padding: 30px; text-align: center">No conference or team matches that search.</div>
+  <div class="legend" id="card-legend" style="flex-direction: column; gap: 6px"></div>
+</main>
+<script>
+(function () {
+  HB.header('conferences');
+  const $ = id => document.getElementById(id);
+  const f1 = v => (v > 0 ? '+' : '') + v.toFixed(1);
+  const pct = v => (v >= 99.5 && v < 100 ? '>99%' : v < 0.5 ? '<1%' : Math.round(v) + '%');
+  const shade = p => `background: rgba(var(--cell-rgb),${(0.08 + Math.min(1, p / 60) * 0.40).toFixed(2)})`;
+  let D = null, past = '', HIGH = [];
+  const state = {view: HB.param('view') || 'top10', sort: 'strength', q: '', hov: null, picks: []};
+
+  // ---------------------------------------------------------------- boxplot
+  const quant = (v, p) => { const i = (v.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return v[lo] + (v[hi] - v[lo]) * (i - lo); };
+  function stats(name, teams, extra) {     // teams: [[id, name, em, rank], ...]
+    const v = teams.map(t => t[2]).sort((a, b) => a - b);
+    const q1 = quant(v, .25), md = quant(v, .5), q3 = quant(v, .75), iqr = q3 - q1;
+    const inside = t => t[2] >= q1 - 1.5 * iqr && t[2] <= q3 + 1.5 * iqr;
+    const ins = teams.filter(inside).map(t => t[2]);
+    const byEm = teams.slice().sort((a, b) => b[2] - a[2]);
+    return Object.assign({name, n: v.length, q1, md, q3, lo: Math.min(...ins), hi: Math.max(...ins),
+      out: teams.filter(t => !inside(t)), best: byEm[0], worst: byEm[byEm.length - 1]}, extra || {});
+  }
+  function boxRows() {
+    const confs = D.conferences.filter(k => k.em.length).map(k => stats(k.name, k.em, {slug: k.slug})).sort((a, b) => b.md - a.md);
+    const pool = list => [].concat(...list.map(k => k.em));
+    const hi = D.conferences.filter(k => k.high), mid = D.conferences.filter(k => !k.high);
+    switch (state.view) {
+      case 'high': return confs.filter(x => hi.some(k => k.name === x.name));
+      case 'mid': return confs.filter(x => mid.some(k => k.name === x.name));
+      case 'hm': return [stats('All High Major', pool(hi), {bold: true}), stats('All Mid Major', pool(mid), {bold: true})];
+      case 'top10': {
+        if (confs.length <= 11) return confs;
+        const rest = confs.slice(10).map(x => D.conferences.find(k => k.name === x.name));
+        return confs.slice(0, 10).concat([stats(`Other ${rest.length} together`, pool(rest), {bold: true})]);
+      }
+      case 'compare': return state.picks.filter(Boolean).map(n => confs.find(x => x.name === n)).filter(Boolean);
+      default: return confs;
+    }
+  }
+  function renderBoxes() {
+    const n = D.conferences.length;
+    const VIEWS = [['top10', 'Top 10 + rest'], ['high', 'High Major'], ['mid', 'Mid Major'], ['hm', 'High vs. Mid'], ['all', `All ${n}`], ['compare', 'Compare']];
+    $('views').innerHTML = VIEWS.map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="${k === state.view}">${l}</button>`).join('');
+    $('cmp').hidden = state.view !== 'compare';
+    if (state.view === 'compare') {
+      const names = D.conferences.map(k => k.name).sort((a, b) => a.localeCompare(b));
+      $('cmp').innerHTML = '<span class="strong muted">Compare up to 5:</span>' + state.picks.map((cur, i) =>
+        `<select aria-label="Conference ${i + 1}" data-i="${i}"><option value="">— none —</option>${names.map(nm => `<option${nm === cur ? ' selected' : ''}>${HB.esc(nm)}</option>`).join('')}</select>`).join('');
+    }
+    const rows = boxRows();
+    const all = [].concat(...D.conferences.map(k => k.em.map(t => t[2])));
+    const LO = Math.floor((Math.min(...all, -30) - 2) / 10) * 10, HI = Math.ceil((Math.max(...all, 40) + 2) / 10) * 10;
+    const X = v => ((Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO) * 100).toFixed(2) + '%';
+    const ticks = [];
+    for (let v = LO + 10; v < HI; v += 10) ticks.push(v);
+    $('ticks').innerHTML = ticks.map(v => `<span style="left: ${X(v)}">${v > 0 ? '+' + v : v}</span>`).join('');
+    $('rows').classList.toggle('many', rows.length > 12);
+    $('rows').innerHTML = ticks.map(v => `<div class="bp-grid${v === 0 ? ' zero' : ''}" style="left: ${X(v)}"></div>`).join('') +
+      (rows.length ? rows.map((b, i) => `<div class="bp-row${b.bold ? ' bold' : ''}${state.hov === b.name ? ' on' : ''}" tabindex="0" data-i="${i}"
+          aria-label="${HB.esc(b.name)}: median ${f1(b.md)}, middle half ${f1(b.q1)} to ${f1(b.q3)}, ${b.n} teams">
+        <span class="bp-name">${b.slug ? `<a href="${HB.confUrl(b.slug, past)}">${HB.esc(b.name)}</a>` : HB.esc(b.name)}</span>
+        <div class="bp-wh" style="left: ${X(b.lo)}; width: calc(${X(b.hi)} - ${X(b.lo)})"></div>
+        <div class="bp-cap" style="left: ${X(b.lo)}"></div><div class="bp-cap" style="left: calc(${X(b.hi)} - 2px)"></div>
+        <div class="bp-box" style="left: ${X(b.q1)}; width: calc(${X(b.q3)} - ${X(b.q1)})"></div>
+        <div class="bp-med" style="left: ${X(b.md)}"></div>
+        ${b.out.map(t => `<div class="bp-out" style="left: ${X(t[2])}" title="${HB.esc(t[1])} ${f1(t[2])}"></div>`).join('')}
+      </div>`).join('') : '<div class="empty muted" style="padding: 16px">Pick conferences above to compare them.</div>');
+    $('rows').querySelectorAll('.bp-row').forEach(el => {
+      const show = () => {
+        const b = rows[Number(el.dataset.i)];
+        state.hov = b.name;
+        $('rows').querySelectorAll('.bp-row').forEach(r => r.classList.toggle('on', r === el));
+        $('detail').textContent = `${b.name} · ${b.n} teams · median ${f1(b.md)} · middle half ${f1(b.q1)} to ${f1(b.q3)} · best ${b.best[1]} (${f1(b.best[2])}) · lowest ${b.worst[1]} (${f1(b.worst[2])})`;
+      };
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('focus', show);
+    });
+  }
+  $('views').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state.view = b.dataset.view; state.hov = null;
+    HB.setParam('view', state.view === 'top10' ? null : state.view);
+    $('detail').textContent = 'Hover or tab to a conference to see its numbers.';
+    renderBoxes();
+  });
+  $('cmp').addEventListener('change', e => {
+    const i = Number(e.target.dataset.i);
+    state.picks[i] = e.target.value;
+    renderBoxes();
+  });
+
+  // ---------------------------------------------------------------- cards
+  function renderCards() {
+    const n = D.conferences.length;
+    const avg = k => (k.em.length ? k.em.reduce((a, t) => a + t[2], 0) / k.em.length : -99);
+    const srk = {};
+    D.conferences.slice().sort((a, b) => avg(b) - avg(a)).forEach((k, i) => { srk[k.id] = i + 1; });
+    let list = D.conferences.slice();
+    list.sort(state.sort === 'az' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => srk[a.id] - srk[b.id]);
+    const q = state.q.trim().toLowerCase();
+    if (q) list = list.filter(k => [k.name, k.full_name].concat(k.em.map(t => t[1])).some(s => s.toLowerCase().includes(q)));
+    const team = (o, season) => `<b>${HB.esc(o.team)}</b>`;
+    $('cards').innerHTML = list.map(k => {
+      const lead = k.leader ? `${HB.esc(k.leader.team)}${k.leader.tied ? ` <span class="muted">+${k.leader.tied} tied</span>` : ''} · ${k.leader.rec}` : '<span class="muted">No conference games yet</span>';
+      const rows = [[D.final || !k.total || k.played === k.total ? 'Best record' : 'Leader', lead]];
+      if (k.title_fav) rows.push(['Title favorite', `${team(k.title_fav)} <span class="pct" style="${shade(k.title_fav.pct)}">${pct(k.title_fav.pct)}</span>`]);
+      if (k.tourney_champ) rows.push(['Tourney champion', team(k.tourney_champ)]);
+      else if (k.tourney_fav) rows.push(['Tourney favorite', `${team(k.tourney_fav)} <span class="pct" style="${shade(k.tourney_fav.pct)}">${pct(k.tourney_fav.pct)}</span>`]);
+      else if (!D.final) rows.push(['Tourney favorite', '<span class="muted">Appears once the bracket is added</span>']);
+      if (k.best) rows.push(['Best team', `${HB.esc(k.best.team)} <span class="muted">(#${k.best.rk})</span>`]);
+      const a = avg(k);
+      return `<a class="ccard" href="${HB.confUrl(k.slug, past)}">
+        <div class="top"><span class="nm">${HB.esc(k.name)}</span><span class="srk" title="Rank by the average Hareball rating of its teams">#${srk[k.id]} of ${n} · ${a > -99 ? f1(a) : '–'}</span></div>
+        <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+        <div class="foot"><span>${k.teams} teams · ${D.final ? `${k.total} conference games` : `${k.played} of ${k.total} conference games played`}</span><span class="open">Open page →</span></div>
+      </a>`;
+    }).join('');
+    $('none').hidden = list.length > 0;
+    document.querySelectorAll('#sort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)));
+  }
+  $('sort').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.sort = b.dataset.sort; renderCards(); } });
+  $('q').addEventListener('input', e => { state.q = e.target.value; renderCards(); });
+
+  // ---------------------------------------------------------------- load
+  HB.meta().then(m => {
+    const sp = m.sports[HB.SPORT];
+    HB.footer(m);
+    HIGH = sp.high_major || [];
+    const withConf = sp.seasons.filter(x => (x.conferences || []).length);
+    const want = Number(HB.param('season'));
+    const s = withConf.find(x => x.season === want) || withConf.find(x => x.season === sp.current) || withConf[0];
+    if (!s) throw new Error('no conferences');
+    past = s.season !== sp.current ? s.season : '';
+    $('season').innerHTML = withConf.map(x => `<option value="${x.season}"${x.season === s.season ? ' selected' : ''}>${x.label}${x.final ? ' (final)' : ''}</option>`).join('');
+    $('season').addEventListener('change', e => {
+      const v = Number(e.target.value);
+      location.href = 'conferences.html' + (v === sp.current ? '' : '?season=' + v);
+    });
+    return HB.load(`${s.season}/conferences.json`).then(d => {
+      D = d;
+      const names = d.conferences.map(k => k.name);
+      // Compare starts with the three strongest conferences
+      const avg = k => k.em.reduce((a, t) => a + t[2], 0) / (k.em.length || 1);
+      state.picks = d.conferences.slice().sort((a, b) => avg(b) - avg(a)).slice(0, 3).map(k => k.name).concat(['', '']);
+      $('subtitle').textContent = `${s.label} · ${names.length} Division I conferences` + (s.final ? ' · final' : s.through && s.through.date ? ` · through ${HB.longDay(s.through.date)}` : '');
+      $('bp-legend').textContent = `Box = middle half of the teams, dark line = median team, whiskers = the rest, circles = teams far from the pack. Hover or tab to a row for details; click a name to open that conference. High Major = ${HIGH.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
+      $('card-legend').innerHTML = (s.final
+        ? '<span><b>Best record</b> = best conference record (ties listed together). <b>Tourney champion</b> = won the conference tournament. <b>Best team</b> = highest final Hareball rating, with national rank.</span>'
+        : '<span><b>Leader</b> = best conference record so far (ties listed together). <b>Title favorite</b> = best chance at the regular-season title, a share included, from the same simulations as each conference page. <b>Tourney favorite</b> = best chance to win the conference tournament. <b>Best team</b> = highest Hareball rating, with national rank.</span>') +
+        '<span>The number by each name is the conference\'s rank by the average Hareball rating of its teams (AdjEM). Click a card to open that conference\'s page: standings, odds, scenario generator and past seasons.</span>';
+      renderBoxes();
+      renderCards();
+    });
+  }).catch(err => {
+    console.error(err);
+    $('subtitle').textContent = 'The conferences could not be loaded. Please try again in a minute.';
+  });
+})();
+</script>
+</body>
+</html>

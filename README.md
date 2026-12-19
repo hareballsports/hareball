@@ -1,6 +1,6 @@
 # Hareball
 
-College sports by the numbers. Starting with Big Ten men's basketball.
+College sports by the numbers. Starting with men's college basketball: ratings for every Division I team and a page for every conference.
 
 **The plain-English guide** (how it all fits together, how the numbers work, step-by-step recipes,
 settings and troubleshooting) is the [Hareball Guide](https://claude.ai/artifact/HhAAsKZ4wicezwny33pNu2).
@@ -9,7 +9,7 @@ This README is the short version.
 ## In one minute
 
 - Every hour (every 15 minutes on conference and postseason tournament days) a GitHub Actions job downloads games from ESPN, reads the tabs you type into in the
-  Google Sheet (Overrides), rebuilds ratings, predictions, standings and the Big Ten outlook,
+  Google Sheet (Overrides), rebuilds ratings, predictions, standings and every conference's outlook,
   saves them in `data/`, refreshes the Sheet's Status tab, and republishes the website.
 - The Sheet has just two tabs: **Overrides** (you type, rarely needed) and **Status** (the bot writes).
   All the data lives in `data/`.
@@ -28,14 +28,16 @@ A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
    - Box scores for finished Division I vs Division I games, a batch per run until caught up.
 2. **`scripts/pull_inputs.py`** copies the Sheet's Overrides tab into `data/inputs/`.
    Then **`scripts/save_brackets.py`** saves any NIT/Crown/CBI bracket typed there (see below).
-3. **`scripts/build_standings.py`** rebuilds Big Ten standings with the official tiebreakers, the daily
+3. **`scripts/build_standings.py`** rebuilds every conference's standings with its tiebreakers, the daily
    standings history, the projected tournament bracket, and checks past seasons against the official seeds.
 4. **`scripts/build_ratings.py`** fits the ratings model, saves the daily ratings snapshot, and
    updates game predictions (locked at tip-off, never changed afterwards).
-5. **`scripts/simulate_season.py`** works out the Big Ten outlook (`hareball/outlook.py`): with 20 or fewer
+5. **`scripts/simulate_season.py`** works out each conference's outlook (`hareball/outlook.py`): with 20 or fewer
    conference games left it checks every possible outcome (exact odds, certain clinch marks, and the full
    scenario list at 10 or fewer); before that it plays out 10,000 simulated seasons. Each finish's
-   tournament is worked out exactly. Saved as `outlook_conf<id>.json`.
+   tournament is worked out exactly (once its bracket is added). Saved as `outlook_conf<id>.json`. A conference is
+   skipped when nothing that matters changed since the last run (no game played, win chances moved less than 1 point),
+   so all 32 together take about a minute.
 6. The job saves any changed files in `data/` back to this repository.
 7. **`scripts/sync_sheet.py`** refreshes the Sheet's Status tab (last update, what the run did) and removes any other tab except Overrides.
 8. **The website** is rebuilt and published (`.github/workflows/deploy-site.yml`): **`scripts/build_site.py`**
@@ -61,7 +63,8 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `tests/outlook_check.py` | Checks that clinch and elimination marks are never wrong, day by day through 2025-26 |
 | `site/assets/standings.js` | The tiebreakers again, in JavaScript, for the scenario generator (kept identical to `standings.py`) |
 | `tests/standings_check.py` | Checks that `standings.js` and `standings.py` agree on thousands of random seasons (needs Node) |
-| `hareball/formats.py` | Tournament brackets, official seeds for testing, tiebreaker reading options |
+| `hareball/formats.py` | Tournament brackets, which conferences have official tiebreakers coded, official seeds for testing, tiebreaker reading options |
+| `hareball/conferences.py` | Conference names, page addresses (`conference.html?c=big-ten`) and what each page can show |
 | `data/<sport>/<season>/games.csv` | Every game: schedule, status and scores |
 | `data/<sport>/<season>/team_box.csv` | One row per team per game: box score stats |
 | `data/<sport>/<season>/bracket_<nit/crown/cbi>.json` | NIT, Crown or CBI bracket typed in the Overrides tab, saved once every name matched |
@@ -74,16 +77,20 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/standings_history_conf<id>.csv` | Standings as of every day of the season |
 | `data/<sport>/<season>/bracket_conf<id>.csv` | Tournament bracket if the season ended today |
 | `data/<sport>/<season>/outlook_conf<id>.json` | Outlook: odds for each finishing spot and tournament round, clinch marks, paths |
-| `data/mbb/2026/outlook_preview_conf7.json` | The late-season preview (2025-26 as of Mar. 5), shown at `bigten.html?preview=1` |
+| `data/mbb/2026/outlook_preview_conf7.json` | The late-season preview (2025-26 as of Mar. 5), shown at `conference.html?c=big-ten&preview=1` |
 | `data/<sport>/<season>/ratings.csv` | Latest ratings for every Division I team |
 | `data/<sport>/<season>/ratings_history/<date>.csv` | Ratings as of the end of each day (frozen next morning) |
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
 | `data/inputs/` | A copy of the Sheet's Overrides tab |
-| `site/` | The website: `index.html` (Rankings), `bigten.html`, `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), `postseason.html` (NCAA Tournament, NIT, Crown, CBI; in the menu from Selection Sunday), plus `assets/` |
+| `site/` | The website: `index.html` (Rankings), `conferences.html` (every conference: strength boxplot and cards), `conference.html` (one page per conference, `?c=`; the old `bigten.html` sends visitors there), `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), `postseason.html` (NCAA Tournament, NIT, Crown, CBI; in the menu from Selection Sunday), plus `assets/` |
 | `scripts/site_teams.py` | Team page data (stats, four factors, schedule, rank history) and the prediction track record |
 | `scripts/build_site.py` | Builds the website's data files (`site/data/`, never saved to the repository) |
 
 ## Common changes
+
+- **Change which conferences count as High Major:** the `high_major` list in `hareball/config.py` (ESPN conference ids).
+- **Add a conference's official tiebreakers or tournament bracket:** see "Conference rules" in the Hareball Guide.
+  Until then its page uses stand-in tiebreakers (the Big Ten's steps, labelled as such) and has no Bracket tab.
 
 - **Keep more past seasons for testing:** raise `HISTORY_SEASONS` in `hareball/config.py`.
 - **Re-download everything:** Actions → Update data → Run workflow → tick "Full refresh".

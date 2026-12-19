@@ -21,12 +21,12 @@ def main():
     key, sport = "mbb", config.SPORTS["mbb"]
     games = storage.load_games(key, 2026)
     ov = load_conference_overrides(key)
-    final = simulate.conference_inputs(key, sport, 2026, games, overrides=ov)["base"]
+    final = simulate.conference_inputs(key, sport, 2026, games, "7", overrides=ov)["base"]
     real = {t: i for i, t in enumerate(final.order())}
     bad, days, exact_days = [], 0, 0
     d = date(2025, 12, 1)
     while d <= date(2026, 3, 8):
-        inp = simulate.conference_inputs(key, sport, 2026, games, overrides=ov, as_of=d.isoformat())
+        inp = simulate.conference_inputs(key, sport, 2026, games, "7", overrides=ov, as_of=d.isoformat())
         bounds, _ = outlook._bounds(inp["base"], inp["remaining"])
         for t, (lo, hi) in bounds.items():
             if not lo <= real[t] <= hi:

@@ -1,4 +1,5 @@
-/* Hareball conference standings with the Big Ten's official tiebreakers.
+/* Hareball conference standings with the Big Ten's official tiebreakers (also the stand-in for
+   conferences whose own rules haven't been added yet).
    This is a line-for-line copy of hareball/standings.py (the Python version the data job uses),
    so scenario picks on the website are ordered exactly like the real standings.
    The two are tested against each other on thousands of random seasons (tests/standings_check.py).
