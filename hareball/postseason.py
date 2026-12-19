@@ -57,8 +57,10 @@ def tournament_of(g):
 
 
 def is_conf_tourney(g):
-    """A conference's own tournament: both teams in the same conference, with a tournament note."""
-    return (bool(g.get("conference_game")) and g.get("home_conf_id") and g.get("home_conf_id") == g.get("away_conf_id")
+    """A conference's own tournament: both teams in the same conference, February to April, with a
+    tournament note. (The month check keeps out early-season events between two members, such as
+    Kansas vs Houston in the "Players Era 8 - Championship", Nov. 2026.)"""
+    return ((g.get("date_local") or "")[5:7] in ("02", "03", "04") and bool(g.get("conference_game")) and g.get("home_conf_id") and g.get("home_conf_id") == g.get("away_conf_id")
             and g.get("season_type") != "Postseason" and bool(CONF_TOURNEY.search(g.get("note", "") or "")))
 
 

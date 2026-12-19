@@ -13,11 +13,10 @@ How the outlook uses them (the counting itself lives in outlook.py):
 import csv
 import json
 import math
-import re
 from pathlib import Path
 
 from . import formats, storage
-from .standings import ConferenceStandings, is_conference_game
+from .standings import ConferenceStandings, is_conference_game, is_own_tourney
 
 DROP_STATUSES = {"Postponed", "Canceled", "Cancelled", "Removed"}
 
@@ -57,14 +56,13 @@ class Model:
         return win_prob(self.margin(a, b, a_home), self.sigma)
 
 
-def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None, as_of=None):
+def conference_inputs(key, sport, season, games, conf, net_ranks=None, overrides=None, as_of=None):
     """Everything the simulation and the scenario sandbox need for one season.
 
     Returns a dict with: base (ConferenceStandings of played games), remaining (list of
     {game_id, date, home, away, neutral, p_home}), played (list of conference games played),
     model (Model), fmt (tournament format or None), tourney_results ({frozenset: winner_id}),
     tourney_games (conference tournament games played, with scores)."""
-    conf = sport["focus_conference_id"]
     sdir = storage.sport_dir(key) / str(season)
     ratings_rows = _read_csv(sdir / "ratings.csv")
     if as_of:
@@ -81,7 +79,7 @@ def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None,
     rows = [g for g in games.values() if conf in (g["home_conf_id"], g["away_conf_id"])]
     names = {}
     base = ConferenceStandings(rows, conf, names=names, net_ranks=net_ranks or {}, ratings=model.em,
-                               conf_name=sport["focus_conference_name"], conference_overrides=overrides,
+                               conference_overrides=overrides,
                                **formats.tiebreak_options(key, conf))
 
     # Saved predictions (the Games page numbers) for games not yet played
@@ -113,9 +111,8 @@ def conference_inputs(key, sport, season, games, net_ranks=None, overrides=None,
 
     # Conference tournament games already played: {frozenset(team ids): winner}
     tourney, tourney_games = {}, []
-    own = re.compile(rf"{re.escape(sport['focus_conference_name'])}.*(tournament|championship)", re.IGNORECASE)
     for g in rows:
-        if g["completed"] and str(g["home_score"]) != "" and own.search(g.get("note", "") or ""):
+        if g["completed"] and str(g["home_score"]) != "" and is_own_tourney(g, conf):
             h, a = g["home_id"], g["away_id"]
             hs, as_ = int(g["home_score"]), int(g["away_score"])
             tourney[frozenset((h, a))] = h if hs > as_ else a

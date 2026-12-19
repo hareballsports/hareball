@@ -31,8 +31,7 @@ require('fs').writeFileSync(process.argv[4], JSON.stringify(out));
 """
 
 
-def cases_for(key, sport, season, through, n, rng, p_mode):
-    conf = sport["focus_conference_id"]
+def cases_for(key, sport, season, through, n, rng, p_mode, conf="7"):
     games = storage.load_games(key, season)
     rows = [g for g in games.values() if conf in (g["home_conf_id"], g["away_conf_id"])]
     overrides = load_conference_overrides(key)
@@ -42,7 +41,7 @@ def cases_for(key, sport, season, through, n, rng, p_mode):
         hidden[gid] = dict(g)
         if g.get("date_local", "") > through:
             hidden[gid]["completed"] = False
-    inputs = simulate.conference_inputs(key, sport, season, hidden, overrides=overrides)
+    inputs = simulate.conference_inputs(key, sport, season, hidden, conf, overrides=overrides)
     base = inputs["base"]
     members = sorted(base.members)
     out = []
@@ -84,9 +83,12 @@ def main():
     for through in ("2025-12-31", "2026-01-20", "2026-02-10", "2026-02-28", "2026-03-08"):
         cases += cases_for(key, sport, 2026, through, 600, rng, "coin")
         cases += cases_for(key, sport, 2026, through, 300, rng, "model")
+    # Other conferences use the same engine (stand-in rules until their own are added)
+    for conf in ("2", "23", "12", "30", "46"):
+        cases += cases_for(key, sport, 2026, "2026-02-20", 200, rng, "coin", conf)
     # The real 2025-26 final standings must match the official Big Ten seeds
     official = formats.OFFICIAL_SEEDS["mbb"]["7"][2026]
-    final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026),
+    final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026), "7",
                                        overrides=load_conference_overrides(key))["base"]
     cases.append({"state": simulate.engine_state(final), "results": [], "official": official,
                   "expect": {"order": final.order(), "notes": [], "unresolved": []}})

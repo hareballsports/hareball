@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Team page: one page for every team (team.html?id=<ESPN team id>): stats, schedule, rank history, Big Ten outlook.
+<!-- Team page: one page for every team (team.html?id=<ESPN team id>): stats, schedule, rank history, conference outlook.
      Data comes from site/data/, built by scripts/build_site.py. See the Hareball Guide for how it all fits together. -->
 <html lang="en">
 <head>
@@ -48,7 +48,7 @@
       <div class="mini-tiles" id="ol-tiles"></div>
       <div class="small muted strong" style="text-transform: uppercase; letter-spacing: .5px; margin-top: 4px">Chance of each seed</div>
       <div class="bars" id="bars" role="img"></div>
-      <a href="bigten.html" id="ol-link" style="font-weight: 600; text-decoration: none">Full standings and scenarios →</a>
+      <a href="conferences.html" id="ol-link" style="font-weight: 600; text-decoration: none">Full standings and scenarios →</a>
     </section>
   </div>
 
@@ -104,7 +104,8 @@
     if (t.conf) {
       $('conf').hidden = false;
       $('conf').textContent = t.conf;
-      if (!s.final && sp.focus_conference && t.conf_id === sp.focus_conference.id) $('conf').href = 'bigten.html';
+      const k = (s.conferences || []).find(x => x.id === t.conf_id);
+      if (k) $('conf').href = HB.confUrl(k.slug, s.season === sp.current ? '' : s.season);
       else $('conf').removeAttribute('href');
     }
     const parts = [];
@@ -146,14 +147,19 @@
     $('outlook-card').hidden = false;
     $('ol-h').textContent = `${o.conf_name} outlook`;
     $('ol-link').textContent = `Full ${o.conf_name} standings and scenarios →`;
+    const k = (window.HB_SEASON && window.HB_SEASON.conferences || []).find(x => x.id === t.conf_id);
+    if (k) $('ol-link').href = HB.confUrl(k.slug) + (o.preview ? '&preview=1' : '');
     $('ol-sub').innerHTML = (o.exact ? `From all ${o.outcomes.toLocaleString()} possible outcomes` : `From ${o.sims.toLocaleString()} simulated seasons`) +
       (o.marks ? ' ' + marksHtml(o) : '');
     let best = 0;
     o.seed.forEach((v, i) => { if (v > o.seed[best]) best = i; });
     const top4 = o.seed.slice(0, 4).reduce((a, b) => a + b, 0);
-    const champ = o.rounds[o.rounds.length - 1];
+    const small = v => (v < 10 && v ? (v < 0.05 ? '<0.1%' : v.toFixed(1) + '%') : fmtP(v));
+    // Tournament title once the conference's bracket is added; until then the regular-season title (or a share)
+    const last = o.rounds_names && o.rounds_names.length ? ['Wins ' + o.conf_name + ' Tournament', small(o.rounds[o.rounds.length - 1])]
+      : ['Regular-season title (or share)', small(o.title ? o.title[0] : 0)];
     $('ol-tiles').innerHTML = [['Most likely seed', `${best + 1} <small class="small muted" style="font-family: Inter">(${fmtP(o.seed[best])})</small>`],
-      ['#1 seed', fmtP(o.seed[0])], ['Top 4 (bye to quarters)', fmtP(top4)], [`Wins ${o.conf_name} Tournament`, champ < 10 && champ ? (champ < 0.05 ? '<0.1%' : champ.toFixed(1) + '%') : fmtP(champ)]]
+      ['#1 seed', fmtP(o.seed[0])], ['Top 4', fmtP(top4)], last]
       .map(k => `<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
     const max = Math.max(...o.seed, 1);
     $('bars').setAttribute('aria-label', o.seed.map((v, i) => `${ord(i + 1)} seed ${fmtP(v)}`).join(', '));
@@ -298,18 +304,20 @@
     return HB.load(`${s.season}/teams/${id}.json`).then(t => {
       const season = s.season === sp.current ? '' : s.season;
       header(t, sp, s); tiles(t); postseason(t, season); stats(t); rankChart(t); schedule(t, season);
-      const focus = sp.focus_conference && t.conf_id === sp.focus_conference.id;
-      if (!focus || (!s.conference && !preview)) { outlook(t); return; }
-      const file = preview ? `${s.season}/conf${sp.focus_conference.id}_preview.json` : `${s.season}/conf${s.conference}.json`;
+      window.HB_SEASON = s;
+      const k = (s.conferences || []).find(x => x.id === t.conf_id);
+      const pv = preview && k && (s.preview_conferences || []).includes(k.slug);
+      if (!k || s.final) { outlook(t); return; }
+      const file = `${s.season}/conf${k.id}${pv ? '_preview' : ''}.json`;
       return HB.load(file).then(c => {
         const tm = c.outlook && c.outlook.teams[t.id];
         if (tm) {
           t.outlook = Object.assign({}, tm, {sims: c.outlook.exact ? null : c.outlook.sims, exact: c.outlook.exact,
-            outcomes: c.outlook.outcomes, conf_name: c.name});
+            outcomes: c.outlook.outcomes, conf_name: c.name, rounds_names: c.rounds, preview: !!pv});
         }
         outlook(t);
         paths(t, c);
-        if (preview) {
+        if (pv) {
           $('preview-note').hidden = false;
           $('preview-note').innerHTML = `<b>Preview:</b> ${HB.esc(c.name)} outlook and path as of ${HB.longDay(c.through)}, ${HB.esc(c.label)}, with ${c.left} conference games left. <a href="${HB.teamUrl(t.id)}">Back to this season</a>`;
         }

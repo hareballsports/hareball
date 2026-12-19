@@ -1,4 +1,7 @@
-"""Conference standings with the Big Ten's official tiebreaker procedure.
+"""Conference standings with tiebreakers.
+
+The Big Ten's official procedure is coded here. Conferences whose official rules haven't been added
+yet use the same steps as a stand-in (see conferences.py), and their pages say so.
 
 How the procedure is applied (from the 2025-26 Big Ten men's basketball seeding rules):
 
@@ -24,6 +27,17 @@ Winning percentage decides comparisons even when the number of games differs
 import re
 from fractions import Fraction
 
+
+
+CONF_TOURNEY = re.compile(r"tournament|championship|playoffs", re.IGNORECASE)
+
+
+def is_own_tourney(g, conf_id):
+    """A game in this conference's own tournament: two members, February to April, with a note
+    such as "SEC Tournament - Quarterfinal" or "America East Playoffs"."""
+    return (g.get("home_conf_id") == conf_id and g.get("away_conf_id") == conf_id
+            and g.get("season_type") != "Postseason" and (g.get("date_local") or "")[5:7] in ("02", "03", "04")
+            and bool(CONF_TOURNEY.search(g.get("note", "") or "")))
 
 
 def is_conference_game(g, members, overrides=None):
@@ -73,7 +87,6 @@ class ConferenceStandings:
         # should those two restart at head-to-head? The 2025-26 rules don't say so; default is no.
         self.restart_when_two_remain = restart_when_two_remain
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
-        own_tourney = re.compile(rf"{re.escape(conf_name)}.*(tournament|championship)", re.IGNORECASE) if conf_name else None
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
         self.with_notes = True
@@ -101,7 +114,7 @@ class ConferenceStandings:
                 continue
             if str(g["home_score"]) == "" or str(g["away_score"]) == "":
                 continue
-            if own_tourney and own_tourney.search(g.get("note", "")):
+            if is_own_tourney(g, conf_id):
                 continue  # conference tournament games don't count toward any record here
             h, a = g["home_id"], g["away_id"]
             home_won = int(g["home_score"]) > int(g["away_score"])
