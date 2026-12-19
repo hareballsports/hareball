@@ -72,7 +72,7 @@
     {key: 'd', label: 'AdjD', num: true},
     {key: 't', label: 'Tempo', num: true, desc: true},
   ];
-  const state = {sort: 'rk', asc: true, data: null, season: null};
+  const state = {sort: 'rk', asc: true, data: null, season: null, confPages: new Set(), past: ''};
   const $ = id => document.getElementById(id);
 
   $('confpick').addEventListener('change', e => { if (e.target.value) { $('confgo').href = e.target.value; location.href = e.target.value; } });
@@ -108,7 +108,7 @@
     $('body').innerHTML = rows.map(r => `<tr>
       <td class="num strong">${r.rk}</td>
       <td style="font-weight: 600">${HB.teamLink(r.id, r.team, d.final ? d.season : '')}${r.prov ? '<span class="prov" title="Provisional">P</span>' : ''}${postTags(d, r.id)}</td>
-      <td class="muted">${HB.esc(r.conf)}</td>
+      <td class="muted">${state.confPages.has(r.cs) ? `<a class="clink" href="${HB.confUrl(r.cs, state.past)}">${HB.esc(r.conf)}</a>` : HB.esc(r.conf)}</td>
       <td class="num">${r.w}-${r.l}</td>
       <td class="num strong">${(r.em > 0 ? '+' : '') + HB.fmt1(r.em)}</td>
       <td class="num">${HB.fmt1(r.o)} <span class="sub">${r.orank}</span></td>
@@ -135,6 +135,8 @@
       $('final-tag').hidden = !s.final;
       // Conference pages for the season shown (past seasons open that season's final standings)
       const past = s.season !== sp.current ? s.season : '';
+      state.past = past;
+      state.confPages = new Set((s.conferences || []).map(k => k.slug));
       $('confpick').innerHTML = '<option value="">Choose a conference</option>' +
         `<option value="conferences.html${past ? '?season=' + past : ''}">All conferences</option>` +
         (s.conferences || []).slice().sort((a, b) => a.name.localeCompare(b.name))

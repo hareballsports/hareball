@@ -116,6 +116,7 @@ def rankings_json(key, season, final, games):
         teams.append({
             "rk": num(r["rank"], int), "id": r["team_id"], "team": r["team"],
             "conf": conf_name(confs.get(r["team_id"], r["conf_id"]), season, r.get("conference", "")),
+            "cs": conferences.slug(confs.get(r["team_id"], r["conf_id"])),
             "w": num(r["d1_w"], int), "l": num(r["d1_l"], int),
             "em": num(r["adj_em"]), "o": num(r["adj_o"]), "d": num(r["adj_d"]), "t": num(r["adj_t"]),
             "prov": (not final) and is_true(r.get("provisional")),
@@ -539,7 +540,9 @@ def main():
                     cj.pop("outlook", None)
                     cj["final"] = True
                 write_json(out_dir / f"conf{cid}.json", cj)
-                entry["conferences"].append({"id": cid, "name": cj["name"], "slug": cj["slug"]})
+                # "done" = official tiebreakers and the tournament bracket are both added (otherwise "Coming soon")
+                entry["conferences"].append({"id": cid, "name": cj["name"], "slug": cj["slug"],
+                                             "done": bool(cj["official_tiebreakers"] and cj["rounds"])})
                 hub.append(hub_entry(cj, rk, season_confs, games, final))
             if hub:
                 write_json(out_dir / "conferences.json", {"season": season, "final": final, "conferences": hub})
