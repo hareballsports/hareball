@@ -1,21 +1,21 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-03-01,11:00 PM,401911450,Nevada,Air Force,False,98.1,77.5,-20.6,0.036,Nevada,0.964,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2440,2005
-2027-03-01,11:00 PM,401911490,UTEP,San José State,False,75.0,76.4,1.4,0.549,San José State,0.549,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2638,23
-2027-03-01,11:00 PM,401921058,Jackson State,Arkansas-Pine Bluff,False,78.8,68.8,-10.0,0.192,Jackson State,0.808,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2296,2029
-2027-03-01,11:00 PM,401925679,Alabama State,Southern,False,71.3,76.6,5.2,0.676,Southern,0.676,2026-12-18 03:48 PM,False,live,Scheduled,,,,,2011,2582
+2027-03-01,11:00 PM,401911450,Nevada,Air Force,False,98.1,77.5,-20.6,0.037,Nevada,0.963,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2440,2005
+2027-03-01,11:00 PM,401911490,UTEP,San José State,False,75.0,76.4,1.4,0.55,San José State,0.55,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2638,23
+2027-03-01,11:00 PM,401921058,Jackson State,Arkansas-Pine Bluff,False,78.9,68.7,-10.1,0.189,Jackson State,0.811,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2296,2029
+2027-03-01,11:00 PM,401925679,Alabama State,Southern,False,71.3,76.4,5.1,0.673,Southern,0.673,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2011,2582
 2027-03-01,6:00 PM,401918238,Virginia,Duke,False,75.7,77.4,1.7,0.558,Duke,0.558,2026-12-17 09:59 PM,False,live,Scheduled,,,,,258,150
 2027-03-01,6:00 PM,401924993,Houston Christian,Lamar,False,85.6,92.0,6.4,0.712,Lamar,0.712,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2277,2320
-2027-03-01,6:00 PM,401925769,Howard,Coppin State,False,69.3,61.5,-7.8,0.249,Howard,0.751,2026-12-18 03:48 PM,False,live,Scheduled,,,,,47,2154
-2027-03-01,6:00 PM,401925855,Maryland Eastern Shore,North Carolina Central,False,56.9,63.9,7.0,0.728,North Carolina Central,0.728,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2379,2428
-2027-03-01,6:00 PM,401925912,Morgan State,Norfolk State,False,69.7,76.3,6.6,0.717,Norfolk State,0.717,2026-12-17 09:59 PM,False,live,Scheduled,,,,,2415,2450
-2027-03-01,6:30 PM,401920841,SE Louisiana,Nicholls,False,72.1,68.6,-3.5,0.382,SE Louisiana,0.618,2026-12-17 09:59 PM,False,live,Scheduled,,,,,2545,2447
+2027-03-01,6:00 PM,401925769,Howard,Coppin State,False,69.3,61.5,-7.8,0.25,Howard,0.75,2026-12-18 07:15 PM,False,live,Scheduled,,,,,47,2154
+2027-03-01,6:00 PM,401925855,Maryland Eastern Shore,North Carolina Central,False,56.9,63.8,6.9,0.727,North Carolina Central,0.727,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2379,2428
+2027-03-01,6:00 PM,401925912,Morgan State,Norfolk State,False,69.7,76.3,6.6,0.718,Norfolk State,0.718,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2415,2450
+2027-03-01,6:30 PM,401920841,SE Louisiana,Nicholls,False,72.1,68.7,-3.4,0.383,SE Louisiana,0.617,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2545,2447
 2027-03-01,6:30 PM,401921004,Texas A&M-Corpus Christi,East Texas A&M,False,73.5,72.9,-0.6,0.479,Texas A&M-Corpus Christi,0.521,2026-12-18 01:54 PM,False,live,Scheduled,,,,,357,2837
-2027-03-01,6:30 PM,401925009,Incarnate Word,Stephen F. Austin,False,64.2,78.5,14.2,0.892,Stephen F. Austin,0.892,2026-12-17 10:59 PM,False,live,Scheduled,,,,,2916,2617
-2027-03-01,6:30 PM,401925046,LSU New Orleans,McNeese,False,70.0,84.9,15.0,0.903,McNeese,0.903,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2443,2377
+2027-03-01,6:30 PM,401925009,Incarnate Word,Stephen F. Austin,False,64.2,78.5,14.3,0.893,Stephen F. Austin,0.893,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2916,2617
+2027-03-01,6:30 PM,401925046,LSU New Orleans,McNeese,False,69.9,84.9,15.0,0.904,McNeese,0.904,2026-12-18 07:15 PM,False,live,Scheduled,,,,,2443,2377
 2027-03-01,7:00 PM,401913520,Eastern Washington,Weber State,False,81.6,79.5,-2.1,0.428,Eastern Washington,0.572,2026-12-18 05:44 PM,False,live,Scheduled,,,,,331,2692
 2027-03-01,7:00 PM,401913524,Northern Arizona,Northern Colorado,False,79.1,73.8,-5.3,0.322,Northern Arizona,0.678,2026-12-18 05:44 PM,False,live,Scheduled,,,,,2464,2458
-2027-03-01,7:30 PM,401913522,Montana,Southern Utah,False,68.2,64.3,-4.0,0.365,Montana,0.635,2026-12-18 03:48 PM,False,live,Scheduled,,,,,149,253
-2027-03-01,8:00 PM,401913521,Idaho,Idaho State,False,74.5,73.1,-1.4,0.451,Idaho,0.549,2026-12-18 05:44 PM,False,live,Scheduled,,,,,70,304
+2027-03-01,7:30 PM,401913522,Montana,Southern Utah,False,68.2,64.3,-3.9,0.366,Montana,0.634,2026-12-18 07:15 PM,False,live,Scheduled,,,,,149,253
+2027-03-01,8:00 PM,401913521,Idaho,Idaho State,False,74.5,73.1,-1.4,0.452,Idaho,0.548,2026-12-18 07:15 PM,False,live,Scheduled,,,,,70,304
 2027-03-01,8:00 PM,401913523,Montana State,Utah Tech,False,76.8,73.0,-3.8,0.37,Montana State,0.63,2026-12-18 05:44 PM,False,live,Scheduled,,,,,147,3101
-2027-03-01,8:00 PM,401920527,Iowa State,Kansas,False,67.5,75.0,7.5,0.743,Kansas,0.743,2026-12-17 10:59 PM,False,live,Scheduled,,,,,66,2305
-2027-03-01,8:00 PM,401925087,UT Rio Grande Valley,Northwestern State,False,62.2,65.0,2.8,0.598,Northwestern State,0.598,2026-12-18 05:44 PM,False,live,Scheduled,,,,,292,2466
+2027-03-01,8:00 PM,401920527,Iowa State,Kansas,False,67.6,75.0,7.4,0.741,Kansas,0.741,2026-12-18 07:15 PM,False,live,Scheduled,,,,,66,2305
+2027-03-01,8:00 PM,401925087,UT Rio Grande Valley,Northwestern State,False,62.2,65.0,2.9,0.599,Northwestern State,0.599,2026-12-18 07:15 PM,False,live,Scheduled,,,,,292,2466
