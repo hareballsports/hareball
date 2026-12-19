@@ -1,0 +1,11 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,8,Xavier,9,Villanova
+G2,First round,7,DePaul,10,Butler
+G3,First round,6,Creighton,11,Georgetown
+G4,Quarterfinals,1,Seton Hall,,Winner of G1
+G5,Quarterfinals,4,UConn,5,Marquette
+G6,Quarterfinals,2,Providence,,Winner of G2
+G7,Quarterfinals,3,St. John's,,Winner of G3
+G8,Semifinals,,Winner of G4,,Winner of G5
+G9,Semifinals,,Winner of G6,,Winner of G7
+Final,Championship,,Winner of G8,,Winner of G9

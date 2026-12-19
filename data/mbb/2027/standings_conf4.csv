@@ -1,12 +1,12 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
-1,,2550,Seton Hall,1,0,1.000,-,12-1,12-1,Tied at 1-0 with Providence; record vs Division I 12-1,False
-2,,2507,Providence,1,0,1.000,-,8-5,8-5,Tied at 1-0 with Seton Hall; record vs Division I 8-5,False
-3,,2599,St. John's,0,0,0.000,0.5,10-2,10-2,"Tied at 0-0 with Creighton, DePaul, Marquette, UConn, Villanova, Xavier; record vs Division I 10-2",False
-4,,156,Creighton,0,0,0.000,0.5,9-3,9-3,"Tied at 0-0 with DePaul, Marquette, St. John's, UConn, Villanova, Xavier; record vs Division I 9-3; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
-5,,2752,Xavier,0,0,0.000,0.5,9-3,9-3,"Tied at 0-0 with Creighton, DePaul, Marquette, St. John's, UConn, Villanova; record vs Division I 9-3; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
-6,,41,UConn,0,0,0.000,0.5,8-3,8-3,"Tied at 0-0 with Creighton, DePaul, Marquette, St. John's, Villanova, Xavier; record vs Division I 8-3; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
-7,,305,DePaul,0,0,0.000,0.5,8-3,8-3,"Tied at 0-0 with Creighton, Marquette, St. John's, UConn, Villanova, Xavier; record vs Division I 8-3; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
-8,,222,Villanova,0,0,0.000,0.5,8-3,8-3,"Tied at 0-0 with Creighton, DePaul, Marquette, St. John's, UConn, Xavier; record vs Division I 8-3; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
-9,,269,Marquette,0,0,0.000,0.5,8-4,8-4,"Tied at 0-0 with Creighton, DePaul, St. John's, UConn, Villanova, Xavier; record vs Division I 8-4",False
-10,,46,Georgetown,0,1,0.000,1,9-4,9-4,Tied at 0-1 with Butler; record vs Division I 9-4,False
-11,,2086,Butler,0,1,0.000,1,7-5,7-5,Tied at 0-1 with Georgetown; record vs Division I 7-5,False
+1,Bye to the quarterfinals,2550,Seton Hall,1,0,1.000,-,12-1,12-1,Tied at 1-0 with Providence; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True
+2,Bye to the quarterfinals,2507,Providence,1,0,1.000,-,8-5,8-5,Tied at 1-0 with Seton Hall; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True
+3,Bye to the quarterfinals,2599,St. John's,0,0,0.000,0.5,10-2,10-2,"Tied at 0-0 with Creighton, DePaul, Marquette, UConn, Villanova, Xavier; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+4,Bye to the quarterfinals,41,UConn,0,0,0.000,0.5,8-3,8-3,"Tied at 0-0 with Creighton, DePaul, Marquette, St. John's, Villanova, Xavier; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+5,Bye to the quarterfinals,269,Marquette,0,0,0.000,0.5,8-4,8-4,"Tied at 0-0 with Creighton, DePaul, St. John's, UConn, Villanova, Xavier; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+6,Plays in the first round,156,Creighton,0,0,0.000,0.5,9-3,9-3,"Tied at 0-0 with DePaul, Marquette, St. John's, UConn, Villanova, Xavier; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+7,Plays in the first round,305,DePaul,0,0,0.000,0.5,8-3,8-3,"Tied at 0-0 with Creighton, Marquette, St. John's, UConn, Villanova, Xavier; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+8,Plays in the first round,2752,Xavier,0,0,0.000,0.5,9-3,9-3,"Tied at 0-0 with Creighton, DePaul, Marquette, St. John's, UConn, Villanova; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+9,Plays in the first round,222,Villanova,0,0,0.000,0.5,8-3,8-3,"Tied at 0-0 with Creighton, DePaul, Marquette, St. John's, UConn, Xavier; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+10,Plays in the first round,2086,Butler,0,1,0.000,1,8-5,8-5,Tied at 0-1 with Georgetown; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True
+11,Plays in the first round,46,Georgetown,0,1,0.000,1,9-4,9-4,Tied at 0-1 with Butler; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True
