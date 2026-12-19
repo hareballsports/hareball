@@ -30,6 +30,7 @@
       <button type="button" data-view="scenario" aria-pressed="false">My scenario</button>
     </div>
   </div>
+  <div class="notice prov" id="prov-note" role="status" hidden></div>
   <div class="tabs" role="tablist" aria-label="Sections" id="tabs">
     <button type="button" role="tab" data-tab="standings" aria-selected="true">Standings &amp; odds</button>
     <button type="button" role="tab" data-tab="bracket" aria-selected="false">Bracket</button>
@@ -637,8 +638,20 @@
     }
     const cur = withConf.find(x => x.season === sp.current) || withConf[0];
     // Conference picker: every conference that season, A to Z
-    $('conf-pick').innerHTML = s.conferences.slice().sort((a, b) => a.name.localeCompare(b.name))
-      .map(k => `<option value="${k.slug}"${k.slug === SLUG ? ' selected' : ''}>${HB.esc(k.name)}</option>`).join('');
+    // Finished conferences first; the rest are grayed with "Coming soon" (they still open, marked provisional)
+    const az = s.conferences.slice().sort((a, b) => a.name.localeCompare(b.name));
+    const opt = k => `<option value="${k.slug}"${k.slug === SLUG ? ' selected' : ''}${k.done ? '' : ' class="soon"'}>${HB.esc(k.name)}${k.done ? '' : ' · Coming soon'}</option>`;
+    const done = az.filter(k => k.done), soon = az.filter(k => !k.done);
+    $('conf-pick').innerHTML = (done.length ? `<optgroup label="Official rules">${done.map(opt).join('')}</optgroup>` : '') +
+      (soon.length ? `<optgroup label="Coming soon">${soon.map(opt).join('')}</optgroup>` : '');
+    const me = confOf(s);
+    if (!me.done && !s.final) {
+      $('prov-note').hidden = false;
+      $('prov-note').innerHTML = `<b>Provisional page.</b> The ${HB.esc(me.name)}'s official tiebreakers and tournament bracket haven't been added yet. Standings use stand-in tiebreakers, and there's no bracket or tournament odds for now. Coming soon.`;
+    } else if (!me.done) {
+      $('prov-note').hidden = false;
+      $('prov-note').innerHTML = `<b>Provisional page.</b> The ${HB.esc(me.name)}'s official tiebreakers and tournament bracket haven't been added yet, so this season's final order may differ from the official seeds.`;
+    }
     $('conf-pick').addEventListener('change', e => {
       const q = new URLSearchParams({c: e.target.value});
       if (s.season !== cur.season) q.set('season', s.season);

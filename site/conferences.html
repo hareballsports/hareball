@@ -47,6 +47,7 @@
   .ccard:hover { border-color: var(--teal); }
   .ccard .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .ccard .nm { font-size: 20px; font-weight: 800; }
+  .soon-tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; vertical-align: middle; background: var(--orange-soft); color: var(--text); border: 1px solid var(--orange); }
   .ccard .srk { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .ccard dl { display: grid; grid-template-columns: 118px 1fr; row-gap: 8px; column-gap: 10px; font-size: 14px; margin: 0; }
   .ccard dt { color: var(--muted); font-weight: 600; }
@@ -217,7 +218,7 @@
       if (k.best) rows.push(['Best team', `${HB.esc(k.best.team)} <span class="muted">(#${k.best.rk})</span>`]);
       const a = avg(k);
       return `<a class="ccard" href="${HB.confUrl(k.slug, past)}">
-        <div class="top"><span class="nm">${HB.esc(k.name)}</span><span class="srk" title="Rank by the average Hareball rating of its teams">#${srk[k.id]} of ${n} · ${a > -99 ? f1(a) : '–'}</span></div>
+        <div class="top"><span class="nm">${HB.esc(k.name)}${k.bracket && k.official ? '' : ' <span class="soon-tag" title="Official tiebreakers and bracket not added yet">Provisional</span>'}</span><span class="srk" title="Rank by the average Hareball rating of its teams">#${srk[k.id]} of ${n} · ${a > -99 ? f1(a) : '–'}</span></div>
         <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
         <div class="foot"><span>${k.teams} teams · ${D.final ? `${k.total} conference games` : `${k.played} of ${k.total} conference games played`}</span><span class="open">Open page →</span></div>
       </a>`;
@@ -254,7 +255,7 @@
       $('card-legend').innerHTML = (s.final
         ? '<span><b>Best record</b> = best conference record (ties listed together). <b>Tourney champion</b> = won the conference tournament. <b>Best team</b> = highest final Hareball rating, with national rank.</span>'
         : '<span><b>Leader</b> = best conference record so far (ties listed together). <b>Title favorite</b> = best chance at the regular-season title, a share included, from the same simulations as each conference page. <b>Tourney favorite</b> = best chance to win the conference tournament. <b>Best team</b> = highest Hareball rating, with national rank.</span>') +
-        '<span>The number by each name is the conference\'s rank by the average Hareball rating of its teams (AdjEM). Click a card to open that conference\'s page: standings, odds, scenario generator and past seasons.</span>';
+        '<span>The number by each name is the conference\'s rank by the average Hareball rating of its teams (AdjEM). Click a card to open that conference\'s page: standings, odds, scenario generator and past seasons. <span class="soon-tag" style="margin-left: 0">Provisional</span> = official tiebreakers and bracket not added yet (coming soon).</span>';
       renderBoxes();
       renderCards();
     });
