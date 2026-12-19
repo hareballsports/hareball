@@ -32,7 +32,7 @@
     <span>Watch score = 70% team quality (average Hareball rank) + 30% closeness (win chance near 50/50). Each block is about two hours.</span>
     <span id="summary" style="font-weight: 600; color: var(--text)" aria-live="polite"></span>
   </div>
-  <section class="card" aria-label="Timeline" style="padding: 16px 16px 20px; overflow-x: auto">
+  <section class="card" id="tl-scroll" aria-label="Timeline" style="padding: 16px 16px 20px; overflow-x: auto">
     <div class="timeline" id="timeline"><div class="empty">Loading…</div></div>
   </section>
   <section class="card section" aria-labelledby="all-h">
@@ -51,6 +51,15 @@
   HB.header('guide');
   const $ = id => document.getElementById(id);
   $('tz').textContent = 'in ' + HB.tzName();
+  // Row names (Must Watch, ...) stay at the left edge while the timeline scrolls sideways to later games
+  function pinLabels() {
+    const x = $('tl-scroll').scrollLeft;
+    document.querySelectorAll('#timeline .row-label').forEach(l => {
+      l.style.transform = `translateX(${x}px)`;
+      l.classList.toggle('pinned', x > 0);
+    });
+  }
+  document.getElementById('tl-scroll').addEventListener('scroll', pinLabels, {passive: true});
   const ROWS = ['Must Watch', 'Second Monitor', 'Keep an Eye on the Score', 'For the Sickos'];
   const BLOCK_MIN = 120;            // a game takes about two hours
   const state = {days: [], day: null, season: null, teams: 365};
@@ -125,7 +134,7 @@
     ROWS.forEach((name, r) => {
       const n = rows[r].length;
       html += `<div class="band" style="top: ${top0 + r * rowH - 4}px"></div>` +
-        `<div class="row-label r${r}" style="top: ${top0 + r * rowH + 8}px"><b style="color: var(--row)">${name}</b>` +
+        `<div class="row-label r${r}" style="top: ${top0 + r * rowH}px"><b style="color: var(--row)">${name}</b>` +
         `<span>${n ? n + (n === 1 ? ' game' : ' games') : 'no games fit'}</span></div>`;
     });
     rows.forEach((row, r) => row.forEach(g => {
@@ -140,6 +149,7 @@
     el.style.width = (xOf(endH * 60) + 20) + 'px';
     el.style.height = (top0 + 4 * rowH + 10) + 'px';
     el.innerHTML = html;
+    pinLabels();
 
     $('list').innerHTML = scored.map(g => {
       const r = shown.has(g) ? shown.get(g) : -1;
