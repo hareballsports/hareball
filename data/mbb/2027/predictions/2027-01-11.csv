@@ -1,20 +1,20 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-11,11:00 PM,401922543,Bradley,Indiana State,False,60.7,66.8,6.1,0.702,Indiana State,0.702,2026-12-18 09:54 PM,False,live,Scheduled,,,,,71,282
-2027-01-11,11:00 PM,401922544,Illinois State,Northern Iowa,False,78.9,71.9,-7.0,0.271,Illinois State,0.729,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2287,2460
-2027-01-11,11:00 PM,401922545,Murray State,Southern Illinois,False,87.1,76.8,-10.3,0.184,Murray State,0.816,2026-12-18 09:54 PM,False,live,Scheduled,,,,,93,79
+2027-01-11,11:00 PM,401922544,Illinois State,Northern Iowa,False,78.9,71.9,-7.0,0.27,Illinois State,0.73,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2287,2460
+2027-01-11,11:00 PM,401922545,Murray State,Southern Illinois,False,87.2,76.8,-10.3,0.184,Murray State,0.816,2026-12-18 10:52 PM,False,live,Scheduled,,,,,93,79
 2027-01-11,3:00 PM,401921043,Alabama A&M,Jackson State,False,70.6,71.3,0.7,0.526,Jackson State,0.526,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2010,2296
 2027-01-11,5:00 PM,401925847,Norfolk State,Maryland Eastern Shore,False,63.6,61.9,-1.7,0.441,Norfolk State,0.559,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2450,2379
 2027-01-11,5:30 PM,401921275,American University,Loyola Maryland,False,72.4,61.6,-10.8,0.173,American University,0.827,2026-12-18 09:54 PM,False,live,Scheduled,,,,,44,2352
 2027-01-11,6:00 PM,401911856,Samford,Mercer,False,78.6,81.5,2.9,0.599,Mercer,0.599,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2535,2382
-2027-01-11,6:00 PM,401924999,Stephen F. Austin,Incarnate Word,False,76.2,66.5,-9.7,0.199,Stephen F. Austin,0.801,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2617,2916
+2027-01-11,6:00 PM,401924999,Stephen F. Austin,Incarnate Word,False,76.2,66.5,-9.8,0.198,Stephen F. Austin,0.802,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2617,2916
 2027-01-11,6:00 PM,401925638,Coppin State,South Carolina State,False,61.0,66.6,5.6,0.687,South Carolina State,0.687,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2154,2569
 2027-01-11,6:00 PM,401927345,Howard,Delaware State,False,71.3,66.1,-5.2,0.327,Howard,0.673,2026-12-18 08:55 PM,False,live,Scheduled,,,,,47,2169
-2027-01-11,6:00 PM,401930157,Alabama State,Alcorn State,False,76.8,76.3,-0.5,0.482,Alabama State,0.518,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2011,2016
-2027-01-11,6:00 PM,401930405,Morgan State,North Carolina Central,False,66.2,74.1,7.9,0.754,North Carolina Central,0.754,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2415,2428
+2027-01-11,6:00 PM,401930157,Alabama State,Alcorn State,False,76.9,76.3,-0.6,0.48,Alabama State,0.52,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2011,2016
+2027-01-11,6:00 PM,401930405,Morgan State,North Carolina Central,False,66.3,74.1,7.8,0.752,North Carolina Central,0.752,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2415,2428
 2027-01-11,6:30 PM,401920827,SE Louisiana,LSU New Orleans,False,74.3,75.9,1.6,0.557,LSU New Orleans,0.557,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2545,2443
 2027-01-11,6:30 PM,401925037,McNeese,Nicholls,False,80.0,65.2,-14.8,0.099,McNeese,0.901,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2377,2447
 2027-01-11,6:30 PM,401925084,Northwestern State,UT Rio Grande Valley,False,62.8,64.1,1.3,0.545,UT Rio Grande Valley,0.545,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2466,292
-2027-01-11,6:30 PM,401928395,Florida A&M,Grambling,False,61.8,80.8,19.0,0.951,Grambling,0.951,2026-12-18 09:54 PM,False,live,Scheduled,,,,,50,2755
+2027-01-11,6:30 PM,401928395,Florida A&M,Grambling,False,61.8,80.7,19.0,0.95,Grambling,0.95,2026-12-18 10:52 PM,False,live,Scheduled,,,,,50,2755
 2027-01-11,7:00 PM,401920991,East Texas A&M,Texas A&M-Corpus Christi,False,70.6,75.8,5.2,0.675,Texas A&M-Corpus Christi,0.675,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2837,357
-2027-01-11,7:00 PM,401924962,Lamar,Houston Christian,False,89.5,88.1,-1.4,0.451,Lamar,0.549,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2320,2277
-2027-01-11,7:30 PM,401905232,UNC Wilmington,Elon,False,78.7,75.1,-3.6,0.379,UNC Wilmington,0.621,2026-12-18 09:54 PM,False,live,Scheduled,,,,,350,2210
+2027-01-11,7:00 PM,401924962,Lamar,Houston Christian,False,89.5,88.0,-1.5,0.449,Lamar,0.551,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2320,2277
+2027-01-11,7:30 PM,401905232,UNC Wilmington,Elon,False,78.7,75.1,-3.6,0.378,UNC Wilmington,0.622,2026-12-18 10:52 PM,False,live,Scheduled,,,,,350,2210
