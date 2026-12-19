@@ -81,8 +81,52 @@ BIG_12_MBB_16 = {
     ],
 }
 
+# SEC: 16 teams, all play (2024-25 bracket from secsports.com; the real 2026 games matched it)
+SEC_MBB_16 = {
+    "first_season": 2026,
+    "teams": 16,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 16), ("seed", 9)),
+        ("G2", 0, ("seed", 13), ("seed", 12)),
+        ("G3", 0, ("seed", 15), ("seed", 10)),
+        ("G4", 0, ("seed", 14), ("seed", 11)),
+        ("G5", 1, ("winner", "G1"), ("seed", 8)),
+        ("G6", 1, ("winner", "G2"), ("seed", 5)),
+        ("G7", 1, ("winner", "G3"), ("seed", 7)),
+        ("G8", 1, ("winner", "G4"), ("seed", 6)),
+        ("G9", 2, ("winner", "G5"), ("seed", 1)),
+        ("G10", 2, ("winner", "G6"), ("seed", 4)),
+        ("G11", 2, ("winner", "G7"), ("seed", 2)),
+        ("G12", 2, ("winner", "G8"), ("seed", 3)),
+        ("G13", 3, ("winner", "G9"), ("winner", "G10")),
+        ("G14", 3, ("winner", "G11"), ("winner", "G12")),
+        ("Final", 4, ("winner", "G13"), ("winner", "G14")),
+    ],
+}
+
+# Big East: 11 teams, seeds 1-5 skip the first round (matches the real 2026 games at Madison Square Garden)
+BIG_EAST_MBB_11 = {
+    "first_season": 2026,
+    "teams": 11,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 0, ("seed", 6), ("seed", 11)),
+        ("G4", 1, ("seed", 1), ("winner", "G1")),
+        ("G5", 1, ("seed", 4), ("seed", 5)),
+        ("G6", 1, ("seed", 2), ("winner", "G2")),
+        ("G7", 1, ("seed", 3), ("winner", "G3")),
+        ("G8", 2, ("winner", "G4"), ("winner", "G5")),
+        ("G9", 2, ("winner", "G6"), ("winner", "G7")),
+        ("Final", 3, ("winner", "G8"), ("winner", "G9")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
-    "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16]},
+    "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16], "23": [SEC_MBB_16],
+            "4": [BIG_EAST_MBB_11]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -107,6 +151,18 @@ OFFICIAL_SEEDS = {
                    "Cincinnati", "BYU", "Colorado", "Arizona State", "Baylor", "Oklahoma State",
                    "Kansas State", "Utah"],
         },
+        # SEC 2025-26: every seed is pinned by who met whom in the real 2026 SEC Tournament games
+        "23": {
+            2026: ["Florida", "Alabama", "Arkansas", "Vanderbilt", "Tennessee", "Texas A&M", "Georgia",
+                   "Missouri", "Kentucky", "Texas", "Oklahoma", "Auburn", "Mississippi State",
+                   "South Carolina", "Ole Miss", "LSU"],
+        },
+        # Big East 2025-26: from the real 2026 Big East Tournament games (Butler 8 / Providence 9 per
+        # ESPN's seeds; the games alone can't tell those two apart)
+        "4": {
+            2026: ["St. John's", "UConn", "Villanova", "Seton Hall", "Creighton", "DePaul", "Marquette",
+                   "Butler", "Providence", "Xavier", "Georgetown"],
+        },
     },
 }
 
@@ -115,11 +171,13 @@ OFFICIAL_SEEDS = {
 OFFICIAL_TIEBREAKERS = {
     "mbb": {"7": "2025-26 Big Ten men's basketball tournament seeding rules",
             "2": "ACC men's basketball tournament tiebreaker and seeding procedure (theacc.com)",
-            "8": "Phillips 66 Big 12 Tournament seeding and tiebreaker procedures, as of 2023-24 (big12sports.com)"},
+            "8": "Phillips 66 Big 12 Tournament seeding and tiebreaker procedures, as of 2023-24 (big12sports.com)",
+            "23": "SEC men's basketball tournament tiebreakers (secsports.com)",
+            "4": "BIG EAST men's basketball tournament tiebreakers and seeding"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
-CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18}}
+CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18, "23": 18, "4": 20}}
 
 
 def tournament_format(sport_key, conf_id, season):
@@ -172,6 +230,16 @@ TIEBREAK_OPTIONS = {
         # team by team rather than as a group (it didn't come up in 2025-26).
         "8": {"restart_when_two_remain": True, "h2h_restart": True, "use_d1": False, "road_steps": True,
               "last_resort": "draw"},
+        # SEC: two teams = head-to-head, then record vs the No. 1 seed, No. 2 seed and on down, then a
+        # coin flip. Three or more = record among the tied teams, then record vs the seeds top down;
+        # when two are left they start the two-team steps; three or more left = a drawing.
+        # "vs the No. 1 seed" means one team at a time (seed_walk), not a tied group as one unit.
+        "23": {"restart_when_two_remain": True, "use_d1": False, "seed_walk": True, "last_resort": "draw"},
+        # Big East: head-to-head (mini-conference), then winning pct vs the team or tied group at each
+        # spot top down, then total conference wins and wins vs the standings (the same as the steps
+        # before when everyone plays 20 games), then NCAA NET, then a coin flip. After any split, each
+        # group still tied starts over (two left = the two-team steps).
+        "4": {"restart_always": True, "use_d1": False, "last_resort": "net"},
     },
 }
 

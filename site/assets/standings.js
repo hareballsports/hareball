@@ -44,6 +44,8 @@
     // Big 12: head-to-head restarts for groups it leaves tied; conference road record steps
     this.h2hRestart = !!d.h2hRestart;
     this.roadSteps = !!d.roadSteps;
+    // SEC: walk down the seeds above one team at a time (ties above already broken)
+    this.seedWalk = !!d.seedWalk;
     this.road = {}; this.roadH2h = {};
     for (const t of this.members) this.road[t] = ((d.road || {})[t] || [0, 0]).slice();
     for (const k in (d.roadH2h || {})) this.roadH2h[k] = d.roadH2h[k].slice();
@@ -129,7 +131,7 @@
           const others = grp.filter(o => o !== t).map(o => this.name(o)).sort(byStr).join(', ');
           this.addNote(t, `Tied at ${rec(w, l)} with ${others}`);
         }
-        const above = groups.slice(0, i).map(g => new Set(g));
+        const above = this.seedWalk ? result.map(x => new Set([x])) : groups.slice(0, i).map(g => new Set(g));
         const below = groups.slice(i + 1).map(g => new Set(g));
         result.push(...this.brk(grp, above, below, 1, 0));
       });
