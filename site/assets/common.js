@@ -154,6 +154,12 @@
   }
   // Link to a team's page (season left off = the current season)
   function teamUrl(id, season) { return `team.html?id=${encodeURIComponent(id)}` + (season ? `&season=${season}` : ''); }
+  // CSS classes for a game/team tag: conference tournaments teal, each postseason tournament its own color
+  function tagClass(tag) {
+    const k = {NCAA: 'ncaa', NIT: 'nit', Crown: 'crown', CBI: 'cbi'}[tag];
+    return k ? 'post t-' + k : String(tag).endsWith('Tourney') ? 'conf' : 'post';
+  }
+
   function teamLink(id, name, season, cls) {
     if (!id) return esc(name);
     return `<a class="tlink${cls ? ' ' + cls : ''}" href="${teamUrl(id, season)}">${esc(name)}</a>`;
@@ -161,5 +167,5 @@
   function fmt1(x) { return x === null || x === undefined ? '' : Number(x).toFixed(1); }
 
   window.HB = {SPORT, header, footer, meta, load, esc, dayLabel, longDay, shortMonthDay, timeText, tzName, addDays,
-    param, setParam, today, updatedText, confFilterOptions, matchesFilter, fmt1, parseDay, teamUrl, teamLink};
+    param, setParam, today, updatedText, confFilterOptions, matchesFilter, fmt1, parseDay, teamUrl, teamLink, tagClass};
 })();

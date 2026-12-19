@@ -41,7 +41,7 @@
   </div>
   <div class="legend">
     <span>Click any column heading to sort.</span>
-    <span id="post-legend" hidden><span class="ptag post" style="margin-left: 0">NCAA</span> = in a postseason tournament (faded once out; hover for details, click for the bracket) · <span class="ptag post champ" style="margin-left: 0"><svg class="crown" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 3.5l3.5 3L8 1l3.5 5.5L15 3.5 13.5 11h-11z"/></svg>NCAA Champion</span> = won it</span>
+    <span id="post-legend" hidden><span class="ptag post t-ncaa" style="margin-left: 0">NCAA</span> <span class="ptag post t-nit" style="margin-left: 0">NIT</span> <span class="ptag post t-crown" style="margin-left: 0">Crown</span> <span class="ptag post t-cbi" style="margin-left: 0">CBI</span> = in that postseason tournament (faded once out; hover for details, click for the bracket) · <span class="ptag post champ" style="margin-left: 0"><svg class="crown" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 3.5l3.5 3L8 1l3.5 5.5L15 3.5 13.5 11h-11z"/></svg>NCAA Champion</span> = won it</span>
     <span id="prov-legend"><b style="color: var(--orange)">P</b> = provisional (fewer than 5 Division I games)</span>
     <span>AdjEM = points per 100 possessions better than an average D-I team on a neutral floor</span>
   </div>
@@ -64,7 +64,7 @@
   // details on hover, and a link to that season's bracket on the Postseason page
   const CROWN = '<svg class="crown" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 3.5l3.5 3L8 1l3.5 5.5L15 3.5 13.5 11h-11z"/></svg>';
   function postTags(d, id) {
-    return ((d.post || {})[id] || []).map(t => `<a class="ptag post${t.ch ? ' champ' : ''}${t.out ? ' out' : ''}" href="${t.url}" title="${HB.esc(t.d)}" aria-label="${HB.esc(t.d)}">` +
+    return ((d.post || {})[id] || []).map(t => `<a class="ptag post t-${t.k}${t.ch ? ' champ' : ''}${t.out ? ' out' : ''}" href="${t.url}" title="${HB.esc(t.d)}" aria-label="${HB.esc(t.d)}">` +
       (t.ch ? `${CROWN}${HB.esc(t.s)}<span class="champ-word"> Champion</span>` : HB.esc(t.s)) + '</a>').join('');
   }
   const COLS = [

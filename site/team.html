@@ -84,7 +84,7 @@
     <h2 id="sr-h">Schedule and results</h2>
     <div class="table-wrap"><table class="sched" id="sched"></table></div>
     <div class="legend" style="justify-content: space-between">
-      <span>Line = predicted margin (negative = favored). Win % = the model's chance before tip-off. AdjO/AdjD = that game's efficiency adjusted for the opponent and court. <span class="dot" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span> conference game. Tags mark conference tournament games (<span class="ptag conf" style="margin-left: 0">Big Ten Tourney</span>) and postseason games (<span class="ptag post" style="margin-left: 0">NCAA</span>, NIT, Crown, CBI).</span>
+      <span>Line = predicted margin (negative = favored). Win % = the model's chance before tip-off. AdjO/AdjD = that game's efficiency adjusted for the opponent and court. <span class="dot" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal)"></span> conference game. Tags mark conference tournament games (<span class="ptag conf" style="margin-left: 0">Big Ten Tourney</span>) and postseason games (<span class="ptag post t-ncaa" style="margin-left: 0">NCAA</span> <span class="ptag post t-nit" style="margin-left: 0">NIT</span> <span class="ptag post t-crown" style="margin-left: 0">Crown</span> <span class="ptag post t-cbi" style="margin-left: 0">CBI</span>).</span>
       <span class="strong" style="color: var(--text)" id="proj"></span>
     </div>
   </section>
@@ -279,7 +279,7 @@
       }
       return `<tr class="${done ? '' : 'upcoming'}" title="${HB.esc(g.note)}">
         <td class="l">${HB.dayLabel(g.d, {month: 'short', day: 'numeric'})}</td><td class="site">${g.site === 'H' ? 'vs' : g.site === 'A' ? '@' : 'N'}</td>
-        <td class="l"><span class="ork">${g.opp_rk || ''}</span>${opp}${g.conf ? '<span class="dot" title="Conference game"></span>' : ''}${g.tag ? `<span class="ptag ${g.tag.endsWith('Tourney') ? 'conf' : 'post'}" title="${HB.esc(g.note)}">${HB.esc(g.tag)}</span>` : ''}</td>
+        <td class="l"><span class="ork">${g.opp_rk || ''}</span>${opp}${g.conf ? '<span class="dot" title="Conference game"></span>' : ''}${g.tag ? `<span class="ptag ${HB.tagClass(g.tag)}" title="${HB.esc(g.note)}">${HB.esc(g.tag)}</span>` : ''}</td>
         <td class="l">${res}</td><td>${wpCell(g.wp)}</td><td>${g.rec || ''}</td><td>${f(g.ao)}</td><td>${f(g.ad)}</td>${four(g.o)}${four(g.x)}</tr>`;
     }).join('');
     $('sched').innerHTML = head + `<tbody>${body}</tbody>`;
