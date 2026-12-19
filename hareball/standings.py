@@ -90,7 +90,8 @@ def _rec_text(w, l):
 class ConferenceStandings:
     def __init__(self, games, conf_id, names=None, through_date=None, net_ranks=None, conf_name="",
                  restart_when_two_remain=False, conference_overrides=None, ratings=None,
-                 restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False):
+                 restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False,
+                 seed_walk=False):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -110,6 +111,10 @@ class ConferenceStandings:
         #     record against the standings top down (the Big 12)
         self.h2h_restart = h2h_restart
         self.road_steps = road_steps
+        #   seed_walk: the walk down the standings compares against each seed above one team at a
+        #     time, with ties above already broken (the SEC's "vs the No. 1 seed, No. 2 seed..."),
+        #     instead of treating a tied group as one unit
+        self.seed_walk = seed_walk
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -225,7 +230,7 @@ class ConferenceStandings:
             for t in grp:
                 others = ", ".join(sorted(self.name(o) for o in grp if o != t))
                 self._add_note(t, f"Tied at {_rec_text(w, l)} with {others}")
-            above = [set(g) for g in groups[:i]]
+            above = [{x} for x in result] if self.seed_walk else [set(g) for g in groups[:i]]
             below = [set(g) for g in groups[i + 1:]]
             result += self._break(grp, above, below, step=1)
         return result
