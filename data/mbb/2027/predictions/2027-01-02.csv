@@ -49,6 +49,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-02,1:00 PM,401922246,UT Arlington,Stetson,False,85.3,82.0,-3.3,0.387,UT Arlington,0.613,2026-12-18 11:49 PM,False,live,Scheduled,,,,,250,56
 2027-01-02,1:00 PM,401922528,Evansville,Northern Iowa,False,77.5,76.5,-0.9,0.467,Evansville,0.533,2026-12-19 01:03 AM,False,live,Scheduled,,,,,339,2460
 2027-01-02,1:00 PM,401923405,Boston University,Lehigh,False,74.0,69.9,-4.1,0.362,Boston University,0.638,2026-12-18 11:49 PM,False,live,Scheduled,,,,,104,2329
+2027-01-02,1:00 PM,401925904,North Carolina Central,Norfolk State,False,68.9,70.3,1.4,0.549,Norfolk State,0.549,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2428,2450
 2027-01-02,1:00 PM,401927638,UTSA,Temple,False,74.3,84.3,9.9,0.806,Temple,0.806,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2636,218
 2027-01-02,1:15 PM,401918100,California,Duke,False,69.9,80.5,10.6,0.821,Duke,0.821,2026-12-18 10:52 PM,False,live,Scheduled,,,,,25,150
 2027-01-02,1:30 PM,401927216,Dayton,Davidson,False,61.4,68.5,7.1,0.731,Davidson,0.731,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2168,2166
@@ -67,6 +68,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-02,3:00 PM,401911969,Arkansas State,Marshall,False,81.3,86.5,5.2,0.675,Marshall,0.675,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2032,276
 2027-01-02,3:00 PM,401913271,Maine,Bryant,False,60.8,65.6,4.9,0.663,Bryant,0.663,2026-12-19 01:03 AM,False,live,Scheduled,,,,,311,2803
 2027-01-02,3:00 PM,401913434,Portland State,Montana,False,69.6,66.5,-3.1,0.394,Portland State,0.606,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2502,149
+2027-01-02,3:00 PM,401917395,UC Santa Barbara,UC Riverside,False,78.4,63.8,-14.6,0.102,UC Santa Barbara,0.898,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2540,27
 2027-01-02,3:00 PM,401917397,Cal State Northridge,Utah Valley,False,80.2,81.6,1.4,0.549,Utah Valley,0.549,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2463,3084
 2027-01-02,3:00 PM,401918107,North Carolina,Boston College,False,71.7,70.3,-1.4,0.452,North Carolina,0.548,2026-12-18 11:49 PM,False,live,Scheduled,,,,,153,103
 2027-01-02,3:00 PM,401921042,Jackson State,Alcorn State,False,80.9,76.5,-4.4,0.351,Jackson State,0.649,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2296,2016
@@ -82,13 +84,11 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-02,3:30 PM,401911699,Southern Indiana,Southeast Missouri State,False,73.8,73.5,-0.2,0.491,Southern Indiana,0.509,2026-12-19 01:03 AM,False,live,Scheduled,,,,,88,2546
 2027-01-02,3:30 PM,401924959,Incarnate Word,Houston Christian,False,69.2,80.1,10.9,0.829,Houston Christian,0.829,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2916,2277
 2027-01-02,3:30 PM,401925054,LSU New Orleans,Northwestern State,False,66.1,72.6,6.6,0.716,Northwestern State,0.716,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2443,2466
-2027-01-02,3:30 PM,401925904,North Carolina Central,Norfolk State,False,68.9,70.3,1.4,0.549,Norfolk State,0.549,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2428,2450
 2027-01-02,3:30 PM,401927219,George Mason,Rhode Island,False,69.0,69.1,0.1,0.503,Rhode Island,0.503,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2244,227
 2027-01-02,4:00 PM,401905609,Western Kentucky,Jacksonville State,False,78.8,68.9,-9.9,0.195,Western Kentucky,0.805,2026-12-19 01:03 AM,False,live,Scheduled,,,,,98,55
 2027-01-02,4:00 PM,401911840,East Tennessee State,Samford,False,71.5,72.0,0.5,0.516,Samford,0.516,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2193,2535
 2027-01-02,4:00 PM,401913431,Utah Tech,Eastern Washington,False,78.7,79.7,1.0,0.534,Eastern Washington,0.534,2026-12-18 11:49 PM,False,live,Scheduled,,,,,3101,331
 2027-01-02,4:00 PM,401913432,Southern Utah,Idaho,False,70.3,79.7,9.4,0.793,Idaho,0.793,2026-12-19 01:03 AM,False,live,Scheduled,,,,,253,70
-2027-01-02,4:00 PM,401917395,UC Santa Barbara,UC Riverside,False,78.4,63.8,-14.6,0.102,UC Santa Barbara,0.898,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2540,27
 2027-01-02,4:00 PM,401920715,North Alabama,Lipscomb,False,85.8,88.3,2.5,0.585,Lipscomb,0.585,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2453,288
 2027-01-02,4:00 PM,401921272,Army,Loyola Maryland,False,63.9,63.2,-0.7,0.477,Army,0.523,2026-12-18 11:49 PM,False,live,Scheduled,,,,,349,2352
 2027-01-02,4:00 PM,401922229,North Florida,Tarleton State,False,73.7,79.9,6.2,0.704,Tarleton State,0.704,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2454,2627

@@ -1,5 +1,4 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-31,11:00 PM,401922526,Drake,Murray State,False,67.2,83.2,16.1,0.919,Murray State,0.919,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2181,93
 2026-12-31,12:00 PM,401905212,Monmouth,Stony Brook,False,60.9,72.0,11.2,0.834,Stony Brook,0.834,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2405,2619
 2026-12-31,12:00 PM,401911957,Troy,App State,False,60.4,71.6,11.2,0.835,App State,0.835,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2653,2026
 2026-12-31,12:00 PM,401911960,Southern Miss,Georgia State,False,75.2,82.4,7.2,0.734,Georgia State,0.734,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2572,2247
@@ -26,6 +25,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-31,3:00 PM,401922259,Eastern Kentucky,West Florida,False,72.6,69.9,-2.7,0.408,Eastern Kentucky,0.592,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2198,2697
 2026-12-31,3:30 PM,401911547,Southeast Missouri State,Eastern Illinois,False,72.9,74.9,2.0,0.568,Eastern Illinois,0.568,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2546,2197
 2026-12-31,4:00 PM,401905604,Middle Tennessee,Jacksonville State,False,70.5,69.5,-1.0,0.465,Middle Tennessee,0.535,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2393,55
+2026-12-31,4:00 PM,401913426,Southern Utah,Eastern Washington,False,71.6,79.8,8.3,0.764,Eastern Washington,0.764,2026-12-19 01:03 AM,False,live,Scheduled,,,,,253,331
 2026-12-31,4:00 PM,401917386,Cal Poly,UC Riverside,False,79.3,80.3,1.0,0.535,UC Riverside,0.535,2026-12-18 11:49 PM,False,live,Scheduled,,,,,13,27
 2026-12-31,4:00 PM,401917387,UC San Diego,Cal State Fullerton,False,80.4,94.6,14.2,0.892,Cal State Fullerton,0.892,2026-12-19 01:03 AM,False,live,Scheduled,,,,,28,2239
 2026-12-31,4:00 PM,401920582,Marquette,Creighton,False,71.6,70.1,-1.5,0.447,Marquette,0.553,2026-12-19 01:03 AM,False,live,Scheduled,,,,,269,156
@@ -36,7 +36,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-31,7:00 PM,401924727,Cornell,Gonzaga,False,72.5,95.7,23.2,0.978,Gonzaga,0.978,2026-12-18 11:49 PM,False,live,Scheduled,,,,,172,2250
 2026-12-31,7:00 PM,401927753,North Texas,Wichita State,False,64.9,78.0,13.1,0.873,Wichita State,0.873,2026-12-18 11:49 PM,False,live,Scheduled,,,,,249,2724
 2026-12-31,7:30 PM,401911711,Tennessee State,Southern Indiana,False,75.4,67.6,-7.8,0.248,Tennessee State,0.752,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2634,88
-2026-12-31,8:00 PM,401913426,Southern Utah,Eastern Washington,False,71.6,79.8,8.3,0.764,Eastern Washington,0.764,2026-12-19 01:03 AM,False,live,Scheduled,,,,,253,331
 2026-12-31,8:00 PM,401913427,Utah Tech,Idaho,False,77.1,79.7,2.6,0.591,Idaho,0.591,2026-12-19 01:03 AM,False,live,Scheduled,,,,,3101,70
 2026-12-31,8:00 PM,401913429,Portland State,Montana State,False,72.0,75.4,3.4,0.615,Montana State,0.615,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2502,147
 2026-12-31,8:00 PM,401917388,UC Irvine,Long Beach State,False,78.5,69.8,-8.7,0.225,UC Irvine,0.775,2026-12-19 01:03 AM,False,live,Scheduled,,,,,300,299
