@@ -33,8 +33,32 @@ BIG_TEN_MBB_18 = {
     ],
 }
 
+# ACC men's basketball, 15-team bracket (seeds 16-18 don't qualify). From the official 2027 bracket
+# (Taylor, Dec. 2026); 2025-26 used the same layout (its real games match it), so it starts in 2026.
+ACC_MBB_15 = {
+    "first_season": 2026,
+    "teams": 15,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 12), ("seed", 13)),
+        ("G2", 0, ("seed", 10), ("seed", 15)),
+        ("G3", 0, ("seed", 11), ("seed", 14)),
+        ("G4", 1, ("seed", 8), ("seed", 9)),
+        ("G5", 1, ("winner", "G1"), ("seed", 5)),
+        ("G6", 1, ("winner", "G2"), ("seed", 7)),
+        ("G7", 1, ("winner", "G3"), ("seed", 6)),
+        ("G8", 2, ("seed", 1), ("winner", "G4")),
+        ("G9", 2, ("seed", 4), ("winner", "G5")),
+        ("G10", 2, ("seed", 2), ("winner", "G6")),
+        ("G11", 2, ("seed", 3), ("winner", "G7")),
+        ("G12", 3, ("winner", "G8"), ("winner", "G9")),
+        ("G13", 3, ("winner", "G10"), ("winner", "G11")),
+        ("Final", 4, ("winner", "G12"), ("winner", "G13")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
-    "mbb": {"7": [BIG_TEN_MBB_18]},
+    "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -45,17 +69,26 @@ OFFICIAL_SEEDS = {
                    "Purdue", "Ohio State", "Iowa", "Indiana", "Minnesota", "Washington",
                    "USC", "Rutgers", "Northwestern", "Oregon", "Maryland", "Penn State"],
         },
+        # ACC 2025-26: seeds 1-15 from the real 2026 ACC Tournament games; 16-18 from theacc.com final
+        # standings. (That page lists Virginia Tech 11th and SMU 12th, but SMU played as the 11 seed:
+        # it met 14 Syracuse and then 6 Louisville. SMU beat Virginia Tech head-to-head.)
+        "2": {
+            2026: ["Duke", "Virginia", "Miami", "North Carolina", "Clemson", "Louisville", "NC State",
+                   "Florida State", "California", "Stanford", "SMU", "Virginia Tech", "Wake Forest",
+                   "Syracuse", "Pittsburgh", "Notre Dame", "Boston College", "Georgia Tech"],
+        },
     },
 }
 
 # Conferences whose official tiebreaker rules are coded (source of the rules).
 # Others use the Big Ten's steps as a stand-in until their rules are added, and their pages say so.
 OFFICIAL_TIEBREAKERS = {
-    "mbb": {"7": "2025-26 Big Ten men's basketball tournament seeding rules"},
+    "mbb": {"7": "2025-26 Big Ten men's basketball tournament seeding rules",
+            "2": "ACC men's basketball tournament tiebreaker and seeding procedure (theacc.com)"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
-CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20}}
+CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18}}
 
 
 def tournament_format(sport_key, conf_id, season):
@@ -93,7 +126,14 @@ def seed_note(fmt, seed):
 # restart_when_two_remain: when a tie of 3+ teams is cut to two teams at step 2 or later,
 #   do those two go back to head-to-head? The 2025-26 rules don't say so, so the default is False.
 TIEBREAK_OPTIONS = {
-    "mbb": {"7": {"restart_when_two_remain": False}},
+    "mbb": {
+        "7": {"restart_when_two_remain": False},
+        # ACC: two teams = head-to-head, then record vs common opponents top down. Three or more =
+        # combined record among the tied teams, then common opponents top down; after any split the
+        # teams still tied start over (two left = the two-team steps). No Division I step. Last resort:
+        # a coin flip / drawing by the Commissioner, which we stand in for with Hareball rating.
+        "2": {"restart_always": True, "use_d1": False, "last_resort": "draw"},
+    },
 }
 
 
