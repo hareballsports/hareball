@@ -48,6 +48,12 @@ OFFICIAL_SEEDS = {
     },
 }
 
+# Conferences whose official tiebreaker rules are coded (source of the rules).
+# Others use the Big Ten's steps as a stand-in until their rules are added, and their pages say so.
+OFFICIAL_TIEBREAKERS = {
+    "mbb": {"7": "2025-26 Big Ten men's basketball tournament seeding rules"},
+}
+
 # Regular-season conference games each team plays (used as a data check)
 CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20}}
 

@@ -11,7 +11,7 @@ as the ratings model: FGA - ORB + TO + 0.475 x FTA.
 import json
 from datetime import date, timedelta
 
-from hareball import postseason, storage
+from hareball import conferences, postseason, storage
 
 # Season stats: (key, label, section, offense is better when higher?, shade good/bad?)
 STATS = [
@@ -285,10 +285,11 @@ def build_teams(ctx, out_dir):
             out["postseason"] = ctx["postseason"][tid]
         if history.get(tid):
             out["history"] = history[tid]
-        outlook = ctx.get("outlook")
+        cid = ctx.get("season_confs", {}).get(tid)
+        outlook = (ctx.get("outlooks") or {}).get(cid)
         if outlook and tid in outlook["teams"]:
             out["outlook"] = dict(outlook["teams"][tid], sims=outlook["sims"], rounds_names=outlook.get("rounds", []),
-                                  conf_name=ctx.get("focus_name", ""))
+                                  conf_name=ctx["conf_label"](cid), conf_slug=conferences.slug(cid))
         (out_dir / "teams").mkdir(parents=True, exist_ok=True)
         (out_dir / "teams" / f"{tid}.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False),
                                                        encoding="utf-8")

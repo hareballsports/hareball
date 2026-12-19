@@ -1,6 +1,6 @@
 """Step 3 of each run: rebuild conference standings from the game files.
 
-For each kept season and the focus conference (the Big Ten), this writes:
+For each kept season and every Division I conference, this writes:
   data/<sport>/<season>/standings_conf<id>.csv          standings today (or final), with tiebreakers
   data/<sport>/<season>/standings_history_conf<id>.csv  the standings as of every day of the season
   data/<sport>/<season>/bracket_conf<id>.csv            the tournament bracket if the season ended today
@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import config, formats, seasons, storage  # noqa: E402
+from hareball import conferences, config, formats, seasons, storage  # noqa: E402
 from hareball.standings import ConferenceStandings, is_conference_game  # noqa: E402
 
 
@@ -103,94 +103,99 @@ def main():
     checks = {}
 
     for key, sport in config.SPORTS.items():
-        if not sport.get("enabled") or not sport.get("focus_conference_id"):
+        if not sport.get("enabled"):
             continue
-        conf = sport["focus_conference_id"]
         teams = storage.load_teams(key)
         names = {tid: t["team"] for tid, t in teams.items()}
 
         for season in seasons.kept_seasons(sport, today):
             seasons_label_cache[season] = seasons.label(sport, season)
-            # Only games involving a conference member matter here (much faster)
-            games = [g for g in storage.load_games(key, season).values()
-                     if conf in (g["home_conf_id"], g["away_conf_id"])]
-            if not games:
-                continue
-            start, end = seasons.window(sport, season)
-            last_day = min(today, end)
-            net = load_net_ranks(key, season)
-            fmt = formats.tournament_format(key, conf, season)
-            opts = dict(formats.tiebreak_options(key, conf))
-            opts["conference_overrides"] = load_conference_overrides(key)
-
-            # ---- standings now (or final)
-            ratings = load_ratings(key, season)
-            st = ConferenceStandings(games, conf, names=names, net_ranks=net, ratings=ratings,
-                                     conf_name=sport["focus_conference_name"], **opts)
-            rows = st.table()
-            for r in rows:
-                r["seed_note"] = formats.seed_note(fmt, r["position"]) if fmt else ""
-            storage.write_rows(storage.standings_path(key, season, conf, "standings"),
-                               storage.STANDINGS_FIELDS, rows)
-            for w in sorted(set(st.warnings))[:5]:
-                print("WARNING:", w)
-
-            # ---- data check: every team should end with the full number of conference games
-            expected_games = formats.CONFERENCE_GAMES_PER_TEAM.get(key, {}).get(conf)
-            season_over = today > end
-
-            # ---- bracket if the season ended today
-            if fmt:
-                seeds = [r["team"] for r in rows]
-                storage.write_rows(storage.standings_path(key, season, conf, "bracket"),
-                                   storage.BRACKET_FIELDS, build_bracket(fmt, seeds))
-
-            # ---- standings as of every day, from the first conference game on
-            conf_dates = sorted({g["date_local"] for g in games
-                                 if g["completed"] and is_conference_game(g, st.members, opts["conference_overrides"])})
-            history = []
-            if conf_dates:
-                d = date.fromisoformat(conf_dates[0])
-                while d <= last_day:
-                    ds = d.isoformat()
-                    day = ConferenceStandings(games, conf, names=names, through_date=ds, net_ranks=net,
-                                             ratings=load_ratings(key, season, ds),
-                                             conf_name=sport["focus_conference_name"], **opts)
-                    for pos, t in enumerate(day.order(), start=1):
-                        history.append({"date": ds, "position": pos, "team_id": t, "team": day.name(t),
-                                        "conf_w": day.wins[t], "conf_l": day.losses[t]})
-                    d += timedelta(days=1)
-            storage.write_rows(storage.standings_path(key, season, conf, "standings_history"),
-                               storage.HISTORY_FIELDS, history)
-
-            # ---- compare with official seeds when we know them
-            official = formats.OFFICIAL_SEEDS.get(key, {}).get(conf, {}).get(season)
-            label = seasons.label(sport, season)
-            if official:
-                check_rows, matches = [], 0
-                for i, expected in enumerate(official):
-                    got = rows[i]["team"] if i < len(rows) else ""
-                    ok = got.lower() == expected.lower()
-                    matches += ok
-                    check_rows.append([i + 1, expected, got, "✓" if ok else "✗ MISMATCH",
-                                       f"{rows[i]['conf_w']}-{rows[i]['conf_l']}" if i < len(rows) else "",
-                                       rows[i]["tiebreaker"] if i < len(rows) else ""])
-                checks[f"{key}|{conf}|{season}"] = {
-                    "sport": key, "label": label, "matches": matches, "total": len(official), "rows": check_rows,
-                }
-                print(f"[{sport['label']}] {label} official seed check: {matches}/{len(official)} match")
-
-            short = [r["team"] for r in rows if expected_games and season_over
-                     and r["conf_w"] + r["conf_l"] != expected_games]
-            if short:
-                print(f"[{sport['label']}] WARNING {label}: teams without {expected_games} conference games: {', '.join(short)}")
-            unresolved = [r["team"] for r in rows if r["unresolved"]]
-            if unresolved:
-                print(f"[{sport['label']}] {label}: NET-only ties (ordered by Hareball rating): {', '.join(unresolved)}")
-            print(f"[{sport['label']}] {label}: standings built ({len(rows)} teams, {len(history)} history rows)")
+            all_games = list(storage.load_games(key, season).values())
+            for conf in conferences.in_season(all_games):
+                # Only games involving a conference member matter here (much faster)
+                games = [g for g in all_games if conf in (g["home_conf_id"], g["away_conf_id"])]
+                if games:
+                    build_conference(key, sport, season, conf, games, names, today, checks)
 
     storage.RUN_DIR.mkdir(exist_ok=True)
     (storage.RUN_DIR / "standings_checks.json").write_text(json.dumps(checks, indent=1), encoding="utf-8")
+
+
+def build_conference(key, sport, season, conf, games, names, today, checks):
+    """Standings, daily history and the if-it-ended-today bracket for one conference."""
+    cname = conferences.name(conf, season)
+    start, end = seasons.window(sport, season)
+    last_day = min(today, end)
+    net = load_net_ranks(key, season)
+    fmt = formats.tournament_format(key, conf, season)
+    opts = dict(formats.tiebreak_options(key, conf))
+    opts["conference_overrides"] = load_conference_overrides(key)
+
+    # ---- standings now (or final)
+    ratings = load_ratings(key, season)
+    st = ConferenceStandings(games, conf, names=names, net_ranks=net, ratings=ratings,
+                             **opts)
+    rows = st.table()
+    for r in rows:
+        r["seed_note"] = formats.seed_note(fmt, r["position"]) if fmt else ""
+    storage.write_rows(storage.standings_path(key, season, conf, "standings"),
+                       storage.STANDINGS_FIELDS, rows)
+    for w in sorted(set(st.warnings))[:5]:
+        print("WARNING:", w)
+
+    # ---- data check: every team should end with the full number of conference games
+    expected_games = formats.CONFERENCE_GAMES_PER_TEAM.get(key, {}).get(conf)
+    season_over = today > end
+
+    # ---- bracket if the season ended today
+    if fmt:
+        seeds = [r["team"] for r in rows]
+        storage.write_rows(storage.standings_path(key, season, conf, "bracket"),
+                           storage.BRACKET_FIELDS, build_bracket(fmt, seeds))
+
+    # ---- standings as of every day, from the first conference game on
+    conf_dates = sorted({g["date_local"] for g in games
+                         if g["completed"] and is_conference_game(g, st.members, opts["conference_overrides"])})
+    history = []
+    if conf_dates:
+        d = date.fromisoformat(conf_dates[0])
+        while d <= last_day:
+            ds = d.isoformat()
+            day = ConferenceStandings(games, conf, names=names, through_date=ds, net_ranks=net,
+                                     ratings=load_ratings(key, season, ds),
+                                     **opts)
+            for pos, t in enumerate(day.order(), start=1):
+                history.append({"date": ds, "position": pos, "team_id": t, "team": day.name(t),
+                                "conf_w": day.wins[t], "conf_l": day.losses[t]})
+            d += timedelta(days=1)
+    storage.write_rows(storage.standings_path(key, season, conf, "standings_history"),
+                       storage.HISTORY_FIELDS, history)
+
+    # ---- compare with official seeds when we know them
+    official = formats.OFFICIAL_SEEDS.get(key, {}).get(conf, {}).get(season)
+    label = seasons.label(sport, season)
+    if official:
+        check_rows, matches = [], 0
+        for i, expected in enumerate(official):
+            got = rows[i]["team"] if i < len(rows) else ""
+            ok = got.lower() == expected.lower()
+            matches += ok
+            check_rows.append([i + 1, expected, got, "✓" if ok else "✗ MISMATCH",
+                               f"{rows[i]['conf_w']}-{rows[i]['conf_l']}" if i < len(rows) else "",
+                               rows[i]["tiebreaker"] if i < len(rows) else ""])
+        checks[f"{key}|{conf}|{season}"] = {
+            "sport": key, "label": label, "matches": matches, "total": len(official), "rows": check_rows,
+        }
+        print(f"[{sport['label']}] {label} {cname} official seed check: {matches}/{len(official)} match")
+
+    short = [r["team"] for r in rows if expected_games and season_over
+             and r["conf_w"] + r["conf_l"] != expected_games]
+    if short:
+        print(f"[{sport['label']}] WARNING {label} {cname}: teams without {expected_games} conference games: {', '.join(short)}")
+    unresolved = [r["team"] for r in rows if r["unresolved"]]
+    if unresolved:
+        print(f"[{sport['label']}] {label} {cname}: NET-only ties (ordered by Hareball rating): {', '.join(unresolved)}")
+    print(f"[{sport['label']}] {label} {cname}: standings built ({len(rows)} teams, {len(history)} history rows)")
 
 
 if __name__ == "__main__":
