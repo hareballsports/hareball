@@ -1,9 +1,9 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-19,11:00 AM,401909540,Providence,Syracuse,True,71.3,71.0,-0.2,0.492,Providence,0.508,2026-12-19 10:50 AM,False,live,Scheduled,,,,,2507,183
-2026-12-19,11:00 AM,401909793,Kansas,Ohio State,True,87.3,77.8,-9.5,0.205,Kansas,0.795,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2305,194
-2026-12-19,11:00 AM,401911268,Mercyhurst,St. Bonaventure,False,56.6,73.4,16.9,0.929,St. Bonaventure,0.929,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2385,179
-2026-12-19,11:00 AM,401919741,Chicago State,South Dakota,False,71.0,75.3,4.3,0.647,South Dakota,0.647,2026-12-19 01:03 AM,False,live,Scheduled,,,,,2130,233
-2026-12-19,11:00 AM,401920571,Seton Hall,Georgetown,False,75.1,72.3,-2.8,0.404,Seton Hall,0.596,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2550,46
+2026-12-19,11:00 AM,401909540,Providence,Syracuse,True,71.3,71.0,-0.2,0.492,Providence,0.508,2026-12-19 10:50 AM,True,live,In Progress,,,,,2507,183
+2026-12-19,11:00 AM,401909793,Kansas,Ohio State,True,87.3,77.8,-9.5,0.205,Kansas,0.795,2026-12-19 01:03 AM,True,live,In Progress,,,,,2305,194
+2026-12-19,11:00 AM,401911268,Mercyhurst,St. Bonaventure,False,56.6,73.4,16.9,0.929,St. Bonaventure,0.929,2026-12-18 10:52 PM,True,live,Halftime,,,,,2385,179
+2026-12-19,11:00 AM,401919741,Chicago State,South Dakota,False,71.0,75.3,4.3,0.647,South Dakota,0.647,2026-12-19 01:03 AM,True,live,In Progress,,,,,2130,233
+2026-12-19,11:00 AM,401920571,Seton Hall,Georgetown,False,75.1,72.3,-2.8,0.404,Seton Hall,0.596,2026-12-18 11:49 PM,True,live,In Progress,,,,,2550,46
 2026-12-19,12:00 PM,401911058,Ball State,Miami (OH),False,66.8,81.5,14.7,0.9,Miami (OH),0.9,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2050,193
 2026-12-19,12:00 PM,401911059,Stonehill,Massachusetts,False,62.8,73.5,10.7,0.825,Massachusetts,0.825,2026-12-18 09:54 PM,False,live,Scheduled,,,,,284,113
 2026-12-19,12:00 PM,401911825,Tennessee Tech,The Citadel,False,93.5,80.1,-13.4,0.123,Tennessee Tech,0.877,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2635,2643
