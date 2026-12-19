@@ -60,7 +60,8 @@ def cases_for(key, sport, season, through, n, rng, p_mode, conf="7"):
         left = inputs["remaining"] if i % 2 else inputs["remaining"][:rng.randint(0, len(inputs["remaining"]))]
         for g in left:
             p = 0.5 if p_mode == "coin" else g["p_home"]
-            results.append((g["home"], g["away"]) if rng.random() < p else (g["away"], g["home"]))
+            pair = (g["home"], g["away"]) if rng.random() < p else (g["away"], g["home"])
+            results.append(pair + (None if g["neutral"] else g["home"],))
         py = base.with_results([])
         py.net_ranks, py.ratings, py.restart_when_two_remain = net, ratings, (i % 5 == 0)
         if i % 3 == 2:  # same D-I record for everyone, so more ties reach the NET step
@@ -89,6 +90,9 @@ def main():
     # ACC rules (restart after every split, no Division I step, coin-flip last resort)
     for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
         cases += cases_for(key, sport, 2026, through, 400, rng, "coin", "2")
+    # Big 12 rules (head-to-head restarts, road-record steps, two left = two-team steps)
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
+        cases += cases_for(key, sport, 2026, through, 400, rng, "coin", "8")
     # The real 2025-26 final standings must match the official Big Ten seeds
     official = formats.OFFICIAL_SEEDS["mbb"]["7"][2026]
     final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026), "7",

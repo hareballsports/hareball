@@ -30,7 +30,8 @@ def _orders(chunk):
     pos = np.zeros((len(chunk), len(teams)), dtype=np.int16)
     wins = np.zeros((len(chunk), len(teams)), dtype=np.int16)
     for r, row in enumerate(chunk):
-        results = [(g["home"], g["away"]) if row[j] else (g["away"], g["home"]) for j, g in enumerate(remaining)]
+        results = [((g["home"], g["away"]) if row[j] else (g["away"], g["home"])) + (None if g["neutral"] else g["home"],)
+                   for j, g in enumerate(remaining)]
         st = base.with_results(results)
         for p, t in enumerate(st.order()):
             pos[r, idx[t]] = p

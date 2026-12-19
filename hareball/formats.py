@@ -57,8 +57,32 @@ ACC_MBB_15 = {
     ],
 }
 
+# Big 12 men's basketball, 16-team bracket. From the official 2026 bracket (Taylor, Dec. 2026).
+BIG_12_MBB_16 = {
+    "first_season": 2026,
+    "teams": 16,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 13), ("seed", 12)),
+        ("G2", 0, ("seed", 16), ("seed", 9)),
+        ("G3", 0, ("seed", 15), ("seed", 10)),
+        ("G4", 0, ("seed", 14), ("seed", 11)),
+        ("G5", 1, ("winner", "G1"), ("seed", 5)),
+        ("G6", 1, ("winner", "G2"), ("seed", 8)),
+        ("G7", 1, ("winner", "G3"), ("seed", 7)),
+        ("G8", 1, ("winner", "G4"), ("seed", 6)),
+        ("G9", 2, ("winner", "G5"), ("seed", 4)),
+        ("G10", 2, ("winner", "G6"), ("seed", 1)),
+        ("G11", 2, ("winner", "G7"), ("seed", 2)),
+        ("G12", 2, ("winner", "G8"), ("seed", 3)),
+        ("G13", 3, ("winner", "G9"), ("winner", "G10")),
+        ("G14", 3, ("winner", "G11"), ("winner", "G12")),
+        ("Final", 4, ("winner", "G13"), ("winner", "G14")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
-    "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15]},
+    "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -77,6 +101,12 @@ OFFICIAL_SEEDS = {
                    "Florida State", "California", "Stanford", "SMU", "Virginia Tech", "Wake Forest",
                    "Syracuse", "Pittsburgh", "Notre Dame", "Boston College", "Georgia Tech"],
         },
+        # Big 12 2025-26 seeds, from the official 2026 bracket
+        "8": {
+            2026: ["Arizona", "Houston", "Kansas", "Texas Tech", "Iowa State", "TCU", "West Virginia", "UCF",
+                   "Cincinnati", "BYU", "Colorado", "Arizona State", "Baylor", "Oklahoma State",
+                   "Kansas State", "Utah"],
+        },
     },
 }
 
@@ -84,11 +114,12 @@ OFFICIAL_SEEDS = {
 # Others use the Big Ten's steps as a stand-in until their rules are added, and their pages say so.
 OFFICIAL_TIEBREAKERS = {
     "mbb": {"7": "2025-26 Big Ten men's basketball tournament seeding rules",
-            "2": "ACC men's basketball tournament tiebreaker and seeding procedure (theacc.com)"},
+            "2": "ACC men's basketball tournament tiebreaker and seeding procedure (theacc.com)",
+            "8": "Phillips 66 Big 12 Tournament seeding and tiebreaker procedures, as of 2023-24 (big12sports.com)"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
-CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18}}
+CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18}}
 
 
 def tournament_format(sport_key, conf_id, season):
@@ -133,6 +164,14 @@ TIEBREAK_OPTIONS = {
         # teams still tied start over (two left = the two-team steps). No Division I step. Last resort:
         # a coin flip / drawing by the Commissioner, which we stand in for with Hareball rating.
         "2": {"restart_always": True, "use_d1": False, "last_resort": "draw"},
+        # Big 12: two teams = head-to-head, record vs the standings top down, conference road winning
+        # percentage, road record vs the standings top down, then a drawing. Three or more = mini
+        # round-robin among the tied teams (groups it leaves tied run it again), then the same steps;
+        # whenever a group is cut to two, those two start the two-team steps from head-to-head.
+        # Not coded: the rule that a two-team tie at another spot settled by head-to-head is compared
+        # team by team rather than as a group (it didn't come up in 2025-26).
+        "8": {"restart_when_two_remain": True, "h2h_restart": True, "use_d1": False, "road_steps": True,
+              "last_resort": "draw"},
     },
 }
 
