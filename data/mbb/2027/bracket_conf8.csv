@@ -1,0 +1,16 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,13,Texas Tech,12,TCU
+G2,First round,16,West Virginia,9,Kansas
+G3,First round,15,Utah,10,Kansas State
+G4,First round,14,UCF,11,Oklahoma State
+G5,Second round,,Winner of G1,5,Cincinnati
+G6,Second round,,Winner of G2,8,Iowa State
+G7,Second round,,Winner of G3,7,Houston
+G8,Second round,,Winner of G4,6,Colorado
+G9,Quarterfinals,,Winner of G5,4,Baylor
+G10,Quarterfinals,,Winner of G6,1,Arizona
+G11,Quarterfinals,,Winner of G7,2,Arizona State
+G12,Quarterfinals,,Winner of G8,3,BYU
+G13,Semifinals,,Winner of G9,,Winner of G10
+G14,Semifinals,,Winner of G11,,Winner of G12
+Final,Championship,,Winner of G13,,Winner of G14

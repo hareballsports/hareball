@@ -16,7 +16,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,1:00 PM,401911057,Buffalo,Ohio,False,77.1,80.8,3.7,0.626,Ohio,0.626,2026-12-18 11:49 PM,True,live,In Progress,,,,,2084,195
 2026-12-19,1:00 PM,401911828,Mercer,Chattanooga,False,79.2,84.4,5.2,0.675,Chattanooga,0.675,2026-12-18 11:49 PM,True,live,In Progress,,,,,2382,236
 2026-12-19,1:00 PM,401917909,West Florida,West Georgia,False,76.1,79.4,3.4,0.615,West Georgia,0.615,2026-12-18 11:49 PM,True,live,In Progress,,,,,2697,2698
-2026-12-19,1:00 PM,401917973,Abilene Christian,Stetson,False,81.0,79.4,-1.6,0.446,Abilene Christian,0.554,2026-12-18 11:49 PM,True,live,In Progress,,,,,2000,56
+2026-12-19,1:00 PM,401917973,Abilene Christian,Stetson,False,81.0,79.4,-1.6,0.446,Abilene Christian,0.554,2026-12-18 11:49 PM,True,live,Halftime,,,,,2000,56
 2026-12-19,1:00 PM,401918999,Kennesaw State,South Florida,False,75.3,85.5,10.3,0.815,South Florida,0.815,2026-12-19 01:03 AM,True,live,In Progress,,,,,338,58
 2026-12-19,1:00 PM,401920200,Coppin State,Saint Joseph's,False,56.5,75.8,19.4,0.954,Saint Joseph's,0.954,2026-12-19 01:03 AM,True,live,In Progress,,,,,2154,2603
 2026-12-19,1:00 PM,401921247,Presbyterian,Navy,False,70.7,64.3,-6.4,0.289,Presbyterian,0.711,2026-12-18 11:49 PM,True,live,In Progress,,,,,2506,2426
@@ -24,10 +24,10 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,1:00 PM,401922215,Tarleton State,Florida Gulf Coast,False,71.3,73.0,1.7,0.558,Florida Gulf Coast,0.558,2026-12-19 01:03 AM,True,live,In Progress,,,,,2627,526
 2026-12-19,1:00 PM,401925843,Maryland Eastern Shore,Hampton,False,56.4,62.9,6.5,0.714,Hampton,0.714,2026-12-18 11:49 PM,True,live,In Progress,,,,,2379,2261
 2026-12-19,1:00 PM,401925861,Wright State,Temple,False,81.0,74.0,-7.0,0.27,Wright State,0.73,2026-12-18 11:49 PM,True,live,In Progress,,,,,2750,218
-2026-12-19,1:30 PM,401912714,Kentucky,North Carolina,True,74.5,74.2,-0.3,0.491,North Carolina,0.509,2026-12-18 11:49 PM,True,live,Scheduled,,,,,96,153
-2026-12-19,1:30 PM,401917174,Lafayette,Penn State,False,70.0,82.0,12.0,0.851,Penn State,0.851,2026-12-19 01:03 AM,True,live,Scheduled,,,,,322,213
+2026-12-19,1:30 PM,401917174,Lafayette,Penn State,False,70.0,82.0,12.0,0.851,Penn State,0.851,2026-12-19 01:03 AM,True,live,In Progress,,,,,322,213
 2026-12-19,1:30 PM,401929203,Texas Southern,Texas State,False,63.7,85.0,21.3,0.968,Texas State,0.968,2026-12-19 01:03 AM,True,live,In Progress,,,,,2640,326
-2026-12-19,2:00 PM,401902286,Butler,Georgia Tech,True,89.5,78.2,-11.3,0.162,Butler,0.838,2026-12-19 01:32 PM,False,live,Scheduled,,,,,2086,59
+2026-12-19,1:45 PM,401912714,Kentucky,North Carolina,True,74.5,74.2,-0.3,0.491,North Carolina,0.509,2026-12-18 11:49 PM,True,live,Scheduled,,,,,96,153
+2026-12-19,2:00 PM,401902286,Georgia Tech,Butler,True,78.2,89.5,11.3,0.838,Butler,0.838,2026-12-19 01:46 PM,False,live,Scheduled,,,,,59,2086
 2026-12-19,2:00 PM,401911953,Georgia Southern,Arkansas State,False,79.6,93.6,14.0,0.889,Arkansas State,0.889,2026-12-19 01:32 PM,False,live,Scheduled,,,,,290,2032
 2026-12-19,2:00 PM,401911954,James Madison,Southern Miss,False,82.2,74.1,-8.1,0.241,James Madison,0.759,2026-12-19 01:32 PM,False,live,Scheduled,,,,,256,2572
 2026-12-19,2:00 PM,401917957,Bellarmine,Austin Peay,False,67.9,68.0,0.1,0.504,Austin Peay,0.504,2026-12-19 01:03 AM,False,live,Scheduled,,,,,91,2046
