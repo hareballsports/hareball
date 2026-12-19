@@ -1,0 +1,12 @@
+position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
+1,,2502,Portland State,2,0,1.000,-,9-4,5-4,"Tied at 1-0 with Montana, Northern Colorado, Utah Tech; record vs Division I 5-4",False
+2,,3101,Utah Tech,2,0,1.000,-,7-6,4-6,"Tied at 1-0 with Montana, Northern Colorado, Portland State; record vs Division I 4-6",False
+3,,149,Montana,1,0,1.000,0.5,5-7,3-7,"Tied at 1-0 with Northern Colorado, Portland State, Utah Tech; record vs Division I 3-7; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+4,,2458,Northern Colorado,2,0,1.000,-,6-7,3-7,"Tied at 1-0 with Montana, Portland State, Utah Tech; record vs Division I 3-7; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+5,,2692,Weber State,1,1,0.500,1,4-9,3-9,"Tied at 1-1 with Idaho State, Northern Arizona; record vs Division I 3-9",False
+6,,2464,Northern Arizona,1,1,0.500,1,5-7,2-7,"Tied at 1-1 with Idaho State, Weber State; record vs Division I 2-7",False
+7,,304,Idaho State,1,1,0.500,1,4-8,2-8,"Tied at 1-1 with Northern Arizona, Weber State; record vs Division I 2-8",False
+8,,147,Montana State,0,1,0.000,1.5,5-6,3-6,"Tied at 0-1 with Eastern Washington, Idaho, Southern Utah; record vs Division I 3-6",False
+9,,70,Idaho,0,2,0.000,2,6-7,2-7,"Tied at 0-1 with Eastern Washington, Montana State, Southern Utah; record vs Division I 2-7",False
+10,,331,Eastern Washington,0,2,0.000,2,5-8,2-8,"Tied at 0-1 with Idaho, Montana State, Southern Utah; record vs Division I 2-8",False
+11,,253,Southern Utah,0,2,0.000,2,3-10,0-10,"Tied at 0-1 with Eastern Washington, Idaho, Montana State; record vs Division I 0-10",False

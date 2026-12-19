@@ -1,0 +1,17 @@
+position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
+1,,57,Florida,16,2,0.889,-,25-6,24-6,,False
+2,,333,Alabama,13,5,0.722,3,23-8,23-8,Tied at 13-5 with Arkansas; head-to-head among tied teams 1-0,False
+3,,8,Arkansas,13,5,0.722,3,23-8,23-8,Tied at 13-5 with Alabama; head-to-head among tied teams 0-1,False
+4,,238,Vanderbilt,11,7,0.611,5,24-7,24-7,"Tied at 11-7 with Tennessee, Texas A&M; head-to-head among tied teams 2-1; record vs the tied group of Alabama, Arkansas 1-1",False
+5,,2633,Tennessee,11,7,0.611,5,21-10,21-10,"Tied at 11-7 with Texas A&M, Vanderbilt; head-to-head among tied teams 2-1; record vs the tied group of Alabama, Arkansas 1-2",False
+6,,245,Texas A&M,11,7,0.611,5,21-10,21-10,"Tied at 11-7 with Tennessee, Vanderbilt; head-to-head among tied teams 0-2",False
+7,,61,Georgia,10,8,0.556,6,22-9,22-9,"Tied at 10-8 with Kentucky, Missouri; head-to-head among tied teams 2-0",False
+8,,142,Missouri,10,8,0.556,6,20-11,20-11,"Tied at 10-8 with Georgia, Kentucky; head-to-head among tied teams 1-1",False
+9,,96,Kentucky,10,8,0.556,6,19-12,19-12,"Tied at 10-8 with Georgia, Missouri; head-to-head among tied teams 0-2",False
+10,,251,Texas,9,9,0.500,7,18-13,17-13,,False
+11,,201,Oklahoma,7,11,0.389,9,17-14,16-14,Tied at 7-11 with Auburn; head-to-head among tied teams 1-0,False
+12,,2,Auburn,7,11,0.389,9,16-15,16-15,Tied at 7-11 with Oklahoma; head-to-head among tied teams 0-1,False
+13,,344,Mississippi State,5,13,0.278,11,13-18,13-18,,False
+14,,2579,South Carolina,4,14,0.222,12,13-18,13-18,Tied at 4-14 with Ole Miss; head-to-head among tied teams 1-0,False
+15,,145,Ole Miss,4,14,0.222,12,12-19,12-19,Tied at 4-14 with South Carolina; head-to-head among tied teams 0-1,False
+16,,99,LSU,3,15,0.167,13,15-16,15-16,,False

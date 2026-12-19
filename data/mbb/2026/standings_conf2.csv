@@ -1,0 +1,19 @@
+position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
+1,Bye to the quarterfinals,150,Duke,17,1,0.944,-,29-2,29-2,,False
+2,Bye to the quarterfinals,258,Virginia,15,3,0.833,2,27-4,27-4,,False
+3,Bye to the quarterfinals,2390,Miami,13,5,0.722,4,24-7,24-7,,False
+4,Bye to the quarterfinals,153,North Carolina,12,6,0.667,5,24-7,24-7,Tied at 12-6 with Clemson; head-to-head among tied teams 1-0,False
+5,Bye to the second round,228,Clemson,12,6,0.667,5,22-9,22-9,Tied at 12-6 with North Carolina; head-to-head among tied teams 0-1,False
+6,Bye to the second round,97,Louisville,11,7,0.611,6,22-9,22-9,,False
+7,Bye to the second round,152,NC State,10,8,0.556,7,19-12,19-12,Tied at 10-8 with Florida State; head-to-head among tied teams 1-0,False
+8,Bye to the second round,52,Florida State,10,8,0.556,7,17-14,17-14,Tied at 10-8 with NC State; head-to-head among tied teams 0-1,False
+9,Bye to the second round,25,California,9,9,0.500,8,21-10,20-10,Tied at 9-9 with Stanford; head-to-head among tied teams 2-0,False
+10,Plays in the first round,24,Stanford,9,9,0.500,8,20-11,20-11,Tied at 9-9 with California; head-to-head among tied teams 0-2,False
+11,Plays in the first round,2567,SMU,8,10,0.444,9,19-12,19-12,Tied at 8-10 with Virginia Tech; head-to-head among tied teams 1-0,False
+12,Plays in the first round,259,Virginia Tech,8,10,0.444,9,19-12,19-12,Tied at 8-10 with SMU; head-to-head among tied teams 0-1,False
+13,Plays in the first round,154,Wake Forest,7,11,0.389,10,16-15,16-15,,False
+14,Plays in the first round,183,Syracuse,6,12,0.333,11,15-16,15-16,,False
+15,Plays in the first round,221,Pittsburgh,5,13,0.278,12,12-19,12-19,,False
+16,Does not qualify,87,Notre Dame,4,14,0.222,13,13-18,13-18,"Tied at 4-14 with Boston College; record vs the tied group of Florida State, NC State 1-1",False
+17,Does not qualify,103,Boston College,4,14,0.222,13,11-20,11-20,"Tied at 4-14 with Notre Dame; record vs the tied group of Florida State, NC State 0-2",False
+18,Does not qualify,59,Georgia Tech,2,16,0.111,15,11-20,11-20,,False

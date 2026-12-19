@@ -1,0 +1,17 @@
+position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
+1,,12,Arizona,16,2,0.889,-,29-2,29-2,,False
+2,,248,Houston,14,4,0.778,2,26-5,26-5,,False
+3,,2305,Kansas,12,6,0.667,4,22-9,22-9,"Tied at 12-6 with Iowa State, Texas Tech; head-to-head among tied teams 2-1",False
+4,,2641,Texas Tech,12,6,0.667,4,22-9,22-9,"Tied at 12-6 with Iowa State, Kansas; head-to-head among tied teams 1-1",False
+5,,66,Iowa State,12,6,0.667,4,25-6,25-6,"Tied at 12-6 with Kansas, Texas Tech; head-to-head among tied teams 1-2",False
+6,,2628,TCU,11,7,0.611,5,21-10,20-10,,False
+7,,277,West Virginia,9,9,0.500,7,18-13,18-13,"Tied at 9-9 with BYU, Cincinnati, UCF; head-to-head among tied teams 5-0",False
+8,,2116,UCF,9,9,0.500,7,20-10,20-10,"Tied at 9-9 with BYU, Cincinnati, West Virginia; head-to-head among tied teams 2-3; record vs TCU 1-0",False
+9,,2132,Cincinnati,9,9,0.500,7,17-14,17-14,"Tied at 9-9 with BYU, UCF, West Virginia; head-to-head among tied teams 2-3; record vs TCU 0-1",False
+10,,252,BYU,9,9,0.500,7,21-10,21-10,"Tied at 9-9 with Cincinnati, UCF, West Virginia; head-to-head among tied teams 0-3",False
+11,,38,Colorado,7,11,0.389,9,17-14,17-14,Tied at 7-11 with Arizona State; head-to-head among tied teams 2-0,False
+12,,9,Arizona State,7,11,0.389,9,16-15,16-15,Tied at 7-11 with Colorado; head-to-head among tied teams 0-2,False
+13,,239,Baylor,6,12,0.333,10,16-15,15-15,Tied at 6-12 with Oklahoma State; head-to-head among tied teams 1-0,False
+14,,197,Oklahoma State,6,12,0.333,10,18-13,18-13,Tied at 6-12 with Baylor; head-to-head among tied teams 0-1,False
+15,,2306,Kansas State,3,15,0.167,13,12-19,12-19,,False
+16,,254,Utah,2,16,0.111,14,10-21,10-21,,False
