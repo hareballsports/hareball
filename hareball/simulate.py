@@ -134,4 +134,6 @@ def engine_state(st):
         "ratings": {t: r for t, r in st.ratings.items() if t in st.members},
         "restartTwo": st.restart_when_two_remain,
         "restartAlways": st.restart_always, "useD1": st.use_d1, "lastResort": st.last_resort,
+        "h2hRestart": st.h2h_restart, "roadSteps": st.road_steps,
+        "road": st.road, "roadH2h": {f"{a}|{b}": v for (a, b), v in sorted(st.road_h2h.items())},
     }

@@ -40,7 +40,7 @@ def fingerprint(inputs, n):
         "tourney": sorted(json.dumps(g, sort_keys=True) for g in inputs["tourney_games"]),
         "fmt": json.dumps(fmt["games"]) if fmt else "",
         "ratings": {t: round(v, 1) for t, v in sorted(inputs["base"].ratings.items())},
-        "code": 2,   # bump to force every conference to rerun after a change to the outlook code
+        "code": 3,   # bump to force every conference to rerun after a change to the outlook code
     }
     return hashlib.sha1(json.dumps(key, sort_keys=True).encode()).hexdigest()[:16]
 

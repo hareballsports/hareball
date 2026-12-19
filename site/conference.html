@@ -181,7 +181,7 @@
   // ---------------------------------------------------------------- scenario standings
   function scenarioResult() {
     const eng = new HBStandings.Standings(S.state);
-    const st = eng.withResults(S.left.map(g => (pickOf(g) === 'h' ? [g.h, g.a] : [g.a, g.h])));
+    const st = eng.withResults(S.left.map(g => (pickOf(g) === 'h' ? [g.h, g.a] : [g.a, g.h]).concat([g.n ? null : g.h])));
     const order = st.order();
     return {st, order};
   }

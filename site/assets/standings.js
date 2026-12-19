@@ -41,6 +41,12 @@
     this.restartAlways = !!d.restartAlways;
     this.useD1 = d.useD1 !== false;
     this.lastResort = d.lastResort || 'net';
+    // Big 12: head-to-head restarts for groups it leaves tied; conference road record steps
+    this.h2hRestart = !!d.h2hRestart;
+    this.roadSteps = !!d.roadSteps;
+    this.road = {}; this.roadH2h = {};
+    for (const t of this.members) this.road[t] = ((d.road || {})[t] || [0, 0]).slice();
+    for (const k in (d.roadH2h || {})) this.roadH2h[k] = d.roadH2h[k].slice();
     this.withNotes = true;
     this.notes = {};
     this.unresolved = new Set();
@@ -49,11 +55,17 @@
   Standings.prototype = {
     name(t) { return this.names[t] || t; },
     clone() { return new Standings(this); },
-    /* Add conference results [[winner, loser], ...]; each also counts as a D-I game. */
+    /* Add conference results [[winner, loser, home], ...] (home: the home team's id, or null on a
+       neutral court); each also counts as a D-I game. */
     withResults(results) {
       const c = this.clone();
       c.withNotes = this.withNotes;
-      for (const [w, l] of results) {
+      for (const [w, l, home] of results) {
+        if (home === w || home === l) {
+          const away = home === w ? l : w;
+          c.road[away][away === w ? 0 : 1]++;
+          (c.roadH2h[away + '|' + home] = c.roadH2h[away + '|' + home] || [0, 0])[away === w ? 0 : 1]++;
+        }
         c.wins[w]++; c.losses[l]++;
         (c.h2h[w + '|' + l] = c.h2h[w + '|' + l] || [0, 0])[0]++;
         (c.h2h[l + '|' + w] = c.h2h[l + '|' + w] || [0, 0])[1]++;
@@ -68,6 +80,14 @@
       for (const o of opponents) {
         if (o === t) continue;
         const r = this.h2h[t + '|' + o];
+        if (r) { w += r[0]; l += r[1]; }
+      }
+      return [w, l];
+    },
+    roadVs(t, opponents) {
+      let w = 0, l = 0;
+      for (const o of opponents) {
+        const r = this.roadH2h[t + '|' + o];
         if (r) { w += r[0]; l += r[1]; }
       }
       return [w, l];
@@ -133,7 +153,7 @@
           else {
             const subAbove = above.concat(out.map(x => new Set([x])));
             const subBelow = parts.slice(i + 1).map(p => new Set(p)).concat(below);
-            out.push(...this.brk(part, subAbove, subBelow, this.restartAlways ? 1 : 2, 0));
+            out.push(...this.brk(part, subAbove, subBelow, (this.restartAlways || (this.h2hRestart && part.length < tied.length)) ? 1 : 2, 0));
           }
         });
         return out;
@@ -160,6 +180,41 @@
           return out;
         }
         return this.brk(tied, above, below, 3, 0);
+      }
+
+      if (step === 3 && this.roadSteps) {
+        const parts = this.partition(tied, t => pct(...this.road[t]) || [0, 1]);
+        if (parts.length === 1) return this.brk(tied, above, below, 35, 0);
+        const out = [];
+        for (const part of parts) {
+          part.forEach(t => this.addNote(t, `conference road record ${rec(...this.road[t])}`));
+          if (part.length === 1) out.push(part[0]);
+          else if (part.length === 2 && tied.length > 2 && this.restartTwo) out.push(...this.brk(part, above, below, 1, 0));
+          else out.push(...this.brk(part, above, below, 35, 0));
+        }
+        return out;
+      }
+
+      if (step === 35) {   // road record against the standings, top down
+        const stops = above.concat(below), tiedSet = new Set(tied);
+        for (let si = walkFrom; si < stops.length; si++) {
+          const unit = new Set([...stops[si]].filter(x => !tiedSet.has(x)));
+          if (!unit.size) continue;
+          const recs = {};
+          tied.forEach(t => { recs[t] = this.roadVs(t, unit); });
+          if (tied.some(t => recs[t][0] + recs[t][1] === 0)) continue;
+          const parts = this.partition(tied, t => pct(...recs[t]));
+          if (parts.length === 1) continue;
+          const out = [];
+          for (const part of parts) {
+            part.forEach(t => this.addNote(t, `road record at ${this.unitName(unit)} ${rec(...recs[t])}`));
+            if (part.length === 1) out.push(part[0]);
+            else if (part.length === 2 && tied.length > 2 && this.restartTwo) out.push(...this.brk(part, above, below, 1, 0));
+            else out.push(...this.brk(part, above, below, 35, si + 1));
+          }
+          return out;
+        }
+        return this.brk(tied, above, below, 4, 0);
       }
 
       if (step === 3) {

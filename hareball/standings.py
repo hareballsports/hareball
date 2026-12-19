@@ -45,9 +45,12 @@ def is_conference_game(g, members, overrides=None):
 
     ESPN marks every game between two members as a "conference" game, even when they meet in an
     early-season event (e.g. Maryland vs Oregon at the Players Era Festival, Nov. 2026) or in the
-    conference tournament. Real conference games never carry an event name, so:
+    conference tournament. So:
       - both teams must be members, it must be a regular-season game, and
-      - it must NOT have an event name ("note") attached.
+      - it must not be an early-season event: a game with an event name ("note") on a neutral
+        court in November or December. Conference games can carry a name too (the Sunflower
+        Showdown, a "Flex Game", the NBA HBCU Classic in February), so a name alone isn't enough.
+        Conference tournament games are left out separately (is_own_tourney).
     A game can be forced either way with a row in the Sheet's Overrides tab
     (field "conference_game", value TRUE or FALSE).
     """
@@ -57,7 +60,11 @@ def is_conference_game(g, members, overrides=None):
         return False
     if g["home_id"] not in members or g["away_id"] not in members:
         return False
-    return not str(g.get("note", "")).strip()
+    if is_own_tourney(g, g.get("home_conf_id")):
+        return False
+    early_event = (bool(str(g.get("note", "")).strip()) and bool(g.get("neutral_site"))
+                   and (g.get("date_local") or "")[5:7] in ("11", "12"))
+    return not early_event
 
 STEP_NAMES = {
     1: "head-to-head",
@@ -83,7 +90,7 @@ def _rec_text(w, l):
 class ConferenceStandings:
     def __init__(self, games, conf_id, names=None, through_date=None, net_ranks=None, conf_name="",
                  restart_when_two_remain=False, conference_overrides=None, ratings=None,
-                 restart_always=False, use_d1=True, last_resort="net"):
+                 restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -97,6 +104,12 @@ class ConferenceStandings:
         self.restart_always = restart_always
         self.use_d1 = use_d1
         self.last_resort = last_resort
+        #   h2h_restart: when head-to-head among 3+ tied teams splits them, each group still tied starts
+        #     over at head-to-head (the Big 12's "second mini round-robin")
+        #   road_steps: in place of the Division I step, conference road winning percentage, then road
+        #     record against the standings top down (the Big 12)
+        self.h2h_restart = h2h_restart
+        self.road_steps = road_steps
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -117,6 +130,8 @@ class ConferenceStandings:
         self.h2h = {}  # (a, b) -> [wins of a over b, losses of a to b]
         self.d1 = {t: [0, 0] for t in self.members}
         self.overall = {t: [0, 0] for t in self.members}
+        self.road = {t: [0, 0] for t in self.members}   # conference games away from home
+        self.road_h2h = {}  # (a, b) -> [wins, losses] of a in games AT b
 
         for g in games:
             if not g["completed"] or g.get("season_type") != "Regular":
@@ -142,6 +157,9 @@ class ConferenceStandings:
                 self.losses[loser] += 1
                 self.h2h.setdefault((winner, loser), [0, 0])[0] += 1
                 self.h2h.setdefault((loser, winner), [0, 0])[1] += 1
+                if not g.get("neutral_site"):
+                    self.road[a][0 if a == winner else 1] += 1
+                    self.road_h2h.setdefault((a, h), [0, 0])[0 if a == winner else 1] += 1
 
         self.notes = {t: "" for t in self.members}
         self.unresolved = set()
@@ -160,6 +178,15 @@ class ConferenceStandings:
             if o == t:
                 continue
             ww, ll = self.h2h.get((t, o), [0, 0])
+            w += ww
+            l += ll
+        return w, l
+
+    def road_vs(self, t, opponents):
+        """Conference road record of t in games at the given opponents."""
+        w = l = 0
+        for o in opponents:
+            ww, ll = self.road_h2h.get((t, o), [0, 0])
             w += ww
             l += ll
         return w, l
@@ -224,7 +251,8 @@ class ConferenceStandings:
                 else:
                     sub_above = above + [{x} for x in out]
                     sub_below = [set(p) for p in parts[i + 1:]] + below
-                    out += self._break(part, sub_above, sub_below, 1 if self.restart_always else 2)
+                    out += self._break(part, sub_above, sub_below,
+                                       1 if (self.restart_always or (self.h2h_restart and len(part) < len(tied))) else 2)
             return out
 
         if step == 2:
@@ -253,6 +281,47 @@ class ConferenceStandings:
                         out += self._break(part, above, below, 2, walk_from=si + 1)
                 return out
             return self._break(tied, above, below, 3)
+
+        if step == 3 and self.road_steps:
+            parts = self._partition(tied, lambda t: _pct(*self.road[t]) or Fraction(0))
+            if len(parts) == 1:
+                return self._break(tied, above, below, 35)
+            out = []
+            for part in parts:
+                for t in part:
+                    self._add_note(t, f"conference road record {_rec_text(*self.road[t])}")
+                if len(part) == 1:
+                    out.append(part[0])
+                elif len(part) == 2 and len(tied) > 2 and self.restart_when_two_remain:
+                    out += self._break(part, above, below, 1)
+                else:
+                    out += self._break(part, above, below, 35)
+            return out
+
+        if step == 35:   # road record against the standings, top down (same walk as step 2)
+            stops = above + below
+            for si in range(walk_from, len(stops)):
+                unit = stops[si] - set(tied)
+                if not unit:
+                    continue
+                recs = {t: self.road_vs(t, unit) for t in tied}
+                if any(w + l == 0 for w, l in recs.values()):
+                    continue
+                parts = self._partition(tied, lambda t: _pct(*recs[t]))
+                if len(parts) == 1:
+                    continue
+                out = []
+                for part in parts:
+                    for t in part:
+                        self._add_note(t, f"road record at {self._unit_name(unit)} {_rec_text(*recs[t])}")
+                    if len(part) == 1:
+                        out.append(part[0])
+                    elif len(part) == 2 and len(tied) > 2 and self.restart_when_two_remain:
+                        out += self._break(part, above, below, 1)
+                    else:
+                        out += self._break(part, above, below, 35, walk_from=si + 1)
+                return out
+            return self._break(tied, above, below, 4)
 
         if step == 3:
             if not self.use_d1:
@@ -296,8 +365,16 @@ class ConferenceStandings:
         c.h2h = {k: list(v) for k, v in self.h2h.items()}
         c.d1 = {t: list(v) for t, v in self.d1.items()}
         c.overall = {t: list(v) for t, v in self.overall.items()}
+        c.road = {t: list(v) for t, v in self.road.items()}
+        c.road_h2h = {k: list(v) for k, v in self.road_h2h.items()}
         c.notes, c.unresolved = {t: "" for t in self.members}, set()
-        for w, l in results:
+        for r in results:
+            w, l = r[0], r[1]
+            home = r[2] if len(r) > 2 else None   # None = neutral court (or not known)
+            if home in (w, l):
+                away = l if home == w else w
+                c.road[away][0 if away == w else 1] += 1
+                c.road_h2h.setdefault((away, home), [0, 0])[0 if away == w else 1] += 1
             c.wins[w] += 1
             c.losses[l] += 1
             c.h2h.setdefault((w, l), [0, 0])[0] += 1
