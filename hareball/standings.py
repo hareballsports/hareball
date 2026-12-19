@@ -76,6 +76,9 @@ STEP_NAMES = {
 RATING_NOTE = "ordered by Hareball rating (the official tiebreaker is the NCAA NET)"
 # Conferences whose last resort is a coin flip or drawing (we can't know it ahead of time)
 DRAW_NOTE = "ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)"
+# Conferences whose official tiebreakers haven't been added yet (stand-in steps)
+STANDIN_NOTE = "ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)"
+LAST_NOTES = {"net": RATING_NOTE, "draw": DRAW_NOTE, "standin": STANDIN_NOTE}
 
 
 
@@ -101,7 +104,8 @@ class ConferenceStandings:
         #   restart_always: once a step separates some of the tied teams, each group still tied starts
         #     over at head-to-head (e.g. the ACC: "reapply these steps among the remaining teams")
         #   use_d1: step 3, record against Division I opponents (the Big Ten has it; the ACC doesn't)
-        #   last_resort: "net" (NCAA NET, the Big Ten) or "draw" (coin flip / drawing, the ACC)
+        #   last_resort: "net" (NCAA NET, the Big Ten), "draw" (coin flip / drawing, the ACC) or
+        #     "standin" (official rules not added yet); all three fall back on Hareball rating
         self.restart_always = restart_always
         self.use_d1 = use_d1
         self.last_resort = last_resort
@@ -353,11 +357,12 @@ class ConferenceStandings:
         if all(t in self.ratings for t in tied):
             out = sorted(tied, key=lambda t: (-self.ratings[t], self.name(t)))
             for t in out:
-                self._add_note(t, RATING_NOTE if self.last_resort == "net" else DRAW_NOTE)
+                self._add_note(t, LAST_NOTES.get(self.last_resort, RATING_NOTE))
             return out
         for t in tied:
-            self._add_note(t, "UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)"
-                           if self.last_resort == "net" else "UNRESOLVED: decided by a coin flip or drawing")
+            self._add_note(t, {"net": "UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)",
+                               "draw": "UNRESOLVED: decided by a coin flip or drawing"}.get(
+                                   self.last_resort, "UNRESOLVED: no rating to fall back on"))
         return sorted(tied, key=self.name)
 
     # ------------------------------------------------------------ simulations

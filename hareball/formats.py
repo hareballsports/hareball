@@ -244,5 +244,35 @@ TIEBREAK_OPTIONS = {
 }
 
 
+# The official tiebreak order in plain English, shown under each conference's standings. Whatever
+# we can't know ahead of time (the NCAA NET, a coin flip, a drawing) is decided by Hareball rating.
+TIEBREAK_SUMMARY = {
+    "mbb": {
+        "7": "head-to-head, then record against the standings from the top down, then record against "
+             "Division I teams, then the NCAA NET",
+        "2": "head-to-head (combined record among the tied teams), then record against common opponents "
+             "from the top down, starting over whenever a step splits the group, then a coin flip or drawing",
+        "8": "head-to-head, then record against the standings from the top down, then conference road "
+             "winning percentage, then road record against the standings from the top down, then a drawing",
+        "23": "head-to-head, then record against the No. 1 seed, No. 2 seed and on down, then a coin flip "
+              "(a drawing when three or more teams are still tied)",
+        "4": "head-to-head, then record against the standings from the top down, starting over whenever a "
+             "step splits the group, then the NCAA NET, then a coin flip",
+    },
+}
+
+
 def tiebreak_options(sport_key, conf_id):
+    """Engine settings for a conference; ones without official rules yet use the stand-in steps."""
+    if conf_id not in OFFICIAL_TIEBREAKERS.get(sport_key, {}):
+        return {"last_resort": "standin"}
     return TIEBREAK_OPTIONS.get(sport_key, {}).get(conf_id, {})
+
+
+def tiebreak_summary(sport_key, conf_id):
+    return TIEBREAK_SUMMARY.get(sport_key, {}).get(conf_id, "")
+
+
+def last_resort(sport_key, conf_id):
+    """'net', 'draw' or 'standin': what Hareball rating stands in for at the end of the tiebreakers."""
+    return tiebreak_options(sport_key, conf_id).get("last_resort", "net")

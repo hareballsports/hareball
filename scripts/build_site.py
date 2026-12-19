@@ -278,6 +278,8 @@ def conference_json(key, sport, season, games, teams, conf, as_of=None):
         "season": season, "label": seasons.label(sport, season), "conf_id": conf, "name": conf_name(conf, season),
         "full_name": conferences.full_name(conf, season), "slug": conferences.slug(conf),
         "official_tiebreakers": conferences.official_tiebreakers(key, conf),
+        "tiebreak_summary": formats.tiebreak_summary(key, conf),
+        "last_resort": formats.last_resort(key, conf),
         "played": played, "left": left, "through": as_of or last_played, "preview": bool(as_of),
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
         "tourney": inputs["tourney_games"],
