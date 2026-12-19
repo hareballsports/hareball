@@ -1,15 +1,15 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-22,6:00 PM,401905304,Hofstra,Stony Brook,False,60.4,68.1,7.7,0.748,Stony Brook,0.748,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2275,2619
-2027-02-22,6:00 PM,401918221,Miami,North Carolina,False,77.3,73.2,-4.2,0.358,Miami,0.642,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2390,153
-2027-02-22,6:00 PM,401925007,Northwestern State,Incarnate Word,False,65.8,61.3,-4.4,0.35,Northwestern State,0.65,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2466,2916
-2027-02-22,6:30 PM,401925030,Lamar,Nicholls,False,88.9,75.1,-13.8,0.116,Lamar,0.884,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2320,2447
-2027-02-22,6:30 PM,401925044,McNeese,UT Rio Grande Valley,False,73.9,68.0,-5.9,0.303,McNeese,0.697,2026-12-18 09:54 PM,False,live,Scheduled,,,,,2377,292
+2027-02-22,6:00 PM,401905304,Hofstra,Stony Brook,False,60.3,68.0,7.7,0.748,Stony Brook,0.748,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2275,2619
+2027-02-22,6:00 PM,401918221,Miami,North Carolina,False,77.3,73.2,-4.2,0.359,Miami,0.641,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2390,153
+2027-02-22,6:00 PM,401925007,Northwestern State,Incarnate Word,False,65.8,61.4,-4.4,0.351,Northwestern State,0.649,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2466,2916
+2027-02-22,6:30 PM,401925030,Lamar,Nicholls,False,88.8,75.1,-13.7,0.116,Lamar,0.884,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2320,2447
+2027-02-22,6:30 PM,401925044,McNeese,UT Rio Grande Valley,False,73.9,68.0,-5.9,0.304,McNeese,0.696,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2377,292
 2027-02-22,6:30 PM,401925061,Stephen F. Austin,LSU New Orleans,False,81.2,73.7,-7.5,0.257,Stephen F. Austin,0.743,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2617,2443
-2027-02-22,7:00 PM,401913514,Portland State,Northern Arizona,False,77.3,78.0,0.7,0.525,Northern Arizona,0.525,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2502,2464
-2027-02-22,7:00 PM,401920839,SE Louisiana,Texas A&M-Corpus Christi,False,68.3,75.8,7.4,0.741,Texas A&M-Corpus Christi,0.741,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2545,357
-2027-02-22,7:00 PM,401921002,East Texas A&M,Houston Christian,False,75.0,80.3,5.3,0.676,Houston Christian,0.676,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2837,2277
-2027-02-22,8:00 PM,401913510,Eastern Washington,Idaho State,False,74.2,74.8,0.6,0.52,Idaho State,0.52,2026-12-18 10:52 PM,False,live,Scheduled,,,,,331,304
-2027-02-22,8:00 PM,401913511,Weber State,Idaho,False,77.3,85.7,8.4,0.767,Idaho,0.767,2026-12-18 10:52 PM,False,live,Scheduled,,,,,2692,70
-2027-02-22,8:00 PM,401913512,Utah Tech,Montana,False,69.0,70.1,1.1,0.538,Montana,0.538,2026-12-18 10:52 PM,False,live,Scheduled,,,,,3101,149
-2027-02-22,8:00 PM,401913513,Southern Utah,Montana State,False,64.5,78.9,14.4,0.895,Montana State,0.895,2026-12-18 10:52 PM,False,live,Scheduled,,,,,253,147
-2027-02-22,8:00 PM,401920526,Arizona,BYU,False,87.1,85.1,-2.0,0.432,Arizona,0.568,2026-12-18 10:52 PM,False,live,Scheduled,,,,,12,252
+2027-02-22,7:00 PM,401913514,Portland State,Northern Arizona,False,77.2,77.8,0.7,0.523,Northern Arizona,0.523,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2502,2464
+2027-02-22,7:00 PM,401920839,SE Louisiana,Texas A&M-Corpus Christi,False,68.3,75.7,7.4,0.741,Texas A&M-Corpus Christi,0.741,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2545,357
+2027-02-22,7:00 PM,401921002,East Texas A&M,Houston Christian,False,75.0,80.3,5.2,0.676,Houston Christian,0.676,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2837,2277
+2027-02-22,8:00 PM,401913510,Eastern Washington,Idaho State,False,74.3,74.9,0.6,0.521,Idaho State,0.521,2026-12-18 11:49 PM,False,live,Scheduled,,,,,331,304
+2027-02-22,8:00 PM,401913511,Weber State,Idaho,False,77.3,85.6,8.3,0.766,Idaho,0.766,2026-12-18 11:49 PM,False,live,Scheduled,,,,,2692,70
+2027-02-22,8:00 PM,401913512,Utah Tech,Montana,False,69.0,70.1,1.2,0.541,Montana,0.541,2026-12-18 11:49 PM,False,live,Scheduled,,,,,3101,149
+2027-02-22,8:00 PM,401913513,Southern Utah,Montana State,False,64.7,79.1,14.4,0.894,Montana State,0.894,2026-12-18 11:49 PM,False,live,Scheduled,,,,,253,147
+2027-02-22,8:00 PM,401920526,Arizona,BYU,False,87.1,85.1,-2.0,0.433,Arizona,0.567,2026-12-18 11:49 PM,False,live,Scheduled,,,,,12,252
