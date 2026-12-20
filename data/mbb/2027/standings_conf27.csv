@@ -3,13 +3,13 @@ position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,
 2,,256,James Madison,2,0,1.000,-,9-4,8-4,"Tied at 1-0 with App State, Arkansas State, Coastal Carolina; record vs Division I 8-4",False
 3,,2026,App State,1,0,1.000,0.5,9-4,7-4,"Tied at 1-0 with Arkansas State, Coastal Carolina, James Madison; record vs Division I 7-4",False
 4,,324,Coastal Carolina,2,0,1.000,-,8-6,6-6,"Tied at 1-0 with App State, Arkansas State, James Madison; record vs Division I 6-6",False
-5,,2348,Louisiana Tech,1,1,0.500,1,9-5,7-5,"Tied at 1-1 with Georgia State, Louisiana, Marshall, UL Monroe; record vs Division I 7-5",False
-6,,276,Marshall,1,1,0.500,1,7-6,6-6,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, UL Monroe; record vs Division I 6-6",False
-7,,2247,Georgia State,1,1,0.500,1,5-9,4-9,"Tied at 1-1 with Louisiana, Louisiana Tech, Marshall, UL Monroe; record vs Division I 4-9",False
-8,,309,Louisiana,1,1,0.500,1,4-8,2-8,"Tied at 1-1 with Georgia State, Louisiana Tech, Marshall, UL Monroe; record vs Division I 2-8",False
-9,,2433,UL Monroe,1,1,0.500,1,3-11,1-11,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Marshall; record vs Division I 1-11",False
-10,,295,Old Dominion,0,1,0.000,1.5,8-4,7-4,"Tied at 0-1 with Georgia Southern, South Alabama, Southern Miss, Troy; record vs Division I 7-4",False
-11,,6,South Alabama,0,1,0.000,1.5,7-6,6-6,"Tied at 0-1 with Georgia Southern, Old Dominion, Southern Miss, Troy; record vs Division I 6-6",False
-12,,2653,Troy,0,2,0.000,2,5-8,4-8,"Tied at 0-1 with Georgia Southern, Old Dominion, South Alabama, Southern Miss; record vs Division I 4-8; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
-13,,2572,Southern Miss,0,1,0.000,1.5,6-8,4-8,"Tied at 0-1 with Georgia Southern, Old Dominion, South Alabama, Troy; record vs Division I 4-8; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
-14,,290,Georgia Southern,0,2,0.000,2,5-10,4-10,"Tied at 0-1 with Old Dominion, South Alabama, Southern Miss, Troy; record vs Division I 4-10",False
+5,,295,Old Dominion,1,1,0.500,1,9-4,8-4,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Marshall, UL Monroe; record vs Division I 8-4",False
+6,,2348,Louisiana Tech,1,1,0.500,1,9-5,7-5,"Tied at 1-1 with Georgia State, Louisiana, Marshall, Old Dominion, UL Monroe; record vs Division I 7-5",False
+7,,276,Marshall,1,1,0.500,1,7-6,6-6,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Old Dominion, UL Monroe; record vs Division I 6-6",False
+8,,2247,Georgia State,1,1,0.500,1,5-9,4-9,"Tied at 1-1 with Louisiana, Louisiana Tech, Marshall, Old Dominion, UL Monroe; record vs Division I 4-9",False
+9,,309,Louisiana,1,1,0.500,1,4-8,2-8,"Tied at 1-1 with Georgia State, Louisiana Tech, Marshall, Old Dominion, UL Monroe; record vs Division I 2-8",False
+10,,2433,UL Monroe,1,1,0.500,1,3-11,1-11,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Marshall, Old Dominion; record vs Division I 1-11",False
+11,,6,South Alabama,0,2,0.000,2,7-7,6-7,"Tied at 0-1 with Georgia Southern, Southern Miss, Troy; record vs Division I 6-7",False
+12,,2572,Southern Miss,0,1,0.000,1.5,6-8,4-8,"Tied at 0-1 with Georgia Southern, South Alabama, Troy; record vs Division I 4-8; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
+13,,2653,Troy,0,2,0.000,2,5-8,4-8,"Tied at 0-1 with Georgia Southern, South Alabama, Southern Miss; record vs Division I 4-8; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
+14,,290,Georgia Southern,0,2,0.000,2,5-10,4-10,"Tied at 0-1 with South Alabama, Southern Miss, Troy; record vs Division I 4-10",False
