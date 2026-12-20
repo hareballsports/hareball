@@ -279,6 +279,7 @@ def conference_json(key, sport, season, games, teams, conf, as_of=None):
         "full_name": conferences.full_name(conf, season), "slug": conferences.slug(conf),
         "official_tiebreakers": conferences.official_tiebreakers(key, conf),
         "tiebreak_summary": formats.tiebreak_summary(key, conf),
+        "provisional_note": formats.provisional_note(key, conf),
         "last_resort": formats.last_resort(key, conf),
         "played": played, "left": left, "through": as_of or last_played, "preview": bool(as_of),
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
@@ -314,6 +315,7 @@ def hub_entry(cj, rk, season_confs, games, final):
     e = {"id": cid, "name": cj["name"], "full_name": cj["full_name"], "slug": cj["slug"],
          "high": cid in HIGH_MAJOR_IDS, "teams": len(st), "played": cj["played"], "total": cj["played"] + cj["left"],
          "bracket": bool(cj["rounds"]), "official": bool(cj["official_tiebreakers"]),
+         "held": bool(cj.get("provisional_note")),
          "em": sorted(([t["id"], t["team"], t["em"], t["rk"]] for t in members), key=lambda x: -x[2])}
     if members:
         b = max(members, key=lambda t: t["em"])
@@ -542,9 +544,12 @@ def main():
                     cj.pop("outlook", None)
                     cj["final"] = True
                 write_json(out_dir / f"conf{cid}.json", cj)
-                # "done" = official tiebreakers and the tournament bracket are both added (otherwise "Coming soon")
+                # "done" = official tiebreakers and the tournament bracket are both added (otherwise "Coming soon").
+                # A conference in formats.PROVISIONAL_RULES stays "Coming soon" until its rules are confirmed.
                 entry["conferences"].append({"id": cid, "name": cj["name"], "slug": cj["slug"],
-                                             "done": bool(cj["official_tiebreakers"] and cj["rounds"])})
+                                             "done": bool(cj["official_tiebreakers"] and cj["rounds"]
+                                                          and not cj["provisional_note"]),
+                                             "held": bool(cj["provisional_note"])})
                 hub.append(hub_entry(cj, rk, season_confs, games, final))
             if hub:
                 write_json(out_dir / "conferences.json", {"season": season, "final": final, "conferences": hub})

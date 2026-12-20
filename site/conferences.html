@@ -218,7 +218,7 @@
       if (k.best) rows.push(['Best team', `${HB.esc(k.best.team)} <span class="muted">(#${k.best.rk})</span>`]);
       const a = avg(k);
       return `<a class="ccard" href="${HB.confUrl(k.slug, past)}">
-        <div class="top"><span class="nm">${HB.esc(k.name)}${k.bracket && k.official ? '' : ' <span class="soon-tag" title="Official tiebreakers and bracket not added yet">Provisional</span>'}</span><span class="srk" title="Rank by the average Hareball rating of its teams">#${srk[k.id]} of ${n} · ${a > -99 ? f1(a) : '–'}</span></div>
+        <div class="top"><span class="nm">${HB.esc(k.name)}${k.bracket && k.official && !k.held ? '' : ` <span class="soon-tag" title="${k.held ? 'Tiebreakers not yet confirmed by the conference' : 'Official tiebreakers and bracket not added yet'}">Provisional</span>`}</span><span class="srk" title="Rank by the average Hareball rating of its teams">#${srk[k.id]} of ${n} · ${a > -99 ? f1(a) : '–'}</span></div>
         <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
         <div class="foot"><span>${k.teams} teams · ${D.final ? `${k.total} conference games` : `${k.played} of ${k.total} conference games played`}</span><span class="open">Open page →</span></div>
       </a>`;

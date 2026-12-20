@@ -648,7 +648,9 @@
     $('conf-pick').innerHTML = (done.length ? `<optgroup label="Official rules">${done.map(opt).join('')}</optgroup>` : '') +
       (soon.length ? `<optgroup label="Coming soon">${soon.map(opt).join('')}</optgroup>` : '');
     const me = confOf(s);
-    if (!me.done && !s.final) {
+    if (me.held) {
+      // Rules and bracket are in, but the conference hasn't confirmed its tiebreakers yet (note set below)
+    } else if (!me.done && !s.final) {
       $('prov-note').hidden = false;
       $('prov-note').innerHTML = `<b>Provisional page.</b> The ${HB.esc(me.name)}'s official tiebreakers and tournament bracket haven't been added yet. Standings use stand-in tiebreakers, and there's no bracket or tournament odds for now. Coming soon.`;
     } else if (!me.done) {
@@ -670,6 +672,10 @@
     const file = `${s.season}/conf${confOf(s).id}${pv ? '_preview' : ''}.json`;
     return HB.load(file).then(c => {
       C = c; S = c.scenario || null;
+      if (c.provisional_note) {
+        $('prov-note').hidden = false;
+        $('prov-note').innerHTML = `<b>Provisional page.</b> ${HB.esc(c.provisional_note)}`;
+      }
       document.title = `Hareball · ${c.name} standings, odds and scenarios`;
       $('title').textContent = c.name;
       const total = c.played + c.left;
