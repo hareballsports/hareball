@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-20,11:00 AM,401909560,New Haven,Boston College,False,51.2,70.7,19.5,0.955,Boston College,0.955,2026-12-19 10:52 PM,False,live,Scheduled,,,,,2441,103
-2026-12-20,11:00 AM,401912237,Army,Rutgers,False,62.0,86.3,24.3,0.983,Rutgers,0.983,2026-12-19 09:54 PM,False,live,Scheduled,,,,,349,164
-2026-12-20,11:00 AM,401920779,Siena,Colgate,False,84.6,83.1,-1.5,0.448,Siena,0.552,2026-12-19 10:52 PM,False,live,Scheduled,,,,,2561,2142
+2026-12-20,11:00 AM,401909560,New Haven,Boston College,False,51.2,70.7,19.5,0.955,Boston College,0.955,2026-12-19 10:52 PM,True,live,In Progress,,,,,2441,103
+2026-12-20,11:00 AM,401912237,Army,Rutgers,False,62.0,86.3,24.3,0.983,Rutgers,0.983,2026-12-19 09:54 PM,True,live,In Progress,,,,,349,164
+2026-12-20,11:00 AM,401920779,Siena,Colgate,False,84.6,83.1,-1.5,0.448,Siena,0.552,2026-12-19 10:52 PM,True,live,In Progress,,,,,2561,2142
 2026-12-20,12:00 PM,401909703,Houston,Florida State,True,85.4,70.2,-15.2,0.092,Houston,0.908,2026-12-19 10:52 PM,False,live,Scheduled,,,,,248,52
 2026-12-20,12:00 PM,401919045,Northwestern,Oklahoma State,True,65.4,80.9,15.5,0.911,Oklahoma State,0.911,2026-12-19 11:48 PM,False,live,Scheduled,,,,,77,197
 2026-12-20,12:00 PM,401920910,Delaware,Bryant,False,69.0,59.1,-9.9,0.194,Delaware,0.806,2026-12-19 09:54 PM,False,live,Scheduled,,,,,48,2803
