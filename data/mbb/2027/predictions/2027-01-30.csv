@@ -1,95 +1,95 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-01-30,10:59 PM,401911429,UC Davis,Hawai'i,False,64.7,70.0,5.3,0.677,Hawai'i,0.677,2026-12-19 07:12 PM,False,live,Scheduled,,,,,302,62
-2027-01-30,11:00 AM,401902370,Kentucky,Texas,False,72.2,79.2,6.9,0.727,Texas,0.727,2026-12-19 07:12 PM,False,live,Scheduled,,,,,96,251
-2027-01-30,11:00 AM,401918169,Wake Forest,Miami,False,72.9,82.9,9.9,0.806,Miami,0.806,2026-12-19 07:12 PM,False,live,Scheduled,,,,,154,2390
-2027-01-30,11:00 AM,401918171,Louisville,Georgia Tech,False,87.1,73.7,-13.3,0.124,Louisville,0.876,2026-12-19 07:12 PM,False,live,Scheduled,,,,,97,59
-2027-01-30,11:00 AM,401920627,Seton Hall,Providence,False,60.9,61.5,0.6,0.519,Providence,0.519,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2550,2507
-2027-01-30,11:00 AM,401921790,UCLA,Indiana,False,75.0,78.3,3.3,0.613,Indiana,0.613,2026-12-19 07:12 PM,False,live,Scheduled,,,,,26,84
+2027-01-30,10:59 PM,401911429,UC Davis,Hawai'i,False,64.7,70.0,5.3,0.678,Hawai'i,0.678,2026-12-19 07:55 PM,False,live,Scheduled,,,,,302,62
+2027-01-30,11:00 AM,401902370,Kentucky,Texas,False,72.2,79.1,7.0,0.728,Texas,0.728,2026-12-19 07:55 PM,False,live,Scheduled,,,,,96,251
+2027-01-30,11:00 AM,401918169,Wake Forest,Miami,False,72.9,82.9,10.0,0.807,Miami,0.807,2026-12-19 07:55 PM,False,live,Scheduled,,,,,154,2390
+2027-01-30,11:00 AM,401918171,Louisville,Georgia Tech,False,87.0,73.7,-13.3,0.124,Louisville,0.876,2026-12-19 07:55 PM,False,live,Scheduled,,,,,97,59
+2027-01-30,11:00 AM,401920627,Seton Hall,Providence,False,61.0,61.5,0.6,0.519,Providence,0.519,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2550,2507
+2027-01-30,11:00 AM,401921790,UCLA,Indiana,False,75.1,78.4,3.3,0.613,Indiana,0.613,2026-12-19 07:55 PM,False,live,Scheduled,,,,,26,84
 2027-01-30,11:00 AM,401921950,Maryland,Penn State,False,74.8,76.5,1.7,0.558,Penn State,0.558,2026-12-19 07:12 PM,False,live,Scheduled,,,,,120,213
 2027-01-30,11:30 AM,401918167,SMU,Notre Dame,False,78.3,82.0,3.7,0.625,Notre Dame,0.625,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2567,87
-2027-01-30,11:30 AM,401922699,Oklahoma State,Kansas,False,78.1,86.4,8.4,0.767,Kansas,0.767,2026-12-19 07:12 PM,False,live,Scheduled,,,,,197,2305
+2027-01-30,11:30 AM,401922699,Oklahoma State,Kansas,False,78.0,86.4,8.4,0.767,Kansas,0.767,2026-12-19 07:55 PM,False,live,Scheduled,,,,,197,2305
 2027-01-30,12:00 PM,401902367,South Carolina,Oklahoma,False,65.5,67.2,1.7,0.559,Oklahoma,0.559,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2579,201
-2027-01-30,12:00 PM,401905425,Bellarmine,West Florida,False,71.4,65.7,-5.7,0.311,Bellarmine,0.689,2026-12-19 07:12 PM,False,live,Scheduled,,,,,91,2697
+2027-01-30,12:00 PM,401905425,Bellarmine,West Florida,False,71.4,65.7,-5.7,0.31,Bellarmine,0.69,2026-12-19 07:55 PM,False,live,Scheduled,,,,,91,2697
 2027-01-30,12:00 PM,401911117,Buffalo,Ball State,False,69.2,64.1,-5.1,0.329,Buffalo,0.671,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2084,2050
-2027-01-30,12:00 PM,401911888,Tennessee Tech,VMI,False,95.3,81.4,-13.9,0.114,Tennessee Tech,0.886,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2635,2678
+2027-01-30,12:00 PM,401911888,Tennessee Tech,VMI,False,95.3,81.5,-13.8,0.114,Tennessee Tech,0.886,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2635,2678
 2027-01-30,12:00 PM,401919724,Central Connecticut,New Haven,False,54.7,57.8,3.1,0.605,New Haven,0.605,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2115,2441
-2027-01-30,12:00 PM,401919819,Long Island University,Wagner,False,62.7,62.9,0.2,0.507,Wagner,0.507,2026-12-19 07:12 PM,False,live,Scheduled,,,,,112358,2681
-2027-01-30,12:00 PM,401920789,Navy,Colgate,False,55.9,69.2,13.3,0.877,Colgate,0.877,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2426,2142
-2027-01-30,12:00 PM,401921279,Loyola Maryland,Holy Cross,False,64.1,67.1,3.1,0.605,Holy Cross,0.605,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2352,107
-2027-01-30,12:30 PM,401920625,Butler,Marquette,False,66.0,77.5,11.5,0.841,Marquette,0.841,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2086,269
-2027-01-30,1:00 PM,401902371,Texas A&M,Vanderbilt,False,77.8,90.1,12.2,0.856,Vanderbilt,0.856,2026-12-19 07:12 PM,False,live,Scheduled,,,,,245,238
-2027-01-30,1:00 PM,401905269,Northeastern,William & Mary,False,82.8,90.9,8.1,0.758,William & Mary,0.758,2026-12-19 07:12 PM,False,live,Scheduled,,,,,111,2729
+2027-01-30,12:00 PM,401919819,Long Island University,Wagner,False,62.7,63.0,0.3,0.511,Wagner,0.511,2026-12-19 07:55 PM,False,live,Scheduled,,,,,112358,2681
+2027-01-30,12:00 PM,401920789,Navy,Colgate,False,55.9,69.3,13.4,0.878,Colgate,0.878,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2426,2142
+2027-01-30,12:00 PM,401921279,Loyola Maryland,Holy Cross,False,64.0,67.1,3.1,0.606,Holy Cross,0.606,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2352,107
+2027-01-30,12:30 PM,401920625,Butler,Marquette,False,64.9,77.2,12.3,0.857,Marquette,0.857,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2086,269
+2027-01-30,1:00 PM,401902371,Texas A&M,Vanderbilt,False,77.9,90.2,12.3,0.857,Vanderbilt,0.857,2026-12-19 07:55 PM,False,live,Scheduled,,,,,245,238
+2027-01-30,1:00 PM,401905269,Northeastern,William & Mary,False,82.8,90.9,8.1,0.759,William & Mary,0.759,2026-12-19 07:55 PM,False,live,Scheduled,,,,,111,2729
 2027-01-30,1:00 PM,401905270,Hofstra,Charleston,False,72.7,78.4,5.6,0.687,Charleston,0.687,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2275,232
-2027-01-30,1:00 PM,401905273,Hampton,Towson,False,54.6,71.3,16.8,0.928,Towson,0.928,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2261,119
+2027-01-30,1:00 PM,401905273,Hampton,Towson,False,54.5,71.3,16.8,0.928,Towson,0.928,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2261,119
 2027-01-30,1:00 PM,401905643,Sam Houston,Delaware,False,71.3,71.8,0.5,0.518,Delaware,0.518,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2534,48
-2027-01-30,1:00 PM,401905644,Kennesaw State,Florida International,False,80.8,79.7,-1.1,0.462,Kennesaw State,0.538,2026-12-19 07:12 PM,False,live,Scheduled,,,,,338,2229
+2027-01-30,1:00 PM,401905644,Kennesaw State,Florida International,False,80.9,79.7,-1.2,0.459,Kennesaw State,0.541,2026-12-19 07:55 PM,False,live,Scheduled,,,,,338,2229
 2027-01-30,1:00 PM,401905841,Eastern Kentucky,West Georgia,False,76.3,74.5,-1.7,0.44,Eastern Kentucky,0.56,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2198,2698
 2027-01-30,1:00 PM,401911118,Massachusetts,Akron,False,64.1,73.1,9.0,0.784,Akron,0.784,2026-12-19 07:12 PM,False,live,Scheduled,,,,,113,2006
-2027-01-30,1:00 PM,401911120,Western Michigan,Eastern Michigan,False,64.7,63.2,-1.5,0.449,Western Michigan,0.551,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2711,2199
+2027-01-30,1:00 PM,401911120,Western Michigan,Eastern Michigan,False,64.8,63.3,-1.5,0.447,Western Michigan,0.553,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2711,2199
 2027-01-30,1:00 PM,401911121,Central Michigan,Kent State,False,71.3,80.7,9.5,0.795,Kent State,0.795,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2117,2309
 2027-01-30,1:00 PM,401911884,The Citadel,Mercer,False,70.9,80.3,9.4,0.794,Mercer,0.794,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2643,2382
 2027-01-30,1:00 PM,401911887,Samford,Wofford,False,78.8,79.5,0.7,0.525,Wofford,0.525,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2535,2747
-2027-01-30,1:00 PM,401913303,New Hampshire,Maine,False,64.0,62.0,-1.9,0.433,New Hampshire,0.567,2026-12-19 07:12 PM,False,live,Scheduled,,,,,160,311
+2027-01-30,1:00 PM,401913303,New Hampshire,Maine,False,64.0,62.0,-2.0,0.431,New Hampshire,0.569,2026-12-19 07:55 PM,False,live,Scheduled,,,,,160,311
 2027-01-30,1:00 PM,401919271,Robert Morris,Green Bay,False,62.6,70.8,8.2,0.762,Green Bay,0.762,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2523,2739
-2027-01-30,1:00 PM,401919751,Chicago State,Mercyhurst,False,65.0,67.6,2.6,0.591,Mercyhurst,0.591,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2130,2385
-2027-01-30,1:00 PM,401920628,Xavier,DePaul,False,69.0,73.4,4.4,0.649,DePaul,0.649,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2752,305
+2027-01-30,1:00 PM,401919751,Chicago State,Mercyhurst,False,65.1,67.7,2.6,0.591,Mercyhurst,0.591,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2130,2385
+2027-01-30,1:00 PM,401920628,Xavier,DePaul,False,67.9,73.2,5.3,0.677,DePaul,0.677,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2752,305
 2027-01-30,1:00 PM,401921949,USC,Northwestern,False,78.5,63.4,-15.1,0.094,USC,0.906,2026-12-19 07:12 PM,False,live,Scheduled,,,,,30,77
-2027-01-30,1:00 PM,401922695,BYU,Houston,False,70.9,80.8,9.9,0.806,Houston,0.806,2026-12-19 07:12 PM,False,live,Scheduled,,,,,252,248
-2027-01-30,1:00 PM,401923410,Boston University,American University,False,71.6,73.5,2.0,0.569,American University,0.569,2026-12-19 07:12 PM,False,live,Scheduled,,,,,104,44
-2027-01-30,1:00 PM,401924067,Longwood,Charleston Southern,False,80.6,82.3,1.7,0.559,Charleston Southern,0.559,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2344,2127
-2027-01-30,1:00 PM,401924068,Gardner-Webb,Presbyterian,False,69.4,78.0,8.7,0.775,Presbyterian,0.775,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2241,2506
+2027-01-30,1:00 PM,401922695,BYU,Houston,False,70.8,80.8,9.9,0.806,Houston,0.806,2026-12-19 07:55 PM,False,live,Scheduled,,,,,252,248
+2027-01-30,1:00 PM,401923410,Boston University,American University,False,71.6,73.5,2.0,0.567,American University,0.567,2026-12-19 07:55 PM,False,live,Scheduled,,,,,104,44
+2027-01-30,1:00 PM,401924067,Longwood,Charleston Southern,False,80.5,82.3,1.7,0.56,Charleston Southern,0.56,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2344,2127
+2027-01-30,1:00 PM,401924068,Gardner-Webb,Presbyterian,False,69.3,78.0,8.7,0.775,Presbyterian,0.775,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2241,2506
 2027-01-30,1:00 PM,401924069,High Point,South Carolina Upstate,False,83.3,60.5,-22.7,0.024,High Point,0.976,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2272,2908
 2027-01-30,1:00 PM,401926076,Gonzaga,Oregon,True,85.2,78.5,-6.8,0.278,Gonzaga,0.722,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2250,2483
 2027-01-30,1:00 PM,401927268,Rhode Island,La Salle,False,80.3,73.6,-6.7,0.279,Rhode Island,0.721,2026-12-19 07:12 PM,False,live,Scheduled,,,,,227,2325
-2027-01-30,1:00 PM,401927271,St. Bonaventure,Duquesne,False,68.4,67.6,-0.8,0.473,St. Bonaventure,0.527,2026-12-19 07:12 PM,False,live,Scheduled,,,,,179,2184
-2027-01-30,1:00 PM,401927684,Tulane,Rice,False,74.3,81.3,7.0,0.728,Rice,0.728,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2655,242
-2027-01-30,1:30 PM,401927266,George Washington,Fordham,False,77.1,72.4,-4.7,0.34,George Washington,0.66,2026-12-19 07:12 PM,False,live,Scheduled,,,,,45,2230
-2027-01-30,1:30 PM,401927784,Boise State,Texas State,False,78.9,80.9,2.0,0.569,Texas State,0.569,2026-12-19 07:12 PM,False,live,Scheduled,,,,,68,326
-2027-01-30,2:00 PM,401905426,Lipscomb,Queens University,False,82.8,93.9,11.0,0.831,Queens University,0.831,2026-12-19 07:12 PM,False,live,Scheduled,,,,,288,2511
-2027-01-30,2:00 PM,401905645,Jacksonville State,Missouri State,False,66.0,66.3,0.2,0.508,Missouri State,0.508,2026-12-19 07:12 PM,False,live,Scheduled,,,,,55,2623
+2027-01-30,1:00 PM,401927271,St. Bonaventure,Duquesne,False,68.4,67.6,-0.8,0.472,St. Bonaventure,0.528,2026-12-19 07:55 PM,False,live,Scheduled,,,,,179,2184
+2027-01-30,1:00 PM,401927684,Tulane,Rice,False,74.3,81.3,7.0,0.729,Rice,0.729,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2655,242
+2027-01-30,1:30 PM,401927266,George Washington,Fordham,False,76.9,72.5,-4.4,0.35,George Washington,0.65,2026-12-19 07:55 PM,False,live,Scheduled,,,,,45,2230
+2027-01-30,1:30 PM,401927784,Boise State,Texas State,False,78.9,80.9,2.0,0.57,Texas State,0.57,2026-12-19 07:55 PM,False,live,Scheduled,,,,,68,326
+2027-01-30,2:00 PM,401905426,Lipscomb,Queens University,False,82.8,93.9,11.1,0.832,Queens University,0.832,2026-12-19 07:55 PM,False,live,Scheduled,,,,,288,2511
+2027-01-30,2:00 PM,401905645,Jacksonville State,Missouri State,False,66.0,66.3,0.3,0.509,Missouri State,0.509,2026-12-19 07:55 PM,False,live,Scheduled,,,,,55,2623
 2027-01-30,2:00 PM,401912019,Old Dominion,Georgia Southern,False,77.3,66.8,-10.5,0.18,Old Dominion,0.82,2026-12-19 07:12 PM,False,live,Scheduled,,,,,295,290
 2027-01-30,2:00 PM,401912022,Louisiana,Southern Miss,False,67.4,67.3,-0.1,0.495,Louisiana,0.505,2026-12-19 07:12 PM,False,live,Scheduled,,,,,309,2572
 2027-01-30,2:00 PM,401913478,Utah Tech,Weber State,False,86.4,82.6,-3.8,0.37,Utah Tech,0.63,2026-12-19 07:12 PM,False,live,Scheduled,,,,,3101,2692
 2027-01-30,2:00 PM,401918168,Pittsburgh,Florida State,False,83.9,81.9,-2.0,0.431,Pittsburgh,0.569,2026-12-19 07:12 PM,False,live,Scheduled,,,,,221,52
-2027-01-30,2:00 PM,401919270,Youngstown State,Oakland,False,78.6,77.3,-1.3,0.455,Youngstown State,0.545,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2754,2473
-2027-01-30,2:00 PM,401925694,Alcorn State,Southern,False,80.9,91.9,11.1,0.832,Southern,0.832,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2016,2582
+2027-01-30,2:00 PM,401919270,Youngstown State,Oakland,False,78.6,77.3,-1.2,0.457,Youngstown State,0.543,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2754,2473
+2027-01-30,2:00 PM,401925694,Alcorn State,Southern,False,80.9,92.0,11.1,0.832,Southern,0.832,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2016,2582
 2027-01-30,2:30 PM,401902368,LSU,Georgia,False,83.9,76.4,-7.4,0.259,LSU,0.741,2026-12-19 07:12 PM,False,live,Scheduled,,,,,99,61
-2027-01-30,2:30 PM,401920626,Georgetown,Creighton,False,78.6,88.7,10.0,0.808,Creighton,0.808,2026-12-19 07:12 PM,False,live,Scheduled,,,,,46,156
-2027-01-30,2:30 PM,401925850,Delaware State,Maryland Eastern Shore,False,62.9,57.8,-5.2,0.327,Delaware State,0.673,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2169,2379
-2027-01-30,3:00 PM,401905274,UNC Wilmington,Campbell,False,82.4,78.5,-3.8,0.369,UNC Wilmington,0.631,2026-12-19 07:12 PM,False,live,Scheduled,,,,,350,2097
+2027-01-30,2:30 PM,401920626,Georgetown,Creighton,False,78.6,88.6,10.0,0.808,Creighton,0.808,2026-12-19 07:55 PM,False,live,Scheduled,,,,,46,156
+2027-01-30,2:30 PM,401925850,Delaware State,Maryland Eastern Shore,False,62.9,57.8,-5.1,0.327,Delaware State,0.673,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2169,2379
+2027-01-30,3:00 PM,401905274,UNC Wilmington,Campbell,False,82.4,78.5,-3.8,0.37,UNC Wilmington,0.63,2026-12-19 07:55 PM,False,live,Scheduled,,,,,350,2097
 2027-01-30,3:00 PM,401905646,New Mexico State,Liberty,False,66.2,71.8,5.6,0.686,Liberty,0.686,2026-12-19 07:12 PM,False,live,Scheduled,,,,,166,2335
 2027-01-30,3:00 PM,401905647,Middle Tennessee,Western Kentucky,False,67.5,79.0,11.5,0.841,Western Kentucky,0.841,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2393,98
 2027-01-30,3:00 PM,401911886,Chattanooga,UNC Greensboro,False,78.0,75.5,-2.6,0.412,Chattanooga,0.588,2026-12-19 07:12 PM,False,live,Scheduled,,,,,236,2430
-2027-01-30,3:00 PM,401912021,South Alabama,Louisiana Tech,False,60.3,67.2,6.9,0.727,Louisiana Tech,0.727,2026-12-19 07:12 PM,False,live,Scheduled,,,,,6,2348
+2027-01-30,3:00 PM,401912021,South Alabama,Louisiana Tech,False,60.3,67.3,7.0,0.728,Louisiana Tech,0.728,2026-12-19 07:55 PM,False,live,Scheduled,,,,,6,2348
 2027-01-30,3:00 PM,401913304,UMass Lowell,NJIT,False,70.8,62.4,-8.4,0.232,UMass Lowell,0.768,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2349,2885
 2027-01-30,3:00 PM,401913305,Binghamton,Bryant,False,64.1,66.4,2.3,0.581,Bryant,0.581,2026-12-19 05:41 PM,False,live,Scheduled,,,,,2066,2803
-2027-01-30,3:00 PM,401917631,San Francisco,San Diego,False,63.7,69.2,5.5,0.685,San Diego,0.685,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2539,301
-2027-01-30,3:00 PM,401919268,Northern Illinois,Milwaukee,False,78.4,71.5,-6.8,0.276,Northern Illinois,0.724,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2459,270
-2027-01-30,3:00 PM,401919269,IU Indianapolis,Detroit Mercy,False,82.8,74.0,-8.8,0.223,IU Indianapolis,0.777,2026-12-19 07:12 PM,False,live,Scheduled,,,,,85,2174
-2027-01-30,3:00 PM,401921951,Rutgers,Washington,False,81.1,77.4,-3.7,0.372,Rutgers,0.628,2026-12-19 07:12 PM,False,live,Scheduled,,,,,164,264
+2027-01-30,3:00 PM,401917631,San Francisco,San Diego,False,63.8,69.1,5.3,0.678,San Diego,0.678,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2539,301
+2027-01-30,3:00 PM,401919268,Northern Illinois,Milwaukee,False,78.4,71.6,-6.9,0.275,Northern Illinois,0.725,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2459,270
+2027-01-30,3:00 PM,401919269,IU Indianapolis,Detroit Mercy,False,82.9,74.1,-8.8,0.222,IU Indianapolis,0.778,2026-12-19 07:55 PM,False,live,Scheduled,,,,,85,2174
+2027-01-30,3:00 PM,401921951,Rutgers,Washington,False,81.1,77.4,-3.7,0.373,Rutgers,0.627,2026-12-19 07:55 PM,False,live,Scheduled,,,,,164,264
 2027-01-30,3:00 PM,401922572,Illinois State,UIC,False,68.5,66.7,-1.9,0.436,Illinois State,0.564,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2287,82
 2027-01-30,3:00 PM,401922696,UCF,Texas Tech,False,62.8,73.9,11.1,0.833,Texas Tech,0.833,2026-12-19 05:41 PM,False,live,Scheduled,,,,,2116,2641
-2027-01-30,3:00 PM,401925058,LSU New Orleans,Nicholls,False,74.5,73.3,-1.2,0.458,LSU New Orleans,0.542,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2443,2447
-2027-01-30,3:00 PM,401925763,Coppin State,Morgan State,False,68.8,65.2,-3.6,0.379,Coppin State,0.621,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2154,2415
-2027-01-30,3:30 PM,401911554,Eastern Illinois,Lindenwood,False,65.5,70.9,5.5,0.683,Lindenwood,0.683,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2197,2815
+2027-01-30,3:00 PM,401925058,LSU New Orleans,Nicholls,False,74.6,73.4,-1.2,0.459,LSU New Orleans,0.541,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2443,2447
+2027-01-30,3:00 PM,401925763,Coppin State,Morgan State,False,68.7,65.2,-3.5,0.379,Coppin State,0.621,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2154,2415
+2027-01-30,3:30 PM,401911554,Eastern Illinois,Lindenwood,False,65.4,70.9,5.5,0.684,Lindenwood,0.684,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2197,2815
 2027-01-30,3:30 PM,401911582,Morehead State,Southern Indiana,False,70.2,71.3,1.1,0.537,Southern Indiana,0.537,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2413,88
-2027-01-30,3:30 PM,401911695,Western Illinois,SIU Edwardsville,False,58.8,64.7,5.9,0.697,SIU Edwardsville,0.697,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2710,2565
-2027-01-30,3:30 PM,401911714,UT Martin,Tennessee State,False,70.7,73.5,2.8,0.596,Tennessee State,0.596,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2630,2634
-2027-01-30,3:30 PM,401912023,Arkansas State,Troy,False,84.1,75.9,-8.2,0.238,Arkansas State,0.762,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2032,2653
-2027-01-30,3:30 PM,401920996,East Texas A&M,Northwestern State,False,65.2,70.7,5.5,0.683,Northwestern State,0.683,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2837,2466
-2027-01-30,3:30 PM,401925908,Howard,Norfolk State,False,75.3,66.9,-8.5,0.23,Howard,0.77,2026-12-19 07:12 PM,False,live,Scheduled,,,,,47,2450
+2027-01-30,3:30 PM,401911695,Western Illinois,SIU Edwardsville,False,58.8,64.7,6.0,0.698,SIU Edwardsville,0.698,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2710,2565
+2027-01-30,3:30 PM,401911714,UT Martin,Tennessee State,False,70.7,73.5,2.8,0.597,Tennessee State,0.597,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2630,2634
+2027-01-30,3:30 PM,401912023,Arkansas State,Troy,False,84.0,75.9,-8.2,0.238,Arkansas State,0.762,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2032,2653
+2027-01-30,3:30 PM,401920996,East Texas A&M,Northwestern State,False,65.2,70.6,5.5,0.683,Northwestern State,0.683,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2837,2466
+2027-01-30,3:30 PM,401925908,Howard,Norfolk State,False,75.3,66.9,-8.5,0.231,Howard,0.769,2026-12-19 07:55 PM,False,live,Scheduled,,,,,47,2450
 2027-01-30,3:30 PM,401927270,Saint Joseph's,George Mason,False,64.5,70.4,6.0,0.698,George Mason,0.698,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2603,2244
 2027-01-30,3:45 PM,401927785,Oregon State,Utah State,False,82.4,96.0,13.5,0.88,Utah State,0.88,2026-12-19 07:12 PM,False,live,Scheduled,,,,,204,328
-2027-01-30,4:00 PM,401905428,Florida Gulf Coast,North Florida,False,83.4,83.3,-0.0,0.499,Florida Gulf Coast,0.501,2026-12-19 07:12 PM,False,live,Scheduled,,,,,526,2454
+2027-01-30,4:00 PM,401905428,Florida Gulf Coast,North Florida,False,83.3,83.3,-0.0,0.5,Florida Gulf Coast,0.5,2026-12-19 07:55 PM,False,live,Scheduled,,,,,526,2454
 2027-01-30,4:00 PM,401905839,Austin Peay,Tarleton State,False,67.2,72.1,4.9,0.664,Tarleton State,0.664,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2046,2627
 2027-01-30,4:00 PM,401911119,Toledo,Bowling Green,False,77.1,81.5,4.4,0.648,Bowling Green,0.648,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2649,189
-2027-01-30,4:00 PM,401912020,UL Monroe,James Madison,False,63.8,80.1,16.2,0.921,James Madison,0.921,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2433,256
-2027-01-30,4:00 PM,401913474,Portland State,Eastern Washington,False,79.7,75.6,-4.1,0.362,Portland State,0.638,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2502,331
-2027-01-30,4:00 PM,401913475,Northern Colorado,Idaho,False,72.6,79.3,6.7,0.721,Idaho,0.721,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2458,70
-2027-01-30,4:00 PM,401917444,Utah Valley,Cal State Bakersfield,False,72.8,77.7,4.9,0.665,Cal State Bakersfield,0.665,2026-12-19 07:12 PM,False,live,Scheduled,,,,,3084,2934
+2027-01-30,4:00 PM,401912020,UL Monroe,James Madison,False,63.8,80.0,16.2,0.921,James Madison,0.921,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2433,256
+2027-01-30,4:00 PM,401913474,Portland State,Eastern Washington,False,79.7,75.6,-4.1,0.361,Portland State,0.639,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2502,331
+2027-01-30,4:00 PM,401913475,Northern Colorado,Idaho,False,72.5,79.3,6.7,0.721,Idaho,0.721,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2458,70
+2027-01-30,4:00 PM,401917444,Utah Valley,Cal State Bakersfield,False,72.8,77.7,4.9,0.666,Cal State Bakersfield,0.666,2026-12-19 07:55 PM,False,live,Scheduled,,,,,3084,2934
 2027-01-30,4:00 PM,401919774,Stonehill,Fairleigh Dickinson,False,65.4,71.7,6.3,0.709,Fairleigh Dickinson,0.709,2026-12-19 07:12 PM,False,live,Scheduled,,,,,284,161
-2027-01-30,4:00 PM,401920832,SE Louisiana,McNeese,False,68.8,80.3,11.6,0.843,McNeese,0.843,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2545,2377
-2027-01-30,4:00 PM,401921946,Nebraska,Iowa,False,72.5,70.3,-2.2,0.425,Nebraska,0.575,2026-12-19 07:12 PM,False,live,Scheduled,,,,,158,2294
+2027-01-30,4:00 PM,401920832,SE Louisiana,McNeese,False,68.7,80.3,11.6,0.843,McNeese,0.843,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2545,2377
+2027-01-30,4:00 PM,401921946,Nebraska,Iowa,False,72.5,70.3,-2.2,0.423,Nebraska,0.577,2026-12-19 07:55 PM,False,live,Scheduled,,,,,158,2294
 2027-01-30,4:00 PM,401922697,Colorado,TCU,False,71.9,79.6,7.7,0.748,TCU,0.748,2026-12-19 07:12 PM,False,live,Scheduled,,,,,38,2628
 2027-01-30,4:00 PM,401924938,Army,Bucknell,False,63.4,67.6,4.3,0.644,Bucknell,0.644,2026-12-19 07:12 PM,False,live,Scheduled,,,,,349,2083
 2027-01-30,4:00 PM,401925003,Texas A&M-Corpus Christi,Incarnate Word,False,72.9,65.2,-7.7,0.252,Texas A&M-Corpus Christi,0.748,2026-12-19 07:12 PM,False,live,Scheduled,,,,,357,2916
@@ -98,43 +98,43 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-30,4:30 PM,401921049,Jackson State,Grambling,False,69.5,75.6,6.1,0.703,Grambling,0.703,2026-12-19 05:41 PM,False,live,Scheduled,,,,,2296,2755
 2027-01-30,4:30 PM,401924986,Houston Christian,UT Rio Grande Valley,False,75.1,73.3,-1.8,0.438,Houston Christian,0.562,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2277,292
 2027-01-30,4:30 PM,401925024,Lamar,Stephen F. Austin,False,83.2,85.5,2.2,0.577,Stephen F. Austin,0.577,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2320,2617
-2027-01-30,5:00 PM,401902366,Ole Miss,Missouri,False,75.5,68.9,-6.6,0.282,Ole Miss,0.718,2026-12-19 07:12 PM,False,live,Scheduled,,,,,145,142
+2027-01-30,5:00 PM,401902366,Ole Miss,Missouri,False,75.6,69.0,-6.6,0.284,Ole Miss,0.716,2026-12-19 07:55 PM,False,live,Scheduled,,,,,145,142
 2027-01-30,5:00 PM,401905427,Stetson,Jacksonville,False,73.1,78.1,5.0,0.668,Jacksonville,0.668,2026-12-19 07:12 PM,False,live,Scheduled,,,,,56,294
-2027-01-30,5:00 PM,401905838,Abilene Christian,UT Arlington,False,81.9,84.3,2.4,0.582,UT Arlington,0.582,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2000,250
+2027-01-30,5:00 PM,401905838,Abilene Christian,UT Arlington,False,82.0,84.4,2.4,0.582,UT Arlington,0.582,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2000,250
 2027-01-30,5:00 PM,401911325,Brown,Harvard,False,60.8,67.0,6.2,0.706,Harvard,0.706,2026-12-19 07:12 PM,False,live,Scheduled,,,,,225,108
 2027-01-30,5:00 PM,401913306,UAlbany,Vermont,False,69.8,77.7,7.9,0.753,Vermont,0.753,2026-12-19 07:12 PM,False,live,Scheduled,,,,,399,261
-2027-01-30,5:00 PM,401913476,Southern Utah,Idaho State,False,70.5,76.6,6.1,0.703,Idaho State,0.703,2026-12-19 07:12 PM,False,live,Scheduled,,,,,253,304
-2027-01-30,5:00 PM,401913477,Northern Arizona,Montana,False,68.0,66.4,-1.5,0.447,Northern Arizona,0.553,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2464,149
-2027-01-30,5:00 PM,401918172,Virginia Tech,Virginia,False,73.3,82.4,9.1,0.787,Virginia,0.787,2026-12-19 07:12 PM,False,live,Scheduled,,,,,259,258
-2027-01-30,5:00 PM,401920289,Yale,Dartmouth,False,72.0,69.9,-2.1,0.428,Yale,0.572,2026-12-19 07:12 PM,False,live,Scheduled,,,,,43,159
+2027-01-30,5:00 PM,401913476,Southern Utah,Idaho State,False,70.5,76.6,6.2,0.704,Idaho State,0.704,2026-12-19 07:55 PM,False,live,Scheduled,,,,,253,304
+2027-01-30,5:00 PM,401913477,Northern Arizona,Montana,False,68.0,66.5,-1.5,0.448,Northern Arizona,0.552,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2464,149
+2027-01-30,5:00 PM,401918172,Virginia Tech,Virginia,False,73.4,82.6,9.2,0.787,Virginia,0.787,2026-12-19 07:55 PM,False,live,Scheduled,,,,,259,258
+2027-01-30,5:00 PM,401920289,Yale,Dartmouth,False,72.0,70.0,-2.1,0.429,Yale,0.571,2026-12-19 07:55 PM,False,live,Scheduled,,,,,43,159
 2027-01-30,5:00 PM,401922698,Kansas State,Iowa State,False,61.1,76.1,15.0,0.903,Iowa State,0.903,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2306,66
 2027-01-30,5:00 PM,401924729,Cornell,Princeton,False,75.7,79.7,4.0,0.636,Princeton,0.636,2026-12-19 07:12 PM,False,live,Scheduled,,,,,172,163
 2027-01-30,5:00 PM,401927267,Loyola Chicago,Davidson,False,58.5,63.2,4.7,0.658,Davidson,0.658,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2350,2166
 2027-01-30,5:30 PM,401927783,San Diego State,Colorado State,False,83.5,74.3,-9.2,0.211,San Diego State,0.789,2026-12-19 07:12 PM,False,live,Scheduled,,,,,21,36
 2027-01-30,6:00 PM,401905271,Monmouth,Elon,False,63.3,72.1,8.8,0.778,Elon,0.778,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2405,2210
-2027-01-30,6:00 PM,401905722,South Dakota,St. Thomas,False,72.7,79.6,6.9,0.725,St. Thomas,0.725,2026-12-19 07:12 PM,False,live,Scheduled,,,,,233,2900
+2027-01-30,6:00 PM,401905722,South Dakota,St. Thomas,False,72.7,79.6,6.9,0.724,St. Thomas,0.724,2026-12-19 07:55 PM,False,live,Scheduled,,,,,233,2900
 2027-01-30,6:00 PM,401912017,App State,Marshall,False,69.4,70.3,0.9,0.531,Marshall,0.531,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2026,276
-2027-01-30,6:00 PM,401917443,UC San Diego,Cal Poly,False,81.8,88.3,6.5,0.713,Cal Poly,0.713,2026-12-19 07:12 PM,False,live,Scheduled,,,,,28,13
-2027-01-30,6:00 PM,401922693,Arizona State,Cincinnati,False,69.7,76.0,6.3,0.709,Cincinnati,0.709,2026-12-19 07:12 PM,False,live,Scheduled,,,,,9,2132
-2027-01-30,6:00 PM,401924070,Winthrop,Radford,False,78.4,83.7,5.3,0.678,Radford,0.678,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2737,2515
+2027-01-30,6:00 PM,401917443,UC San Diego,Cal Poly,False,81.9,88.3,6.5,0.714,Cal Poly,0.714,2026-12-19 07:55 PM,False,live,Scheduled,,,,,28,13
+2027-01-30,6:00 PM,401922693,Arizona State,Cincinnati,False,69.8,76.1,6.3,0.707,Cincinnati,0.707,2026-12-19 07:55 PM,False,live,Scheduled,,,,,9,2132
+2027-01-30,6:00 PM,401924070,Winthrop,Radford,False,78.4,83.7,5.3,0.679,Radford,0.679,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2737,2515
 2027-01-30,6:30 PM,401926730,Lafayette,Lehigh,False,70.3,70.5,0.2,0.506,Lehigh,0.506,2026-12-19 07:12 PM,False,live,Scheduled,,,,,322,2329
-2027-01-30,7:00 PM,401905723,Oral Roberts,Kansas City,False,75.1,74.1,-1.0,0.467,Oral Roberts,0.533,2026-12-19 07:12 PM,False,live,Scheduled,,,,,198,140
-2027-01-30,7:00 PM,401905840,North Alabama,Little Rock,False,81.8,86.5,4.8,0.661,Little Rock,0.661,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2453,2031
-2027-01-30,7:00 PM,401911415,Columbia,Pennsylvania,False,78.8,81.8,3.0,0.604,Pennsylvania,0.604,2026-12-19 07:12 PM,False,live,Scheduled,,,,,171,219
+2027-01-30,7:00 PM,401905723,Oral Roberts,Kansas City,False,75.2,74.2,-1.0,0.467,Oral Roberts,0.533,2026-12-19 07:55 PM,False,live,Scheduled,,,,,198,140
+2027-01-30,7:00 PM,401905840,North Alabama,Little Rock,False,81.8,86.6,4.8,0.661,Little Rock,0.661,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2453,2031
+2027-01-30,7:00 PM,401911415,Columbia,Pennsylvania,False,78.8,81.9,3.0,0.604,Pennsylvania,0.604,2026-12-19 07:55 PM,False,live,Scheduled,,,,,171,219
 2027-01-30,7:00 PM,401912018,Coastal Carolina,Georgia State,False,70.0,75.1,5.1,0.672,Georgia State,0.672,2026-12-19 07:12 PM,False,live,Scheduled,,,,,324,2247
-2027-01-30,7:00 PM,401917440,Long Beach State,UC Riverside,False,73.8,75.0,1.2,0.543,UC Riverside,0.543,2026-12-19 07:12 PM,False,live,Scheduled,,,,,299,27
-2027-01-30,7:00 PM,401917441,Cal State Fullerton,California Baptist,False,83.8,72.6,-11.2,0.164,Cal State Fullerton,0.836,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2239,2856
+2027-01-30,7:00 PM,401917440,Long Beach State,UC Riverside,False,73.8,75.0,1.3,0.544,UC Riverside,0.544,2026-12-19 07:55 PM,False,live,Scheduled,,,,,299,27
+2027-01-30,7:00 PM,401917441,Cal State Fullerton,California Baptist,False,83.8,72.6,-11.2,0.165,Cal State Fullerton,0.835,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2239,2856
 2027-01-30,7:00 PM,401917445,Sacramento State,Cal State Northridge,False,77.1,84.0,6.8,0.724,Cal State Northridge,0.724,2026-12-19 07:12 PM,False,live,Scheduled,,,,,16,2463
-2027-01-30,7:00 PM,401918166,NC State,Stanford,False,72.0,68.6,-3.4,0.385,NC State,0.615,2026-12-19 07:12 PM,False,live,Scheduled,,,,,152,24
-2027-01-30,7:00 PM,401922692,Arizona,West Virginia,False,76.5,77.5,1.0,0.534,West Virginia,0.534,2026-12-19 05:41 PM,False,live,Scheduled,,,,,12,277
-2027-01-30,7:00 PM,401927269,Richmond,VCU,False,72.6,82.0,9.4,0.793,VCU,0.793,2026-12-19 07:12 PM,False,live,Scheduled,,,,,257,2670
-2027-01-30,7:30 PM,401902365,Mississippi State,Arkansas,False,74.7,76.7,2.0,0.57,Arkansas,0.57,2026-12-19 07:12 PM,False,live,Scheduled,,,,,344,8
-2027-01-30,7:30 PM,401924888,Air Force,New Mexico,False,79.8,102.6,22.8,0.976,New Mexico,0.976,2026-12-19 04:44 PM,False,live,Scheduled,,,,,2005,167
+2027-01-30,7:00 PM,401918166,NC State,Stanford,False,71.9,68.6,-3.4,0.385,NC State,0.615,2026-12-19 07:55 PM,False,live,Scheduled,,,,,152,24
+2027-01-30,7:00 PM,401922692,Arizona,West Virginia,False,76.1,77.1,1.0,0.535,West Virginia,0.535,2026-12-19 07:55 PM,False,live,Scheduled,,,,,12,277
+2027-01-30,7:00 PM,401927269,Richmond,VCU,False,72.6,82.0,9.4,0.794,VCU,0.794,2026-12-19 07:55 PM,False,live,Scheduled,,,,,257,2670
+2027-01-30,7:30 PM,401902365,Mississippi State,Arkansas,False,74.4,76.4,2.1,0.571,Arkansas,0.571,2026-12-19 07:55 PM,False,live,Scheduled,,,,,344,8
+2027-01-30,7:30 PM,401924888,Air Force,New Mexico,False,79.7,102.6,22.8,0.977,New Mexico,0.977,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2005,167
 2027-01-30,7:30 PM,401927786,Fresno State,Washington State,False,71.7,80.8,9.1,0.786,Washington State,0.786,2026-12-19 07:12 PM,False,live,Scheduled,,,,,278,265
 2027-01-30,8:00 PM,401911484,San José State,UTEP,False,72.8,75.9,3.1,0.606,UTEP,0.606,2026-12-19 07:12 PM,False,live,Scheduled,,,,,23,2638
 2027-01-30,8:00 PM,401917442,UC Irvine,UC Santa Barbara,False,67.1,74.6,7.5,0.744,UC Santa Barbara,0.744,2026-12-19 07:12 PM,False,live,Scheduled,,,,,300,2540
 2027-01-30,8:00 PM,401917634,Denver,Loyola Marymount,False,68.5,71.0,2.5,0.585,Loyola Marymount,0.585,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2172,2351
-2027-01-30,9:00 PM,401911406,Grand Canyon,Wyoming,False,75.7,76.3,0.6,0.519,Wyoming,0.519,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2253,2751
+2027-01-30,9:00 PM,401911406,Grand Canyon,Wyoming,False,75.7,76.3,0.6,0.52,Wyoming,0.52,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2253,2751
 2027-01-30,9:00 PM,401911444,Nevada,UNLV,False,80.5,76.8,-3.7,0.372,Nevada,0.628,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2440,2439
 2027-01-30,9:00 PM,401917632,Santa Clara,Saint Mary's,False,80.8,89.4,8.6,0.772,Saint Mary's,0.772,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2541,2608
 2027-01-30,9:00 PM,401917633,Pepperdine,Pacific,False,69.0,69.9,0.9,0.532,Pacific,0.532,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2492,279

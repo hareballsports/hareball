@@ -65,20 +65,20 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,4:30 PM,401911956,Old Dominion,South Alabama,False,65.8,62.4,-3.4,0.384,Old Dominion,0.616,2026-12-19 03:44 PM,True,live,Final,84,56,True,-24.6,295,6
 2026-12-19,4:30 PM,401925092,Stephen F. Austin,UT Rio Grande Valley,False,72.6,69.4,-3.3,0.388,Stephen F. Austin,0.612,2026-12-19 03:44 PM,True,live,Final,70,74,False,7.3,2617,292
 2026-12-19,5:00 PM,401911193,Dayton,Liberty,False,70.5,71.9,1.4,0.549,Liberty,0.549,2026-12-19 04:44 PM,True,live,Final,81,85,True,2.6,2168,2335
-2026-12-19,5:00 PM,401911215,San Francisco,George Washington,True,65.4,72.0,6.5,0.715,George Washington,0.715,2026-12-19 04:44 PM,True,live,End of Period,,,,,2539,45
+2026-12-19,5:00 PM,401911215,San Francisco,George Washington,True,65.4,72.0,6.5,0.715,George Washington,0.715,2026-12-19 04:44 PM,True,live,Final,75,79,True,-2.5,2539,45
 2026-12-19,5:00 PM,401920822,SE Louisiana,East Texas A&M,False,69.7,73.9,4.3,0.644,East Texas A&M,0.644,2026-12-19 04:44 PM,True,live,Final,96,79,False,-21.3,2545,2837
 2026-12-19,5:00 PM,401922228,North Florida,UT Arlington,False,84.7,89.1,4.4,0.648,UT Arlington,0.648,2026-12-19 04:44 PM,True,live,Final,100,79,False,-25.4,2454,250
-2026-12-19,5:30 PM,401909747,Arkansas,Arizona,True,77.3,86.6,9.2,0.788,Arizona,0.788,2026-12-19 04:44 PM,True,live,In Progress,,,,,8,12
-2026-12-19,5:30 PM,401920573,Xavier,Marquette,False,66.5,77.1,10.5,0.82,Marquette,0.82,2026-12-19 04:44 PM,True,live,In Progress,,,,,2752,269
-2026-12-19,6:00 PM,401918964,NC State,Ole Miss,True,71.5,76.8,5.3,0.677,Ole Miss,0.677,2026-12-19 04:44 PM,True,live,Halftime,,,,,152,145
+2026-12-19,5:30 PM,401909747,Arkansas,Arizona,True,77.3,86.6,9.2,0.788,Arizona,0.788,2026-12-19 04:44 PM,True,live,Final,72,81,True,-0.2,8,12
+2026-12-19,5:30 PM,401920573,Xavier,Marquette,False,66.5,77.1,10.5,0.82,Marquette,0.82,2026-12-19 04:44 PM,True,live,Final,53,75,True,11.5,2752,269
+2026-12-19,6:00 PM,401918964,NC State,Ole Miss,True,71.5,76.8,5.3,0.677,Ole Miss,0.677,2026-12-19 04:44 PM,True,live,In Progress,,,,,152,145
 2026-12-19,6:00 PM,401921761,Sam Houston,Utah,False,74.8,69.3,-5.5,0.316,Sam Houston,0.684,2026-12-19 05:41 PM,True,live,In Progress,,,,,2534,254
 2026-12-19,6:30 PM,401917579,Washington State,Seattle U,True,68.2,73.4,5.2,0.673,Seattle U,0.673,2026-12-19 05:41 PM,True,live,In Progress,,,,,265,2547
-2026-12-19,7:00 PM,401917580,Wyoming,Portland,False,79.1,66.8,-12.3,0.142,Wyoming,0.858,2026-12-19 04:44 PM,True,live,In Progress,,,,,2751,2501
-2026-12-19,7:00 PM,401917945,Central Arkansas,Oral Roberts,False,74.3,71.2,-3.1,0.392,Central Arkansas,0.608,2026-12-19 05:41 PM,True,live,In Progress,,,,,2110,198
+2026-12-19,7:00 PM,401917580,Wyoming,Portland,False,79.1,66.8,-12.3,0.142,Wyoming,0.858,2026-12-19 04:44 PM,True,live,Halftime,,,,,2751,2501
+2026-12-19,7:00 PM,401917945,Central Arkansas,Oral Roberts,False,74.3,71.2,-3.1,0.392,Central Arkansas,0.608,2026-12-19 05:41 PM,True,live,Halftime,,,,,2110,198
 2026-12-19,7:00 PM,401920572,Villanova,Creighton,False,68.0,75.2,7.3,0.736,Creighton,0.736,2026-12-19 05:41 PM,True,live,In Progress,,,,,222,156
-2026-12-19,7:30 PM,401920466,DePaul,St. John's,False,67.8,76.7,9.0,0.782,St. John's,0.782,2026-12-19 07:12 PM,False,live,Scheduled,,,,,305,2599
-2026-12-19,7:30 PM,401925870,Utah State,Tulsa,True,85.5,72.4,-13.2,0.126,Utah State,0.874,2026-12-19 07:12 PM,False,live,Scheduled,,,,,328,202
+2026-12-19,7:30 PM,401920466,DePaul,St. John's,False,67.8,76.7,9.0,0.782,St. John's,0.782,2026-12-19 07:12 PM,True,live,In Progress,,,,,305,2599
 2026-12-19,8:00 PM,401917581,Cal State Bakersfield,Loyola Marymount,False,73.3,73.8,0.4,0.515,Loyola Marymount,0.515,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2934,2351
-2026-12-19,8:00 PM,401918081,Clemson,Cincinnati,True,65.0,75.0,10.0,0.808,Cincinnati,0.808,2026-12-19 07:12 PM,False,live,Scheduled,,,,,228,2132
+2026-12-19,8:00 PM,401918081,Clemson,Cincinnati,True,65.1,75.0,10.0,0.807,Cincinnati,0.807,2026-12-19 07:55 PM,False,live,Scheduled,,,,,228,2132
+2026-12-19,8:00 PM,401925870,Utah State,Tulsa,True,85.5,72.4,-13.1,0.126,Utah State,0.874,2026-12-19 07:55 PM,False,live,Scheduled,,,,,328,202
 2026-12-19,9:00 PM,401909756,Baylor,Washington,False,78.2,71.1,-7.2,0.267,Baylor,0.733,2026-12-19 07:12 PM,False,live,Scheduled,,,,,239,264
-2026-12-19,9:00 PM,401921677,BYU,San Diego State,True,83.0,81.6,-1.5,0.45,BYU,0.55,2026-12-19 07:12 PM,False,live,Scheduled,,,,,252,21
+2026-12-19,9:00 PM,401921677,BYU,San Diego State,True,83.0,81.6,-1.5,0.449,BYU,0.551,2026-12-19 07:55 PM,False,live,Scheduled,,,,,252,21

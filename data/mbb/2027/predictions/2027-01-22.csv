@@ -1,20 +1,20 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-22,10:00 PM,401924887,Wyoming,Air Force,False,93.1,77.1,-16.0,0.082,Wyoming,0.918,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2751,2005
-2027-01-22,11:00 PM,401911107,Western Michigan,Central Michigan,False,78.1,70.7,-7.3,0.262,Western Michigan,0.738,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2711,2117
-2027-01-22,11:00 PM,401911442,Nevada,San José State,False,83.0,73.5,-9.4,0.206,Nevada,0.794,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2440,23
-2027-01-22,11:00 PM,401922820,Kansas,Kansas State,False,88.4,70.7,-17.8,0.061,Kansas,0.939,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2305,2306
-2027-01-22,11:00 PM,401925744,Grambling,Mississippi Valley State,False,71.5,69.2,-2.3,0.422,Grambling,0.578,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2755,2400
-2027-01-22,11:00 PM,401928367,Southern,Arkansas-Pine Bluff,False,87.3,75.9,-11.4,0.161,Southern,0.839,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2582,2029
+2027-01-22,11:00 PM,401911107,Western Michigan,Central Michigan,False,78.0,70.7,-7.3,0.262,Western Michigan,0.738,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2711,2117
+2027-01-22,11:00 PM,401911442,Nevada,San José State,False,83.0,73.5,-9.5,0.205,Nevada,0.795,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2440,23
+2027-01-22,11:00 PM,401922820,Kansas,Kansas State,False,88.4,70.7,-17.7,0.061,Kansas,0.939,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2305,2306
+2027-01-22,11:00 PM,401925744,Grambling,Mississippi Valley State,False,71.5,69.2,-2.2,0.423,Grambling,0.577,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2755,2400
+2027-01-22,11:00 PM,401928367,Southern,Arkansas-Pine Bluff,False,87.3,76.0,-11.4,0.161,Southern,0.839,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2582,2029
 2027-01-22,5:30 PM,401924852,Siena,Niagara,False,98.3,83.4,-14.9,0.098,Siena,0.902,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2561,315
-2027-01-22,6:00 PM,401905420,North Florida,Jacksonville,False,80.1,79.4,-0.6,0.478,North Florida,0.522,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2454,294
-2027-01-22,6:00 PM,401911106,Kent State,Bowling Green,False,76.3,78.3,2.0,0.568,Bowling Green,0.568,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2309,189
-2027-01-22,6:00 PM,401920390,Sacred Heart,Canisius,False,82.6,76.8,-5.8,0.308,Sacred Heart,0.692,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2529,2099
+2027-01-22,6:00 PM,401905420,North Florida,Jacksonville,False,80.1,79.4,-0.7,0.477,North Florida,0.523,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2454,294
+2027-01-22,6:00 PM,401911106,Kent State,Bowling Green,False,76.3,78.3,2.0,0.569,Bowling Green,0.569,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2309,189
+2027-01-22,6:00 PM,401920390,Sacred Heart,Canisius,False,82.5,76.8,-5.8,0.308,Sacred Heart,0.692,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2529,2099
 2027-01-22,6:00 PM,401920614,Villanova,DePaul,False,61.8,66.7,4.9,0.665,DePaul,0.665,2026-12-19 07:12 PM,False,live,Scheduled,,,,,222,305
-2027-01-22,6:00 PM,401920936,Mount St. Mary's,Manhattan,False,68.7,76.2,7.5,0.742,Manhattan,0.742,2026-12-19 07:12 PM,False,live,Scheduled,,,,,116,2363
-2027-01-22,6:00 PM,401921202,Iona,Quinnipiac,False,69.0,65.9,-3.1,0.392,Iona,0.608,2026-12-19 07:12 PM,False,live,Scheduled,,,,,314,2514
+2027-01-22,6:00 PM,401920936,Mount St. Mary's,Manhattan,False,68.7,76.3,7.6,0.745,Manhattan,0.745,2026-12-19 07:55 PM,False,live,Scheduled,,,,,116,2363
+2027-01-22,6:00 PM,401921202,Iona,Quinnipiac,False,69.0,65.9,-3.1,0.393,Iona,0.607,2026-12-19 07:55 PM,False,live,Scheduled,,,,,314,2514
 2027-01-22,6:00 PM,401924771,Rider,Fairfield,False,66.3,77.4,11.1,0.833,Fairfield,0.833,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2520,2217
-2027-01-22,6:00 PM,401924803,Merrimack,Marist,False,60.9,57.4,-3.5,0.382,Merrimack,0.618,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2771,2368
+2027-01-22,6:00 PM,401924803,Merrimack,Marist,False,60.9,57.4,-3.4,0.382,Merrimack,0.618,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2771,2368
 2027-01-22,6:00 PM,401927252,VCU,Dayton,False,76.3,71.5,-4.8,0.337,VCU,0.663,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2670,2168
-2027-01-22,7:00 PM,401911110,Akron,Miami (OH),False,75.5,77.0,1.6,0.554,Miami (OH),0.554,2026-12-19 07:12 PM,False,live,Scheduled,,,,,2006,193
-2027-01-22,7:00 PM,401922816,Arizona,Texas Tech,False,70.2,69.7,-0.5,0.484,Arizona,0.516,2026-12-19 07:12 PM,False,live,Scheduled,,,,,12,2641
-2027-01-22,8:00 PM,401921932,UCLA,Nebraska,False,76.0,76.2,0.2,0.507,Nebraska,0.507,2026-12-19 07:12 PM,False,live,Scheduled,,,,,26,158
+2027-01-22,7:00 PM,401911110,Akron,Miami (OH),False,75.5,77.0,1.6,0.555,Miami (OH),0.555,2026-12-19 07:55 PM,False,live,Scheduled,,,,,2006,193
+2027-01-22,7:00 PM,401922816,Arizona,Texas Tech,False,69.7,69.3,-0.4,0.485,Arizona,0.515,2026-12-19 07:55 PM,False,live,Scheduled,,,,,12,2641
+2027-01-22,8:00 PM,401921932,UCLA,Nebraska,False,76.0,76.2,0.2,0.508,Nebraska,0.508,2026-12-19 07:55 PM,False,live,Scheduled,,,,,26,158
