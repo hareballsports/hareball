@@ -124,9 +124,144 @@ BIG_EAST_MBB_11 = {
     ],
 }
 
+# Atlantic 10: 14 teams, all play; seeds 1-4 skip to the quarterfinals (official 2026 bracket, Taylor)
+A10_MBB_14 = {
+    "first_season": 2026,
+    "teams": 14,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 12), ("seed", 13)),
+        ("G2", 0, ("seed", 11), ("seed", 14)),
+        ("G3", 1, ("seed", 8), ("seed", 9)),
+        ("G4", 1, ("seed", 5), ("winner", "G1")),
+        ("G5", 1, ("seed", 7), ("seed", 10)),
+        ("G6", 1, ("seed", 6), ("winner", "G2")),
+        ("G7", 2, ("seed", 1), ("winner", "G3")),
+        ("G8", 2, ("winner", "G4"), ("seed", 4)),
+        ("G9", 2, ("seed", 2), ("winner", "G5")),
+        ("G10", 2, ("winner", "G6"), ("seed", 3)),
+        ("G11", 3, ("winner", "G7"), ("winner", "G8")),
+        ("G12", 3, ("winner", "G9"), ("winner", "G10")),
+        ("Final", 4, ("winner", "G11"), ("winner", "G12")),
+    ],
+}
+
+# Mountain West 2025-26: 12 teams, seeds 1-4 skip to the quarterfinals (the real 2026 games)
+MW_MBB_12 = {
+    "first_season": 2026,
+    "teams": 12,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 5), ("seed", 12)),
+        ("G3", 0, ("seed", 7), ("seed", 10)),
+        ("G4", 0, ("seed", 6), ("seed", 11)),
+        ("G5", 1, ("seed", 1), ("winner", "G1")),
+        ("G6", 1, ("winner", "G2"), ("seed", 4)),
+        ("G7", 1, ("seed", 2), ("winner", "G3")),
+        ("G8", 1, ("winner", "G4"), ("seed", 3)),
+        ("G9", 2, ("winner", "G5"), ("winner", "G6")),
+        ("G10", 2, ("winner", "G7"), ("winner", "G8")),
+        ("Final", 3, ("winner", "G9"), ("winner", "G10")),
+    ],
+}
+
+# Mountain West from 2026-27: 10 teams, seeds 7-10 play first (official 2027 bracket, Taylor)
+MW_MBB_10 = {
+    "first_season": 2027,
+    "teams": 10,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 9), ("seed", 8)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 1, ("seed", 1), ("winner", "G1")),
+        ("G4", 1, ("seed", 5), ("seed", 4)),
+        ("G5", 1, ("seed", 3), ("seed", 6)),
+        ("G6", 1, ("seed", 2), ("winner", "G2")),
+        ("G7", 2, ("winner", "G3"), ("winner", "G4")),
+        ("G8", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# WCC 2025-26: 12 teams, a stepladder where higher seeds enter in later rounds (the real 2026 games)
+WCC_MBB_12 = {
+    "first_season": 2026,
+    "teams": 12,
+    "round_names": ["First round", "Second round", "Third round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 9), ("seed", 12)),
+        ("G2", 0, ("seed", 10), ("seed", 11)),
+        ("G3", 1, ("seed", 8), ("winner", "G1")),
+        ("G4", 1, ("seed", 7), ("winner", "G2")),
+        ("G5", 2, ("seed", 5), ("winner", "G3")),
+        ("G6", 2, ("seed", 6), ("winner", "G4")),
+        ("G7", 3, ("seed", 4), ("winner", "G5")),
+        ("G8", 3, ("seed", 3), ("winner", "G6")),
+        ("G9", 4, ("seed", 1), ("winner", "G7")),
+        ("G10", 4, ("seed", 2), ("winner", "G8")),
+        ("Final", 5, ("winner", "G9"), ("winner", "G10")),
+    ],
+}
+
+# WCC from 2026-27: 10 teams, seeds 7-10 play first (2027 tournament page; same layout as 2014-2018)
+WCC_MBB_10 = {
+    "first_season": 2027,
+    "teams": 10,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 1, ("seed", 1), ("winner", "G1")),
+        ("G4", 1, ("seed", 4), ("seed", 5)),
+        ("G5", 1, ("seed", 2), ("winner", "G2")),
+        ("G6", 1, ("seed", 3), ("seed", 6)),
+        ("G7", 2, ("winner", "G3"), ("winner", "G4")),
+        ("G8", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# American: top 10 of 13 qualify, a stepladder (official 2026 bracket, Taylor)
+AMERICAN_MBB_10 = {
+    "first_season": 2026,
+    "teams": 10,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 9), ("seed", 8)),
+        ("G2", 0, ("seed", 10), ("seed", 7)),
+        ("G3", 1, ("winner", "G1"), ("seed", 5)),
+        ("G4", 1, ("winner", "G2"), ("seed", 6)),
+        ("G5", 2, ("winner", "G3"), ("seed", 4)),
+        ("G6", 2, ("winner", "G4"), ("seed", 3)),
+        ("G7", 3, ("winner", "G5"), ("seed", 1)),
+        ("G8", 3, ("winner", "G6"), ("seed", 2)),
+        ("Final", 4, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# Pac-12 from 2026-27 (its first season back): 9 teams. 8 v 9 play in; the winner meets 5, then 4,
+# then 1. 6 v 7, then 3, then 2 (format announced 2026; pairings from Taylor)
+PAC12_MBB_9 = {
+    "first_season": 2027,
+    "teams": 9,
+    "round_names": ["Play-in", "First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 1, ("seed", 5), ("winner", "G1")),
+        ("G3", 1, ("seed", 6), ("seed", 7)),
+        ("G4", 2, ("seed", 4), ("winner", "G2")),
+        ("G5", 2, ("seed", 3), ("winner", "G3")),
+        ("G6", 3, ("seed", 1), ("winner", "G4")),
+        ("G7", 3, ("seed", 2), ("winner", "G5")),
+        ("Final", 4, ("winner", "G6"), ("winner", "G7")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
     "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16], "23": [SEC_MBB_16],
-            "4": [BIG_EAST_MBB_11]},
+            "4": [BIG_EAST_MBB_11], "3": [A10_MBB_14], "44": [MW_MBB_12, MW_MBB_10],
+            "29": [WCC_MBB_12, WCC_MBB_10], "62": [AMERICAN_MBB_10], "21": [PAC12_MBB_9]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -163,6 +298,28 @@ OFFICIAL_SEEDS = {
             2026: ["St. John's", "UConn", "Villanova", "Seton Hall", "Creighton", "DePaul", "Marquette",
                    "Butler", "Providence", "Xavier", "Georgetown"],
         },
+        # Atlantic 10 2025-26: the conference's final standings (Taylor), matching the real 2026 games
+        "3": {
+            2026: ["Saint Louis", "VCU", "Saint Joseph's", "Dayton", "George Mason", "Davidson", "Duquesne",
+                   "Fordham", "George Washington", "Rhode Island", "Richmond", "La Salle", "St. Bonaventure",
+                   "Loyola Chicago"],
+        },
+        # Mountain West 2025-26: seeds from the 2026 tournament bracket (Taylor), matching the real games
+        "44": {
+            2026: ["Utah State", "San Diego State", "New Mexico", "Grand Canyon", "Nevada", "Boise State",
+                   "Colorado State", "UNLV", "Wyoming", "Fresno State", "San José State", "Air Force"],
+        },
+        # WCC 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "29": {
+            2026: ["Gonzaga", "Saint Mary's", "Santa Clara", "Oregon State", "San Francisco", "Pacific",
+                   "Seattle U", "Washington State", "Portland", "Loyola Marymount", "San Diego", "Pepperdine"],
+        },
+        # American 2025-26: seeds 1-10 from theamerican.org's 2026 tournament page; 11-13 by record.
+        # (ESPN's seed list for this conference is wrong.)
+        "62": {
+            2026: ["South Florida", "Wichita State", "Tulsa", "UAB", "Charlotte", "North Texas",
+                   "Florida Atlantic", "Memphis", "Tulane", "Temple", "Rice", "East Carolina", "UTSA"],
+        },
     },
 }
 
@@ -173,11 +330,40 @@ OFFICIAL_TIEBREAKERS = {
             "2": "ACC men's basketball tournament tiebreaker and seeding procedure (theacc.com)",
             "8": "Phillips 66 Big 12 Tournament seeding and tiebreaker procedures, as of 2023-24 (big12sports.com)",
             "23": "SEC men's basketball tournament tiebreakers (secsports.com)",
-            "4": "BIG EAST men's basketball tournament tiebreakers and seeding"},
+            "4": "BIG EAST men's basketball tournament tiebreakers and seeding",
+            "3": "Atlantic 10 men's basketball championship tiebreaker procedures (atlantic10.com, Nov. 2026)",
+            "44": "Mountain West men's basketball tournament tiebreakers (as reported by Sports Illustrated, 2026)",
+            "29": "WCC tournament tiebreakers (as listed on Wikipedia; the WCC doesn't publish them)",
+            "62": "American Conference handbook, sections 3.8-3.9 (two-team and multiple-team ties)",
+            "21": "Pac-12 basketball tiebreakers as reported so far (not yet published by the conference)"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
-CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18, "23": 18, "4": 20}}
+# A number, or {first season: number} when it changed (the latest season at or before applies).
+# None = no check (WCC 2026-27: Loyola Marymount and Pepperdine play 17, everyone else 16)
+CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18, "23": 18, "4": 20, "3": 18,
+                                     "44": {2026: 20, 2027: 18}, "29": {2026: 18, 2027: None}, "62": 18,
+                                     "21": 16}}
+
+
+def conference_games(sport_key, conf_id, season):
+    """Regular-season conference games each team plays that season, or None if unknown."""
+    n = CONFERENCE_GAMES_PER_TEAM.get(sport_key, {}).get(conf_id)
+    if isinstance(n, dict):
+        past = [s for s in n if s <= season]
+        return n[max(past)] if past else None
+    return n
+
+# Conferences whose rules are coded but not yet confirmed. They stay "Coming soon" / provisional,
+# with this note on their page, until Taylor says they've been properly tested.
+PROVISIONAL_RULES = {
+    "mbb": {"21": "The Pac-12 hasn't published its tiebreakers for its first season back, so these are the "
+                  "rules reported so far. Seeds may change once the conference confirms them."},
+}
+
+
+def provisional_note(sport_key, conf_id):
+    return PROVISIONAL_RULES.get(sport_key, {}).get(conf_id, "")
 
 
 def tournament_format(sport_key, conf_id, season):
@@ -240,6 +426,28 @@ TIEBREAK_OPTIONS = {
         # before when everyone plays 20 games), then NCAA NET, then a coin flip. After any split, each
         # group still tied starts over (two left = the two-team steps).
         "4": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # Atlantic 10: head-to-head, then record vs the standings top down (a tied group taken together),
+        # winning percentage even with unequal games; whenever a step leaves two or more still tied,
+        # they start over. Last resort: a coin toss (two teams) or drawing lots (three or more).
+        "3": {"restart_always": True, "use_d1": False, "last_resort": "draw"},
+        # Mountain West: head-to-head (combined record among the tied teams), then record vs the standings
+        # top down, then NCAA NET. Teams split off by head-to-head start over; a group cut to two uses the
+        # two-team steps from head-to-head.
+        "44": {"h2h_restart": True, "restart_when_two_remain": True, "use_d1": False, "last_resort": "net"},
+        # WCC: head-to-head, then record vs the top-seeded team not in the tie and on down (one team at a
+        # time), then NCAA NET (after the last regular-season games).
+        "29": {"h2h_restart": True, "restart_when_two_remain": True, "use_d1": False, "seed_walk": True,
+               "last_resort": "net"},
+        # American: head-to-head (mini-conference, winning pct even with unequal games), then record vs
+        # the team or tied group at each spot top down with the handbook's unequal-games rules
+        # (unequal_games), going back to the top with plain winning pct if nothing breaks it; after any
+        # split each group still tied starts over. Last resort: a coin flip.
+        "62": {"restart_always": True, "use_d1": False, "unequal_games": True, "last_resort": "draw"},
+        # Pac-12 (as reported, not yet official): head-to-head (mini round-robin, restarting on a partial
+        # split), record vs the highest-placed teams down through No. 9, conference road record, NCAA NET,
+        # then a commissioner coin flip.
+        "21": {"restart_always": True, "restart_when_two_remain": True, "use_d1": False, "road_steps": True,
+               "road_walk": False, "last_resort": "net"},
     },
 }
 
@@ -258,6 +466,17 @@ TIEBREAK_SUMMARY = {
               "(a drawing when three or more teams are still tied)",
         "4": "head-to-head, then record against the standings from the top down, starting over whenever a "
              "step splits the group, then the NCAA NET, then a coin flip",
+        "3": "head-to-head, then record against the standings from the top down (a tied group counts as one), "
+             "starting over whenever a step leaves teams tied, then a coin toss (a drawing when three or more "
+             "teams are still tied)",
+        "44": "head-to-head, then record against the standings from the top down, then the NCAA NET",
+        "29": "head-to-head, then record against the top-seeded team not in the tie and on down the standings, "
+              "then the NCAA NET",
+        "62": "head-to-head, then record against the standings from the top down (with the conference's rules "
+              "for unequal numbers of games, all the way to the bottom of the standings), starting over "
+              "whenever a step splits the group, then a coin flip",
+        "21": "head-to-head, then record against the standings from the top down, then conference road "
+              "record, then the NCAA NET, then a coin flip",
     },
 }
 

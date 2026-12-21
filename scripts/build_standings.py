@@ -144,7 +144,7 @@ def build_conference(key, sport, season, conf, games, names, today, checks):
         print("WARNING:", w)
 
     # ---- data check: every team should end with the full number of conference games
-    expected_games = formats.CONFERENCE_GAMES_PER_TEAM.get(key, {}).get(conf)
+    expected_games = formats.conference_games(key, conf, season)
     season_over = today > end
 
     # ---- bracket if the season ended today

@@ -20,6 +20,8 @@
   const pct = (w, l) => (w + l ? [w, w + l] : null);
   const cmp = (a, b) => a[0] * b[1] - b[0] * a[1];      // > 0 when a is better
   const rec = (w, l) => `${w}-${l}`;
+  // Winning percentage where a perfect record with more wins is better (2-0 beats 1-0)
+  const perfectPct = (w, l) => (l === 0 ? [1000 + w, 1000] : [w, w + l]);
   const byStr = (a, b) => (a < b ? -1 : a > b ? 1 : 0);   // same order as Python's sorted()
 
   function Standings(d) {
@@ -48,6 +50,9 @@
     this.roadSteps = !!d.roadSteps;
     // SEC: walk down the seeds above one team at a time (ties above already broken)
     this.seedWalk = !!d.seedWalk;
+    // American: unequal-games rules in the walk down the standings; Pac-12: road record only (no road walk)
+    this.unequalGames = !!d.unequalGames;
+    this.roadWalk = d.roadWalk !== false;
     this.road = {}; this.roadH2h = {};
     for (const t of this.members) this.road[t] = ((d.road || {})[t] || [0, 0]).slice();
     for (const k in (d.roadH2h || {})) this.roadH2h[k] = d.roadH2h[k].slice();
@@ -163,6 +168,8 @@
         return out;
       }
 
+      if (step === 2 && this.unequalGames) return this.walkUnequal(tied, above, below);
+
       if (step === 2) {
         const stops = above.concat(below), tiedSet = new Set(tied);
         for (let si = walkFrom; si < stops.length; si++) {
@@ -187,14 +194,15 @@
       }
 
       if (step === 3 && this.roadSteps) {
+        const nxt = this.roadWalk ? 35 : 4;
         const parts = this.partition(tied, t => pct(...this.road[t]) || [0, 1]);
-        if (parts.length === 1) return this.brk(tied, above, below, 35, 0);
+        if (parts.length === 1) return this.brk(tied, above, below, nxt, 0);
         const out = [];
         for (const part of parts) {
           part.forEach(t => this.addNote(t, `conference road record ${rec(...this.road[t])}`));
           if (part.length === 1) out.push(part[0]);
           else if (part.length === 2 && tied.length > 2 && this.restartTwo) out.push(...this.brk(part, above, below, 1, 0));
-          else out.push(...this.brk(part, above, below, 35, 0));
+          else out.push(...this.brk(part, above, below, nxt, 0));
         }
         return out;
       }
@@ -249,6 +257,56 @@
       tied.forEach(t => this.addNote(t, ({net: 'UNRESOLVED: the higher NCAA NET ranking wins this tie (no rating to fall back on)', draw: 'UNRESOLVED: decided by a coin flip or drawing'})[this.lastResort] || 'UNRESOLVED: no rating to fall back on'));
       return tied.slice().sort((a, b) => byStr(this.name(a), this.name(b)));
     },
+  };
+
+  /* Does record a = [w, l] beat record b against the same team or group (the American's rules)? */
+  function advantage(a, b) {
+    const ga = a[0] + a[1], gb = b[0] + b[1];
+    if (ga === gb) return a[0] > b[0];
+    return a[0] > b[0] + Math.max(0, ga - gb);
+  }
+
+  /* Step 2 with the American's unequal-games rules (see standings.py _walk_unequal). */
+  Standings.prototype.walkUnequal = function (tied, above, below) {
+    const stops = above.concat(below), tiedSet = new Set(tied);
+    for (const st of stops) {
+      const unit = new Set([...st].filter(x => !tiedSet.has(x)));
+      if (!unit.size) continue;
+      const recs = {};
+      tied.forEach(t => { recs[t] = this.recordVs(t, unit); });
+      const adv = (a, b) => advantage(recs[a], recs[b]);
+      let top = tied.filter(t => !tied.some(o => o !== t && adv(o, t))).sort(byStr);
+      if (!(top.length > 0 && top.length < tied.length && top.every(a => tied.filter(b => !top.includes(b)).every(b => adv(a, b))))) top = [];
+      let bottom = tied.filter(t => !tied.some(o => o !== t && adv(t, o))).sort(byStr);
+      if (!(bottom.length > 0 && bottom.length < tied.length && tied.filter(a => !bottom.includes(a)).every(a => bottom.every(b => adv(a, b))))) bottom = [];
+      const middle = tied.filter(t => !top.includes(t) && !bottom.includes(t)).sort(byStr);
+      const parts = [top, middle, bottom].filter(p => p.length);
+      if (parts.length === 1) continue;
+      tied.forEach(t => this.addNote(t, `record vs ${this.unitName(unit)} ${rec(...recs[t])}`));
+      return this.finishParts(parts, above, below);
+    }
+    // Nothing broke it: back to the top, now with plain winning percentage even for unequal games
+    for (const st of stops) {
+      const unit = new Set([...st].filter(x => !tiedSet.has(x)));
+      if (!unit.size) continue;
+      const recs = {};
+      tied.forEach(t => { recs[t] = this.recordVs(t, unit); });
+      if (tied.some(t => recs[t][0] + recs[t][1] === 0)) continue;
+      const parts = this.partition(tied, t => perfectPct(...recs[t]));
+      if (parts.length === 1) continue;
+      tied.forEach(t => this.addNote(t, `winning pct vs ${this.unitName(unit)} ${rec(...recs[t])}`));
+      return this.finishParts(parts, above, below);
+    }
+    return this.brk(tied, above, below, 4, 0);
+  };
+
+  Standings.prototype.finishParts = function (parts, above, below) {
+    const out = [];
+    for (const part of parts) {
+      if (part.length === 1) out.push(part[0]);
+      else out.push(...this.brk(part, above, below, 1, 0));
+    }
+    return out;
   };
 
   const api = {Standings, RATING_NOTE, DRAW_NOTE, STANDIN_NOTE};

@@ -86,6 +86,11 @@ def _pct(w, l):
     return Fraction(w, w + l) if w + l else None
 
 
+def _perfect_pct(w, l):
+    """Winning percentage where a perfect record with more wins is better (2-0 beats 1-0)."""
+    return Fraction(1000 + w, 1000) if l == 0 else Fraction(w, w + l)
+
+
 def _rec_text(w, l):
     return f"{w}-{l}"
 
@@ -94,7 +99,7 @@ class ConferenceStandings:
     def __init__(self, games, conf_id, names=None, through_date=None, net_ranks=None, conf_name="",
                  restart_when_two_remain=False, conference_overrides=None, ratings=None,
                  restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False,
-                 seed_walk=False):
+                 seed_walk=False, unequal_games=False, road_walk=True):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -119,6 +124,14 @@ class ConferenceStandings:
         #     time, with ties above already broken (the SEC's "vs the No. 1 seed, No. 2 seed..."),
         #     instead of treating a tied group as one unit
         self.seed_walk = seed_walk
+        #   unequal_games: the walk down the standings uses the American's rules for unequal numbers of
+        #     games (see _advantage), never skips a stop, and if it reaches the bottom without a break it
+        #     goes back to the top comparing plain winning percentage (a perfect record with more wins
+        #     is better: 2-0 beats 1-0)
+        #   road_walk: with road_steps, follow conference road record with road record against the
+        #     standings top down (the Big 12); False = road record only (the Pac-12)
+        self.unequal_games = unequal_games
+        self.road_walk = road_walk
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -264,6 +277,9 @@ class ConferenceStandings:
                                        1 if (self.restart_always or (self.h2h_restart and len(part) < len(tied))) else 2)
             return out
 
+        if step == 2 and self.unequal_games:
+            return self._walk_unequal(tied, above, below)
+
         if step == 2:
             stops = above + below
             for si in range(walk_from, len(stops)):
@@ -292,9 +308,10 @@ class ConferenceStandings:
             return self._break(tied, above, below, 3)
 
         if step == 3 and self.road_steps:
+            nxt = 35 if self.road_walk else 4
             parts = self._partition(tied, lambda t: _pct(*self.road[t]) or Fraction(0))
             if len(parts) == 1:
-                return self._break(tied, above, below, 35)
+                return self._break(tied, above, below, nxt)
             out = []
             for part in parts:
                 for t in part:
@@ -304,7 +321,7 @@ class ConferenceStandings:
                 elif len(part) == 2 and len(tied) > 2 and self.restart_when_two_remain:
                     out += self._break(part, above, below, 1)
                 else:
-                    out += self._break(part, above, below, 35)
+                    out += self._break(part, above, below, nxt)
             return out
 
         if step == 35:   # road record against the standings, top down (same walk as step 2)
@@ -364,6 +381,65 @@ class ConferenceStandings:
                                "draw": "UNRESOLVED: decided by a coin flip or drawing"}.get(
                                    self.last_resort, "UNRESOLVED: no rating to fall back on"))
         return sorted(tied, key=self.name)
+
+    @staticmethod
+    def _advantage(a, b):
+        """Does record a = (w, l) beat record b against the same team or group (the American's rules)?
+        Same number of games: higher winning percentage. Unequal: more wins only count if the other team
+        couldn't reach that many wins even with as many games; fewer losses alone never count
+        (2-0 beats 0-1 and 3-1 beats 1-2, but 2-0 doesn't beat 1-0 and 0-1 doesn't beat 0-2)."""
+        wa, la = a
+        wb, lb = b
+        ga, gb = wa + la, wb + lb
+        if ga == gb:
+            return wa > wb
+        return wa > wb + max(0, ga - gb)
+
+    def _walk_unequal(self, tied, above, below):
+        """Step 2 with the American's unequal-games rules. At each stop, a team that has the advantage
+        over every other tied team (or a set of teams that each beat everyone outside the set) moves
+        to the top, and likewise at the bottom; groups still tied start over at head-to-head."""
+        stops = above + below
+        for unit_all in stops:
+            unit = unit_all - set(tied)
+            if not unit:
+                continue
+            recs = {t: self.record_vs(t, unit) for t in tied}
+            adv = {(a, b): self._advantage(recs[a], recs[b]) for a in tied for b in tied if a != b}
+            top = sorted(t for t in tied if not any(adv[(o, t)] for o in tied if o != t))
+            if not (0 < len(top) < len(tied) and all(adv[(a, b)] for a in top for b in tied if b not in top)):
+                top = []
+            bottom = sorted(t for t in tied if not any(adv[(t, o)] for o in tied if o != t))
+            if not (0 < len(bottom) < len(tied) and all(adv[(a, b)] for a in tied if a not in bottom for b in bottom)):
+                bottom = []
+            middle = sorted(t for t in tied if t not in top and t not in bottom)
+            parts = [p for p in (top, middle, bottom) if p]
+            if len(parts) == 1:
+                continue
+            for t in tied:
+                self._add_note(t, f"record vs {self._unit_name(unit)} {_rec_text(*recs[t])}")
+            return self._finish_parts(parts, above, below)
+        # Nothing broke it: back to the top, now with plain winning percentage even for unequal games
+        for unit_all in stops:
+            unit = unit_all - set(tied)
+            if not unit:
+                continue
+            recs = {t: self.record_vs(t, unit) for t in tied}
+            if any(w + l == 0 for w, l in recs.values()):
+                continue
+            parts = self._partition(tied, lambda t: _perfect_pct(*recs[t]))
+            if len(parts) == 1:
+                continue
+            for t in tied:
+                self._add_note(t, f"winning pct vs {self._unit_name(unit)} {_rec_text(*recs[t])}")
+            return self._finish_parts(parts, above, below)
+        return self._break(tied, above, below, 4)
+
+    def _finish_parts(self, parts, above, below):
+        out = []
+        for part in parts:
+            out += part if len(part) == 1 else self._break(part, above, below, 1)
+        return out
 
     # ------------------------------------------------------------ simulations
     def with_results(self, results):

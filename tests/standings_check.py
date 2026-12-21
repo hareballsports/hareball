@@ -76,7 +76,20 @@ def cases_for(key, sport, season, through, n, rng, p_mode, conf="7"):
     return out
 
 
+def handbook_examples():
+    """The American handbook's own unequal-games examples (sections 3.8-3.9)."""
+    from hareball.standings import ConferenceStandings
+    adv = ConferenceStandings._advantage
+    for a, b, want in [((2, 0), (0, 1), True), ((3, 0), (1, 1), True), ((1, 1), (0, 1), False),
+                       ((2, 0), (1, 0), False), ((1, 0), (1, 1), False), ((0, 1), (0, 2), False),
+                       ((3, 1), (1, 2), True), ((2, 1), (1, 1), False), ((1, 2), (0, 2), False),
+                       ((2, 0), (2, 1), False), ((0, 2), (0, 3), False)]:
+        assert adv(a, b) == want, f"American handbook example {a} vs {b} should be {want}"
+    print("American handbook unequal-games examples: all match")
+
+
 def main():
+    handbook_examples()
     rng = random.Random(7)
     key, sport = "mbb", config.SPORTS["mbb"]
     cases = []
@@ -98,14 +111,23 @@ def main():
     for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
         cases += cases_for(key, sport, 2026, through, 400, rng, "coin", "23")
         cases += cases_for(key, sport, 2026, through, 400, rng, "coin", "4")
-    # The real 2025-26 final standings must match the official Big Ten seeds
-    official = formats.OFFICIAL_SEEDS["mbb"]["7"][2026]
-    final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026), "7",
-                                       overrides=load_conference_overrides(key))["base"]
-    cases.append({"state": simulate.engine_state(final), "results": [], "official": official,
-                  "expect": {"order": final.order(), "notes": [], "unresolved": []}})
-    cases[-1]["expect"]["notes"] = [final.notes[t] for t in cases[-1]["expect"]["order"]]
-    cases[-1]["expect"]["unresolved"] = [t for t in cases[-1]["expect"]["order"] if t in final.unresolved]
+    # Atlantic 10 (restart after every split, coin toss / drawing last), Mountain West (head-to-head
+    # restarts, NET last), WCC (walk the seeds one team at a time) and the American (unequal-games rules)
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
+        for conf in ("3", "44", "29", "62"):
+            cases += cases_for(key, sport, 2026, through, 400, rng, "coin", conf)
+    # This season's new members and formats, including the Pac-12 (road record step, no road walk)
+    for conf in ("21", "44", "29", "62", "3"):
+        cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
+    # The real 2025-26 final standings must match each conference's official seeds
+    for conf, by_season in formats.OFFICIAL_SEEDS["mbb"].items():
+        official = by_season[2026]
+        final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026), conf,
+                                           overrides=load_conference_overrides(key))["base"]
+        cases.append({"state": simulate.engine_state(final), "results": [], "official": official, "conf": conf,
+                      "expect": {"order": final.order(), "notes": [], "unresolved": []}})
+        cases[-1]["expect"]["notes"] = [final.notes[t] for t in cases[-1]["expect"]["order"]]
+        cases[-1]["expect"]["unresolved"] = [t for t in cases[-1]["expect"]["order"] if t in final.unresolved]
     cases += cases_for(key, sport, 2027, date.today().isoformat(), 1500, rng, "coin")
     cases += cases_for(key, sport, 2027, date.today().isoformat(), 500, rng, "model")
     with tempfile.TemporaryDirectory() as tmp:
@@ -115,10 +137,14 @@ def main():
         subprocess.run(["node", str(jpath), str(ROOT / "site/assets/standings.js"), str(cpath), str(opath)], check=True)
         got = json.loads(opath.read_text())
     seeds_ok = [o for o in cases if "official" in o]
+    bad_seeds = []
     for o in seeds_ok:
         js = next(g for c, g in zip(cases, got) if c is o)
         names = [o["state"]["names"][t] for t in js["order"]]
-        print(f"2025-26 official seeds (website code): {sum(a == b for a, b in zip(names, o['official']))}/18 match")
+        n = sum(a == b for a, b in zip(names, o["official"]))
+        print(f"2025-26 {o['conf']} official seeds (website code): {n}/{len(o['official'])} match")
+        if n != len(o["official"]):
+            bad_seeds.append(o["conf"])
     bad = [i for i, (c, g) in enumerate(zip(cases, got)) if c["expect"] != g]
     ties = sum(1 for c in cases if any(c["expect"]["notes"]))
     flagged = sum(1 for c in cases if any("NET" in n for n in c["expect"]["notes"]))
@@ -127,7 +153,7 @@ def main():
     for i in bad[:3]:
         print("Python:", cases[i]["expect"])
         print("JS:    ", got[i])
-    sys.exit(1 if bad else 0)
+    sys.exit(1 if bad or bad_seeds else 0)
 
 
 if __name__ == "__main__":
