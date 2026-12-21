@@ -5,7 +5,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-12,11:00 AM,401909559,George Washington,Boston College,False,68.1,69.4,1.4,0.547,Boston College,0.547,2026-12-11 11:47 PM,True,live,Final,77,74,False,-4.4,45,103
 2026-12-12,11:00 AM,401916293,UCF,Indiana,False,76.2,89.2,12.9,0.869,Indiana,0.869,2026-12-11 11:47 PM,True,live,Final,80,82,True,-10.9,2116,84
 2026-12-12,11:00 AM,401920313,Georgia Tech,Florida,True,70.2,90.8,20.6,0.963,Florida,0.963,2026-12-11 02:38 PM,True,live,Final,77,92,True,-5.6,59,57
-2026-12-12,11:00 AM,401920897,Wisconsin,Villanova,True,71.3,70.0,-1.2,0.457,Villanova,0.543,2026-12-11 09:45 PM,True,live,Final,52,60,False,9.2,275,222
+2026-12-12,11:00 AM,401920897,Wisconsin,Villanova,True,70.0,71.3,1.2,0.543,Villanova,0.543,2026-12-11 09:45 PM,True,live,Final,52,60,True,6.8,275,222
 2026-12-12,11:30 AM,401920080,Old Dominion,George Mason,False,60.8,63.9,3.1,0.605,George Mason,0.605,2026-12-11 11:47 PM,True,live,Final,70,79,True,5.9,295,2244
 2026-12-12,12:00 PM,401911052,Miami (OH),High Point,True,74.2,79.4,5.1,0.673,High Point,0.673,2026-12-11 11:47 PM,True,live,Final,69,92,True,17.9,193,2272
 2026-12-12,12:00 PM,401911398,Campbell,Gardner-Webb,False,79.7,73.7,-5.9,0.303,Campbell,0.697,2026-12-11 11:47 PM,True,live,Final,75,71,True,1.9,2097,2241
@@ -34,7 +34,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-12,1:30 PM,401906811,Oklahoma State,Oklahoma,True,78.6,66.6,-11.9,0.15,Oklahoma State,0.85,2026-12-11 11:47 PM,True,live,Final,75,79,False,15.9,197,201
 2026-12-12,1:30 PM,401909746,Tennessee Tech,Arizona,False,83.7,100.1,16.4,0.923,Arizona,0.923,2026-12-11 11:47 PM,True,live,Final,101,132,True,14.6,2635,12
 2026-12-12,1:30 PM,401916321,Ohio State,Notre Dame,False,77.1,79.7,2.6,0.588,Notre Dame,0.588,2026-12-11 11:47 PM,True,live,Final,85,88,True,0.4,194,87
-2026-12-12,1:30 PM,401920205,VCU,Florida Atlantic,True,79.0,86.2,7.2,0.734,VCU,0.734,2026-12-12 09:21 AM,True,live,Final,82,71,False,-18.2,2670,2226
+2026-12-12,1:30 PM,401920205,VCU,Florida Atlantic,True,86.2,79.0,-7.2,0.266,VCU,0.734,2026-12-12 09:21 AM,True,live,Final,82,71,True,-3.8,2670,2226
 2026-12-12,1:30 PM,401925101,Texas A&M-Corpus Christi,Boise State,False,76.9,88.6,11.7,0.845,Boise State,0.845,2026-12-11 09:45 PM,True,live,Final,62,94,True,20.3,357,68
 2026-12-12,2:00 PM,401909701,Florida State,Texas A&M,True,88.2,93.9,5.7,0.689,Texas A&M,0.689,2026-12-11 11:47 PM,True,live,Final,90,95,True,-0.7,52,245
 2026-12-12,2:00 PM,401918061,UC Riverside,California,False,64.2,81.9,17.7,0.938,California,0.938,2026-12-11 11:47 PM,True,live,Final,72,90,True,0.3,27,25

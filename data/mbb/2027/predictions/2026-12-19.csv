@@ -26,7 +26,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,1:00 PM,401925861,Wright State,Temple,False,81.0,74.0,-7.0,0.27,Wright State,0.73,2026-12-18 11:49 PM,True,live,Final,78,85,False,14.0,2750,218
 2026-12-19,1:30 PM,401917174,Lafayette,Penn State,False,70.0,82.0,12.0,0.851,Penn State,0.851,2026-12-19 01:03 AM,True,live,Final,45,68,True,11.0,322,213
 2026-12-19,1:30 PM,401929203,Texas Southern,Texas State,False,63.7,85.0,21.3,0.968,Texas State,0.968,2026-12-19 01:03 AM,True,live,Final,55,102,True,25.7,2640,326
-2026-12-19,1:45 PM,401912714,Kentucky,North Carolina,True,74.5,74.2,-0.3,0.491,North Carolina,0.509,2026-12-18 11:49 PM,True,live,Final,105,74,True,-30.7,96,153
+2026-12-19,1:45 PM,401912714,Kentucky,North Carolina,True,74.2,74.5,0.3,0.509,North Carolina,0.509,2026-12-18 11:49 PM,True,live,Final,105,74,False,-31.3,96,153
 2026-12-19,2:00 PM,401902286,Georgia Tech,Butler,True,78.2,89.5,11.3,0.838,Butler,0.838,2026-12-19 01:46 PM,True,live,Final,68,76,True,-3.3,59,2086
 2026-12-19,2:00 PM,401911953,Georgia Southern,Arkansas State,False,79.6,93.6,14.0,0.889,Arkansas State,0.889,2026-12-19 01:32 PM,True,live,Final,69,93,True,10.0,290,2032
 2026-12-19,2:00 PM,401911954,James Madison,Southern Miss,False,82.2,74.1,-8.1,0.241,James Madison,0.759,2026-12-19 01:32 PM,True,live,Final,83,55,True,-19.9,256,2572
@@ -37,7 +37,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,2:00 PM,401921102,Rice,Denver,False,73.4,69.0,-4.5,0.349,Rice,0.651,2026-12-19 01:32 PM,True,live,Final,81,83,False,6.5,242,2172
 2026-12-19,2:00 PM,401922052,Morgan State,Longwood,False,72.6,89.2,16.6,0.925,Longwood,0.925,2026-12-19 01:32 PM,True,live,Final,68,90,True,5.4,2415,2344
 2026-12-19,2:30 PM,401918975,SMU,UNLV,True,85.1,78.8,-6.4,0.29,SMU,0.71,2026-12-19 01:32 PM,True,live,Final,73,68,True,1.4,2567,2439
-2026-12-19,2:30 PM,401920081,George Mason,Towson,True,61.2,64.3,3.0,0.604,George Mason,0.604,2026-12-19 01:32 PM,True,live,Final,66,56,False,-13.0,2244,119
+2026-12-19,2:30 PM,401920081,George Mason,Towson,True,64.3,61.2,-3.0,0.396,George Mason,0.604,2026-12-19 01:32 PM,True,live,Final,66,56,True,-7.0,2244,119
 2026-12-19,2:45 PM,401909735,West Virginia,Wake Forest,True,77.6,70.2,-7.4,0.261,West Virginia,0.739,2026-12-19 01:32 PM,True,live,Final,83,69,True,-6.6,277,154
 2026-12-19,3:00 PM,401911826,UNC Greensboro,East Tennessee State,False,67.5,74.5,7.0,0.729,East Tennessee State,0.729,2026-12-19 01:32 PM,True,live,Final,67,73,True,-1.0,2430,2193
 2026-12-19,3:00 PM,401911827,Western Carolina,Furman,False,72.6,79.8,7.2,0.734,Furman,0.734,2026-12-19 02:47 PM,True,live,Final,60,78,True,10.8,2717,231
@@ -81,4 +81,4 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-19,8:00 PM,401918081,Clemson,Cincinnati,True,65.1,75.0,10.0,0.807,Cincinnati,0.807,2026-12-19 07:55 PM,True,live,Final,50,63,True,3.0,228,2132
 2026-12-19,8:00 PM,401925870,Utah State,Tulsa,True,85.5,72.4,-13.1,0.126,Utah State,0.874,2026-12-19 07:55 PM,True,live,Final,80,69,True,2.1,328,202
 2026-12-19,9:00 PM,401909756,Baylor,Washington,True,78.2,71.1,-7.2,0.267,Baylor,0.733,2026-12-19 07:12 PM,True,live,Final,79,70,True,-1.8,239,264
-2026-12-19,9:00 PM,401921677,BYU,San Diego State,True,81.5,83.1,1.6,0.555,BYU,0.555,2026-12-19 08:54 PM,True,live,Final,69,70,True,-0.6,252,21
+2026-12-19,9:00 PM,401921677,BYU,San Diego State,True,83.1,81.5,-1.6,0.445,BYU,0.555,2026-12-19 08:54 PM,True,live,Final,69,70,False,2.6,252,21
