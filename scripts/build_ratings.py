@@ -180,6 +180,27 @@ def build_season(key, sport, season, now, teams):
         if row["home_d1"] and row["away_d1"] and row.get("date_local"):
             by_date.setdefault(row["date_local"], []).append(row)
 
+    def sides_swapped(row, game):
+        """ESPN sometimes swaps which team is listed home on a neutral court after we've locked a
+        prediction. Spot it by team id, or (for rows saved before this check) by the favorite's name
+        not matching the side the numbers favor."""
+        if str(row.get("home_id", "")) and str(row.get("away_id", "")):
+            if str(row["home_id"]) == str(game["away_id"]) and str(row["away_id"]) == str(game["home_id"]):
+                return True
+            if str(row["home_id"]) == str(game["home_id"]):
+                if row.get("home_team") == game["home_team"]:
+                    p = float(row.get("home_win_prob") or 0.5)
+                    fav = row.get("favorite")
+                    return p != 0.5 and ((fav == game["home_team"]) != (p > 0.5))
+        return False
+
+    def flip_sides(row):
+        r = dict(row)
+        r["home_pred"], r["away_pred"] = row.get("away_pred"), row.get("home_pred")
+        r["home_margin"] = round(-float(row["home_margin"]), 1)
+        r["home_win_prob"] = round(1 - float(row["home_win_prob"]), 3)
+        return r
+
     def predict(fobj, game):
         if fobj is None:
             return None
@@ -212,8 +233,12 @@ def build_season(key, sport, season, now, teams):
             started = game["completed"] or now >= start_time(game)
             if old and is_true(old.get("locked")):
                 row = dict(old)                          # locked: never change the prediction
+                if sides_swapped(row, game):
+                    row = flip_sides(row)                # ...but keep it with the right teams
             elif old and started:
                 row = dict(old, locked=True)             # tip-off passed: lock the last prediction
+                if sides_swapped(row, game):
+                    row = flip_sides(row)
             elif started:
                 pre, _ = fit_through(d - timedelta(days=1))  # never predicted live: fill in once
                 p = predict(pre, game)
