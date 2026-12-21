@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2026-12-30,11:00 AM,401925736,Toledo,Michigan,False,73.7,92.0,18.3,0.944,Michigan,0.944,2026-12-20 09:03 PM,False,live,Scheduled,,,,,2649,130
 2026-12-30,12:00 PM,401911837,Chattanooga,Western Carolina,False,74.2,73.6,-0.6,0.478,Chattanooga,0.522,2026-12-20 10:08 PM,False,live,Scheduled,,,,,236,2717
-2026-12-30,1:00 PM,401918097,Stanford,Notre Dame,False,67.4,74.0,6.6,0.717,Notre Dame,0.717,2026-12-20 11:13 PM,False,live,Scheduled,,,,,24,87
+2026-12-30,1:00 PM,401918097,Stanford,Notre Dame,False,67.3,74.0,6.6,0.718,Notre Dame,0.718,2026-12-21 12:12 AM,False,live,Scheduled,,,,,24,87
 2026-12-30,1:00 PM,401921271,Boston University,Loyola Maryland,False,73.1,60.7,-12.4,0.141,Boston University,0.859,2026-12-20 05:50 PM,False,live,Scheduled,,,,,104,2352
 2026-12-30,1:00 PM,401921291,Army,Holy Cross,False,67.9,68.0,0.1,0.504,Holy Cross,0.504,2026-12-20 11:13 PM,False,live,Scheduled,,,,,349,107
 2026-12-30,1:00 PM,401926066,New Haven,Nebraska,False,51.1,83.3,32.1,0.997,Nebraska,0.997,2026-12-20 10:08 PM,False,live,Scheduled,,,,,2441,158
@@ -13,7 +13,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-30,3:30 PM,401924926,American University,Lehigh,False,75.7,71.0,-4.7,0.342,American University,0.658,2026-12-20 11:13 PM,False,live,Scheduled,,,,,44,2329
 2026-12-30,5:00 PM,401911835,East Tennessee State,Mercer,False,74.1,75.7,1.6,0.554,Mercer,0.554,2026-12-20 09:03 PM,False,live,Scheduled,,,,,2193,2382
 2026-12-30,5:00 PM,401911836,Furman,VMI,False,79.5,73.2,-6.3,0.291,Furman,0.709,2026-12-20 09:03 PM,False,live,Scheduled,,,,,231,2678
-2026-12-30,5:00 PM,401911838,Tennessee Tech,Wofford,False,101.8,87.3,-14.5,0.103,Tennessee Tech,0.897,2026-12-20 10:08 PM,False,live,Scheduled,,,,,2635,2747
+2026-12-30,5:00 PM,401911838,Tennessee Tech,Wofford,False,101.8,87.3,-14.5,0.104,Tennessee Tech,0.896,2026-12-21 12:12 AM,False,live,Scheduled,,,,,2635,2747
 2026-12-30,5:00 PM,401919216,Northern Illinois,Youngstown State,False,77.5,73.0,-4.5,0.348,Northern Illinois,0.652,2026-12-20 09:03 PM,False,live,Scheduled,,,,,2459,2754
 2026-12-30,5:00 PM,401920581,St. John's,Providence,False,76.0,69.6,-6.4,0.29,St. John's,0.71,2026-12-20 07:43 PM,False,live,Scheduled,,,,,2599,2507
 2026-12-30,5:00 PM,401921892,USC,Purdue,False,73.7,69.4,-4.3,0.354,USC,0.646,2026-12-20 09:03 PM,False,live,Scheduled,,,,,30,2509
@@ -28,7 +28,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-30,6:00 PM,401927336,La Salle,Dayton,False,70.8,80.5,9.7,0.801,Dayton,0.801,2026-12-20 11:13 PM,False,live,Scheduled,,,,,2325,2168
 2026-12-30,6:00 PM,401927337,Rhode Island,Saint Joseph's,False,72.5,73.6,1.1,0.539,Saint Joseph's,0.539,2026-12-20 04:56 PM,False,live,Scheduled,,,,,227,2603
 2026-12-30,6:00 PM,401927338,Richmond,George Mason,False,68.4,74.4,6.0,0.699,George Mason,0.699,2026-12-20 07:43 PM,False,live,Scheduled,,,,,257,2244
-2026-12-30,6:00 PM,401927339,Saint Louis,Fordham,False,82.2,79.5,-2.7,0.406,Saint Louis,0.594,2026-12-20 11:13 PM,False,live,Scheduled,,,,,139,2230
+2026-12-30,6:00 PM,401927339,Saint Louis,Fordham,False,82.2,79.5,-2.7,0.407,Saint Louis,0.593,2026-12-21 12:12 AM,False,live,Scheduled,,,,,139,2230
 2026-12-30,6:30 PM,401918098,Duke,Georgia Tech,False,88.5,69.4,-19.0,0.049,Duke,0.951,2026-12-20 10:08 PM,False,live,Scheduled,,,,,150,59
 2026-12-30,6:30 PM,401927748,Tulane,UAB,False,79.7,78.8,-0.8,0.471,Tulane,0.529,2026-12-20 05:50 PM,False,live,Scheduled,,,,,2655,5
 2026-12-30,7:00 PM,401918099,Louisville,Virginia Tech,False,76.0,77.2,1.2,0.541,Virginia Tech,0.541,2026-12-20 09:03 PM,False,live,Scheduled,,,,,97,259
