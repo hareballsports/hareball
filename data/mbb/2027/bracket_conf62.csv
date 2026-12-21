@@ -1,0 +1,10 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,9,Tulane,8,Temple
+G2,First round,10,Tulsa,7,South Florida
+G3,Second round,,Winner of G1,5,North Texas
+G4,Second round,,Winner of G2,6,Rice
+G5,Quarterfinals,,Winner of G3,4,Memphis
+G6,Quarterfinals,,Winner of G4,3,Florida Atlantic
+G7,Semifinals,,Winner of G5,1,Charlotte
+G8,Semifinals,,Winner of G6,2,East Carolina
+Final,Championship,,Winner of G7,,Winner of G8

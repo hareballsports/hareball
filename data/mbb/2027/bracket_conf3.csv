@@ -1,0 +1,14 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,12,Saint Louis,13,St. Bonaventure
+G2,First round,11,Saint Joseph's,14,VCU
+G3,Second round,8,Loyola Chicago,9,Rhode Island
+G4,Second round,5,George Mason,,Winner of G1
+G5,Second round,7,La Salle,10,Richmond
+G6,Second round,6,George Washington,,Winner of G2
+G7,Quarterfinals,1,Davidson,,Winner of G3
+G8,Quarterfinals,,Winner of G4,4,Fordham
+G9,Quarterfinals,2,Dayton,,Winner of G5
+G10,Quarterfinals,,Winner of G6,3,Duquesne
+G11,Semifinals,,Winner of G7,,Winner of G8
+G12,Semifinals,,Winner of G9,,Winner of G10
+Final,Championship,,Winner of G11,,Winner of G12

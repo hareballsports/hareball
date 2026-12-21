@@ -1,0 +1,9 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,Play-in,8,Utah State,9,Washington State
+G2,First round,5,Oregon State,,Winner of G1
+G3,First round,6,San Diego State,7,Texas State
+G4,Quarterfinals,4,Gonzaga,,Winner of G2
+G5,Quarterfinals,3,Fresno State,,Winner of G3
+G6,Semifinals,1,Boise State,,Winner of G4
+G7,Semifinals,2,Colorado State,,Winner of G5
+Final,Championship,,Winner of G6,,Winner of G7

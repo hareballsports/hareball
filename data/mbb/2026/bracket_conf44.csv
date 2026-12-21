@@ -1,0 +1,12 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,8,UNLV,9,Wyoming
+G2,First round,5,Nevada,12,Air Force
+G3,First round,7,Colorado State,10,Fresno State
+G4,First round,6,Boise State,11,San José State
+G5,Quarterfinals,1,Utah State,,Winner of G1
+G6,Quarterfinals,,Winner of G2,4,Grand Canyon
+G7,Quarterfinals,2,San Diego State,,Winner of G3
+G8,Quarterfinals,,Winner of G4,3,New Mexico
+G9,Semifinals,,Winner of G5,,Winner of G6
+G10,Semifinals,,Winner of G7,,Winner of G8
+Final,Championship,,Winner of G9,,Winner of G10

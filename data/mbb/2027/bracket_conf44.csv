@@ -1,0 +1,10 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,9,UTEP,8,UNLV
+G2,First round,7,UC Davis,10,Wyoming
+G3,Quarterfinals,1,Air Force,,Winner of G1
+G4,Quarterfinals,5,New Mexico,4,Nevada
+G5,Quarterfinals,3,Hawai'i,6,San José State
+G6,Quarterfinals,2,Grand Canyon,,Winner of G2
+G7,Semifinals,,Winner of G3,,Winner of G4
+G8,Semifinals,,Winner of G5,,Winner of G6
+Final,Championship,,Winner of G7,,Winner of G8
