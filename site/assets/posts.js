@@ -6,7 +6,7 @@
   const BG = '#1B1F2A', HMUTED = '#B8BDC8', CARD = '#F7F7F9', LINE = '#D9DCE2', MUTED = '#5A6170';
   const ORANGE = '#F2A46E', TEAL = '#0E7C7B', DOWN = '#B4541A', LOCKED = '#D9661F';
   // Text in the bottom-right corner of every graphic (change it here, e.g. to the X handle)
-  const FOOTER = 'hareballsports.github.io/hareball';
+  const FOOTER = '@hareballcbb';
   const MARK = '<svg viewBox="56 18 128 164" width="40" height="51" aria-hidden="true"><g transform="translate(92 70) rotate(-12)"><ellipse rx="16" ry="44" fill="#A98467" stroke="#FFFFFF" stroke-width="7"></ellipse><path d="M-11.4 -31A16 44 0 0 1 11.4 -31Z" fill="#F3F4F6"></path></g><g transform="translate(148 70) rotate(14)"><ellipse rx="16" ry="44" fill="#A98467" stroke="#FFFFFF" stroke-width="7"></ellipse><path d="M-11.4 -31A16 44 0 0 1 11.4 -31Z" fill="#F3F4F6"></path></g><ellipse cx="120" cy="130" rx="54" ry="48" fill="#A98467" stroke="#FFFFFF" stroke-width="7"></ellipse><circle cx="101" cy="130" r="9" fill="#1B1F2A"></circle><circle cx="139" cy="130" r="9" fill="#1B1F2A"></circle><path d="M112 148Q120 143 128 148Q120 159 112 148Z" fill="#1B1F2A"></path></svg>';
   // Tournament tags, same colors as the site's game tags (HB.tagClass)
   const TAGS = {NCAA: ['#C2366B', '#F6DCE6'], NIT: ['#2F6BD8', '#DDE7FA'], Crown: ['#7A4FD0', '#E9E2F8'], CBI: ['#5A6170', '#E4E6EA']};
