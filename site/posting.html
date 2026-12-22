@@ -1,0 +1,325 @@
+<!doctype html>
+<!-- Posting page (unlisted): ready-made social media posts, one card per post with the image and a caption.
+     Not linked from the menu and hidden from search engines; bookmark it. The graphics are drawn in the
+     browser by assets/posts.js from the same data files as the rest of the site (scripts/build_site.py
+     writes posting.json; Today's Top Games is locked each morning by scripts/build_ratings.py). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hareball · Posting</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hareball.css">
+<script src="assets/common.js"></script>
+<script src="assets/posts.js"></script>
+<style>
+  .unlisted { font-size: 12px; font-weight: 800; letter-spacing: .5px; padding: 4px 10px; border-radius: 999px; background: var(--orange-soft); color: var(--orange); }
+  .post-sec { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+  .post-sec .sec-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .post-sec h2 { margin: 0; font-family: "Archivo Black", Inter, sans-serif; font-weight: 400; font-size: 24px; }
+  .post-row { display: flex; gap: 18px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; }
+  .post-card { flex: 0 0 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .post-card .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .post-card .ph strong { font-size: 18px; font-weight: 800; }
+  .post-card .when { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .pics { display: flex; gap: 8px; }
+  .pics .pic { flex: 1; min-width: 0; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #1B1F2A; position: relative; }
+  .pics .pic img { width: 100%; height: 100%; display: block; }
+  .pics .pic .fallback { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+  .pics .pic .wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #B8BDC8; font-size: 13px; }
+  .cap { width: 100%; min-height: 200px; resize: vertical; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); color: var(--text); padding: 12px 14px; font: 14px/1.5 Inter, sans-serif; }
+  .post-card .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .count.over { color: var(--bad); font-weight: 700; }
+  .not-today { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); padding: 12px 16px; border: 1px dashed var(--border); border-radius: 12px; }
+  .not-today b { font-weight: 700; }
+  .note { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wide">
+  <div class="page-head">
+    <div class="title">
+      <div style="display: flex; align-items: center; gap: 12px"><h1>Posting</h1><span class="unlisted">UNLISTED</span></div>
+      <div class="muted" style="max-width: 680px">Ready-made posts for the day. Copy the caption, download the image, post. Only posts that apply that day are shown; upset posts appear within an hour of the final.</div>
+    </div>
+    <div class="day-nav">
+      <button type="button" class="btn icon" id="prev" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <label class="sr-only" for="date">Date</label>
+      <input type="date" id="date" class="btn">
+      <button type="button" class="btn icon" id="next" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="btn" id="today">Today</button>
+    </div>
+  </div>
+
+  <section class="post-sec" aria-labelledby="nat-h">
+    <div class="sec-head"><h2 id="nat-h">National</h2><span class="note" id="nat-count" style="margin-left: auto"></span></div>
+    <div class="post-row" id="nat-row"><div class="note">Loading…</div></div>
+    <div class="not-today" id="nat-not" hidden></div>
+  </section>
+
+  <section class="post-sec" aria-labelledby="conf-h">
+    <div class="sec-head"><h2 id="conf-h">Conference</h2>
+      <label class="sr-only" for="conf">Conference</label><select id="conf" class="btn"></select>
+      <span class="note" id="conf-count" style="margin-left: auto"></span></div>
+    <div class="post-row" id="conf-row"></div>
+    <div class="not-today" id="conf-not" hidden></div>
+  </section>
+
+  <p class="note" style="margin-top: 24px">Images are 1080 × 1350 PNGs. Captions keep the site link out (X charges more for posts with links). You can edit a caption before copying it.</p>
+</main>
+<script>
+(function () {
+  HB.header('posting');
+  const $ = id => document.getElementById(id);
+  const P = window.HBPosts;
+  const state = {date: HB.param('d') || HB.today(), conf: HB.param('c') || savedConf() || '7'};
+  let SP, CUR, POST, DAYS = [], TEAMS = {};
+  let drawSeq = 0;
+
+  function savedConf() { try { return localStorage.getItem('hb-post-conf'); } catch (e) { return null; } }
+  const tags = {'Big Ten': ' #B1G', 'SEC': ' #SEC', 'ACC': ' #ACC', 'Big 12': ' #Big12', 'Big East': ' #BigEast'};
+  const weekday = iso => HB.parseDay(iso).toLocaleDateString('en-US', {weekday: 'long'});
+  const pctTxt = x => x >= 99.5 && x < 100 ? '>99%' : x > 0 && x < 0.5 ? '<1%' : Math.round(x) + '%';
+  const etTime = utc => new Date(utc).toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'});
+
+  // ---------------------------------------------------------------- cards
+  function card(row, o) {
+    // o: {title, when, htmls: [..], caption, files: [..]}
+    const el = document.createElement('div');
+    el.className = 'post-card';
+    el.innerHTML = `<div class="ph"><strong>${HB.esc(o.title)}</strong><span class="when">${HB.esc(o.when)}${o.htmls.length > 1 ? ' · ' + o.htmls.length + ' images' : ''}</span></div>
+      <div class="pics">${o.htmls.map(() => '<div class="pic"><div class="wait">Drawing…</div></div>').join('')}</div>
+      <textarea class="cap" aria-label="Caption for ${HB.esc(o.title)}"></textarea>
+      <div class="foot"><span class="count small muted"></span>
+        <span style="display: flex; gap: 8px"><button type="button" class="btn copy">Copy caption</button>
+        <button type="button" class="btn primary dl" disabled>${o.htmls.length > 1 ? 'Download all' : 'Download image'}</button></span></div>`;
+    row.appendChild(el);
+    const cap = el.querySelector('.cap'), count = el.querySelector('.count');
+    cap.value = o.caption;
+    const recount = () => { const n = [...cap.value].length; count.textContent = `${n} / 280 characters`; count.classList.toggle('over', n > 280); };
+    cap.addEventListener('input', recount); recount();
+    el.querySelector('.copy').addEventListener('click', e => {
+      const b = e.currentTarget;
+      navigator.clipboard.writeText(cap.value).then(() => { b.textContent = 'Copied!'; setTimeout(() => { b.textContent = 'Copy caption'; }, 1800); })
+        .catch(() => { cap.select(); b.textContent = 'Press Ctrl+C'; });
+    });
+    const blobs = [];
+    const pics = el.querySelectorAll('.pic');
+    const seq = drawSeq;
+    o.htmls.reduce((chain, html, i) => chain.then(() => P.png(html).then(b => {
+      if (seq !== drawSeq) return;
+      blobs[i] = b;
+      pics[i].innerHTML = `<img alt="${HB.esc(o.title)} graphic${o.htmls.length > 1 ? ' ' + (i + 1) : ''}" src="${URL.createObjectURL(b)}">`;
+    }).catch(() => {
+      // This browser can't turn the layout into a picture: show the layout itself, and say so
+      const w = pics[i].clientWidth || 348;
+      pics[i].innerHTML = `<div class="fallback" style="transform: scale(${w / P.W})">${html}</div>`;
+      el.querySelector('.dl').title = 'Downloading needs Chrome, Edge or Firefox';
+    })), Promise.resolve()).then(() => {
+      if (blobs.filter(Boolean).length === o.htmls.length) el.querySelector('.dl').disabled = false;
+    });
+    el.querySelector('.dl').addEventListener('click', () => {
+      blobs.forEach((b, i) => setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = o.files[i];
+        document.body.appendChild(a); a.click(); a.remove();
+      }, i * 400));
+    });
+  }
+  function notToday(el, items) {
+    el.hidden = !items.length;
+    el.innerHTML = items.length ? '<b>Not today:</b>' + items.map(x => `<span>${HB.esc(x)}</span>`).join('') : '';
+  }
+  const fileName = (kind, extra) => `hareball-${kind}-${state.date}${extra ? '-' + extra : ''}.png`;
+
+  // ---------------------------------------------------------------- national posts
+  function scoreGames(games) {
+    const n = CUR.teams || 365;
+    return games.filter(g => g.pred && g.away.rk && g.home.rk && g.start && g.away.d1 && g.home.d1).map(g => {
+      const avg = (g.away.rk + g.home.rk) / 2, fav = Math.max(g.pred.home_wp, 1 - g.pred.home_wp);
+      const ws = Math.round((0.7 * 100 * (1 - (avg - 1) / (n - 1)) + 0.3 * 100 * (1 - Math.abs(2 * fav - 1))) * 100) / 100;
+      return {g, ws, avg, t: new Date(g.start).getTime(), ark: g.away.rk, hrk: g.home.rk, ap_: g.pred.away, hp: g.pred.home, wp: g.pred.home_wp};
+    }).sort((a, b) => b.ws - a.ws || a.avg - b.avg || a.t - b.t);
+  }
+  function topGamesPost(day) {
+    const byId = {};
+    day.games.forEach(g => { byId[g.id] = g; });
+    const locked = POST.top[state.date];
+    let picks = locked
+      ? locked.map(r => byId[r[0]] && {g: byId[r[0]], ws: r[1], ark: r[2], hrk: r[3], ap_: r[4], hp: r[5], wp: r[6], avg: (r[2] + r[3]) / 2, t: new Date(byId[r[0]].start).getTime()}).filter(Boolean)
+      : scoreGames(day.games).slice(0, 10);
+    if (!picks.length) return null;
+    const best = picks[0];
+    picks = picks.slice().sort((a, b) => a.t - b.t || a.avg - b.avg);
+    const side = (s, rk, pred, wp) => ({name: s.name, rk, ap: s.ap, color: (TEAMS[s.id] || [])[1] || '#888888', pred, wp});
+    const games = picks.map(p => ({start: p.g.start, tv: p.g.tv, neutral: p.g.neutral, tag: p.g.tag,
+      away: side(p.g.away, p.ark, p.ap_, 1 - p.wp), home: side(p.g.home, p.hrk, p.hp, p.wp)}));
+    const g = best.g, vs = g.neutral ? 'vs.' : 'at';
+    const caption = `${weekday(state.date)}’s best college hoops, by Hareball Watch Score 🏀\n\n` +
+      `Headliner: ${g.away.name} ${vs} ${g.home.name} at ${etTime(g.start)} ET${g.tv ? ' on ' + g.tv : ''}.\n\nWhich one are you watching? #CBB`;
+    return {title: 'Today’s Top Games', when: locked ? 'Daily · locked this morning' : 'Daily', htmls: [P.topGames(state.date, games)],
+      caption, files: [fileName('top-games')]};
+  }
+  function upsetPost(u, day) {
+    const g = day.games.find(x => x.id === u.id);
+    if (!g || !g.pred) return null;
+    const homeWon = g.home.score > g.away.score;
+    const mk = (s, isHome, pred) => ({name: s.name, short: (TEAMS[s.id] || [s.name])[0], color: (TEAMS[s.id] || [])[1] || '#888888',
+      ap: s.ap, rk: s.rk, after: u.after[s.id], score: s.score, pred, home: isHome});
+    const home = mk(g.home, true, g.pred.home), away = mk(g.away, false, g.pred.away);
+    const win = homeWon ? home : away, lose = homeWon ? away : home;
+    const post = {kind: u.kind, date: state.date, wp: u.wp, place: u.place, total: u.total, neutral: g.neutral, tv: g.tv, win, lose};
+    const P_ = Math.round(u.wp * 100);
+    const prep = g.neutral ? 'against' : win.home ? 'against' : 'at';
+    const lname = (lose.ap ? 'No. ' + lose.ap + ' ' : '') + lose.name;
+    const jump = win.rk && win.after && win.rk - win.after > 0 ? `\n\n${win.name} jumps ${win.rk - win.after} spot${win.rk - win.after === 1 ? '' : 's'} to No. ${win.after} in the Hareball rankings.` : '';
+    const caption = u.kind === 'stunner'
+      ? `STUNNER 😳\n\n${win.name} had a ${P_}% chance ${prep} ${lname}. They won ${win.score}-${lose.score}.\n\n` +
+        `${u.place === 1 ? 'The biggest upset of the season' : 'The ' + ordinal(u.place) + '-biggest upset of the season'} by Hareball odds. Who saw it coming? #CBB`
+      : `UPSET ALERT 🚨\n\n${win.name} had a ${P_}% chance ${prep} ${lname}. They won ${win.score}-${lose.score}.${jump} #CBB`;
+    return {title: u.kind === 'stunner' ? 'Stunner' : 'Upset Alert', when: 'After the game', htmls: [P.upset(post)], caption,
+      files: [fileName(u.kind, (TEAMS[win === home ? g.home.id : g.away.id] || ['team'])[0].toLowerCase().replace(/[^a-z0-9]+/g, ''))]};
+  }
+  function ordinal(n) { const v = n % 100; return n + (v >= 11 && v <= 13 ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'})[n % 10] || 'th'); }
+  function top25Post() {
+    const list = POST.weekly[state.date];
+    if (!list) return null;
+    const colors = {};
+    list.forEach(x => { colors[x[1]] = (TEAMS[x[1]] || [])[1]; });
+    const riser = list.filter(x => x[7]).map(x => [x, x[7] - x[0]]).sort((a, b) => b[1] - a[1])[0];
+    const one = list[0];
+    const caption = `Hareball Top 25 📊\n\n${one[2]} ${one[7] === 1 ? 'stays' : 'moves up to'} No. 1.` +
+      (riser && riser[1] > 0 ? ` Biggest riser: ${riser[0][2]}, up ${riser[1]} to No. ${riser[0][0]}.` : '') + `\n\nWho's too high? #CBB`;
+    return {title: 'Hareball Top 25', when: 'Sundays', htmls: [P.top25(state.date, list, colors)], caption, files: [fileName('top-25')]};
+  }
+  function nextSunday(iso) {
+    const d = HB.parseDay(iso);
+    return HB.addDays(iso, (7 - d.getDay()) % 7 || 7);
+  }
+
+  async function renderNational() {
+    const row = $('nat-row'), not = [];
+    row.innerHTML = '';
+    const has = DAYS.some(d => d.date === state.date);
+    const day = has ? await HB.load(`${CUR.season}/days/${state.date}.json`) : {games: []};
+    const cards = [];
+    const tg = topGamesPost(day);
+    if (tg) cards.push(tg); else not.push('Today’s Top Games (no games)');
+    POST.upsets.filter(u => u.d === state.date).forEach(u => { const c = upsetPost(u, day); if (c) cards.push(c); });
+    if (!POST.upsets.some(u => u.d === state.date)) not.push('Upset Alerts (none' + (state.date >= HB.today() ? ' yet' : '') + ')');
+    const t25 = top25Post();
+    if (t25) cards.push(t25);
+    else not.push(HB.parseDay(state.date).getDay() === 0 ? 'Top 25 (not ready yet)' : `Top 25 (Sundays · next ${HB.shortMonthDay(nextSunday(state.date))})`);
+    cards.forEach(c => card(row, c));
+    if (!cards.length) row.innerHTML = '<div class="note">Nothing to post on this date.</div>';
+    $('nat-count').textContent = cards.length ? `${cards.length} post${cards.length === 1 ? '' : 's'} ready${cards.length > 3 ? ' · scroll sideways for more' : ''}` : '';
+    notToday($('nat-not'), not);
+  }
+
+  // ---------------------------------------------------------------- conference posts
+  async function renderConference() {
+    const row = $('conf-row'), not = [];
+    row.innerHTML = '';
+    $('conf-count').textContent = '';
+    if (state.date !== HB.today()) {
+      row.innerHTML = '<div class="note">Conference posts always use the latest numbers, so they are shown on today’s date only.</div>';
+      notToday($('conf-not'), []);
+      return;
+    }
+    let C;
+    try { C = await HB.load(`${CUR.season}/conf${state.conf}.json`); } catch (e) { C = null; }
+    const ol = C && C.outlook;
+    if (!C || !ol) {
+      row.innerHTML = '<div class="note">No outlook for this conference yet.</div>';
+      notToday($('conf-not'), []);
+      return;
+    }
+    const cards = [], ht = tags[C.name] || '';
+    const byPos = id => (C.standings.find(s => s.id === id) || {}).team || id;
+    if (C.left > 0) {
+      const T = ol.teams;
+      const fav = C.standings.map(s => [s, T[s.id]]).filter(x => x[1]).sort((a, b) => b[1].title[0] - a[1].title[0]);
+      const others = fav.slice(2).map(x => x[1].title[0]);
+      const capTR = `${C.name} Title Race 📈\n\n${fav[0][0].team} has a ${pctTxt(fav[0][1].title[0])} chance to win at least a share of the title. ` +
+        `${fav[1][0].team} is next at ${pctTxt(fav[1][1].title[0])}` + (others.length && Math.max(...others) < 10 ? `, and nobody else tops ${pctTxt(Math.max(...others))}.` : '.') +
+        `\n\nWho's your pick?${ht} #CBB`;
+      cards.push({title: `${C.name} Title Race`, when: 'Daily', htmls: [P.titleRace(state.date, C)], caption: capTR, files: [fileName(C.slug + '-title-race')]});
+      if (ol.scenarios && ol.scenarios.length) {
+        const s0 = ol.scenarios[0], N = ol.scenarios.length;
+        const htmls = P.finalScenarios(state.date, C);
+        cards.push({title: 'Final Scenarios', when: 'After each game', htmls,
+          caption: `The final ${N} scenario${N === 1 ? '' : 's'} in the ${C.name} 🧮\n\n${ol.remaining.length} game${ol.remaining.length === 1 ? '' : 's'} left. ` +
+            `The most likely ending (${s0.p.toFixed(1)}%) makes ${byPos(s0.order[0])} the 1 seed.\n\nWhat are you rooting for?${ht} #CBB`,
+          files: htmls.map((_, i) => fileName(C.slug + '-final-scenarios', i + 1))});
+      } else not.push('Final Scenarios (starts at 10 games left)');
+      cards.push({title: 'Where Every Team Can Finish', when: 'Weekly', htmls: [P.finish(state.date, C)],
+        caption: `Where can every ${C.name} team finish? 🎯\n\nChance of each ${C.name} Tournament seed, from ${ol.exact ? 'every remaining outcome' : ol.sims.toLocaleString('en-US') + ' simulations of the rest of the season'}.\n\nWhere does your team land?${ht} #CBB`,
+        files: [fileName(C.slug + '-finish')]});
+      if (C.rounds.length) not.push('Who Cuts Down the Nets? (once the regular season ends)');
+    } else if (C.rounds.length) {
+      // Conference tournament: eliminated teams (and teams that didn't qualify) drop off
+      const out = new Set();
+      (C.tourney || []).forEach(g => out.add(g.hs > g.as ? g.a : g.h));
+      const ci = C.rounds.length;
+      const alive = C.standings.map(s => s.id).filter(id => ol.teams[id] && (ol.teams[id].rounds[0] || 0) > 0 && !out.has(id))
+        .sort((a, b) => { for (let i = ci; i >= 0; i--) { const d = (ol.teams[b].rounds[i] || 0) - (ol.teams[a].rounds[i] || 0); if (Math.abs(d) > 1e-9) return d; } return 0; });
+      const champ = alive.length === 1 || alive.some(id => (ol.teams[id].rounds[ci] || 0) >= 99.95);
+      if (alive.length && !champ) {
+        const a = ol.teams[alive[0]].rounds[ci], b = alive[1] ? ol.teams[alive[1]].rounds[ci] : 0;
+        cards.push({title: 'Who Cuts Down the Nets?', when: 'Daily', htmls: [P.nets(state.date, C, alive)],
+          caption: `Who cuts down the nets at the ${C.name} Tournament? ✂️\n\n${byPos(alive[0])} is the favorite at ${pctTxt(a)}` +
+            (alive[1] ? `, then ${byPos(alive[1])} at ${pctTxt(b)}.` : '.') + `\n\nWho's your pick?${ht} #CBB`,
+          files: [fileName(C.slug + '-nets')]});
+      } else not.push('Who Cuts Down the Nets? (tournament over)');
+      not.push('Title Race, Final Scenarios, Where Every Team Can Finish (regular season over)');
+    } else {
+      not.push('Regular season over');
+    }
+    cards.forEach(c => card(row, c));
+    $('conf-count').textContent = cards.length ? `${cards.length} post${cards.length === 1 ? '' : 's'} ready${cards.length > 3 ? ' · scroll sideways for more' : ''}` : '';
+    if (!cards.length) row.innerHTML = '<div class="note">Nothing to post for this conference today.</div>';
+    notToday($('conf-not'), not);
+  }
+
+  // ---------------------------------------------------------------- page
+  function render() {
+    drawSeq += 1;
+    $('date').value = state.date;
+    HB.setParam('d', state.date === HB.today() ? '' : state.date);
+    renderNational().catch(() => { $('nat-row').innerHTML = '<div class="note">Could not load this date.</div>'; });
+    renderConference().catch(() => { $('conf-row').innerHTML = '<div class="note">Could not load this conference.</div>'; });
+  }
+  $('prev').addEventListener('click', () => { state.date = HB.addDays(state.date, -1); render(); });
+  $('next').addEventListener('click', () => { state.date = HB.addDays(state.date, 1); render(); });
+  $('today').addEventListener('click', () => { state.date = HB.today(); render(); });
+  $('date').addEventListener('change', e => { if (e.target.value) { state.date = e.target.value; render(); } });
+  $('conf').addEventListener('change', e => {
+    state.conf = e.target.value;
+    try { localStorage.setItem('hb-post-conf', state.conf); } catch (err) { /* private mode */ }
+    HB.setParam('c', state.conf === '7' ? '' : state.conf);
+    drawSeq += 1;
+    renderConference();
+  });
+
+  HB.meta().then(async m => {
+    SP = m.sports[HB.SPORT];
+    CUR = SP.seasons.find(s => s.season === SP.current) || SP.seasons[0];
+    [POST, DAYS] = await Promise.all([HB.load(`${CUR.season}/posting.json`), HB.load(`${CUR.season}/days.json`)]);
+    TEAMS = POST.teams;
+    const confs = (CUR.conferences || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+    if (!confs.some(c => c.id === state.conf)) state.conf = confs.some(c => c.id === '7') ? '7' : (confs[0] || {}).id;
+    $('conf').innerHTML = confs.map(c => `<option value="${HB.esc(c.id)}"${c.id === state.conf ? ' selected' : ''}>${HB.esc(c.name)}</option>`).join('');
+    render();
+    HB.footer(m);
+  }).catch(() => {
+    $('nat-row').innerHTML = '<div class="note">The Posting page has no data for this season yet.</div>';
+  });
+})();
+</script>
+</body>
+</html>

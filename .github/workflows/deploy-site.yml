@@ -48,7 +48,7 @@ jobs:
         # never mixes a new page with an old saved copy of the shared code.
         run: |
           v=$(git rev-parse --short HEAD)
-          sed -i -E "s#(assets/(common\.js|standings\.js|charts\.js|hareball\.css))\"#\1?v=$v\"#g" site/*.html
+          sed -i -E "s#(assets/(common\.js|standings\.js|charts\.js|posts\.js|hareball\.css))\"#\1?v=$v\"#g" site/*.html
           grep -o 'assets/[a-z]*\.\(js\|css\)?v=[0-9a-f]*' site/index.html
 
       - uses: actions/configure-pages@v5
