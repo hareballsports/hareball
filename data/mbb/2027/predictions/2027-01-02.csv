@@ -8,6 +8,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-02,11:00 AM,401921898,Rutgers,Purdue,False,73.6,76.9,3.3,0.612,Purdue,0.612,2026-12-21 10:00 PM,False,live,Scheduled,,,,,164,2509
 2027-01-02,11:00 AM,401922772,Kansas State,Baylor,False,68.4,81.9,13.5,0.88,Baylor,0.88,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2306,239
 2027-01-02,11:00 AM,401922774,Texas Tech,Cincinnati,False,62.6,63.8,1.2,0.543,Cincinnati,0.543,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2641,2132
+2027-01-02,11:30 AM,401927217,Duquesne,VCU,False,65.8,78.6,12.8,0.867,VCU,0.867,2026-12-21 09:02 PM,False,live,Scheduled,,,,,2184,2670
 2027-01-02,12:00 PM,401902308,Georgia,Ole Miss,False,66.4,78.5,12.1,0.853,Ole Miss,0.853,2026-12-21 09:02 PM,False,live,Scheduled,,,,,61,145
 2027-01-02,12:00 PM,401911839,Chattanooga,The Citadel,False,75.5,70.4,-5.2,0.327,Chattanooga,0.673,2026-12-21 10:00 PM,False,live,Scheduled,,,,,236,2643
 2027-01-02,12:00 PM,401911843,VMI,Western Carolina,False,68.8,71.8,3.0,0.604,Western Carolina,0.604,2026-12-21 11:59 PM,False,live,Scheduled,,,,,2678,2717
@@ -110,7 +111,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-02,6:00 PM,401917597,Santa Clara,Pacific,False,75.3,70.8,-4.5,0.347,Santa Clara,0.653,2026-12-21 09:02 PM,False,live,Scheduled,,,,,2541,279
 2027-01-02,6:00 PM,401917599,Denver,San Francisco,False,62.0,68.9,6.9,0.726,San Francisco,0.726,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2172,2539
 2027-01-02,6:00 PM,401917976,Jacksonville,Abilene Christian,False,72.8,75.7,3.0,0.601,Abilene Christian,0.601,2026-12-21 11:59 PM,False,live,Scheduled,,,,,294,2000
-2027-01-02,6:00 PM,401927217,Duquesne,VCU,False,65.8,78.6,12.8,0.867,VCU,0.867,2026-12-21 09:02 PM,False,live,Scheduled,,,,,2184,2670
 2027-01-02,7:00 PM,401911403,Grand Canyon,UC Davis,False,83.2,69.0,-14.3,0.108,Grand Canyon,0.892,2026-12-21 11:59 PM,False,live,Scheduled,,,,,2253,302
 2027-01-02,7:00 PM,401911537,New Mexico,UTEP,False,78.8,71.7,-7.1,0.268,New Mexico,0.732,2026-12-21 11:59 PM,False,live,Scheduled,,,,,167,2638
 2027-01-02,7:00 PM,401913435,Northern Colorado,Montana State,False,65.6,79.3,13.7,0.883,Montana State,0.883,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2458,147
