@@ -1,8 +1,8 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2026-12-22,10:59 PM,401925666,Alabama State,Hawai'i,False,59.8,73.8,13.9,0.887,Hawai'i,0.887,2026-12-21 11:59 PM,False,live,Scheduled,,,,,2011,62
-2026-12-22,11:00 AM,401911387,Charleston Southern,IU Indianapolis,False,76.6,79.4,2.8,0.596,IU Indianapolis,0.596,2026-12-21 10:00 PM,True,live,Scheduled,,,,,2127,85
-2026-12-22,11:00 AM,401918460,Coastal Carolina,William & Mary,False,75.5,83.9,8.3,0.765,William & Mary,0.765,2026-12-21 11:59 PM,True,live,Scheduled,,,,,324,2729
-2026-12-22,11:00 AM,401919013,Western Kentucky,Tulane,True,82.9,71.7,-11.3,0.164,Western Kentucky,0.836,2026-12-21 11:02 PM,True,live,In Progress,,,,,98,2655
+2026-12-22,11:00 AM,401911387,Charleston Southern,IU Indianapolis,False,76.6,79.4,2.8,0.596,IU Indianapolis,0.596,2026-12-21 10:00 PM,True,live,Halftime,,,,,2127,85
+2026-12-22,11:00 AM,401918460,Coastal Carolina,William & Mary,False,75.5,83.9,8.3,0.765,William & Mary,0.765,2026-12-21 11:59 PM,True,live,Halftime,,,,,324,2729
+2026-12-22,11:00 AM,401919013,Western Kentucky,Tulane,True,82.9,71.7,-11.3,0.164,Western Kentucky,0.836,2026-12-21 11:02 PM,True,live,Halftime,,,,,98,2655
 2026-12-22,12:00 PM,401918965,Alabama A&M,NC State,False,63.7,85.5,21.8,0.971,NC State,0.971,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2010,152
 2026-12-22,12:00 PM,401921759,Towson,UCF,False,67.4,76.4,9.0,0.784,UCF,0.784,2026-12-21 09:02 PM,False,live,Scheduled,,,,,119,2116
 2026-12-22,12:00 PM,401921807,Sacred Heart,Kentucky,False,65.9,93.8,27.9,0.992,Kentucky,0.992,2026-12-21 11:59 PM,False,live,Scheduled,,,,,2529,96
