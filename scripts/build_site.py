@@ -11,6 +11,7 @@ Nothing here is saved back to the repository: the files are rebuilt from data/ o
   site/data/<sport>/<season>/days.json        every game day with its game count
   site/data/<sport>/<season>/days/<date>.json every game that day with predictions and results
   site/data/<sport>/<season>/postseason.json  NCAA Tournament, NIT, Crown, CBI brackets and odds
+  site/data/<sport>/<season>/posting.json     the Posting page: locked Top Games, upsets, Sunday Top 25s
 
 Finished seasons stay in the season picker for good, using their final ratings.csv.
 """
@@ -25,7 +26,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import conferences, config, formats, postseason, publish, seasons, simulate, storage  # noqa: E402
+from hareball import conferences, config, formats, posting, postseason, publish, seasons, simulate, storage  # noqa: E402
 from hareball.simulate import Model  # noqa: E402
 from hareball.standings import is_conference_game  # noqa: E402
 import site_teams  # noqa: E402  (same folder)
@@ -229,6 +230,77 @@ def build_days(key, season, games, ratings_rows, teams, published, out_dir):
         index.append({"date": d, "games": len(rows), "final": sum(1 for r in rows if r["final"])})
     write_json(out_dir / "days.json", index)
     return index
+
+
+# ---------------------------------------------------------------- posting page
+
+def posting_json(key, season, games, preds, ratings_rows, teams):
+    """Data for the Posting page's national posts (the conference posts read conf<id>.json)."""
+    sdir = storage.sport_dir(key) / str(season)
+    hist = sdir / "ratings_history"
+    snap_dates = sorted(p.stem for p in hist.glob("*.csv")) if hist.exists() else []
+    snaps = {}
+
+    def snap(d):
+        if d not in snaps:
+            snaps[d] = read_csv(hist / f"{d}.csv") if d in snap_dates else None
+        return snaps[d]
+
+    ranks = RankBook(key, season, ratings_rows)
+    current = {r["team_id"]: num(r["rank"], int) for r in ratings_rows}
+
+    # Today's Top Games, as locked each morning by build_ratings.py
+    top = {}
+    tdir = sdir / "top_games"
+    for p in sorted(tdir.glob("*.csv")) if tdir.exists() else []:
+        top[p.stem] = [[r["game_id"], num(r["watch_score"]), num(r["away_rank"], int), num(r["home_rank"], int),
+                        num(r["away_pred"]), num(r["home_pred"]), num(r["home_win_prob"])] for r in read_csv(p)]
+
+    # Upsets: every finished game with a locked pregame prediction, ranked by the winner's chance
+    done = []
+    for gid, pr in preds.items():
+        g = games.get(gid)
+        if not g or not g.get("completed") or pr.get("correct", "") == "" or not is_true(pr.get("locked")):
+            continue
+        hwp = num(pr.get("home_win_prob"))
+        hs, as_ = num(g.get("home_score"), int), num(g.get("away_score"), int)
+        if hwp is None or hs is None or as_ is None or hs == as_:
+            continue
+        home_won = hs > as_
+        done.append((game_day(g), hwp if home_won else 1 - hwp, g, home_won))
+    upsets = []
+    for d, wp, g, home_won in done:
+        win, lose = ("home", "away") if home_won else ("away", "home")
+        before = ranks.on(d)
+        kind = posting.upset_kind(wp, before.get(g[f"{lose}_id"]), num(g.get(f"{lose}_ap"), int))
+        if not kind:
+            continue
+        so_far = [x for x in done if x[0] <= d]
+        after_rows = snap(d)
+        after = {r["team_id"]: num(r["rank"], int) for r in after_rows} if after_rows else current
+        upsets.append({"d": d, "id": g["game_id"], "kind": kind, "wp": round(wp, 3),
+                       "place": 1 + sum(1 for x in so_far if x[1] < wp), "total": len(so_far),
+                       "after": {g[f"{s}_id"]: after.get(g[f"{s}_id"]) for s in (win, lose)}})
+    upsets.sort(key=lambda u: (u["d"], u["wp"]))
+
+    # Sunday Top 25: ratings through Saturday, with the change since the Sunday before
+    weekly = {}
+    for d in snap_dates:
+        day = date.fromisoformat(d)
+        if day.weekday() != 5:          # Saturday's end-of-day snapshot = the Sunday ranking
+            continue
+        rows = sorted(snap(d), key=lambda r: num(r["rank"], int))[:25]
+        prev_rows = snap((day - timedelta(days=7)).isoformat())
+        prev = {r["team_id"]: num(r["rank"], int) for r in prev_rows} if prev_rows else {}
+        weekly[(day + timedelta(days=1)).isoformat()] = [
+            [num(r["rank"], int), r["team_id"], r["team"], conf_name(r["conf_id"], season, r.get("conference", "")),
+             num(r["d1_w"], int), num(r["d1_l"], int), num(r["adj_em"]), prev.get(r["team_id"])] for r in rows]
+
+    return {"season": season, "teams": {t: [v.get("abbreviation") or v.get("team", ""), "#" + (v.get("color") or "5A6170")]
+                                        for t, v in teams.items()},
+            "top": top, "upsets": upsets, "weekly": weekly,
+            "rules": {"upset": posting.UPSET_MAX_CHANCE, "stunner": posting.STUNNER_MAX_CHANCE,
+                      "loser_rank": posting.UPSET_LOSER_MAX_RANK}}
 
 
 # ---------------------------------------------------------------- conference page
@@ -533,6 +605,8 @@ def main():
                 days = build_days(key, season, games, read_csv(sdir / "ratings.csv"), teams,
                                   rk["published"], out_dir)
                 entry["days"] = len(days)
+                write_json(out_dir / "posting.json",
+                           posting_json(key, season, games, preds, read_csv(sdir / "ratings.csv"), teams))
             # Conference pages: live for the current season; final standings, chart and bracket for past ones
             hub, entry["conferences"] = [], []
             for cid in conf_ids:

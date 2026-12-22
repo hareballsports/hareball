@@ -5,6 +5,7 @@ For each kept season this writes (under data/<sport>/<season>/):
   ratings_meta.json              settings used, publish date, whether ratings are public yet
   ratings_history/<date>.csv     the ratings as of the end of each day
   predictions/<date>.csv         every Division I game on that date with its prediction and result
+  top_games/<date>.csv           Today's Top Games for the Posting page, locked at the first run after 5 AM
 
 Snapshots and predictions are saved, not recalculated later:
   - A day's ratings snapshot keeps updating until 5 AM the next morning (to catch late West Coast
@@ -29,7 +30,7 @@ from scipy.stats import norm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import config, publish, seasons, storage  # noqa: E402
+from hareball import config, posting, publish, seasons, storage  # noqa: E402
 from hareball.model import build_game_table, fit, frames, is_connected, settings_from_config  # noqa: E402
 
 LOCAL = ZoneInfo(config.TIMEZONE)
@@ -271,6 +272,10 @@ def build_season(key, sport, season, now, teams):
             out.append(row)
         if out:
             changed_files += write_if_changed(path, PRED_FIELDS, out)
+
+    # ---- Today's Top Games for the Posting page: picked once each morning, then never changed
+    if start <= today <= end:
+        posting.lock_top_games(sdir, {r["game_id"]: r for r in games_rows}, now, LOCAL)
 
     summary = {"season": seasons.label(sport, season), "published": meta["published"],
                "publish_date": meta["publish_date"], "snapshots_written": new_snapshots,
