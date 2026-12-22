@@ -1,10 +1,10 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-03-01,11:00 PM,401911450,Nevada,Air Force,False,99.7,82.4,-17.3,0.066,Nevada,0.934,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2440,2005
+2027-03-01,11:00 PM,401911450,Nevada,Air Force,False,99.7,82.4,-17.4,0.066,Nevada,0.934,2026-12-21 11:02 PM,False,live,Scheduled,,,,,2440,2005
 2027-03-01,11:00 PM,401911490,UTEP,San José State,False,74.6,75.2,0.5,0.519,San José State,0.519,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2638,23
 2027-03-01,11:00 PM,401921058,Jackson State,Arkansas-Pine Bluff,False,78.1,67.9,-10.2,0.188,Jackson State,0.812,2026-12-21 09:02 PM,False,live,Scheduled,,,,,2296,2029
 2027-03-01,11:00 PM,401925679,Alabama State,Southern,False,73.6,80.5,6.9,0.725,Southern,0.725,2026-12-21 07:20 PM,False,live,Scheduled,,,,,2011,2582
-2027-03-01,6:00 PM,401918238,Virginia,Duke,False,74.0,76.5,2.6,0.589,Duke,0.589,2026-12-21 10:00 PM,False,live,Scheduled,,,,,258,150
-2027-03-01,6:00 PM,401924993,Houston Christian,Lamar,False,86.1,88.8,2.7,0.594,Lamar,0.594,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2277,2320
+2027-03-01,6:00 PM,401918238,Virginia,Duke,False,74.0,76.5,2.6,0.588,Duke,0.588,2026-12-21 11:02 PM,False,live,Scheduled,,,,,258,150
+2027-03-01,6:00 PM,401924993,Houston Christian,Lamar,False,86.1,88.8,2.7,0.593,Lamar,0.593,2026-12-21 11:02 PM,False,live,Scheduled,,,,,2277,2320
 2027-03-01,6:00 PM,401925769,Howard,Coppin State,False,68.6,61.6,-7.0,0.27,Howard,0.73,2026-12-21 09:02 PM,False,live,Scheduled,,,,,47,2154
 2027-03-01,6:00 PM,401925855,Maryland Eastern Shore,North Carolina Central,False,56.2,63.4,7.2,0.734,North Carolina Central,0.734,2026-12-21 09:02 PM,False,live,Scheduled,,,,,2379,2428
 2027-03-01,6:00 PM,401925912,Morgan State,Norfolk State,False,69.3,76.5,7.2,0.735,Norfolk State,0.735,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2415,2450
@@ -13,9 +13,9 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-03-01,6:30 PM,401925009,Incarnate Word,Stephen F. Austin,False,64.5,77.4,12.9,0.869,Stephen F. Austin,0.869,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2916,2617
 2027-03-01,6:30 PM,401925046,LSU New Orleans,McNeese,False,69.2,85.5,16.3,0.922,McNeese,0.922,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2443,2377
 2027-03-01,7:00 PM,401913520,Eastern Washington,Weber State,False,83.7,81.6,-2.1,0.428,Eastern Washington,0.572,2026-12-21 10:00 PM,False,live,Scheduled,,,,,331,2692
-2027-03-01,7:00 PM,401913524,Northern Arizona,Northern Colorado,False,78.4,73.4,-5.0,0.333,Northern Arizona,0.667,2026-12-21 10:00 PM,False,live,Scheduled,,,,,2464,2458
-2027-03-01,7:30 PM,401913522,Montana,Southern Utah,False,68.2,64.5,-3.7,0.375,Montana,0.625,2026-12-21 09:02 PM,False,live,Scheduled,,,,,149,253
-2027-03-01,8:00 PM,401913521,Idaho,Idaho State,False,75.6,72.4,-3.1,0.392,Idaho,0.608,2026-12-21 10:00 PM,False,live,Scheduled,,,,,70,304
-2027-03-01,8:00 PM,401913523,Montana State,Utah Tech,False,78.1,72.4,-5.8,0.308,Montana State,0.692,2026-12-21 10:00 PM,False,live,Scheduled,,,,,147,3101
+2027-03-01,7:00 PM,401913524,Northern Arizona,Northern Colorado,False,78.4,73.4,-5.0,0.332,Northern Arizona,0.668,2026-12-21 11:02 PM,False,live,Scheduled,,,,,2464,2458
+2027-03-01,7:30 PM,401913522,Montana,Southern Utah,False,68.2,64.5,-3.7,0.374,Montana,0.626,2026-12-21 11:02 PM,False,live,Scheduled,,,,,149,253
+2027-03-01,8:00 PM,401913521,Idaho,Idaho State,False,75.6,72.4,-3.2,0.392,Idaho,0.608,2026-12-21 11:02 PM,False,live,Scheduled,,,,,70,304
+2027-03-01,8:00 PM,401913523,Montana State,Utah Tech,False,78.1,72.3,-5.8,0.307,Montana State,0.693,2026-12-21 11:02 PM,False,live,Scheduled,,,,,147,3101
 2027-03-01,8:00 PM,401920527,Iowa State,Kansas,False,66.8,75.0,8.3,0.764,Kansas,0.764,2026-12-21 09:02 PM,False,live,Scheduled,,,,,66,2305
 2027-03-01,8:00 PM,401925087,UT Rio Grande Valley,Northwestern State,False,60.8,64.9,4.0,0.638,Northwestern State,0.638,2026-12-21 10:00 PM,False,live,Scheduled,,,,,292,2466
