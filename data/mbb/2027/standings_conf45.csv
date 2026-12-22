@@ -9,5 +9,5 @@ position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,
 8,,2174,Detroit Mercy,1,1,0.500,1,2-9,1-9,"Tied at 1-1 with Cleveland State, Green Bay, Wright State; record vs Division I 1-9",False
 9,,2870,Purdue Fort Wayne,0,2,0.000,2,7-6,4-6,"Tied at 0-2 with Milwaukee, Oakland, Robert Morris; record vs Division I 4-6",False
 10,,2523,Robert Morris,0,2,0.000,2,3-10,2-10,"Tied at 0-2 with Milwaukee, Oakland, Purdue Fort Wayne; record vs Division I 2-10",False
-11,,270,Milwaukee,0,2,0.000,2,2-11,1-11,"Tied at 0-2 with Oakland, Purdue Fort Wayne, Robert Morris; record vs Division I 1-11",False
-12,,2473,Oakland,0,2,0.000,2,1-12,1-12,"Tied at 0-2 with Milwaukee, Purdue Fort Wayne, Robert Morris; record vs Division I 1-12",False
+11,,270,Milwaukee,0,2,0.000,2,2-12,1-12,"Tied at 0-2 with Oakland, Purdue Fort Wayne, Robert Morris; record vs Division I 1-12; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
+12,,2473,Oakland,0,2,0.000,2,1-12,1-12,"Tied at 0-2 with Milwaukee, Purdue Fort Wayne, Robert Morris; record vs Division I 1-12; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
