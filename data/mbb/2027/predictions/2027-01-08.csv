@@ -1,11 +1,11 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-08,11:00 PM,401911481,UNLV,San José State,False,81.6,79.6,-2.0,0.432,UNLV,0.568,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2439,23
 2027-01-08,11:00 PM,401925661,Alabama A&M,Alcorn State,False,79.5,76.3,-3.2,0.389,Alabama A&M,0.611,2026-12-22 10:03 PM,False,live,Scheduled,,,,,2010,2016
-2027-01-08,11:00 PM,401925741,Prairie View A&M,Mississippi Valley State,False,68.1,69.5,1.5,0.55,Mississippi Valley State,0.55,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2504,2400
+2027-01-08,11:00 PM,401925741,Prairie View A&M,Mississippi Valley State,False,68.1,69.5,1.5,0.551,Mississippi Valley State,0.551,2026-12-23 01:24 AM,False,live,Scheduled,,,,,2504,2400
 2027-01-08,11:00 PM,401925846,Maryland Eastern Shore,Howard,False,52.9,70.6,17.7,0.938,Howard,0.938,2026-12-22 10:03 PM,False,live,Scheduled,,,,,2379,47
 2027-01-08,11:00 PM,401928365,Florida A&M,Southern,False,70.2,86.8,16.6,0.925,Southern,0.925,2026-12-22 11:04 PM,False,live,Scheduled,,,,,50,2582
 2027-01-08,11:00 PM,401928402,Texas Southern,Arkansas-Pine Bluff,False,82.2,72.3,-9.9,0.194,Texas Southern,0.806,2026-12-22 11:04 PM,False,live,Scheduled,,,,,2640,2029
-2027-01-08,12:00 PM,401919841,Wagner,New Haven,False,57.8,56.8,-1.0,0.465,Wagner,0.535,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2681,2441
+2027-01-08,12:00 PM,401919841,Wagner,New Haven,False,57.8,56.8,-1.0,0.466,Wagner,0.534,2026-12-23 01:24 AM,False,live,Scheduled,,,,,2681,2441
 2027-01-08,5:30 PM,401921199,Iona,Niagara,False,71.7,66.4,-5.3,0.324,Iona,0.676,2026-12-22 11:58 PM,False,live,Scheduled,,,,,314,315
 2027-01-08,6:00 PM,401911081,Miami (OH),Akron,False,73.5,76.1,2.6,0.589,Akron,0.589,2026-12-22 11:04 PM,False,live,Scheduled,,,,,193,2006
 2027-01-08,6:00 PM,401911085,Buffalo,Toledo,False,70.7,72.8,2.1,0.571,Toledo,0.571,2026-12-22 11:04 PM,False,live,Scheduled,,,,,2084,2649
@@ -15,12 +15,12 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-08,6:00 PM,401919836,Stonehill,Mercyhurst,False,63.0,64.5,1.5,0.552,Mercyhurst,0.552,2026-12-22 11:04 PM,False,live,Scheduled,,,,,284,2385
 2027-01-08,6:00 PM,401920286,Saint Peter's,Canisius,False,64.5,61.3,-3.2,0.392,Saint Peter's,0.608,2026-12-22 10:03 PM,False,live,Scheduled,,,,,2612,2099
 2027-01-08,6:00 PM,401920931,Mount St. Mary's,Rider,False,70.3,71.9,1.6,0.554,Rider,0.554,2026-12-22 11:58 PM,False,live,Scheduled,,,,,116,2520
-2027-01-08,6:00 PM,401921908,USC,Rutgers,False,81.5,76.2,-5.2,0.324,USC,0.676,2026-12-22 11:58 PM,False,live,Scheduled,,,,,30,164
+2027-01-08,6:00 PM,401921908,USC,Rutgers,False,81.5,76.2,-5.2,0.325,USC,0.675,2026-12-23 01:24 AM,False,live,Scheduled,,,,,30,164
 2027-01-08,6:00 PM,401924784,Quinnipiac,Manhattan,False,72.0,76.4,4.4,0.65,Manhattan,0.65,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2514,2363
 2027-01-08,6:00 PM,401924800,Marist,Merrimack,False,53.5,61.7,8.3,0.764,Merrimack,0.764,2026-12-22 11:04 PM,False,live,Scheduled,,,,,2368,2771
 2027-01-08,6:00 PM,401924879,Sacred Heart,Siena,False,87.1,104.3,17.2,0.933,Siena,0.933,2026-12-22 10:03 PM,False,live,Scheduled,,,,,2529,2561
 2027-01-08,7:00 PM,401921907,Purdue,Michigan,False,79.3,81.0,1.6,0.557,Michigan,0.557,2026-12-22 11:04 PM,False,live,Scheduled,,,,,2509,130
 2027-01-08,7:00 PM,401922536,Illinois State,Belmont,False,71.1,68.0,-3.1,0.394,Illinois State,0.606,2026-12-22 11:04 PM,False,live,Scheduled,,,,,2287,2057
 2027-01-08,7:00 PM,401922537,UIC,Valparaiso,False,70.2,71.1,0.9,0.533,Valparaiso,0.533,2026-12-22 11:04 PM,False,live,Scheduled,,,,,82,2674
-2027-01-08,8:00 PM,401911424,Hawai'i,Nevada,False,65.1,79.1,14.1,0.889,Nevada,0.889,2026-12-22 11:58 PM,False,live,Scheduled,,,,,62,2440
+2027-01-08,8:00 PM,401911424,Hawai'i,Nevada,False,65.6,79.9,14.2,0.892,Nevada,0.892,2026-12-23 01:24 AM,False,live,Scheduled,,,,,62,2440
 2027-01-08,8:00 PM,401927649,UAB,Wichita State,False,69.2,87.2,18.0,0.941,Wichita State,0.941,2026-12-22 11:04 PM,False,live,Scheduled,,,,,5,2724

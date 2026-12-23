@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-14,10:00 AM,401913285,UAlbany,NJIT,False,68.5,70.4,1.8,0.564,NJIT,0.564,2026-12-22 11:58 PM,False,live,Scheduled,,,,,399,2885
 2027-01-14,2:00 PM,401911988,Marshall,Georgia State,False,76.4,75.4,-1.0,0.464,Marshall,0.536,2026-12-22 10:03 PM,False,live,Scheduled,,,,,276,2247
-2027-01-14,5:00 PM,401905410,North Florida,West Florida,False,82.9,75.1,-7.7,0.25,North Florida,0.75,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2454,2697
+2027-01-14,5:00 PM,401905410,North Florida,West Florida,False,82.8,75.1,-7.7,0.251,North Florida,0.749,2026-12-23 01:24 AM,False,live,Scheduled,,,,,2454,2697
 2027-01-14,5:00 PM,401913283,UMBC,Bryant,False,63.0,69.2,6.1,0.704,Bryant,0.704,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2378,2803
 2027-01-14,5:00 PM,401913284,Vermont,New Hampshire,False,67.4,66.8,-0.6,0.478,Vermont,0.522,2026-12-22 11:04 PM,False,live,Scheduled,,,,,261,160
 2027-01-14,5:00 PM,401913286,Binghamton,UMass Lowell,False,64.6,71.5,6.9,0.727,UMass Lowell,0.727,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2066,2349
@@ -27,7 +27,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-14,6:00 PM,401927766,Oregon State,Texas State,False,79.0,81.3,2.3,0.578,Texas State,0.578,2026-12-22 11:58 PM,False,live,Scheduled,,,,,204,326
 2027-01-14,6:30 PM,401905623,Kennesaw State,Sam Houston,False,72.4,79.4,7.0,0.729,Sam Houston,0.729,2026-12-22 11:58 PM,False,live,Scheduled,,,,,338,2534
 2027-01-14,6:30 PM,401911989,Arkansas State,Louisiana Tech,False,73.1,74.2,1.2,0.54,Louisiana Tech,0.54,2026-12-22 11:04 PM,False,live,Scheduled,,,,,2032,2348
-2027-01-14,6:30 PM,401911990,South Alabama,UL Monroe,False,70.0,69.3,-0.7,0.474,South Alabama,0.526,2026-12-22 11:04 PM,False,live,Scheduled,,,,,6,2433
+2027-01-14,6:30 PM,401911990,South Alabama,UL Monroe,False,70.1,69.3,-0.7,0.475,South Alabama,0.525,2026-12-23 01:24 AM,False,live,Scheduled,,,,,6,2433
 2027-01-14,6:30 PM,401919242,Youngstown State,Green Bay,False,73.7,75.7,2.0,0.568,Green Bay,0.568,2026-12-22 11:04 PM,False,live,Scheduled,,,,,2754,2739
 2027-01-14,7:00 PM,401905408,Stetson,Lipscomb,False,82.6,85.8,3.1,0.607,Lipscomb,0.607,2026-12-22 10:03 PM,False,live,Scheduled,,,,,56,288
 2027-01-14,7:00 PM,401905705,Oral Roberts,North Dakota,False,79.9,75.4,-4.5,0.347,Oral Roberts,0.653,2026-12-22 11:58 PM,False,live,Scheduled,,,,,198,155
@@ -48,7 +48,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-14,8:00 PM,401927765,Colorado State,San Diego State,False,71.2,84.4,13.3,0.876,San Diego State,0.876,2026-12-22 11:58 PM,False,live,Scheduled,,,,,36,21
 2027-01-14,9:00 PM,401913449,Weber State,Portland State,False,76.3,90.9,14.6,0.898,Portland State,0.898,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2692,2502
 2027-01-14,9:00 PM,401917410,Cal Poly,Sacramento State,False,82.0,81.5,-0.5,0.482,Cal Poly,0.518,2026-12-22 11:58 PM,False,live,Scheduled,,,,,13,16
-2027-01-14,9:00 PM,401917412,UC Irvine,California Baptist,False,80.3,67.5,-12.7,0.134,UC Irvine,0.866,2026-12-22 11:58 PM,False,live,Scheduled,,,,,300,2856
-2027-01-14,9:00 PM,401917413,UC San Diego,UC Riverside,False,76.1,81.5,5.5,0.682,UC Riverside,0.682,2026-12-22 11:58 PM,False,live,Scheduled,,,,,28,27
-2027-01-14,9:00 PM,401917414,Cal State Bakersfield,Cal State Fullerton,False,79.2,85.3,6.1,0.703,Cal State Fullerton,0.703,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2934,2239
+2027-01-14,9:00 PM,401917412,UC Irvine,California Baptist,False,80.2,67.5,-12.7,0.135,UC Irvine,0.865,2026-12-23 01:24 AM,False,live,Scheduled,,,,,300,2856
+2027-01-14,9:00 PM,401917413,UC San Diego,UC Riverside,False,76.1,81.6,5.5,0.682,UC Riverside,0.682,2026-12-23 01:24 AM,False,live,Scheduled,,,,,28,27
+2027-01-14,9:00 PM,401917414,Cal State Bakersfield,Cal State Fullerton,False,79.2,85.3,6.2,0.704,Cal State Fullerton,0.704,2026-12-23 01:24 AM,False,live,Scheduled,,,,,2934,2239
 2027-01-14,9:00 PM,401917415,Cal State Northridge,Long Beach State,False,81.2,79.7,-1.5,0.448,Cal State Northridge,0.552,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2463,299
