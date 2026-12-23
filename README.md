@@ -83,10 +83,11 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/predictions/<date>.csv` | Each game's prediction (locked at tip-off) and result |
 | `data/<sport>/<season>/top_games/<date>.csv` | Today's Top Games for the Posting page, picked once at the first run after 5 AM Central and never changed |
 | `hareball/posting.py` | Posting page rules: Watch Score, Top Games lock, upset limits (25% Upset Alert, under 10% Stunner, loser top 100 or AP ranked) |
+| `hareball/flags.py` | Posting page "Conferences to watch" flags: saves each day's clinches/eliminations (`data/<sport>/<season>/watch_log.csv`) and title odds (`title_odds.csv`, last 8 days) after the outlooks run; Title Swing = 20+ points since yesterday |
 | `site/assets/posts.js` | Draws each social graphic and turns it into a 1080×1350 PNG in the browser |
-| `tests/posting_check.py` | Checks Watch Score, upset labels and that the Top Games list locks once each morning |
+| `tests/posting_check.py` | Checks Watch Score, upset labels, that the Top Games list locks once each morning, the Conferences to watch flags, and the 2025-26 Big Ten and A-10 brackets and champions |
 | `data/inputs/` | A copy of the Sheet's Overrides tab |
-| `site/` | The website: `index.html` (Rankings), `conferences.html` (every conference: strength boxplot and cards), `conference.html` (one page per conference, `?c=`; the old `bigten.html` sends visitors there), `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), `postseason.html` (NCAA Tournament, NIT, Crown, CBI; in the menu from Selection Sunday), `posting.html` (unlisted, not in the menu: ready-made social posts with Download image + Copy caption; rules in `hareball/posting.py`), plus `assets/` |
+| `site/` | The website: `index.html` (Rankings), `conferences.html` (every conference: strength boxplot and cards), `conference.html` (one page per conference, `?c=`; the old `bigten.html` sends visitors there), `games.html`, `guide.html`, `team.html` (one page per team, `?id=`), `track.html` (prediction track record), `postseason.html` (NCAA Tournament, NIT, Crown, CBI; in the menu from Selection Sunday), `posting.html` (unlisted, not in the menu: ready-made social posts with Download image + Copy caption, a Conferences to watch row, the conference tournament Bracket and Ticket Punched graphics; rules in `hareball/posting.py` and `hareball/flags.py`), plus `assets/` |
 | `scripts/site_teams.py` | Team page data (stats, four factors, schedule, rank history) and the prediction track record |
 | `scripts/build_site.py` | Builds the website's data files (`site/data/`, never saved to the repository) |
 
