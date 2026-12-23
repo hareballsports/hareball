@@ -1,0 +1,10 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,8,Florida International,9,Missouri State
+G2,First round,7,Jacksonville State,10,New Mexico State
+G3,Quarterfinals,1,Liberty,,Winner of G1
+G4,Quarterfinals,4,Louisiana Tech,5,Middle Tennessee
+G5,Quarterfinals,2,Sam Houston,,Winner of G2
+G6,Quarterfinals,3,Western Kentucky,6,Kennesaw State
+G7,Semifinals,,Winner of G3,,Winner of G4
+G8,Semifinals,,Winner of G5,,Winner of G6
+Final,Championship,,Winner of G7,,Winner of G8

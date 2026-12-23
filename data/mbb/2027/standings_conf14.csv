@@ -1,13 +1,13 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
-1,,2309,Kent State,4,0,1.000,-,10-3,8-3,Tied at 3-0 with Akron; record vs Division I 8-3,False
-2,,2006,Akron,3,0,1.000,0.5,9-3,6-3,Tied at 3-0 with Kent State; record vs Division I 6-3,False
-3,,195,Ohio,3,1,0.750,1,8-3,7-3,"Tied at 3-1 with Miami (OH); record vs the tied group of Ball State, Bowling Green, Buffalo 2-0",False
-4,,193,Miami (OH),3,1,0.750,1,10-2,9-2,"Tied at 3-1 with Ohio; record vs the tied group of Ball State, Bowling Green, Buffalo 2-1",False
-5,,2711,Western Michigan,2,2,0.500,2,9-4,6-4,"Tied at 2-2 with Eastern Michigan, Toledo; head-to-head among tied teams 1-0",False
-6,,2649,Toledo,2,2,0.500,2,6-6,6-6,"Tied at 2-2 with Eastern Michigan, Western Michigan; head-to-head among tied teams 1-1",False
-7,,2199,Eastern Michigan,2,2,0.500,2,8-5,6-5,"Tied at 2-2 with Toledo, Western Michigan; head-to-head among tied teams 0-1",False
-8,,113,Massachusetts,1,2,0.333,2.5,7-5,6-5,,False
-9,,2084,Buffalo,1,3,0.250,3,5-8,3-8,"Tied at 1-3 with Ball State, Bowling Green; record vs the tied group of Miami (OH), Ohio 1-1",False
-10,,189,Bowling Green,1,3,0.250,3,6-6,5-6,"Tied at 1-3 with Ball State, Buffalo; record vs the tied group of Miami (OH), Ohio 0-1; record vs Division I 5-6",False
-11,,2050,Ball State,1,3,0.250,3,4-8,2-8,"Tied at 1-3 with Bowling Green, Buffalo; record vs the tied group of Miami (OH), Ohio 0-2; record vs Division I 2-8",False
-12,,2117,Central Michigan,0,4,0.000,4,4-8,3-8,,False
+1,Plays in the first round,2006,Akron,3,0,1.000,-,9-3,6-3,Tied at 3-0 with Kent State; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True
+2,Plays in the first round,2309,Kent State,4,0,1.000,-0.5,10-3,8-3,Tied at 3-0 with Akron; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True
+3,Plays in the first round,195,Ohio,3,1,0.750,0.5,9-3,8-3,"Tied at 3-1 with Miami (OH); record vs the tied group of Ball State, Bowling Green, Buffalo 2-0",False
+4,Plays in the first round,193,Miami (OH),3,1,0.750,0.5,10-2,9-2,"Tied at 3-1 with Ohio; record vs the tied group of Ball State, Bowling Green, Buffalo 2-1",False
+5,Plays in the first round,2711,Western Michigan,2,2,0.500,1.5,9-4,6-4,"Tied at 2-2 with Eastern Michigan, Toledo; head-to-head among tied teams 1-0",False
+6,Plays in the first round,2649,Toledo,2,2,0.500,1.5,6-6,6-6,"Tied at 2-2 with Eastern Michigan, Western Michigan; head-to-head among tied teams 1-1",False
+7,Plays in the first round,2199,Eastern Michigan,2,2,0.500,1.5,8-5,6-5,"Tied at 2-2 with Toledo, Western Michigan; head-to-head among tied teams 0-1",False
+8,Plays in the first round,113,Massachusetts,1,2,0.333,2,7-5,6-5,,False
+9,Does not qualify,2084,Buffalo,1,3,0.250,2.5,5-8,3-8,"Tied at 1-3 with Ball State, Bowling Green; record vs the tied group of Miami (OH), Ohio 1-1",False
+10,Does not qualify,189,Bowling Green,1,3,0.250,2.5,6-6,5-6,"Tied at 1-3 with Ball State, Buffalo; record vs the tied group of Miami (OH), Ohio 0-1; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+11,Does not qualify,2050,Ball State,1,3,0.250,2.5,4-8,2-8,"Tied at 1-3 with Bowling Green, Buffalo; record vs the tied group of Miami (OH), Ohio 0-2; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+12,Does not qualify,2117,Central Michigan,0,4,0.000,3.5,4-8,3-8,,False

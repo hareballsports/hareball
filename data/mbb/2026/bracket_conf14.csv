@@ -1,0 +1,8 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,Quarterfinals,1,Miami (OH),8,Massachusetts
+G2,Quarterfinals,4,Toledo,5,Bowling Green
+G3,Quarterfinals,2,Akron,7,Buffalo
+G4,Quarterfinals,3,Kent State,6,Ohio
+G5,Semifinals,,Winner of G1,,Winner of G2
+G6,Semifinals,,Winner of G3,,Winner of G4
+Final,Championship,,Winner of G5,,Winner of G6

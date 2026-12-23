@@ -1,15 +1,15 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
-1,,2032,Arkansas State,2,0,1.000,-,12-3,10-3,"Tied at 1-0 with App State, Coastal Carolina, James Madison; record vs Division I 10-3",False
-2,,256,James Madison,2,0,1.000,-,10-4,9-4,"Tied at 1-0 with App State, Arkansas State, Coastal Carolina; record vs Division I 9-4",False
-3,,2026,App State,1,0,1.000,0.5,9-5,7-5,"Tied at 1-0 with Arkansas State, Coastal Carolina, James Madison; record vs Division I 7-5",False
-4,,324,Coastal Carolina,2,0,1.000,-,8-7,6-7,"Tied at 1-0 with App State, Arkansas State, James Madison; record vs Division I 6-7",False
-5,,295,Old Dominion,1,1,0.500,1,10-4,8-4,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Marshall, UL Monroe; record vs Division I 8-4",False
-6,,2348,Louisiana Tech,1,1,0.500,1,10-5,8-5,"Tied at 1-1 with Georgia State, Louisiana, Marshall, Old Dominion, UL Monroe; record vs Division I 8-5",False
-7,,276,Marshall,1,1,0.500,1,7-6,6-6,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Old Dominion, UL Monroe; record vs Division I 6-6",False
-8,,2247,Georgia State,1,1,0.500,1,6-9,4-9,"Tied at 1-1 with Louisiana, Louisiana Tech, Marshall, Old Dominion, UL Monroe; record vs Division I 4-9",False
-9,,309,Louisiana,1,1,0.500,1,4-9,2-9,"Tied at 1-1 with Georgia State, Louisiana Tech, Marshall, Old Dominion, UL Monroe; record vs Division I 2-9",False
-10,,2433,UL Monroe,1,1,0.500,1,3-11,1-11,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Marshall, Old Dominion; record vs Division I 1-11",False
-11,,6,South Alabama,0,2,0.000,2,7-7,6-7,"Tied at 0-1 with Georgia Southern, Southern Miss, Troy; record vs Division I 6-7",False
-12,,2653,Troy,0,2,0.000,2,6-8,4-8,"Tied at 0-1 with Georgia Southern, South Alabama, Southern Miss; record vs Division I 4-8",False
-13,,2572,Southern Miss,0,1,0.000,1.5,6-9,4-9,"Tied at 0-1 with Georgia Southern, South Alabama, Troy; record vs Division I 4-9",False
-14,,290,Georgia Southern,0,2,0.000,2,5-10,4-10,"Tied at 0-1 with South Alabama, Southern Miss, Troy; record vs Division I 4-10",False
+1,Bye to the semifinals,256,James Madison,2,0,1.000,-,10-4,9-4,"Tied at 1-0 with App State, Arkansas State, Coastal Carolina; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+2,Bye to the semifinals,2026,App State,1,0,1.000,0.5,9-5,7-5,"Tied at 1-0 with Arkansas State, Coastal Carolina, James Madison; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+3,Bye to the quarterfinals,2032,Arkansas State,2,0,1.000,-,12-3,10-3,"Tied at 1-0 with App State, Coastal Carolina, James Madison; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+4,Bye to the quarterfinals,324,Coastal Carolina,2,0,1.000,-,8-7,6-7,"Tied at 1-0 with App State, Arkansas State, James Madison; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+5,Bye to the fourth round,295,Old Dominion,1,1,0.500,1,10-4,8-4,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Marshall, UL Monroe; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+6,Bye to the fourth round,276,Marshall,1,1,0.500,1,7-6,6-6,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Old Dominion, UL Monroe; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+7,Bye to the third round,2348,Louisiana Tech,1,1,0.500,1,10-5,8-5,"Tied at 1-1 with Georgia State, Louisiana, Marshall, Old Dominion, UL Monroe; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+8,Bye to the third round,2247,Georgia State,1,1,0.500,1,6-9,4-9,"Tied at 1-1 with Louisiana, Louisiana Tech, Marshall, Old Dominion, UL Monroe; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+9,Bye to the second round,2433,UL Monroe,1,1,0.500,1,3-11,1-11,"Tied at 1-1 with Georgia State, Louisiana, Louisiana Tech, Marshall, Old Dominion; head-to-head among tied teams 1-0",False
+10,Bye to the second round,309,Louisiana,1,1,0.500,1,4-9,2-9,"Tied at 1-1 with Georgia State, Louisiana Tech, Marshall, Old Dominion, UL Monroe; head-to-head among tied teams 0-1",False
+11,Plays in the first round,6,South Alabama,0,2,0.000,2,7-7,6-7,"Tied at 0-1 with Georgia Southern, Southern Miss, Troy; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+12,Plays in the first round,2572,Southern Miss,0,1,0.000,1.5,6-9,4-9,"Tied at 0-1 with Georgia Southern, South Alabama, Troy; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+13,Plays in the first round,2653,Troy,0,2,0.000,2,6-8,4-8,"Tied at 0-1 with Georgia Southern, South Alabama, Southern Miss; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True
+14,Plays in the first round,290,Georgia Southern,0,2,0.000,2,5-10,4-10,"Tied at 0-1 with South Alabama, Southern Miss, Troy; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True

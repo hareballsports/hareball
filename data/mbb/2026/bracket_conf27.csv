@@ -1,0 +1,14 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,12,Louisiana,13,Georgia State
+G2,First round,11,Old Dominion,14,UL Monroe
+G3,Second round,9,James Madison,,Winner of G1
+G4,Second round,10,Georgia Southern,,Winner of G2
+G5,Third round,8,Southern Miss,,Winner of G3
+G6,Third round,7,Arkansas State,,Winner of G4
+G7,Fourth round,5,Texas State,,Winner of G5
+G8,Fourth round,6,South Alabama,,Winner of G6
+G9,Quarterfinals,4,App State,,Winner of G7
+G10,Quarterfinals,3,Coastal Carolina,,Winner of G8
+G11,Semifinals,1,Troy,,Winner of G9
+G12,Semifinals,2,Marshall,,Winner of G10
+Final,Championship,,Winner of G11,,Winner of G12
