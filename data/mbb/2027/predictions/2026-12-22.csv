@@ -1,5 +1,5 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-22,10:59 PM,401925666,Alabama State,Hawai'i,False,59.9,73.9,14.0,0.889,Hawai'i,0.889,2026-12-22 10:03 PM,True,live,Scheduled,,,,,2011,62
+2026-12-22,10:59 PM,401925666,Alabama State,Hawai'i,False,59.9,73.9,14.0,0.889,Hawai'i,0.889,2026-12-22 10:03 PM,True,live,Halftime,,,,,2011,62
 2026-12-22,11:00 AM,401911387,Charleston Southern,IU Indianapolis,False,76.6,79.4,2.8,0.596,IU Indianapolis,0.596,2026-12-21 10:00 PM,True,live,Final,78,98,True,17.2,2127,85
 2026-12-22,11:00 AM,401918460,Coastal Carolina,William & Mary,False,75.5,83.9,8.3,0.765,William & Mary,0.765,2026-12-21 11:59 PM,True,live,Final,80,88,True,-0.3,324,2729
 2026-12-22,11:00 AM,401919013,Western Kentucky,Tulane,True,82.9,71.7,-11.3,0.164,Western Kentucky,0.836,2026-12-21 11:02 PM,True,live,Final,93,88,True,6.3,98,2655
@@ -70,7 +70,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-22,8:00 PM,401922520,Evansville,Valparaiso,False,73.8,77.8,3.9,0.634,Valparaiso,0.634,2026-12-22 05:48 PM,True,live,Final,75,82,True,3.1,339,2674
 2026-12-22,9:00 PM,401911529,UC Davis,Seattle U,False,61.2,75.8,14.6,0.897,Seattle U,0.897,2026-12-22 07:22 PM,True,live,Final,71,85,True,-0.6,302,2547
 2026-12-22,9:00 PM,401917586,Pacific,Sacramento State,False,70.7,66.8,-3.9,0.367,Pacific,0.633,2026-12-22 07:22 PM,True,live,Final,83,75,True,-4.1,279,16
-2026-12-22,9:00 PM,401920127,Cal Poly,UNLV,False,76.7,89.1,12.4,0.859,UNLV,0.859,2026-12-22 07:22 PM,True,live,In Progress,,,,,13,2439
+2026-12-22,9:00 PM,401920127,Cal Poly,UNLV,False,76.7,89.1,12.4,0.859,UNLV,0.859,2026-12-22 07:22 PM,True,live,Final,89,92,True,-9.4,13,2439
 2026-12-22,9:00 PM,401920303,North Dakota State,Cal State Northridge,False,84.5,90.3,5.8,0.692,Cal State Northridge,0.692,2026-12-22 05:48 PM,True,live,Final,74,90,True,10.2,2449,2463
-2026-12-22,9:00 PM,401920725,Washington State,Eastern Washington,True,77.3,71.6,-5.8,0.308,Washington State,0.692,2026-12-22 07:22 PM,True,live,In Progress,,,,,265,331
-2026-12-22,9:00 PM,401926775,Western Michigan,USC,False,63.4,81.7,18.3,0.944,USC,0.944,2026-12-22 07:22 PM,True,live,In Progress,,,,,2711,30
+2026-12-22,9:00 PM,401920725,Washington State,Eastern Washington,True,77.3,71.6,-5.8,0.308,Washington State,0.692,2026-12-22 07:22 PM,True,live,Final,65,59,True,-0.2,265,331
+2026-12-22,9:00 PM,401926775,Western Michigan,USC,False,63.4,81.7,18.3,0.944,USC,0.944,2026-12-22 07:22 PM,True,live,Final,62,82,True,1.7,2711,30
