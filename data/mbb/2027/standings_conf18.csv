@@ -1,11 +1,11 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
-1,,93,Murray State,2,0,1.000,-,13-1,13-1,"Tied at 1-0 with Drake, Southern Illinois, UIC; record vs Division I 13-1",False
-2,,82,UIC,2,0,1.000,-,10-4,8-4,"Tied at 1-0 with Drake, Murray State, Southern Illinois; record vs Division I 8-4",False
-3,,79,Southern Illinois,1,0,1.000,0.5,7-5,6-5,"Tied at 1-0 with Drake, Murray State, UIC; record vs Division I 6-5",False
-4,,2181,Drake,1,0,1.000,0.5,7-6,6-6,"Tied at 1-0 with Murray State, Southern Illinois, UIC; record vs Division I 6-6",False
-5,,2057,Belmont,1,1,0.500,1,9-5,7-5,"Tied at 1-1 with Illinois State, Northern Iowa; record vs Division I 7-5",False
-6,,2287,Illinois State,1,1,0.500,1,8-6,6-6,"Tied at 1-1 with Belmont, Northern Iowa; record vs Division I 6-6",False
-7,,2460,Northern Iowa,1,1,0.500,1,6-8,4-8,"Tied at 1-1 with Belmont, Illinois State; record vs Division I 4-8",False
+1,,93,Murray State,2,0,1.000,-,13-1,13-1,"Tied at 2-0 with Drake, UIC; record vs Division I 13-1",False
+2,,82,UIC,2,0,1.000,-,10-4,8-4,"Tied at 2-0 with Drake, Murray State; record vs Division I 8-4",False
+3,,2181,Drake,2,0,1.000,-,8-6,7-6,"Tied at 2-0 with Murray State, UIC; record vs Division I 7-6",False
+4,,2287,Illinois State,1,1,0.500,1,8-6,6-6,"Tied at 1-1 with Belmont, Northern Iowa, Southern Illinois; head-to-head among tied teams 1-0; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
+5,,79,Southern Illinois,1,1,0.500,1,7-6,6-6,"Tied at 1-1 with Belmont, Illinois State, Northern Iowa; head-to-head among tied teams 1-0; ordered by Hareball rating (this conference's official tiebreakers haven't been added yet)",True
+6,,2057,Belmont,1,1,0.500,1,9-5,7-5,"Tied at 1-1 with Illinois State, Northern Iowa, Southern Illinois; head-to-head among tied teams 0-1; record vs Division I 7-5",False
+7,,2460,Northern Iowa,1,1,0.500,1,6-8,4-8,"Tied at 1-1 with Belmont, Illinois State, Southern Illinois; head-to-head among tied teams 0-1; record vs Division I 4-8",False
 8,,2674,Valparaiso,0,1,0.000,1.5,8-4,6-4,"Tied at 0-1 with Bradley, Evansville, Indiana State; record vs Division I 6-4",False
 9,,339,Evansville,0,1,0.000,1.5,7-5,5-5,"Tied at 0-1 with Bradley, Indiana State, Valparaiso; record vs Division I 5-5",False
 10,,282,Indiana State,0,2,0.000,2,5-9,3-9,"Tied at 0-1 with Bradley, Evansville, Valparaiso; record vs Division I 3-9",False
