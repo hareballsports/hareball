@@ -88,6 +88,71 @@ def handbook_examples():
     print("American handbook unequal-games examples: all match")
 
 
+# The CAA's own 2026 seeding scenarios, written before the last six regular-season games
+# (/mnt/project-files/conference-materials/caa-2026-scenarios.pdf): (record, teams tied at exactly
+# that record, the order the CAA said they'd be seeded in)
+CAA_2026_SCENARIOS = [
+    ((14, 4), ["UNC Wilmington", "Charleston"], ["UNC Wilmington", "Charleston"]),
+    ((11, 7), ["Hofstra", "Drexel"], ["Hofstra", "Drexel"]),
+    ((11, 7), ["Hofstra", "Drexel", "Monmouth"], ["Hofstra", "Drexel", "Monmouth"]),
+    ((10, 8), ["Drexel", "Monmouth"], ["Monmouth", "Drexel"]),
+    ((10, 8), ["Drexel", "Monmouth", "Stony Brook", "William & Mary"],
+     ["Monmouth", "Drexel", "William & Mary", "Stony Brook"]),
+    ((10, 8), ["Drexel", "Monmouth", "William & Mary"], ["Monmouth", "Drexel", "William & Mary"]),
+    ((10, 8), ["Drexel", "Monmouth", "Stony Brook"], ["Monmouth", "Drexel", "Stony Brook"]),
+    ((10, 8), ["Drexel", "Stony Brook", "William & Mary"], ["Drexel", "William & Mary", "Stony Brook"]),
+    ((10, 8), ["Monmouth", "Stony Brook", "William & Mary"], ["Monmouth", "William & Mary", "Stony Brook"]),
+    ((10, 8), ["Drexel", "Stony Brook"], ["Stony Brook", "Drexel"]),
+    ((10, 8), ["Monmouth", "Stony Brook"], ["Monmouth", "Stony Brook"]),
+    ((10, 8), ["Drexel", "William & Mary"], ["Drexel", "William & Mary"]),
+    ((10, 8), ["Monmouth", "William & Mary"], ["Monmouth", "William & Mary"]),
+    ((10, 8), ["Stony Brook", "William & Mary"], ["William & Mary", "Stony Brook"]),
+    ((9, 9), ["Towson", "Stony Brook", "William & Mary"], ["William & Mary", "Towson", "Stony Brook"]),
+    ((9, 9), ["Towson", "Stony Brook"], ["Towson", "Stony Brook"]),
+    ((8, 10), ["Campbell", "Hampton", "Towson"], ["Towson", "Campbell", "Hampton"]),
+    ((8, 10), ["Campbell", "Towson"], ["Towson", "Campbell"]),
+    ((8, 10), ["Hampton", "Towson"], ["Towson", "Hampton"]),
+    ((7, 11), ["Campbell", "Elon", "Hampton"], ["Elon", "Campbell", "Hampton"]),
+    ((8, 10), ["Campbell", "Hampton"], ["Campbell", "Hampton"]),
+    ((7, 11), ["Campbell", "Hampton"], ["Campbell", "Hampton"]),
+    ((7, 11), ["Elon", "Hampton"], ["Hampton", "Elon"]),
+    ((7, 11), ["Campbell", "Elon"], ["Elon", "Campbell"]),
+]
+
+
+def caa_scenarios(key, sport):
+    """Every way the CAA's last six 2026 games could have gone, checked against the CAA's own
+    scenarios document. Returns the 64 cases so the website code is checked on them too."""
+    import itertools
+    games = storage.load_games(key, 2026)
+    hidden = {gid: dict(g, completed=False) if g.get("date_local", "") > "2026-03-01" else g
+              for gid, g in games.items()}
+    inputs = simulate.conference_inputs(key, sport, 2026, hidden, "10",
+                                        overrides=load_conference_overrides(key))
+    base, left = inputs["base"], inputs["remaining"]
+    assert len(left) == 6, f"expected the CAA's last 6 games, found {len(left)}"
+    out, checked = [], 0
+    for picks in itertools.product((0, 1), repeat=len(left)):
+        results = [((g["home"], g["away"]) if p else (g["away"], g["home"])) + (None if g["neutral"] else g["home"],)
+                   for g, p in zip(left, picks)]
+        py = base.with_results(results)
+        order = py.order()
+        names = [py.names[t] for t in order]
+        for rec, tied, want in CAA_2026_SCENARIOS:
+            at = sorted(py.names[t] for t in py.members if (py.wins[t], py.losses[t]) == rec)
+            if at != sorted(tied):
+                continue
+            got = [n for n in names if n in tied]
+            assert got == want, f"CAA scenario {tied} at {rec}: got {got}, CAA says {want}"
+            checked += 1
+        out.append({"state": simulate.engine_state(base), "results": results,
+                    "expect": {"order": order, "notes": [py.notes[t] for t in order],
+                               "unresolved": [t for t in order if t in py.unresolved]}})
+    assert checked, "no CAA scenario came up"
+    print(f"CAA 2026 scenarios document: {checked} ties across 64 outcomes all match")
+    return out
+
+
 def main():
     handbook_examples()
     rng = random.Random(7)
@@ -126,6 +191,14 @@ def main():
     # This season's new members and formats, including the Pac-12 (road record step, no road walk)
     for conf in ("21", "44", "29", "62", "3"):
         cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
+    # SoCon (walk one team at a time, lower ties split by head-to-head first), CAA, Ivy, Southland,
+    # Summit and Big Sky
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
+        for conf in ("24", "10", "12", "25", "49", "5"):
+            cases += cases_for(key, sport, 2026, through, 300, rng, "coin", conf)
+    for conf in ("24", "10", "12", "25", "49", "5"):
+        cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
+    cases += caa_scenarios(key, sport)
     # The real 2025-26 final standings must match each conference's official seeds
     for conf, by_season in formats.OFFICIAL_SEEDS["mbb"].items():
         official = by_season[2026]
