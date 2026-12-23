@@ -258,10 +258,107 @@ PAC12_MBB_9 = {
     ],
 }
 
+# Conference USA: top 10 qualify, seeds 1-6 skip to the quarterfinals (the real 2026 games; the
+# 2026-27 league has 10 teams and keeps the same 10-team bracket)
+CUSA_MBB_10 = {
+    "first_season": 2026,
+    "teams": 10,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 1, ("seed", 1), ("winner", "G1")),
+        ("G4", 1, ("seed", 4), ("seed", 5)),
+        ("G5", 1, ("seed", 2), ("winner", "G2")),
+        ("G6", 1, ("seed", 3), ("seed", 6)),
+        ("G7", 2, ("winner", "G3"), ("winner", "G4")),
+        ("G8", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# Missouri Valley: 11 teams, seeds 1-5 skip the opening round (the real 2026 games)
+MVC_MBB_11 = {
+    "first_season": 2026,
+    "teams": 11,
+    "round_names": ["Opening round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 0, ("seed", 6), ("seed", 11)),
+        ("G4", 1, ("seed", 1), ("winner", "G1")),
+        ("G5", 1, ("seed", 4), ("seed", 5)),
+        ("G6", 1, ("seed", 2), ("winner", "G2")),
+        ("G7", 1, ("seed", 3), ("winner", "G3")),
+        ("G8", 2, ("winner", "G4"), ("winner", "G5")),
+        ("G9", 2, ("winner", "G6"), ("winner", "G7")),
+        ("Final", 3, ("winner", "G8"), ("winner", "G9")),
+    ],
+}
+
+# MAC: top 8, no byes (the real 2026 games; Taylor: same in 2026-27)
+MAC_MBB_8 = {
+    "first_season": 2026,
+    "teams": 8,
+    "round_names": ["Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 1), ("seed", 8)),
+        ("G2", 0, ("seed", 4), ("seed", 5)),
+        ("G3", 0, ("seed", 2), ("seed", 7)),
+        ("G4", 0, ("seed", 3), ("seed", 6)),
+        ("G5", 1, ("winner", "G1"), ("winner", "G2")),
+        ("G6", 1, ("winner", "G3"), ("winner", "G4")),
+        ("Final", 2, ("winner", "G5"), ("winner", "G6")),
+    ],
+}
+
+# Sun Belt: all 14 teams, a stepladder; 1-2 enter in the semifinals, 3-4 in the quarterfinals
+# (the real 2026 games)
+SUN_BELT_MBB_14 = {
+    "first_season": 2026,
+    "teams": 14,
+    "round_names": ["First round", "Second round", "Third round", "Fourth round", "Quarterfinals",
+                    "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 12), ("seed", 13)),
+        ("G2", 0, ("seed", 11), ("seed", 14)),
+        ("G3", 1, ("seed", 9), ("winner", "G1")),
+        ("G4", 1, ("seed", 10), ("winner", "G2")),
+        ("G5", 2, ("seed", 8), ("winner", "G3")),
+        ("G6", 2, ("seed", 7), ("winner", "G4")),
+        ("G7", 3, ("seed", 5), ("winner", "G5")),
+        ("G8", 3, ("seed", 6), ("winner", "G6")),
+        ("G9", 4, ("seed", 4), ("winner", "G7")),
+        ("G10", 4, ("seed", 3), ("winner", "G8")),
+        ("G11", 5, ("seed", 1), ("winner", "G9")),
+        ("G12", 5, ("seed", 2), ("winner", "G10")),
+        ("Final", 6, ("winner", "G11"), ("winner", "G12")),
+    ],
+}
+
+# Big West: top 8; 1-2 enter in the semifinals, 3-4 in the quarterfinals (the real 2026 games;
+# Taylor: still 8 in 2026-27)
+BIG_WEST_MBB_8 = {
+    "first_season": 2026,
+    "teams": 8,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 5), ("seed", 8)),
+        ("G2", 0, ("seed", 6), ("seed", 7)),
+        ("G3", 1, ("seed", 4), ("winner", "G1")),
+        ("G4", 1, ("seed", 3), ("winner", "G2")),
+        ("G5", 2, ("seed", 1), ("winner", "G3")),
+        ("G6", 2, ("seed", 2), ("winner", "G4")),
+        ("Final", 3, ("winner", "G5"), ("winner", "G6")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
     "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16], "23": [SEC_MBB_16],
             "4": [BIG_EAST_MBB_11], "3": [A10_MBB_14], "44": [MW_MBB_12, MW_MBB_10],
-            "29": [WCC_MBB_12, WCC_MBB_10], "62": [AMERICAN_MBB_10], "21": [PAC12_MBB_9]},
+            "29": [WCC_MBB_12, WCC_MBB_10], "62": [AMERICAN_MBB_10], "21": [PAC12_MBB_9],
+            "11": [CUSA_MBB_10], "18": [MVC_MBB_11], "14": [MAC_MBB_8], "27": [SUN_BELT_MBB_14],
+            "9": [BIG_WEST_MBB_8]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -320,6 +417,37 @@ OFFICIAL_SEEDS = {
             2026: ["South Florida", "Wichita State", "Tulsa", "UAB", "Charlotte", "North Texas",
                    "Florida Atlantic", "Memphis", "Tulane", "Temple", "Rice", "East Carolina", "UTSA"],
         },
+        # Conference USA 2025-26: seeds from the 2026 tournament page (Taylor); UTEP and Delaware
+        # didn't qualify
+        "11": {
+            2026: ["Liberty", "Sam Houston", "Western Kentucky", "Louisiana Tech", "Middle Tennessee",
+                   "Kennesaw State", "Jacksonville State", "Florida International", "Missouri State",
+                   "New Mexico State", "UTEP", "Delaware"],
+        },
+        # Missouri Valley 2025-26: seeds from the 2026 tournament page (Taylor). Both ties went to the
+        # NCAA NET, whose ranks are in data/inputs/mbb_net_ranks.csv
+        "18": {
+            2026: ["Belmont", "Bradley", "Illinois State", "Murray State", "UIC", "Northern Iowa", "Valparaiso",
+                   "Southern Illinois", "Drake", "Indiana State", "Evansville"],
+        },
+        # MAC 2025-26: seeds 1-8 and the five non-qualifiers from the 2026 tournament page (Taylor)
+        "14": {
+            2026: ["Miami (OH)", "Akron", "Kent State", "Toledo", "Bowling Green", "Ohio", "Buffalo",
+                   "Massachusetts", "Ball State", "Central Michigan", "Western Michigan", "Northern Illinois",
+                   "Eastern Michigan"],
+        },
+        # Sun Belt 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "27": {
+            2026: ["Troy", "Marshall", "Coastal Carolina", "App State", "Texas State", "South Alabama",
+                   "Arkansas State", "Southern Miss", "James Madison", "Georgia Southern", "Old Dominion",
+                   "Louisiana", "Georgia State", "UL Monroe"],
+        },
+        # Big West 2025-26: seeds from the 2026 tournament page (Taylor); the last three didn't qualify
+        "9": {
+            2026: ["UC Irvine", "Hawai'i", "Cal State Fullerton", "Cal State Northridge", "UC San Diego",
+                   "UC Davis", "UC Santa Barbara", "Cal Poly", "Long Beach State", "UC Riverside",
+                   "Cal State Bakersfield"],
+        },
     },
 }
 
@@ -335,7 +463,13 @@ OFFICIAL_TIEBREAKERS = {
             "44": "Mountain West men's basketball tournament tiebreakers (as reported by Sports Illustrated, 2026)",
             "29": "WCC tournament tiebreakers (as listed on Wikipedia; the WCC doesn't publish them)",
             "62": "American Conference handbook, sections 3.8-3.9 (two-team and multiple-team ties)",
-            "21": "Pac-12 basketball tiebreakers as reported so far (not yet published by the conference)"},
+            "21": "Pac-12 basketball tiebreakers as reported so far (not yet published by the conference)",
+            "11": "Conference USA tiebreakers as applied in its 2024 and 2026 tournaments (C-USA doesn't "
+                  "publish them; Wikipedia's tournament pages)",
+            "18": "State Farm MVC Tournament men's basketball tiebreaker",
+            "14": "MAC men's basketball tournament tie-breaker procedures (getsomemaction.com, 2023)",
+            "27": "Sun Belt men's basketball championship tiebreakers (sunbeltsports.org, 2023)",
+            "9": "Big West Basketball Championships Manual, seeding and tie-breaking guidelines"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
@@ -343,7 +477,8 @@ OFFICIAL_TIEBREAKERS = {
 # None = no check (WCC 2026-27: Loyola Marymount and Pepperdine play 17, everyone else 16)
 CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18, "23": 18, "4": 20, "3": 18,
                                      "44": {2026: 20, 2027: 18}, "29": {2026: 18, 2027: None}, "62": 18,
-                                     "21": 16}}
+                                     "21": 16, "11": {2026: 20, 2027: 18}, "18": 20,
+                                     "14": {2026: 18, 2027: 22}, "27": 18, "9": {2026: 20, 2027: 22}}}
 
 
 def conference_games(sport_key, conf_id, season):
@@ -448,6 +583,31 @@ TIEBREAK_OPTIONS = {
         # then a commissioner coin flip.
         "21": {"restart_always": True, "restart_when_two_remain": True, "use_d1": False, "road_steps": True,
                "road_walk": False, "last_resort": "net"},
+        # Conference USA (as applied in 2024 and 2026): head-to-head among the tied teams, then record vs
+        # the standings top down one team at a time, then NCAA NET (RPI before the NET existed).
+        "11": {"restart_always": True, "use_d1": False, "seed_walk": True, "last_resort": "net"},
+        # Missouri Valley: head-to-head (a mini round-robin for three or more), then straight to the NCAA
+        # NET; no walk down the standings. A mini round-robin only counts when every tied team played the
+        # others equally (even_pool); otherwise a team that played them all twice and swept is pulled out
+        # on top (winless: on the bottom), and the rest go by NET. Two left = the two-team steps.
+        "18": {"restart_always": True, "use_d1": False, "no_walk": True, "even_pool": True,
+               "last_resort": "net"},
+        # MAC: head-to-head (combined record among three or more), then winning pct vs the standings top
+        # down counting only opponents every tied team played, then a coin flip. A group cut to two starts
+        # over at head-to-head.
+        "14": {"h2h_restart": True, "restart_when_two_remain": True, "use_d1": False, "last_resort": "draw"},
+        # Sun Belt: head-to-head, then record vs the standings top down (a tied group taken together), then
+        # a coin toss / drawing. With three or more tied, the steps only settle the highest seed; it's
+        # removed and the rest start over (one_at_a_time). As applied in 2026, head-to-head is skipped
+        # when two of the tied teams never met (h2h_all_pairs), and a standings team that one of them
+        # never played is skipped.
+        "27": {"restart_always": True, "use_d1": False, "one_at_a_time": True, "h2h_all_pairs": True,
+               "last_resort": "draw"},
+        # Big West: head-to-head (record among three or more; whoever's ahead moves up and the rest start
+        # over), then record vs the highest-seeded common opponent that every tied team played equally
+        # often (one team at a time, equal_games_stop), then road winning percentage, then a coin toss.
+        "9": {"restart_always": True, "use_d1": False, "seed_walk": True, "equal_games_stop": True,
+              "road_steps": True, "road_walk": False, "last_resort": "draw"},
     },
 }
 
@@ -477,6 +637,16 @@ TIEBREAK_SUMMARY = {
               "whenever a step splits the group, then a coin flip",
         "21": "head-to-head, then record against the standings from the top down, then conference road "
               "record, then the NCAA NET, then a coin flip",
+        "11": "head-to-head, then record against the standings from the top down, one team at a time, then "
+              "the NCAA NET",
+        "18": "head-to-head (a mini round-robin for three or more, when they all played each other equally), "
+              "then the NCAA NET",
+        "14": "head-to-head, then winning percentage against the standings from the top down (opponents every "
+              "tied team played), then a coin flip",
+        "27": "head-to-head, then record against the standings from the top down, then a coin toss or drawing; "
+              "with three or more tied, only the top spot is settled before the rest start over",
+        "9": "head-to-head, then record against the highest-seeded common opponent and on down, then road "
+             "winning percentage, then a coin toss",
     },
 }
 

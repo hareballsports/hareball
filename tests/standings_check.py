@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from hareball import config, formats, simulate, storage  # noqa: E402
-from build_standings import load_conference_overrides  # noqa: E402
+from build_standings import load_conference_overrides, load_net_ranks  # noqa: E402
 
 JS = r"""
 const {Standings} = require(process.argv[2]);
@@ -116,6 +116,13 @@ def main():
     for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
         for conf in ("3", "44", "29", "62"):
             cases += cases_for(key, sport, 2026, through, 400, rng, "coin", conf)
+    # Conference USA (seed walk), Missouri Valley (no walk, uneven pools), MAC, Sun Belt (one seed at a
+    # time, head-to-head only when every pair met) and Big West (equal-games stops, road record)
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
+        for conf in ("11", "18", "14", "27", "9"):
+            cases += cases_for(key, sport, 2026, through, 400, rng, "coin", conf)
+    for conf in ("11", "18", "14", "27", "9"):
+        cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
     # This season's new members and formats, including the Pac-12 (road record step, no road walk)
     for conf in ("21", "44", "29", "62", "3"):
         cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
@@ -123,6 +130,7 @@ def main():
     for conf, by_season in formats.OFFICIAL_SEEDS["mbb"].items():
         official = by_season[2026]
         final = simulate.conference_inputs(key, sport, 2026, storage.load_games(key, 2026), conf,
+                                           net_ranks=load_net_ranks(key, 2026),
                                            overrides=load_conference_overrides(key))["base"]
         cases.append({"state": simulate.engine_state(final), "results": [], "official": official, "conf": conf,
                       "expect": {"order": final.order(), "notes": [], "unresolved": []}})

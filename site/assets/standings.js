@@ -53,6 +53,14 @@
     // American: unequal-games rules in the walk down the standings; Pac-12: road record only (no road walk)
     this.unequalGames = !!d.unequalGames;
     this.roadWalk = d.roadWalk !== false;
+    // Missouri Valley: no walk down the standings, uneven mini round-robins; Sun Belt: one seed at a
+    // time, skip head-to-head when two tied teams never met; Big West: walk only past teams every tied
+    // team played equally often (see standings.py)
+    this.noWalk = !!d.noWalk;
+    this.evenPool = !!d.evenPool;
+    this.oneAtATime = !!d.oneAtATime;
+    this.h2hAllPairs = !!d.h2hAllPairs;
+    this.equalGamesStop = !!d.equalGamesStop;
     this.road = {}; this.roadH2h = {};
     for (const t of this.members) this.road[t] = ((d.road || {})[t] || [0, 0]).slice();
     for (const k in (d.roadH2h || {})) this.roadH2h[k] = d.roadH2h[k].slice();
@@ -140,9 +148,45 @@
         }
         const above = this.seedWalk ? result.map(x => new Set([x])) : groups.slice(0, i).map(g => new Set(g));
         const below = groups.slice(i + 1).map(g => new Set(g));
-        result.push(...this.brk(grp, above, below, 1, 0));
+        if (this.oneAtATime && grp.length > 2) result.push(...this.oneAtATimeBrk(grp, above, below));
+        else result.push(...this.brk(grp, above, below, 1, 0));
       });
       return result;
+    },
+
+    /* Settle only the highest seed of the tied group, remove it, and start over with the rest. */
+    oneAtATimeBrk(tied, above, below) {
+      const placed = [], rest = tied.slice().sort(byStr);
+      const ab = () => above.concat(placed.map(x => new Set([x])));
+      while (rest.length > 2) {
+        const notes = Object.assign({}, this.notes), unresolved = new Set(this.unresolved);
+        const top = this.brk(rest, ab(), below, 1, 0)[0];
+        const topNote = this.notes[top], topFlag = this.unresolved.has(top);
+        this.notes = notes; this.unresolved = unresolved;
+        this.notes[top] = topNote;
+        if (topFlag) this.unresolved.add(top);
+        placed.push(top);
+        rest.splice(rest.indexOf(top), 1);
+      }
+      return placed.concat(this.brk(rest, ab(), below, 1, 0));
+    },
+
+    games(a, b) {
+      const r = this.h2h[a + '|' + b];
+      return r ? r[0] + r[1] : 0;
+    },
+
+    /* Missouri Valley: uneven mini round-robin. A team that played every other tied team twice and won
+       (lost) them all is pulled out on top (bottom); null when nobody is. */
+    unevenPool(tied, recs) {
+      const is = (t, wl) => tied.every(o => o === t || ((r => r && r[0] === wl[0] && r[1] === wl[1])(this.h2h[t + '|' + o])));
+      const top = tied.filter(t => is(t, [2, 0])).sort(byStr);
+      const bottom = tied.filter(t => is(t, [0, 2])).sort(byStr);
+      const middle = tied.filter(t => !top.includes(t) && !bottom.includes(t)).sort(byStr);
+      const parts = [top, middle, bottom].filter(p => p.length);
+      if (parts.length === 1) return null;
+      tied.forEach(t => this.addNote(t, `head-to-head among tied teams ${rec(...recs[t])}`));
+      return parts;
     },
 
     brk(tied, above, below, step, walkFrom) {
@@ -153,6 +197,16 @@
         const tiedSet = new Set(tied), recs = {};
         tied.forEach(t => { recs[t] = this.recordVs(t, tiedSet); });
         if (tied.some(t => recs[t][0] + recs[t][1] === 0)) return this.brk(tied, above, below, 2, 0);
+        const pairs = [];
+        tied.forEach(a => tied.forEach(b => { if (a < b) pairs.push(this.games(a, b)); }));
+        if (this.h2hAllPairs && pairs.some(n => n === 0)) return this.brk(tied, above, below, 2, 0);
+        if (this.evenPool && tied.length > 2 && new Set(pairs).size > 1) {
+          const ps = this.unevenPool(tied, recs);
+          if (!ps) return this.brk(tied, above, below, 4, 0);
+          const out = [];
+          for (const part of ps) out.push(...(part.length === 1 ? part : this.brk(part, above, below, 1, 0)));
+          return out;
+        }
         const parts = this.partition(tied, t => pct(...recs[t]));
         if (parts.length === 1) return this.brk(tied, above, below, 2, 0);
         const out = [];
@@ -170,6 +224,8 @@
 
       if (step === 2 && this.unequalGames) return this.walkUnequal(tied, above, below);
 
+      if (step === 2 && this.noWalk) return this.brk(tied, above, below, 3, 0);
+
       if (step === 2) {
         const stops = above.concat(below), tiedSet = new Set(tied);
         for (let si = walkFrom; si < stops.length; si++) {
@@ -178,6 +234,7 @@
           const recs = {};
           tied.forEach(t => { recs[t] = this.recordVs(t, unit); });
           if (tied.some(t => recs[t][0] + recs[t][1] === 0)) continue;
+          if (this.equalGamesStop && new Set(tied.map(t => recs[t][0] + recs[t][1])).size > 1) continue;
           const parts = this.partition(tied, t => pct(...recs[t]));
           if (parts.length === 1) continue;
           const out = [];

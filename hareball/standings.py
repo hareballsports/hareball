@@ -99,7 +99,8 @@ class ConferenceStandings:
     def __init__(self, games, conf_id, names=None, through_date=None, net_ranks=None, conf_name="",
                  restart_when_two_remain=False, conference_overrides=None, ratings=None,
                  restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False,
-                 seed_walk=False, unequal_games=False, road_walk=True):
+                 seed_walk=False, unequal_games=False, road_walk=True, no_walk=False, even_pool=False,
+                 one_at_a_time=False, h2h_all_pairs=False, equal_games_stop=False):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -132,6 +133,20 @@ class ConferenceStandings:
         #     standings top down (the Big 12); False = road record only (the Pac-12)
         self.unequal_games = unequal_games
         self.road_walk = road_walk
+        #   no_walk: skip the walk down the standings (the Missouri Valley goes from head-to-head to NET)
+        #   even_pool: head-to-head among 3+ only counts if every tied team played the others equally
+        #     often; otherwise a team that played each of them twice and won (lost) them all is pulled
+        #     out on top (bottom) and the rest go to the last step (the Missouri Valley)
+        #   one_at_a_time: with 3+ tied, the steps only settle the highest seed; it's removed and the
+        #     rest start over (the Sun Belt)
+        #   h2h_all_pairs: skip head-to-head when two of the tied teams never played (the Sun Belt)
+        #   equal_games_stop: in the walk, skip a team the tied teams didn't all play equally often
+        #     (the Big West's "common opponent in which all tied teams played an equal number")
+        self.no_walk = no_walk
+        self.even_pool = even_pool
+        self.one_at_a_time = one_at_a_time
+        self.h2h_all_pairs = h2h_all_pairs
+        self.equal_games_stop = equal_games_stop
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -249,8 +264,45 @@ class ConferenceStandings:
                 self._add_note(t, f"Tied at {_rec_text(w, l)} with {others}")
             above = [{x} for x in result] if self.seed_walk else [set(g) for g in groups[:i]]
             below = [set(g) for g in groups[i + 1:]]
-            result += self._break(grp, above, below, step=1)
+            if self.one_at_a_time and len(grp) > 2:
+                result += self._one_at_a_time(grp, above, below)
+            else:
+                result += self._break(grp, above, below, step=1)
         return result
+
+    def _one_at_a_time(self, tied, above, below):
+        """Settle only the highest seed of the tied group, remove it, and start over with the rest.
+        Notes from a round are kept only for the team it placed (the last round keeps all of them)."""
+        placed, rest = [], sorted(tied)
+        while len(rest) > 2:
+            notes, unresolved = dict(self.notes), set(self.unresolved)
+            top = self._break(rest, above + [{x} for x in placed], below, 1)[0]
+            top_note, top_flag = self.notes[top], top in self.unresolved
+            self.notes, self.unresolved = notes, unresolved
+            self.notes[top] = top_note
+            if top_flag:
+                self.unresolved.add(top)
+            placed.append(top)
+            rest.remove(top)
+        return placed + self._break(rest, above + [{x} for x in placed], below, 1)
+
+    def _games(self, a, b):
+        w, l = self.h2h.get((a, b), [0, 0])
+        return w + l
+
+    def _uneven_pool(self, tied, recs):
+        """The Missouri Valley's rule for a mini round-robin where the tied teams didn't play each other
+        equally: a team that played every other tied team twice and won (lost) them all is pulled out on
+        top (bottom); the rest go to the last step."""
+        top = sorted(t for t in tied if all(self.h2h.get((t, o), [0, 0]) == [2, 0] for o in tied if o != t))
+        bottom = sorted(t for t in tied if all(self.h2h.get((t, o), [0, 0]) == [0, 2] for o in tied if o != t))
+        middle = sorted(t for t in tied if t not in top and t not in bottom)
+        parts = [p for p in (top, middle, bottom) if p]
+        if len(parts) == 1:
+            return None
+        for t in tied:
+            self._add_note(t, f"head-to-head among tied teams {_rec_text(*recs[t])}")
+        return parts
 
     def _break(self, tied, above, below, step, walk_from=0):
         tied = list(tied)
@@ -261,6 +313,16 @@ class ConferenceStandings:
             recs = {t: self.record_vs(t, set(tied)) for t in tied}
             if any(w + l == 0 for w, l in recs.values()):
                 return self._break(tied, above, below, 2)
+            if self.h2h_all_pairs and any(self._games(a, b) == 0 for a in tied for b in tied if a < b):
+                return self._break(tied, above, below, 2)
+            if self.even_pool and len(tied) > 2 and len({self._games(a, b) for a in tied for b in tied if a < b}) > 1:
+                parts = self._uneven_pool(tied, recs)
+                if parts is None:
+                    return self._break(tied, above, below, 4)
+                out = []
+                for part in parts:
+                    out += part if len(part) == 1 else self._break(part, above, below, 1)
+                return out
             parts = self._partition(tied, lambda t: _pct(*recs[t]))
             if len(parts) == 1:
                 return self._break(tied, above, below, 2)
@@ -280,6 +342,9 @@ class ConferenceStandings:
         if step == 2 and self.unequal_games:
             return self._walk_unequal(tied, above, below)
 
+        if step == 2 and self.no_walk:
+            return self._break(tied, above, below, 3)
+
         if step == 2:
             stops = above + below
             for si in range(walk_from, len(stops)):
@@ -288,6 +353,8 @@ class ConferenceStandings:
                     continue
                 recs = {t: self.record_vs(t, unit) for t in tied}
                 if any(w + l == 0 for w, l in recs.values()):
+                    continue
+                if self.equal_games_stop and len({w + l for w, l in recs.values()}) > 1:
                     continue
                 parts = self._partition(tied, lambda t: _pct(*recs[t]))
                 if len(parts) == 1:

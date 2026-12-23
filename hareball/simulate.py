@@ -136,5 +136,7 @@ def engine_state(st):
         "restartAlways": st.restart_always, "useD1": st.use_d1, "lastResort": st.last_resort,
         "h2hRestart": st.h2h_restart, "roadSteps": st.road_steps, "seedWalk": st.seed_walk,
         "unequalGames": st.unequal_games, "roadWalk": st.road_walk,
+        "noWalk": st.no_walk, "evenPool": st.even_pool, "oneAtATime": st.one_at_a_time,
+        "h2hAllPairs": st.h2h_all_pairs, "equalGamesStop": st.equal_games_stop,
         "road": st.road, "roadH2h": {f"{a}|{b}": v for (a, b), v in sorted(st.road_h2h.items())},
     }
