@@ -1,4 +1,5 @@
-"""Check the Posting page's data rules: Watch Score, upset labels and the once-a-morning Top Games lock.
+"""Check the Posting page's data rules: Watch Score, upset labels, the once-a-morning Top Games lock,
+Conferences to watch flags, and the conference tournament bracket / champion (2025-26 Big Ten and A-10).
 
 Uses a temporary copy of this season's folder, so nothing in data/ changes. Run: python tests/posting_check.py
 """
@@ -13,7 +14,9 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from hareball import posting, storage  # noqa: E402
+from hareball import flags, formats, posting, storage  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site  # noqa: E402
 
 TZ = ZoneInfo("America/Chicago")
 
@@ -62,10 +65,72 @@ def main():
         else:
             print(f"{d}: no D-I games with predictions to lock (lock rules still checked)")
 
+    bad += check_flags()
+    bad += check_tourney()
     for b in bad:
         print("FAIL:", b)
     print("OK" if not bad else f"{len(bad)} problem(s)")
     sys.exit(1 if bad else 0)
+
+
+def check_flags():
+    """Clinches/eliminations show up once, on the day they happen; old news never does."""
+    bad = []
+    fmt = formats.tournament_format("mbb", "7", 2026)
+    teams = {str(i): {"possible": [0, 17], "title": [10.0, 5.0], "marks": {}} for i in range(18)}
+    day1 = {"7": {"teams": teams, "games_left": 20}}
+    with tempfile.TemporaryDirectory() as tmp:
+        sdir = Path(tmp)
+        teams["0"]["marks"] = {"title": "share"}
+        flags.record(sdir, "2026-02-01", day1, {"7": fmt})          # first run: baseline only
+        if flags.today_flags(sdir, "2026-02-01", "7", day1["7"], fmt, {}).get("locked"):
+            bad.append("first run of a season should not flag old clinches")
+        teams["1"]["possible"] = [0, 3]                               # clinched a top-4 seed
+        teams["2"]["possible"] = [16, 17]                             # out of the top 14 (and so the rest)
+        teams["3"]["title"] = [40.0, 20.0]                            # title odds +30 since yesterday
+        flags.record(sdir, "2026-02-02", day1, {"7": fmt})
+        f = flags.today_flags(sdir, "2026-02-02", "7", day1["7"], fmt, {"1": "A", "2": "B", "3": "C"})
+        if f.get("locked") != ["A clinched a top-4 seed (bye to the quarterfinals)"]:
+            bad.append(f"locked in chip wrong: {f.get('locked')}")
+        if f.get("knocked") != ["B can no longer get a top-14 seed (bye to the second round)"]:
+            bad.append(f"knocked out chip wrong: {f.get('knocked')}")
+        if f.get("swing") != ["C title odds 10% → 40%"]:
+            bad.append(f"title swing chip wrong: {f.get('swing')}")
+        flags.record(sdir, "2026-02-03", day1, {"7": fmt})
+        if flags.today_flags(sdir, "2026-02-03", "7", day1["7"], fmt, {}).get("locked"):
+            bad.append("a clinch should only be flagged on the day it happened")
+        for t in teams.values():
+            t["possible"] = [int(next(k for k in teams if teams[k] is t))] * 2
+        flags.record(sdir, "2026-03-08", day1, {"7": fmt})
+        if flags.today_flags(sdir, "2026-03-08", "7", day1["7"], fmt, {}).get("bracket") != ["All 18 seeds locked"]:
+            bad.append("Bracket Set chip missing once every seed is locked")
+    return bad
+
+
+def check_tourney():
+    """2025-26 conference tournaments: the bracket follows the real games and the champion's road is right."""
+    bad = []
+    key, season = "mbb", 2026
+    games = storage.load_games(key, season)
+    teams = storage.load_teams(key)
+    preds = build_site.load_predictions(key, season)
+    sdir = storage.sport_dir(key) / str(season)
+    ranks = {r["team_id"]: int(r["rank"]) for r in build_site.read_csv(sdir / "ratings.csv")}
+    want = {"7": ("Purdue", 7, ["Northwestern", "Nebraska", "UCLA", "Michigan"]),
+            "3": ("VCU", 2, ["Duquesne", "Saint Joseph's", "Dayton"])}
+    for conf, (name, seed, road) in want.items():
+        st = build_site.read_csv(sdir / f"standings_conf{conf}.csv")
+        ol = {"teams": {r["team_id"]: {"possible": [int(r["position"]) - 1] * 2} for r in st}}
+        tp = build_site.tourney_post(season, games, preds, teams, conf, st, formats.tournament_format(key, conf, season),
+                                     ranks, ol, "2026-03-15")
+        ch = (tp or {}).get("champ") or {}
+        if (ch.get("name"), ch.get("seed")) != (name, seed) or [p["opp"]["name"] for p in ch.get("path", [])] != road:
+            bad.append(f"conf {conf}: champion/road wrong: {ch.get('name')} {ch.get('seed')} {[p['opp']['name'] for p in ch.get('path', [])]}")
+        elif not all(g["final"] and g["t"] and g["b"] for g in tp["games"]):
+            bad.append(f"conf {conf}: every bracket game should be final")
+        else:
+            print(f"conf {conf}: {name} (No. {seed} seed) won {len(road)} games, {ch['rec']}")
+    return bad
 
 
 if __name__ == "__main__":

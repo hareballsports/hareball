@@ -6,6 +6,8 @@ Writes data/<sport>/<season>/outlook_conf<id>.json for each conference with, for
          (only for conferences whose tournament bracket has been added in formats.py)
   title  % sharing / winning outright the regular-season title
 Only the current season is simulated; finished seasons are left alone.
+Afterwards it saves today's clinches, eliminations and title odds for the Posting page's
+"Conferences to watch" row (hareball/flags.py: watch_log.csv and title_odds.csv).
 Run after the ratings step so the newest win chances are used.
 
 To keep the hourly job quick with 30+ conferences, a conference is only worked out again when
@@ -18,13 +20,13 @@ import hashlib
 import json
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import conferences, config, formats, outlook, seasons, simulate, storage  # noqa: E402
+from hareball import conferences, config, flags, formats, outlook, posting, seasons, simulate, storage  # noqa: E402
 from build_standings import load_conference_overrides, load_net_ranks, seasons_label_cache  # noqa: E402
 
 SKIP_TOLERANCE = 0.01   # largest change in any remaining game's win chance that doesn't trigger a new run
@@ -114,6 +116,17 @@ def main():
             print(f"[{sport['label']}] {label} {name} ({how}, {res['games_left']} games left, "
                   f"{time.time() - started:.1f}s)" + ("" if formats.tournament_format(key, conf, season) else " · no bracket yet"))
         print(f"[{sport['label']}] {label}: {worked} conference outlooks worked out in {time.time() - started_all:.0f}s")
+        # Conferences to watch (Posting page): today's clinches, eliminations, locked brackets, title odds
+        sdir = storage.sport_dir(key) / str(season)
+        all_ol, fmts = {}, {}
+        for conf in conferences.in_season(games.values()):
+            ol = read(sdir / f"outlook_conf{conf}.json")
+            if ol and "teams" in ol:
+                all_ol[conf] = ol
+                fmts[conf] = formats.tournament_format(key, conf, season)
+        day = (now - timedelta(hours=posting.GAME_DAY_CUTOFF_HOUR)).date().isoformat()
+        added = flags.record(sdir, day, all_ol, fmts)
+        print(f"[{sport['label']}] {label}: {added} new clinches/eliminations saved for Conferences to watch")
 
 
 if __name__ == "__main__":

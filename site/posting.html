@@ -37,6 +37,19 @@
   .not-today { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); padding: 12px 16px; border: 1px dashed var(--border); border-radius: 12px; }
   .not-today b { font-weight: 700; }
   .note { font-size: 14px; color: var(--muted); }
+  .watch-row { display: flex; gap: 14px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; }
+  .watch-card { flex: 0 0 280px; display: flex; flex-direction: column; gap: 8px; text-align: left; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font: inherit; cursor: pointer; }
+  .watch-card:hover, .watch-card:focus-visible { border-color: var(--teal); }
+  .watch-card.on { border: 2px solid var(--teal); padding: 13px 15px; }
+  .watch-card .wh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .watch-card .wh strong { font-size: 17px; font-weight: 800; }
+  .watch-card .wh span { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .watch-card .grp { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .watch-card .grp[hidden], .watch-card .it[hidden] { display: none; }
+  .chip { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 3px 7px; }
+  .watch-card .it { font-size: 13px; line-height: 1.35; }
+  .watch-card .more { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--teal); background: none; border: 0; padding: 2px 0; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -59,6 +72,11 @@
     <div class="sec-head"><h2 id="nat-h">National</h2><span class="note" id="nat-count" style="margin-left: auto"></span></div>
     <div class="post-row" id="nat-row"><div class="note">Loading…</div></div>
     <div class="not-today" id="nat-not" hidden></div>
+  </section>
+
+  <section class="post-sec" aria-labelledby="watch-h">
+    <div class="sec-head"><h2 id="watch-h">Conferences to watch</h2><span class="note" id="watch-count" style="margin-left: auto"></span></div>
+    <div class="watch-row" id="watch-row"></div>
   </section>
 
   <section class="post-sec" aria-labelledby="conf-h">
@@ -280,10 +298,105 @@
     } else {
       not.push('Regular season over');
     }
+    // Conference tournament: the bracket every day from the day every seed is locked; once the title game
+    // is final, the Ticket Punched graphic instead (that day and the next)
+    const T = (POST.tourney || {})[state.conf];
+    const team = id => { const t = TEAMS[id] || []; return {abbr: t[0], color: t[1] || '#888888', alt: t[2]}; };
+    const ch = T && T.champ;
+    if (ch && (ch.day === state.date || HB.addDays(ch.day, 1) === state.date)) {
+      const upsetWin = ch.path.filter(x => x.wp !== null && x.wp < 0.5).sort((a, b) => a.wp - b.wp)[0];
+      cards.push({title: 'Ticket Punched', when: 'After the title game', htmls: [P.ticket(C.name, C.slug, ch, team)],
+        caption: `TICKET PUNCHED 🎟️\n\n${ch.name} wins the ${C.name} Tournament and is headed to the NCAA Tournament.` +
+          (ch.seed ? ` The No. ${ch.seed} seed won ${ch.path.length} game${ch.path.length === 1 ? '' : 's'} to get there.` : '') +
+          (upsetWin ? `\n\nToughest test: ${upsetWin.opp.name}, with just a ${pctTxt(upsetWin.wp * 100)} chance to win.` : '') + `${ht} #CBB`,
+        files: [fileName(C.slug + '-ticket-punched')]});
+    } else if (T && T.set && !ch) {
+      const todayGames = T.games.filter(g => g.day === state.date && g.t && g.b && !g.final).length;
+      cards.push({title: 'Tournament Bracket', when: 'Daily', htmls: [P.bracket(state.date, C.name, T, team)],
+        caption: `The ${C.name} Tournament bracket 🗓️\n\n` + (todayGames ? `${todayGames} game${todayGames === 1 ? '' : 's'} today, with Hareball win chances.` : 'Every seed is locked in.') +
+          `\n\nWho cuts down the nets?${ht} #CBB`,
+        files: [fileName(C.slug + '-bracket')]});
+    } else if (C.rounds.length && !ch) {
+      not.push('Tournament Bracket (once every seed is locked)');
+    }
     cards.forEach(c => card(row, c));
     $('conf-count').textContent = cards.length ? `${cards.length} post${cards.length === 1 ? '' : 's'} ready${cards.length > 3 ? ' · scroll sideways for more' : ''}` : '';
     if (!cards.length) row.innerHTML = '<div class="note">Nothing to post for this conference today.</div>';
     notToday($('conf-not'), not);
+  }
+
+  // ---------------------------------------------------------------- conferences to watch
+  // One card per conference with a flag today (worked out hourly in scripts/build_site.py + hareball/flags.py),
+  // its chips in the order: Champion Crowned, Bracket Set, Locked In, Knocked Out, Title Swing, Final Scenarios.
+  // A card shows 3 lines, then "+N more". Clicking a card opens that conference's posts below.
+  const CHIP = {champion: ['CHAMPION CROWNED', '#8A6D0B', '#F6EBC8'], bracket: ['BRACKET SET', '#7A4FD0', '#E9E2F8'],
+    locked: ['LOCKED IN', '#B4541A', '#FBE3CF'], knocked: ['KNOCKED OUT', '#5A6170', '#E4E6EA'],
+    swing: ['TITLE SWING', '#2F6BD8', '#DDE7FA'], scenarios: ['FINAL SCENARIOS', '#0E7C7B', '#D7ECEB']};
+  const SHOW_LINES = 3;
+  function renderWatch() {
+    const row = $('watch-row');
+    const list = state.date === HB.today() && POST.day === state.date ? (POST.watch || []) : null;
+    $('watch-count').textContent = list && list.length ? `${list.length} conference${list.length === 1 ? '' : 's'} with news today${list.length > 4 ? ' · scroll sideways for more' : ''}` : '';
+    if (!list) {
+      row.innerHTML = '<div class="note">Flags are worked out from the latest numbers, so they are shown on today’s date only.</div>';
+      return;
+    }
+    if (!list.length) {
+      row.innerHTML = '<div class="note">No conference flags today.</div>';
+      return;
+    }
+    row.innerHTML = list.map(c => {
+      let shown = 0;
+      const total = c.chips.reduce((n, ch) => n + ch[1].length, 0);
+      const groups = c.chips.map(([k, items]) => {
+        const [label, fg, bg] = CHIP[k] || [k.toUpperCase(), '#5A6170', '#E4E6EA'];
+        const its = items.map(t => `<span class="it"${shown++ >= SHOW_LINES ? ' hidden' : ''}>${HB.esc(t)}</span>`).join('');
+        const allHidden = shown - items.length >= SHOW_LINES;
+        return `<div class="grp"${allHidden ? ' hidden' : ''}><span class="chip" style="color: ${fg}; background: ${bg}">${label}</span>${its}</div>`;
+      }).join('');
+      const more = total > SHOW_LINES ? `<span class="more" role="button" tabindex="0">+${total - SHOW_LINES} more</span>` : '';
+      return `<div class="watch-card${c.id === state.conf ? ' on' : ''}" role="button" tabindex="0" data-c="${HB.esc(c.id)}" aria-label="Open ${HB.esc(c.name)} posts">
+        <div class="wh"><strong>${HB.esc(c.name)}</strong><span>${c.chips.length} flag${c.chips.length === 1 ? '' : 's'}</span></div>${groups}${more}</div>`;
+    }).join('');
+    row.querySelectorAll('.watch-card').forEach(el => {
+      const open = () => {
+        pickConf(el.dataset.c);
+        document.getElementById('conf-h').scrollIntoView({behavior: 'smooth', block: 'start'});
+      };
+      el.addEventListener('click', e => { if (!e.target.closest('.more')) open(); });
+      el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.more')) { e.preventDefault(); open(); } });
+      const m = el.querySelector('.more');
+      if (m) {
+        const toggle = e => {
+          e.stopPropagation();
+          const opened = m.dataset.open === '1';
+          el.querySelectorAll('.it, .grp').forEach((x, i) => { if (!opened) x.hidden = false; });
+          if (opened) {   // close again: back to the first lines
+            let n = 0;
+            el.querySelectorAll('.grp').forEach(g => {
+              let any = false;
+              g.querySelectorAll('.it').forEach(it => { it.hidden = n++ >= SHOW_LINES; any = any || !it.hidden; });
+              g.hidden = !any;
+            });
+          }
+          m.dataset.open = opened ? '' : '1';
+          m.textContent = opened ? m.dataset.label : 'Show less';
+        };
+        m.dataset.label = m.textContent;
+        m.addEventListener('click', toggle);
+        m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
+      }
+    });
+  }
+  function pickConf(id) {
+    if (!id || ![...$('conf').options].some(o => o.value === id)) return;
+    state.conf = id;
+    $('conf').value = id;
+    try { localStorage.setItem('hb-post-conf', state.conf); } catch (err) { /* private mode */ }
+    HB.setParam('c', state.conf === '7' ? '' : state.conf);
+    document.querySelectorAll('.watch-card').forEach(el => el.classList.toggle('on', el.dataset.c === id));
+    drawSeq += 1;
+    renderConference();
   }
 
   // ---------------------------------------------------------------- page
@@ -292,19 +405,14 @@
     $('date').value = state.date;
     HB.setParam('d', state.date === HB.today() ? '' : state.date);
     renderNational().catch(() => { $('nat-row').innerHTML = '<div class="note">Could not load this date.</div>'; });
+    renderWatch();
     renderConference().catch(() => { $('conf-row').innerHTML = '<div class="note">Could not load this conference.</div>'; });
   }
   $('prev').addEventListener('click', () => { state.date = HB.addDays(state.date, -1); render(); });
   $('next').addEventListener('click', () => { state.date = HB.addDays(state.date, 1); render(); });
   $('today').addEventListener('click', () => { state.date = HB.today(); render(); });
   $('date').addEventListener('change', e => { if (e.target.value) { state.date = e.target.value; render(); } });
-  $('conf').addEventListener('change', e => {
-    state.conf = e.target.value;
-    try { localStorage.setItem('hb-post-conf', state.conf); } catch (err) { /* private mode */ }
-    HB.setParam('c', state.conf === '7' ? '' : state.conf);
-    drawSeq += 1;
-    renderConference();
-  });
+  $('conf').addEventListener('change', e => pickConf(e.target.value));
 
   HB.meta().then(async m => {
     SP = m.sports[HB.SPORT];

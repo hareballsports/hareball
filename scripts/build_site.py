@@ -11,7 +11,8 @@ Nothing here is saved back to the repository: the files are rebuilt from data/ o
   site/data/<sport>/<season>/days.json        every game day with its game count
   site/data/<sport>/<season>/days/<date>.json every game that day with predictions and results
   site/data/<sport>/<season>/postseason.json  NCAA Tournament, NIT, Crown, CBI brackets and odds
-  site/data/<sport>/<season>/posting.json     the Posting page: locked Top Games, upsets, Sunday Top 25s
+  site/data/<sport>/<season>/posting.json     the Posting page: locked Top Games, upsets, Sunday Top 25s,
+                                              conference tournament brackets/champions, Conferences to watch
 
 Finished seasons stay in the season picker for good, using their final ratings.csv.
 """
@@ -26,9 +27,9 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import conferences, config, formats, posting, postseason, publish, seasons, simulate, storage  # noqa: E402
+from hareball import conferences, config, flags, formats, posting, postseason, publish, seasons, simulate, storage  # noqa: E402
 from hareball.simulate import Model  # noqa: E402
-from hareball.standings import is_conference_game  # noqa: E402
+from hareball.standings import is_conference_game, is_own_tourney  # noqa: E402
 import site_teams  # noqa: E402  (same folder)
 from build_standings import load_conference_overrides, load_net_ranks, seasons_label_cache  # noqa: E402  (same folder)
 
@@ -234,7 +235,7 @@ def build_days(key, season, games, ratings_rows, teams, published, out_dir):
 
 # ---------------------------------------------------------------- posting page
 
-def posting_json(key, season, games, preds, ratings_rows, teams):
+def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as_of=None):
     """Data for the Posting page's national posts (the conference posts read conf<id>.json)."""
     sdir = storage.sport_dir(key) / str(season)
     hist = sdir / "ratings_history"
@@ -296,11 +297,109 @@ def posting_json(key, season, games, preds, ratings_rows, teams):
             [num(r["rank"], int), r["team_id"], r["team"], conf_name(r["conf_id"], season, r.get("conference", "")),
              num(r["d1_w"], int), num(r["d1_l"], int), num(r["adj_em"]), prev.get(r["team_id"])] for r in rows]
 
-    return {"season": season, "teams": {t: [v.get("abbreviation") or v.get("team", ""), "#" + (v.get("color") or "5A6170")]
-                                        for t, v in teams.items()},
-            "top": top, "upsets": upsets, "weekly": weekly,
+    # Conference tournaments (Bracket + Ticket Punched graphics) and the Conferences to watch row
+    gday = as_of or (datetime.now(LOCAL) - timedelta(hours=GAME_DAY_CUTOFF_HOUR)).date().isoformat()
+    tourney, watch = {}, []
+    strength = {}
+    for r in ratings_rows:
+        if num(r.get("adj_em")) is not None:
+            strength.setdefault(r["conf_id"], []).append(num(r["adj_em"]))
+    for cid in conf_ids:
+        ol_path = sdir / f"outlook_conf{cid}.json"
+        ol = json.loads(ol_path.read_text(encoding="utf-8")) if ol_path.exists() else None
+        fmt = formats.tournament_format(key, cid, season)
+        st_rows = read_csv(sdir / f"standings_conf{cid}.csv")
+        names = {r["team_id"]: r["team"] for r in st_rows}
+        tp = tourney_post(season, games, preds, teams, cid, st_rows, fmt, current, ol, gday) if fmt and st_rows else None
+        if tp:
+            tourney[cid] = tp
+        chips = flags.today_flags(sdir, gday, cid, ol, fmt, names)
+        ch = (tp or {}).get("champ")
+        if ch and ch["day"] in (gday, (date.fromisoformat(gday) - timedelta(days=1)).isoformat()):
+            chips["champion"] = [f"{ch['name']} won the {conf_name(cid, season)} Tournament"]
+        if chips:
+            em = strength.get(cid) or [0]
+            watch.append({"id": cid, "name": conf_name(cid, season), "slug": conferences.slug(cid),
+                          "chips": [[k, chips[k]] for k in flags.CHIPS if k in chips], "_em": sum(em) / len(em)})
+    rank_of = {k: i for i, k in enumerate(flags.CHIPS)}
+    watch.sort(key=lambda c: (rank_of[c["chips"][0][0]], -len(c["chips"]), -c["_em"]))
+    for c in watch:
+        c.pop("_em")
+
+    return {"season": season, "day": gday,
+            "teams": {t: [v.get("abbreviation") or v.get("team", ""), "#" + (v.get("color") or "5A6170"),
+                          "#" + v["alt_color"] if v.get("alt_color") else None]
+                      for t, v in teams.items()},
+            "top": top, "upsets": upsets, "weekly": weekly, "tourney": tourney, "watch": watch,
             "rules": {"upset": posting.UPSET_MAX_CHANCE, "stunner": posting.STUNNER_MAX_CHANCE,
                       "loser_rank": posting.UPSET_LOSER_MAX_RANK}}
+
+
+def tourney_post(season, games, preds, teams, conf, st_rows, fmt, ranks_now, ol, day):
+    """A conference tournament as the Posting page draws it: every bracket game (teams, seeds, score or
+    tip-off time, TV and pre-game win chances) and, once the title game is final, the champion's road.
+    Returns None until the bracket is set (every seed locked)."""
+    seed_of = {r["team_id"]: num(r["position"], int) for r in st_rows}
+    team_at = {num(r["position"], int): r["team_id"] for r in st_rows}
+    locked = bool(ol) and bool(ol.get("teams")) and all(
+        (v.get("possible") or [0, 1])[0] == (v.get("possible") or [0, 1])[1] for v in ol["teams"].values())
+    own = [g for g in games.values() if is_own_tourney(g, conf) and g.get("on_schedule", True)
+           and g.get("status") not in DROP_STATUSES]
+    if not locked and not own:
+        return None
+    by_pair = {}
+    for g in sorted(own, key=lambda g: (g["date_local"], g["game_id"])):
+        by_pair[frozenset((g["home_id"], g["away_id"]))] = g
+    name = lambda t: teams.get(t, {}).get("team") or next((r["team"] for r in st_rows if r["team_id"] == t), t)
+    winners, out = {}, []
+    for gid, rnd, top, bottom in fmt["games"]:
+        ids = [team_at.get(x[1]) if x[0] == "seed" else winners.get(x[1]) for x in (top, bottom)]
+        g = by_pair.get(frozenset(ids)) if all(ids) else None
+        pr = preds.get(g["game_id"]) if g else None
+        hwp = num(pr.get("home_win_prob")) if pr else None
+        done = bool(g and g.get("completed") and num(g.get("home_score"), int) is not None)
+        sides = []
+        for t in ids:
+            if not t:
+                sides.append(None)
+                continue
+            sd = {"id": t, "seed": seed_of.get(t), "name": name(t)}
+            if g:
+                h = g["home_id"] == t
+                sd["score"] = num(g.get("home_score" if h else "away_score"), int) if done else None
+                sd["wp"] = None if hwp is None else round(hwp if h else 1 - hwp, 3)
+            sides.append(sd)
+        if done:
+            hs, as_ = num(g["home_score"], int), num(g["away_score"], int)
+            winners[gid] = g["home_id"] if hs > as_ else g["away_id"]
+        st = start_local(g) if g else None
+        out.append({"id": gid, "r": rnd, "t": sides[0], "b": sides[1], "final": done,
+                    "src": [x[1] if x[0] == "winner" else None for x in (top, bottom)],
+                    "day": game_day(g) if g else None, "date": g["date_local"] if g else None,
+                    "start": st.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ") if st else None,
+                    "tv": (g.get("tv") or "") if g else "", "status": g.get("status", "") if g else ""})
+    res = {"set": locked, "rounds": fmt["round_names"], "games": out, "champ": None}
+    last = out[-1]
+    champ = winners.get(fmt["games"][-1][0])
+    if champ and last["final"]:
+        path = []
+        for x in out:
+            if not x["final"] or champ not in ((x["t"] or {}).get("id"), (x["b"] or {}).get("id")):
+                continue
+            me, opp = (x["t"], x["b"]) if x["t"]["id"] == champ else (x["b"], x["t"])
+            path.append({"round": fmt["round_names"][x["r"]], "opp": {k: opp[k] for k in ("id", "seed", "name")},
+                         "us": me["score"], "them": opp["score"], "wp": me.get("wp")})
+        w = l = 0
+        for g in games.values():
+            if g.get("completed") and champ in (g.get("home_id"), g.get("away_id")) and g["date_local"] <= last["date"]:
+                hs, as_ = num(g.get("home_score"), int), num(g.get("away_score"), int)
+                if hs is None or as_ is None or hs == as_:
+                    continue
+                won = (hs > as_) == (g["home_id"] == champ)
+                w, l = w + won, l + (not won)
+        res["champ"] = {"id": champ, "name": name(champ), "seed": seed_of.get(champ), "rec": f"{w}-{l}",
+                        "rank": ranks_now.get(champ), "day": last["day"], "date": last["date"], "path": path}
+    return res
 
 
 # ---------------------------------------------------------------- conference page
@@ -606,7 +705,7 @@ def main():
                                   rk["published"], out_dir)
                 entry["days"] = len(days)
                 write_json(out_dir / "posting.json",
-                           posting_json(key, season, games, preds, read_csv(sdir / "ratings.csv"), teams))
+                           posting_json(key, season, games, preds, read_csv(sdir / "ratings.csv"), teams, conf_ids))
             # Conference pages: live for the current season; final standings, chart and bracket for past ones
             hub, entry["conferences"] = [], []
             for cid in conf_ids:

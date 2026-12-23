@@ -322,6 +322,153 @@ ${footer('padding: 22px 64px 34px')}
 </div>`;
   }
 
+  // ---------------------------------------------------------------- team colors on dark backgrounds
+  // A team whose main color is too dark to see on the dark slate uses its second color (Michigan's maize)
+  function onDark(color, alt) {
+    if (lum(color) >= 60) return color;
+    if (alt && lum(alt) > lum(color)) return alt;
+    return '#B8BDC8';
+  }
+
+  // ---------------------------------------------------------------- Conference tournament bracket
+  // Rounds run top to bottom; today's games get a teal bar with the time (ET) and TV channel.
+  // T: the tourney entry from posting.json ({rounds, games: [{id, r, t, b, src, final, day, start, tv}]})
+  // team: id -> {color, abbr}
+  const SHORTEN = [[/\bState\b/g, 'St.'], [/^George /, 'G. '], [/^Northern /, 'N. '], [/^Southern /, 'S. '], [/^Eastern /, 'E. '],
+    [/^Western /, 'W. '], [/^Central /, 'C. '], [/^North /, 'N. '], [/^South /, 'S. '], [/^Florida /, 'Fla. ']];
+  function fitName(n, abbr, max) {
+    let s = n;
+    for (const [re, r] of SHORTEN) { if (s.length <= max) break; s = s.replace(re, r); }
+    return s.length <= max ? s : (abbr || s);
+  }
+  function bracket(date, confName, T, team) {
+    const IW = 898, LBL = 30, TS = 28, AH = 946;
+    const games = T.games, byId = {};
+    games.forEach(g => { byId[g.id] = g; });
+    const final = games[games.length - 1];
+    // Columns: each game sits under the games that feed it (a lone feeder sits straight above)
+    let leaves = 0;
+    const col = {};
+    (function place(g) {
+      const kids = (g.src || []).filter(Boolean).map(id => byId[id]).filter(Boolean);
+      if (!kids.length) { col[g.id] = leaves++; return col[g.id]; }
+      const xs = kids.map(place);
+      col[g.id] = xs.reduce((a, b) => a + b, 0) / xs.length;
+      return col[g.id];
+    })(final);
+    const n = Math.max(1, leaves), span = IW / n, BW = Math.min(300, span - 6);
+    const cx = g => (col[g.id] + 0.5) * span;
+    const R = T.rounds.length, RH = R >= 6 ? 42 : 50, BH = RH * 2;
+    const isToday = g => !g.final && g.day === date && g.t && g.b;
+    const stripRow = T.rounds.map((_, r) => games.some(g => g.r === r && isToday(g)));
+    const S = stripRow.filter(Boolean).length;
+    const gap = Math.max(24, Math.min(90, (AH - R * (LBL + BH) - S * TS - 4) / Math.max(1, R - 1)));
+    const rowY = [];
+    let y = LBL;
+    for (let r = 0; r < R; r++) { rowY[r] = y; y += BH + (stripRow[r] ? TS : 0) + gap + LBL; }
+    const BKH = rowY[R - 1] + BH + (stripRow[R - 1] ? TS : 0) + 4;
+    const bigName = BW >= 260;
+    function line(s, first, g) {
+      const bt = first ? '' : `border-top: 1px solid ${LINE};`;
+      if (!s) return `<div style="height: ${RH}px; display: flex; align-items: center; padding: 0 12px; ${bt} font-size: 18px; color: #A0A6B2; font-style: italic">Winner</div>`;
+      const tm = team(s.id), today = isToday(g);
+      const won = g.final && s.score !== null && s.score !== undefined && s.score > ((first ? g.b : g.t) || {}).score;
+      const strong = today || won || !g.final;
+      const nm = fitName(s.name, tm.abbr, bigName ? 22 : 15);
+      const fs = bigName ? (nm.length <= 16 ? 20 : 17) : nm.length <= 11 ? 19 : nm.length <= 13 ? 17 : nm.length <= 14 ? 15.5 : 14.5;
+      const val = g.final ? (s.score ?? '') : today ? pct((s.wp ?? NaN) * 100) : '';
+      const vc = today ? `color: ${TEAL}; font-weight: 800;` : `font-weight: ${strong ? 800 : 500};`;
+      return `<div style="height: ${RH}px; display: flex; align-items: center; gap: 7px; padding: 0 10px 0 6px; ${bt} border-left: 6px solid ${tm.color}; ${g.final && !won ? 'opacity: 0.5;' : ''}">
+<span style="width: 18px; font-size: 14px; font-weight: 700; color: ${MUTED}; text-align: right">${s.seed ?? ''}</span>
+<span style="flex: 1; min-width: 0; font-size: ${fs}px; letter-spacing: ${fs < 16 ? -0.2 : 0}px; font-weight: ${strong ? 800 : 500}; white-space: nowrap; overflow: hidden">${esc(nm)}</span>
+<span style="font-size: 19px; ${vc}">${val === '—' ? '' : val}</span></div>`;
+    }
+    const els = [], lines = [];
+    T.rounds.forEach((name, r) => {
+      const inRound = games.filter(g => g.r === r);
+      const d = (inRound.find(g => g.day) || {}).day;
+      const today = d === date;
+      const when = today ? 'TODAY' : d ? parts(d).weekday.toUpperCase() : '';
+      els.push(`<div style="position: absolute; left: 0; top: ${rowY[r] - LBL}px; width: ${IW}px; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; color: ${today ? TEAL : MUTED}"><span style="background: ${CARD}; padding-right: 10px">${esc(name.toUpperCase())}${when ? ' · ' + when : ''}</span></div>`);
+    });
+    const boxH = g => BH + (isToday(g) ? TS : 0);
+    games.forEach(g => {
+      const x = cx(g) - BW / 2, top = rowY[g.r], today = isToday(g);
+      const strip = today ? `<div style="height: ${TS}px; display: flex; align-items: center; justify-content: center; background: ${TEAL}; color: #FFFFFF; font-size: 14px; font-weight: 800; letter-spacing: 0.5px">${etTime(g.start)} ET${g.tv ? ' · ' + esc(g.tv) : ''}</div>` : '';
+      const border = today ? `2.5px solid ${TEAL}` : (!g.t && !g.b ? '1.5px dashed #C3C8D1' : `1px solid ${LINE}`);
+      els.push(`<div style="position: absolute; left: ${x}px; top: ${top}px; width: ${BW}px; box-sizing: border-box; background: #FFFFFF; border: ${border}; border-radius: 10px; overflow: hidden">${strip}${line(g.t, true, g)}${line(g.b, false, g)}</div>`);
+      (g.src || []).filter(Boolean).forEach(id => {
+        const k = byId[id];
+        if (!k) return;
+        const x1 = cx(k), y1 = rowY[k.r] + boxH(k), x2 = cx(g), y2 = rowY[g.r];
+        const ym = Math.abs(x1 - x2) < 0.5 ? y2 : y2 - LBL - 8;
+        lines.push(`<path d="M${x1} ${y1}V${ym}H${x2}V${y2}" fill="none" stroke="#B9BFC9" stroke-width="2"></path>`);
+      });
+    });
+    const legend = `<div style="display: flex; gap: 26px; align-items: center; font-size: 16px; color: ${MUTED}; padding-top: 14px; border-top: 1px solid ${LINE}">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 15px; border: 2.5px solid ${TEAL}; border-radius: 4px"></span>Today · <b style="color: ${TEAL}">%</b> = Hareball win chance</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 15px; border: 1.5px dashed #C3C8D1; border-radius: 4px"></span>Still to be decided</span>
+<span>Small numbers = seeds</span></div>`;
+    const h1 = `${confName} Tournament Bracket`;
+    const hs = h1.length <= 26 ? 58 : h1.length <= 32 ? 48 : 42;
+    return `<div style="width: ${W}px; height: ${H}px; box-sizing: border-box; padding: 60px 64px 44px; background: ${BG}; font-family: Inter, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 800; letter-spacing: 3px; color: ${ORANGE}">${esc(confName.toUpperCase())} · ${longEyebrow(date)}</div>
+<h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: ${hs}px; line-height: 1.02; font-weight: 400">${esc(h1)}</h1></div>
+<div style="flex: 1; min-height: 0; background: ${CARD}; color: #1B1F2A; border-radius: 20px; padding: 26px 0 20px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="position: relative; width: ${IW}px; height: ${BKH}px; margin: 0 auto"><svg width="${IW}" height="${BKH}" style="position: absolute; left: 0; top: 0" aria-hidden="true">${lines.join('')}</svg>${els.join('')}</div>
+<div style="width: ${IW}px; margin: 0 auto">${legend}</div></div>
+${footer('')}
+</div>`;
+  }
+
+  // ---------------------------------------------------------------- Ticket Punched (conference tournament champion)
+  // slug: the conference's page address (for the ticket number); ch: the champ entry from posting.json ({id, name, seed, rec, rank, day, date, path: [{round, opp, us, them, wp}]})
+  // team: id -> {color, alt, abbr}
+  function ticket(confName, slug, ch, team) {
+    const PAPER = '#F6ECD2', INK = '#1B1F2A', RED = '#B3261E', GOLD = '#C9A227', BROWN = '#6B5B3A';
+    const dot = (c, s) => `<span style="width: ${s}px; height: ${s}px; border-radius: 50%; background: ${c}; border: 2px solid #00000026; flex-shrink: 0; display: inline-block"></span>`;
+    const me = team(ch.id), last = ch.path[ch.path.length - 1] || {};
+    const prow = ch.path.map(p => `<div style="display: flex; align-items: center; flex: 1; gap: 12px; border-bottom: 1px dashed #1B1F2A40; font-size: 24px">
+<span style="width: 170px; font-weight: 700; letter-spacing: 1px; font-size: 15px; color: ${BROWN}">${esc(p.round.toUpperCase())}</span>
+<span style="width: 30px; font-size: 15px; font-weight: 700; color: ${BROWN}; text-align: right">${p.opp.seed ?? ''}</span>${dot(team(p.opp.id).color, 15)}
+<span style="flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden">${esc(p.opp.name)}</span>
+<span style="width: 110px; font-weight: 800">W ${p.us}-${p.them}</span>
+<span style="width: 70px; text-align: right; font-weight: 800; color: ${p.wp !== null && p.wp !== undefined && p.wp < 0.5 ? RED : INK}">${pct((p.wp ?? NaN) * 100)}</span></div>`).join('');
+    const notch = (side, top) => `<span style="position: absolute; ${side}: -22px; top: ${top}; width: 44px; height: 44px; border-radius: 50%; background: ${BG}"></span>`;
+    const corner = (v, h) => `<span style="position: absolute; ${v}: -18px; ${h}: -18px; width: 36px; height: 36px; border-radius: 50%; background: ${BG}"></span>`;
+    const stat = (k, v) => `<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: ${BROWN}">${k}</span><span style="font-family: 'Archivo Black', sans-serif; font-size: 34px; color: ${INK}">${v}</span></div>`;
+    const p = parts(ch.day || ch.date);
+    const stampDate = `${p.month.slice(0, 3).toUpperCase()} ${p.day} · ${(ch.date || '').slice(0, 4)}`;
+    const joined = String(slug || confName).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    const code = slug === 'big-ten' ? 'B1G' : joined.length <= 5 ? joined : String(slug || confName).split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase()).join('');
+    const ns = ch.name.length <= 7 ? 128 : ch.name.length <= 10 ? 104 : ch.name.length <= 14 ? 84 : 66;
+    const opp = last.opp || {};
+    return `<div style="width: ${W}px; height: ${H}px; box-sizing: border-box; background: ${BG}; font-family: Inter, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; gap: 22px; padding: 48px 56px 40px">
+<div style="font-size: 20px; font-weight: 800; letter-spacing: 3px; color: ${GOLD}">${esc(confName.toUpperCase())} · ${longEyebrow(ch.day || ch.date)} · TOURNAMENT FINAL</div>
+<div style="position: relative; flex: 1; background: ${PAPER}; color: ${INK}; border-radius: 6px; display: flex; flex-direction: column">
+${corner('top', 'left')}${corner('top', 'right')}${corner('bottom', 'left')}${corner('bottom', 'right')}
+<div style="margin: 26px 34px 0; border: 3px double #1B1F2A55; border-radius: 4px; flex: 1; display: flex; flex-direction: column; padding: 22px 28px 0; position: relative">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 800; letter-spacing: 4px; color: ${BROWN}"><span>★ ADMIT ONE ★</span><span style="font-family: ui-monospace, Menlo, monospace; letter-spacing: 2px">No. ${esc(code)}-${String(ch.seed ?? 0).padStart(4, '0')}</span></div>
+<div style="margin-top: 18px; font-family: 'Archivo Black', sans-serif; font-size: 64px; line-height: 1; color: ${RED}; letter-spacing: 1px">TICKET PUNCHED</div>
+<div style="margin-top: 10px; font-family: 'Archivo Black', sans-serif; font-size: ${ns}px; line-height: 1; white-space: nowrap">${esc(ch.name)}</div>
+<div style="margin-top: 10px; max-width: 560px; font-size: 26px; line-height: 1.3; font-weight: 600; color: #4A4030">${esc(confName)} Tournament Champion · Headed to the NCAA Tournament</div>
+<div style="margin-top: 20px; display: flex; align-items: center; gap: 14px; background: ${INK}; color: ${PAPER}; border-radius: 8px; padding: 14px 20px">
+<span style="font-size: 14px; font-weight: 800; letter-spacing: 2px; color: ${GOLD}">FINAL</span>${dot(onDark(me.color, me.alt), 16)}<span style="font-family: 'Archivo Black', sans-serif; font-size: 28px">${esc(ch.name)} ${last.us ?? ''}</span><span style="font-size: 22px; opacity: 0.7">def.</span>${opp.id ? dot(onDark(team(opp.id).color, team(opp.id).alt), 16) : ''}<span style="font-size: 26px; font-weight: 600; opacity: 0.8">${esc(opp.name || '')} ${last.them ?? ''}</span></div>
+<div style="margin-top: 18px; display: flex; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: ${BROWN}; padding-bottom: 6px; border-bottom: 2px solid ${INK}"><span style="width: 170px">THE ROAD</span><span style="width: 30px; text-align: right">SEED</span><span style="flex: 1; padding-left: 27px">OPPONENT</span><span style="width: 110px">SCORE</span><span style="width: 70px; text-align: right">CHANCE</span></div>
+<div style="flex: 1; display: flex; flex-direction: column">${prow}</div>
+<div style="font-size: 14px; color: ${BROWN}; padding: 10px 0 18px">Chance = ${esc(ch.name)}’s pre-game chance to win, from the Hareball model.</div>
+<div style="position: absolute; right: 40px; top: 205px; transform: rotate(12deg); border: 5px solid ${RED}; border-radius: 14px; padding: 8px 20px; color: ${RED}; opacity: 0.85; text-align: center; font-family: 'Archivo Black', sans-serif">
+<div style="font-size: 40px; letter-spacing: 3px; line-height: 1">PUNCHED</div><div style="font-size: 15px; letter-spacing: 2px; border-top: 2px solid ${RED}; margin-top: 6px; padding-top: 4px">${stampDate}</div></div>
+</div>
+<div style="position: relative; margin-top: 22px; height: 0; border-top: 3px dashed #1B1F2A66">${notch('left', '-22px')}${notch('right', '-22px')}</div>
+<div style="display: flex; align-items: center; gap: 20px; padding: 24px 60px 28px">
+${stat(esc(confName.toUpperCase()) + ' TOURNEY SEED', 'No. ' + (ch.seed ?? '—'))}${stat('RECORD', esc(ch.rec))}${stat('HAREBALL RANK', ch.rank ? '#' + ch.rank : '—')}
+<span style="width: 58px; height: 58px; border-radius: 50%; background: ${BG}; box-shadow: inset 0 3px 6px #00000080; flex-shrink: 0"></span></div>
+</div>
+${footer('')}
+</div>`;
+  }
+
   // ---------------------------------------------------------------- HTML -> PNG
   let fontCSS = null;
   function toDataURL(blob) {
@@ -355,5 +502,5 @@ ${footer('padding: 22px 64px 34px')}
     return new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png'));
   }
 
-  window.HBPosts = {topGames, top25, titleRace, finalScenarios, finish, nets, upset, png, confShape, W, H, FOOTER};
+  window.HBPosts = {topGames, top25, titleRace, finalScenarios, finish, nets, upset, bracket, ticket, onDark, png, confShape, W, H, FOOTER};
 })();
