@@ -297,13 +297,17 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
             [num(r["rank"], int), r["team_id"], r["team"], conf_name(r["conf_id"], season, r.get("conference", "")),
              num(r["d1_w"], int), num(r["d1_l"], int), num(r["adj_em"]), prev.get(r["team_id"])] for r in rows]
 
-    # Conference tournaments (Bracket + Ticket Punched graphics) and the Conferences to watch row
+    # Conference tournaments (Bracket + Ticket Punched graphics) and the Conferences to watch row:
+    # today's flags plus the last flags.DAYS_KEPT days, so unmarked ones can carry forward on the page
     gday = as_of or (datetime.now(LOCAL) - timedelta(hours=GAME_DAY_CUTOFF_HOUR)).date().isoformat()
-    tourney, watch = {}, []
-    strength = {}
+    since = (date.fromisoformat(gday) - timedelta(days=flags.DAYS_KEPT)).isoformat()
+    days = [d for d in flags.log_days(sdir, since) if d <= gday]
+    log = read_csv(sdir / "watch_log.csv")
+    tourney, watch, strength = {}, {}, {}
     for r in ratings_rows:
         if num(r.get("adj_em")) is not None:
             strength.setdefault(r["conf_id"], []).append(num(r["adj_em"]))
+    conf_info = []
     for cid in conf_ids:
         ol_path = sdir / f"outlook_conf{cid}.json"
         ol = json.loads(ol_path.read_text(encoding="utf-8")) if ol_path.exists() else None
@@ -313,24 +317,27 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
         tp = tourney_post(season, games, preds, teams, cid, st_rows, fmt, current, ol, gday) if fmt and st_rows else None
         if tp:
             tourney[cid] = tp
-        chips = flags.today_flags(sdir, gday, cid, ol, fmt, names)
+        per_day = {d: flags.day_flags(sdir, d, cid, fmt, names, len(st_rows), log) for d in days if d != gday}
+        per_day[gday] = flags.today_flags(sdir, gday, cid, ol, fmt, names)
         ch = (tp or {}).get("champ")
-        if ch and ch["day"] in (gday, (date.fromisoformat(gday) - timedelta(days=1)).isoformat()):
-            chips["champion"] = [f"{ch['name']} won the {conf_name(cid, season)} Tournament"]
-        if chips:
-            em = strength.get(cid) or [0]
-            watch.append({"id": cid, "name": conf_name(cid, season), "slug": conferences.slug(cid),
-                          "chips": [[k, chips[k]] for k in flags.CHIPS if k in chips], "_em": sum(em) / len(em)})
-    rank_of = {k: i for i, k in enumerate(flags.CHIPS)}
-    watch.sort(key=lambda c: (rank_of[c["chips"][0][0]], -len(c["chips"]), -c["_em"]))
-    for c in watch:
-        c.pop("_em")
+        if ch and ch["day"] and ch["day"] >= since:
+            # Same id as the Ticket Punched post, so marking either marks both
+            per_day.setdefault(ch["day"], {})["champion"] = [{"k": f"p:{cid}:ticket:{ch['day']}",
+                                                             "t": f"{ch['name']} won the {conf_name(cid, season)} Tournament"}]
+        em = strength.get(cid) or [0]
+        conf_info.append((-sum(em) / len(em), cid))
+        for d, chips in per_day.items():
+            if chips:
+                watch.setdefault(d, []).append({"id": cid, "name": conf_name(cid, season), "slug": conferences.slug(cid),
+                                                "chips": [[k, chips[k]] for k in flags.CHIPS if k in chips]})
+    strong = [c for _, c in sorted(conf_info)]   # strongest conference first (the Conferences page order)
 
     return {"season": season, "day": gday,
             "teams": {t: [v.get("abbreviation") or v.get("team", ""), "#" + (v.get("color") or "5A6170"),
                           "#" + v["alt_color"] if v.get("alt_color") else None]
                       for t, v in teams.items()},
-            "top": top, "upsets": upsets, "weekly": weekly, "tourney": tourney, "watch": watch,
+            "top": top, "upsets": upsets, "weekly": weekly, "tourney": tourney,
+            "watch": {"days": watch, "strength": strong, "carry": flags.CARRY_DAYS},
             "rules": {"upset": posting.UPSET_MAX_CHANCE, "stunner": posting.STUNNER_MAX_CHANCE,
                       "loser_rank": posting.UPSET_LOSER_MAX_RANK}}
 
