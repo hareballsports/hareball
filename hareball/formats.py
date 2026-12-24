@@ -353,12 +353,173 @@ BIG_WEST_MBB_8 = {
     ],
 }
 
+# SoCon 2025-26: all 10 teams; seeds 1-6 skip the opening round (the real 2026 games)
+SOCON_MBB_10 = {
+    "first_season": 2026,
+    "teams": 10,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 1, ("seed", 1), ("winner", "G1")),
+        ("G4", 1, ("seed", 4), ("seed", 5)),
+        ("G5", 1, ("seed", 2), ("winner", "G2")),
+        ("G6", 1, ("seed", 3), ("seed", 6)),
+        ("G7", 2, ("winner", "G3"), ("winner", "G4")),
+        ("G8", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# SoCon 2026-27: 11 teams with Tennessee Tech; seeds 1-5 skip the opening round (2027 tournament page)
+SOCON_MBB_11 = {
+    "first_season": 2027,
+    "teams": 11,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 10), ("seed", 11)),
+        ("G2", 0, ("seed", 8), ("seed", 9)),
+        ("G3", 0, ("seed", 6), ("seed", 7)),
+        ("G4", 1, ("seed", 1), ("winner", "G1")),
+        ("G5", 1, ("seed", 2), ("winner", "G2")),
+        ("G6", 1, ("seed", 3), ("winner", "G3")),
+        ("G7", 1, ("seed", 4), ("seed", 5)),
+        ("G8", 2, ("winner", "G4"), ("winner", "G7")),
+        ("G9", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G8"), ("winner", "G9")),
+    ],
+}
+
+# CAA: all 13 teams; 12-13 open, 5-8 enter in the second round, 1-4 in the quarterfinals
+# (the real 2026 games; same 13 members in 2026-27)
+CAA_MBB_13 = {
+    "first_season": 2026,
+    "teams": 13,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 12), ("seed", 13)),
+        ("G2", 1, ("seed", 8), ("seed", 9)),
+        ("G3", 1, ("seed", 5), ("winner", "G1")),
+        ("G4", 1, ("seed", 7), ("seed", 10)),
+        ("G5", 1, ("seed", 6), ("seed", 11)),
+        ("G6", 2, ("seed", 1), ("winner", "G2")),
+        ("G7", 2, ("seed", 4), ("winner", "G3")),
+        ("G8", 2, ("seed", 2), ("winner", "G4")),
+        ("G9", 2, ("seed", 3), ("winner", "G5")),
+        ("G10", 3, ("winner", "G6"), ("winner", "G7")),
+        ("G11", 3, ("winner", "G8"), ("winner", "G9")),
+        ("Final", 4, ("winner", "G10"), ("winner", "G11")),
+    ],
+}
+
+# Ivy League: top 4 (Ivy Madness), 1 v 4 and 2 v 3
+IVY_MBB_4 = {
+    "first_season": 2026,
+    "teams": 4,
+    "round_names": ["Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 1), ("seed", 4)),
+        ("G2", 0, ("seed", 2), ("seed", 3)),
+        ("Final", 1, ("winner", "G1"), ("winner", "G2")),
+    ],
+}
+
+# Southland: top 8; 1-2 enter in the semifinals, 3-4 in the quarterfinals (the real 2026 games;
+# same 12 members in 2026-27)
+SOUTHLAND_MBB_8 = {
+    "first_season": 2026,
+    "teams": 8,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 5), ("seed", 8)),
+        ("G2", 0, ("seed", 6), ("seed", 7)),
+        ("G3", 1, ("seed", 4), ("winner", "G1")),
+        ("G4", 1, ("seed", 3), ("winner", "G2")),
+        ("G5", 2, ("seed", 1), ("winner", "G3")),
+        ("G6", 2, ("seed", 2), ("winner", "G4")),
+        ("Final", 3, ("winner", "G5"), ("winner", "G6")),
+    ],
+}
+
+# Summit 2025-26: all 9 teams, 8 v 9 first (the real 2026 games)
+SUMMIT_MBB_9 = {
+    "first_season": 2026,
+    "teams": 9,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 1, ("seed", 1), ("winner", "G1")),
+        ("G3", 1, ("seed", 4), ("seed", 5)),
+        ("G4", 1, ("seed", 2), ("seed", 7)),
+        ("G5", 1, ("seed", 3), ("seed", 6)),
+        ("G6", 2, ("winner", "G2"), ("winner", "G3")),
+        ("G7", 2, ("winner", "G4"), ("winner", "G5")),
+        ("Final", 3, ("winner", "G6"), ("winner", "G7")),
+    ],
+}
+
+# Summit 2026-27: 8 teams after Denver left, no byes (2027 tournament page)
+SUMMIT_MBB_8 = {
+    "first_season": 2027,
+    "teams": 8,
+    "round_names": ["Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 1), ("seed", 8)),
+        ("G2", 0, ("seed", 4), ("seed", 5)),
+        ("G3", 0, ("seed", 2), ("seed", 7)),
+        ("G4", 0, ("seed", 3), ("seed", 6)),
+        ("G5", 1, ("winner", "G1"), ("winner", "G2")),
+        ("G6", 1, ("winner", "G3"), ("winner", "G4")),
+        ("Final", 2, ("winner", "G5"), ("winner", "G6")),
+    ],
+}
+
+# Big Sky 2025-26: all 10 teams; seeds 1-6 skip the opening round (the real 2026 games)
+BIG_SKY_MBB_10 = {
+    "first_season": 2026,
+    "teams": 10,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 9), ("seed", 10)),
+        ("G2", 0, ("seed", 7), ("seed", 8)),
+        ("G3", 1, ("seed", 1), ("winner", "G1")),
+        ("G4", 1, ("seed", 4), ("seed", 5)),
+        ("G5", 1, ("seed", 2), ("winner", "G2")),
+        ("G6", 1, ("seed", 3), ("seed", 6)),
+        ("G7", 2, ("winner", "G3"), ("winner", "G4")),
+        ("G8", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# Big Sky 2026-27: 11 teams. Not announced; Taylor chose the layout bball.notnothing uses:
+# 10 v 11, the winner plays 9, 7 v 8, then 1-6 join in the quarterfinals
+BIG_SKY_MBB_11 = {
+    "first_season": 2027,
+    "teams": 11,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 10), ("seed", 11)),
+        ("G2", 1, ("seed", 9), ("winner", "G1")),
+        ("G3", 1, ("seed", 7), ("seed", 8)),
+        ("G4", 2, ("seed", 1), ("winner", "G2")),
+        ("G5", 2, ("seed", 4), ("seed", 5)),
+        ("G6", 2, ("seed", 2), ("winner", "G3")),
+        ("G7", 2, ("seed", 3), ("seed", 6)),
+        ("G8", 3, ("winner", "G4"), ("winner", "G5")),
+        ("G9", 3, ("winner", "G6"), ("winner", "G7")),
+        ("Final", 4, ("winner", "G8"), ("winner", "G9")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
     "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16], "23": [SEC_MBB_16],
             "4": [BIG_EAST_MBB_11], "3": [A10_MBB_14], "44": [MW_MBB_12, MW_MBB_10],
             "29": [WCC_MBB_12, WCC_MBB_10], "62": [AMERICAN_MBB_10], "21": [PAC12_MBB_9],
             "11": [CUSA_MBB_10], "18": [MVC_MBB_11], "14": [MAC_MBB_8], "27": [SUN_BELT_MBB_14],
-            "9": [BIG_WEST_MBB_8]},
+            "9": [BIG_WEST_MBB_8], "24": [SOCON_MBB_10, SOCON_MBB_11], "10": [CAA_MBB_13],
+            "12": [IVY_MBB_4], "25": [SOUTHLAND_MBB_8], "49": [SUMMIT_MBB_9, SUMMIT_MBB_8],
+            "5": [BIG_SKY_MBB_10, BIG_SKY_MBB_11]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -448,6 +609,36 @@ OFFICIAL_SEEDS = {
                    "UC Davis", "UC Santa Barbara", "Cal Poly", "Long Beach State", "UC Riverside",
                    "Cal State Bakersfield"],
         },
+        # SoCon 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "24": {
+            2026: ["East Tennessee State", "Wofford", "Samford", "Mercer", "Western Carolina", "Furman",
+                   "UNC Greensboro", "Chattanooga", "The Citadel", "VMI"],
+        },
+        # CAA 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "10": {
+            2026: ["UNC Wilmington", "Charleston", "Hofstra", "Monmouth", "Drexel", "William & Mary", "Towson",
+                   "Stony Brook", "Campbell", "Hampton", "Elon", "North Carolina A&T", "Northeastern"],
+        },
+        # Ivy League 2025-26: top 4 from the 2026 tournament page (Taylor); 5-8 from its standings notes
+        "12": {
+            2026: ["Yale", "Harvard", "Pennsylvania", "Cornell", "Princeton", "Dartmouth", "Columbia", "Brown"],
+        },
+        # Southland 2025-26: seeds from the 2026 tournament page (Taylor); the last four didn't qualify
+        "25": {
+            2026: ["Stephen F. Austin", "McNeese", "UT Rio Grande Valley", "Texas A&M-Corpus Christi",
+                   "LSU New Orleans", "Nicholls", "Northwestern State", "Houston Christian", "Incarnate Word",
+                   "Lamar", "East Texas A&M", "SE Louisiana"],
+        },
+        # Summit 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "49": {
+            2026: ["North Dakota State", "St. Thomas", "North Dakota", "South Dakota", "Omaha", "Denver",
+                   "South Dakota State", "Oral Roberts", "Kansas City"],
+        },
+        # Big Sky 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "5": {
+            2026: ["Portland State", "Montana State", "Eastern Washington", "Montana", "Northern Colorado",
+                   "Weber State", "Idaho", "Sacramento State", "Idaho State", "Northern Arizona"],
+        },
     },
 }
 
@@ -469,7 +660,16 @@ OFFICIAL_TIEBREAKERS = {
             "18": "State Farm MVC Tournament men's basketball tiebreaker",
             "14": "MAC men's basketball tournament tie-breaker procedures (getsomemaction.com, 2023)",
             "27": "Sun Belt men's basketball championship tiebreakers (sunbeltsports.org, 2023)",
-            "9": "Big West Basketball Championships Manual, seeding and tie-breaking guidelines"},
+            "9": "Big West Basketball Championships Manual, seeding and tie-breaking guidelines",
+            "24": "SoCon tiebreakers as applied in its tournaments (the SoCon doesn't publish them; Wikipedia's "
+                  "2022 tournament page)",
+            "10": "CAA men's basketball championship tiebreaker procedures (caasports.com, 2022)",
+            "12": "Ivy League men's basketball tournament tiebreaker (ivyleague.com, 2024)",
+            "25": "Southland Conference basketball tournament tiebreakers (southland.org, 2013), with the NCAA "
+                  "NET in place of the RPI",
+            "49": "Summit League tournament tiebreakers (as listed on Wikipedia; not published by the league)",
+            "5": "Big Sky men's basketball championship policies (bigskyconf.com, 2014-15), with the NCAA NET in "
+                 "place of the RPI"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
@@ -478,7 +678,9 @@ OFFICIAL_TIEBREAKERS = {
 CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18, "23": 18, "4": 20, "3": 18,
                                      "44": {2026: 20, 2027: 18}, "29": {2026: 18, 2027: None}, "62": 18,
                                      "21": 16, "11": {2026: 20, 2027: 18}, "18": 20,
-                                     "14": {2026: 18, 2027: 22}, "27": 18, "9": {2026: 20, 2027: 22}}}
+                                     "14": {2026: 18, 2027: 22}, "27": 18, "9": {2026: 20, 2027: 22},
+                                     "24": {2026: 18, 2027: 20}, "10": 18, "12": 14, "25": 22,
+                                     "49": {2026: 16, 2027: 14}, "5": {2026: 18, 2027: 20}}}
 
 
 def conference_games(sport_key, conf_id, season):
@@ -608,6 +810,32 @@ TIEBREAK_OPTIONS = {
         # often (one team at a time, equal_games_stop), then road winning percentage, then a coin toss.
         "9": {"restart_always": True, "use_d1": False, "seed_walk": True, "equal_games_stop": True,
               "road_steps": True, "road_walk": False, "last_resort": "draw"},
+        # SoCon (as applied; Wikipedia's 2022 page): head-to-head, then record vs the standings from the top
+        # down one team at a time (2026: Mercer dropped on its record vs Western Carolina, then Wofford and
+        # Samford started over), then the NCAA NET.
+        # Lower tied groups are split by their own head-to-head first (below_h2h: Western Carolina 2-0 vs
+        # Furman counted as its own stop).
+        "24": {"restart_always": True, "use_d1": False, "seed_walk": True, "below_h2h": True,
+               "last_resort": "net"},
+        # CAA: head-to-head (a mini-conference for three or more; once a team is set at the top or bottom
+        # the rest start over), then record vs the highest-placed teams down the standings (a tied group
+        # taken together), then the NCAA NET.
+        "10": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # Ivy League: record among the tied teams, then record vs the highest-seeded team outside the tie
+        # and on down (a tied group taken together); any teams still level go back to the procedure for
+        # their number. Then the NCAA NET, then a drawing.
+        "12": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # Southland: head-to-head (combined record among three or more), then record vs the standings top
+        # down (tied positions count as one); a group cut to two starts over at head-to-head. Then the NCAA
+        # NET (the 2013 rules say RPI; Taylor: use the NET), then a coin flip.
+        "25": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # Summit: head-to-head, then winning pct vs the standings from No. 1 down, then the NCAA NET, then
+        # a coin flip.
+        "49": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # Big Sky: head-to-head (collective among three or more), then winning pct vs the standings top
+        # down (a tied group taken together), dropping teams that fall behind; two left start over. Then the
+        # NCAA NET (the 2014-15 rules say RPI), then a coin toss.
+        "5": {"restart_always": True, "use_d1": False, "last_resort": "net"},
     },
 }
 
@@ -647,6 +875,19 @@ TIEBREAK_SUMMARY = {
               "with three or more tied, only the top spot is settled before the rest start over",
         "9": "head-to-head, then record against the highest-seeded common opponent and on down, then road "
              "winning percentage, then a coin toss",
+        "24": "head-to-head, then record against the standings from the top down, one team at a time, then "
+              "the NCAA NET",
+        "10": "head-to-head (a mini-conference for three or more), then record against the highest-placed "
+              "teams on down the standings, starting over whenever a step splits the group, then the NCAA NET",
+        "12": "record against the other tied teams, then record against the highest-seeded team outside the "
+              "tie and on down the standings, starting over whenever a step splits the group, then the NCAA "
+              "NET, then a drawing",
+        "25": "head-to-head, then record against the standings from the top down (two teams left start over), "
+              "then the NCAA NET, then a coin flip",
+        "49": "head-to-head, then record against the standings from the top down, then the NCAA NET, then a "
+              "coin flip",
+        "5": "head-to-head, then record against the standings from the top down (two teams left start over), "
+             "then the NCAA NET, then a coin toss",
     },
 }
 

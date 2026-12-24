@@ -61,6 +61,8 @@
     this.oneAtATime = !!d.oneAtATime;
     this.h2hAllPairs = !!d.h2hAllPairs;
     this.equalGamesStop = !!d.equalGamesStop;
+    // SoCon: split lower tied groups by their own head-to-head before the walk (see standings.py)
+    this.belowH2h = !!d.belowH2h;
     this.road = {}; this.roadH2h = {};
     for (const t of this.members) this.road[t] = ((d.road || {})[t] || [0, 0]).slice();
     for (const k in (d.roadH2h || {})) this.roadH2h[k] = d.roadH2h[k].slice();
@@ -113,6 +115,18 @@
       const names = [...unit].map(t => this.name(t)).sort(byStr);
       return names.length === 1 ? names[0] : 'the tied group of ' + names.join(', ');
     },
+    /* A tied group split by head-to-head pct among its own teams (whole if two never met). */
+    splitH2h(grp) {
+      const games = (a, b) => { const r = this.h2h[a + '|' + b] || [0, 0]; return r[0] + r[1]; };
+      if (grp.length < 2 || grp.some(a => grp.some(b => a !== b && games(a, b) === 0))) return [grp.slice()];
+      const h2hPct = t => {
+        let w = 0, l = 0;
+        for (const o of grp) if (o !== t) { const r = this.h2h[t + '|' + o] || [0, 0]; w += r[0]; l += r[1]; }
+        return pct(w, l);
+      };
+      return this.partition(grp, h2hPct);
+    },
+
     /* Split teams into groups with equal value, best first; teams inside a group by id. */
     partition(teams, key) {
       const vals = teams.map(t => ({t, v: key(t)}));
@@ -147,7 +161,8 @@
           this.addNote(t, `Tied at ${rec(w, l)} with ${others}`);
         }
         const above = this.seedWalk ? result.map(x => new Set([x])) : groups.slice(0, i).map(g => new Set(g));
-        const below = groups.slice(i + 1).map(g => new Set(g));
+        let below = groups.slice(i + 1).map(g => new Set(g));
+        if (this.belowH2h) below = groups.slice(i + 1).flatMap(g => this.splitH2h(g)).map(p => new Set(p));
         if (this.oneAtATime && grp.length > 2) result.push(...this.oneAtATimeBrk(grp, above, below));
         else result.push(...this.brk(grp, above, below, 1, 0));
       });

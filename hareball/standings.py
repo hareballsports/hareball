@@ -100,7 +100,8 @@ class ConferenceStandings:
                  restart_when_two_remain=False, conference_overrides=None, ratings=None,
                  restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False,
                  seed_walk=False, unequal_games=False, road_walk=True, no_walk=False, even_pool=False,
-                 one_at_a_time=False, h2h_all_pairs=False, equal_games_stop=False):
+                 one_at_a_time=False, h2h_all_pairs=False, equal_games_stop=False,
+                 below_h2h=False):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -147,6 +148,11 @@ class ConferenceStandings:
         self.one_at_a_time = one_at_a_time
         self.h2h_all_pairs = h2h_all_pairs
         self.equal_games_stop = equal_games_stop
+        #   below_h2h: in the walk, a tied group lower in the standings is first split by head-to-head
+        #     among its own teams (when they all played each other), so the walk meets them one at a
+        #     time (the SoCon: 2026 Wofford, Samford and Mercer compared with Western Carolina alone,
+        #     which had beaten Furman twice)
+        self.below_h2h = below_h2h
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -264,11 +270,25 @@ class ConferenceStandings:
                 self._add_note(t, f"Tied at {_rec_text(w, l)} with {others}")
             above = [{x} for x in result] if self.seed_walk else [set(g) for g in groups[:i]]
             below = [set(g) for g in groups[i + 1:]]
+            if self.below_h2h:
+                below = [set(p) for g in groups[i + 1:] for p in self._split_h2h(g)]
             if self.one_at_a_time and len(grp) > 2:
                 result += self._one_at_a_time(grp, above, below)
             else:
                 result += self._break(grp, above, below, step=1)
         return result
+
+    def _split_h2h(self, grp):
+        """A tied group split by head-to-head winning pct among its own teams, best first; left whole
+        if any two of them never played."""
+        if len(grp) < 2 or any(self._games(a, b) == 0 for a in grp for b in grp if a != b):
+            return [list(grp)]
+
+        def pct(t):
+            w = sum(self.h2h.get((t, o), [0, 0])[0] for o in grp if o != t)
+            l = sum(self.h2h.get((t, o), [0, 0])[1] for o in grp if o != t)
+            return _pct(w, l)
+        return self._partition(grp, pct)
 
     def _one_at_a_time(self, tied, above, below):
         """Settle only the highest seed of the tied group, remove it, and start over with the rest.
