@@ -89,7 +89,7 @@ def check_flags():
         teams["2"]["possible"] = [16, 17]                             # out of the top 14 (and so the rest)
         teams["3"]["title"] = [40.0, 20.0]                            # title odds +30 since yesterday
         flags.record(sdir, "2026-02-02", day1, {"7": fmt})
-        f = flags.today_flags(sdir, "2026-02-02", "7", day1["7"], fmt, {"1": "A", "2": "B", "3": "C"})
+        f = {k: [it["t"] for it in v] for k, v in flags.today_flags(sdir, "2026-02-02", "7", day1["7"], fmt, {"1": "A", "2": "B", "3": "C"}).items()}
         if f.get("locked") != ["A clinched a top-4 seed (bye to the quarterfinals)"]:
             bad.append(f"locked in chip wrong: {f.get('locked')}")
         if f.get("knocked") != ["B can no longer get a top-14 seed (bye to the second round)"]:
@@ -102,8 +102,12 @@ def check_flags():
         for t in teams.values():
             t["possible"] = [int(next(k for k in teams if teams[k] is t))] * 2
         flags.record(sdir, "2026-03-08", day1, {"7": fmt})
-        if flags.today_flags(sdir, "2026-03-08", "7", day1["7"], fmt, {}).get("bracket") != ["All 18 seeds locked"]:
+        if [it["t"] for it in flags.today_flags(sdir, "2026-03-08", "7", day1["7"], fmt, {}).get("bracket", [])] != ["All 18 seeds locked"]:
             bad.append("Bracket Set chip missing once every seed is locked")
+        # Past days keep their own flags (the page carries unmarked ones forward for flags.CARRY_DAYS days)
+        past = flags.day_flags(sdir, "2026-02-02", "7", fmt, {"1": "A"}, 18)
+        if [it["k"] for it in past.get("locked", [])] != ["f:7:1:bye4:in"]:
+            bad.append(f"past day's flags not kept with their ids: {past}")
     return bad
 
 

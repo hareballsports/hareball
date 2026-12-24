@@ -12,8 +12,9 @@ worked out. It keeps two small files per season:
       Each team's chance to win at least a share of the regular-season title, the latest run of each
       day (kept for the last KEEP_DAYS days). Today vs the day before = the Title Swing flag.
 
-scripts/build_site.py turns these into the flag chips with today_flags(). The other chips (Final
-Scenarios, Champion Crowned) come straight from the outlook and the games.
+scripts/build_site.py turns these into the flag chips for today and the last DAYS_KEPT days (today_flags,
+day_flags). Each item has an id ("k") that the Posting page uses for its Posted / Skip marks, which are
+saved in the browser. Unmarked flags carry forward on the page for CARRY_DAYS days.
 """
 
 import csv
@@ -23,6 +24,8 @@ from hareball import formats
 
 SWING_POINTS = 20      # title odds move (percentage points since yesterday) that earns a Title Swing chip
 KEEP_DAYS = 8          # days of title odds kept in title_odds.csv
+DAYS_KEPT = 14         # past days of flags sent to the Posting page (step back with the arrows to see them)
+CARRY_DAYS = 3         # days an unmarked flag (or Ticket Punched) carries forward on the Posting page (Taylor)
 
 LOG_FIELDS = ["day", "conf_id", "team_id", "key", "status"]
 ODDS_FIELDS = ["day", "conf_id", "team_id", "share"]
@@ -117,21 +120,20 @@ def record(sdir, day, outlooks, fmts):
     return added
 
 
-def today_flags(sdir, day, conf, outlook, fmt, names):
-    """Chips for one conference today (except Champion Crowned, which build_site adds from the games).
-    Returns {chip: [text, ...]}."""
+def day_flags(sdir, day, conf, fmt, names, n_teams, log=None):
+    """Chips saved in watch_log.csv for one conference and day: Bracket Set, Locked In, Knocked Out.
+    Returns {chip: [item, ...]}; each item is {"k": id for the Posted/Skip mark, "t": text, ...}."""
     chips = {}
-    log = [r for r in _read(sdir / "watch_log.csv") if r["conf_id"] == conf and r["day"] == day]
-    words = {k: w for k, _, w in milestones(fmt, len((outlook or {}).get("teams") or {}) or 99)}
+    rows = [r for r in (log if log is not None else _read(sdir / "watch_log.csv")) if r["conf_id"] == conf and r["day"] == day]
+    words = {k: w for k, _, w in milestones(fmt, n_teams or 99)}
     words.update({"title_share": "a share of the regular-season title", "title_outright": "the outright regular-season title"})
-    if any(r["key"] == "bracket" for r in log):
-        n = len((outlook or {}).get("teams") or {})
-        chips["bracket"] = [f"All {fmt['teams'] if fmt else n} seeds locked"]
+    if any(r["key"] == "bracket" for r in rows):
+        chips["bracket"] = [{"k": f"f:{conf}:bracket", "t": f"All {fmt['teams'] if fmt else n_teams} seeds locked", "link": "bracket"}]
     # One line per team and direction: the biggest thing clinched, the biggest thing lost
     order_in = ["title_outright", "title_share", "seed1"] + [k for k, _, _ in milestones(fmt, 99) if k.startswith("bye")] + ["tourney"]
     order_out = ["tourney"] + [k for k, _, _ in reversed(milestones(fmt, 99)) if k.startswith("bye")] + ["seed1", "title_share"]
     by_team = {}
-    for r in log:
+    for r in rows:
         if r["key"] != "bracket":
             by_team.setdefault((r["team_id"], r["status"]), set()).add(r["key"])
     for (t, status), keys in sorted(by_team.items(), key=lambda x: names.get(x[0][0], x[0][0])):
@@ -139,10 +141,19 @@ def today_flags(sdir, day, conf, outlook, fmt, names):
         k = next((k for k in order if k in keys), None)
         if not k or k not in words:
             continue
+        item = {"k": f"f:{conf}:{t}:{k}:{status}", "team": t, "dir": status, "rank": order.index(k)}
         if status == "in":
-            chips.setdefault("locked", []).append(f"{names.get(t, t)} clinched {words[k]}")
+            chips.setdefault("locked", []).append(dict(item, t=f"{names.get(t, t)} clinched {words[k]}"))
         else:
-            chips.setdefault("knocked", []).append(f"{names.get(t, t)} can no longer get {words[k]}")
+            chips.setdefault("knocked", []).append(dict(item, t=f"{names.get(t, t)} can no longer get {words[k]}"))
+    return chips
+
+
+def today_flags(sdir, day, conf, outlook, fmt, names):
+    """Today's chips for one conference: the saved ones plus Title Swing and Final Scenarios, which only
+    make sense for today's numbers. (Champion Crowned comes from the games, in build_site.py.)"""
+    n = len((outlook or {}).get("teams") or {})
+    chips = day_flags(sdir, day, conf, fmt, names, n)
     # Title Swing: today's latest odds vs the day before
     odds = [r for r in _read(sdir / "title_odds.csv") if r["conf_id"] == conf]
     before = sorted({r["day"] for r in odds if r["day"] < day})
@@ -152,13 +163,19 @@ def today_flags(sdir, day, conf, outlook, fmt, names):
         for t, v in (outlook.get("teams") or {}).items():
             now, was = v["title"][0], prev.get(t)
             if was is not None and abs(now - was) >= SWING_POINTS:
-                swings.append((-abs(now - was), f"{names.get(t, t)} title odds {_pct(was)} → {_pct(now)}"))
+                swings.append((-abs(now - was), {"k": f"f:{day}:{conf}:swing:{t}", "t": f"{names.get(t, t)} title odds {_pct(was)} → {_pct(now)}"}))
         if swings:
-            chips["swing"] = [s for _, s in sorted(swings)]
+            chips["swing"] = [s for _, s in sorted(swings, key=lambda x: x[0])]
     if outlook and outlook.get("scenarios"):
-        n, k = len(outlook["scenarios"]), outlook.get("games_left") or 0
-        chips["scenarios"] = [f"{k} game{'' if k == 1 else 's'} left · {n:,} scenario{'' if n == 1 else 's'}"]
+        n_sc, k = len(outlook["scenarios"]), outlook.get("games_left") or 0
+        # Same id as the Final Scenarios post, so marking either marks both; a new id after each game
+        chips["scenarios"] = [{"k": f"p:{conf}:scenarios:{k}", "t": f"{k} game{'' if k == 1 else 's'} left · {n_sc:,} scenario{'' if n_sc == 1 else 's'}"}]
     return chips
+
+
+def log_days(sdir, since):
+    """Days (on or after since) that have saved flags, newest last."""
+    return sorted({r["day"] for r in _read(sdir / "watch_log.csv") if r["day"] and r["day"] >= since})
 
 
 def _pct(x):
