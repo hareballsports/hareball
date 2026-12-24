@@ -79,7 +79,7 @@ def conference_inputs(key, sport, season, games, conf, net_ranks=None, overrides
     rows = [g for g in games.values() if conf in (g["home_conf_id"], g["away_conf_id"])]
     names = {}
     base = ConferenceStandings(rows, conf, names=names, net_ranks=net_ranks or {}, ratings=model.em,
-                               conference_overrides=overrides,
+                               conference_overrides=overrides, ineligible=formats.ineligible(key, conf, season),
                                **formats.tiebreak_options(key, conf))
 
     # Saved predictions (the Games page numbers) for games not yet played
@@ -138,6 +138,6 @@ def engine_state(st):
         "unequalGames": st.unequal_games, "roadWalk": st.road_walk,
         "noWalk": st.no_walk, "evenPool": st.even_pool, "oneAtATime": st.one_at_a_time,
         "h2hAllPairs": st.h2h_all_pairs, "equalGamesStop": st.equal_games_stop,
-        "belowH2h": st.below_h2h,
+        "belowH2h": st.below_h2h, "ineligible": sorted(t for t in st.ineligible if t in st.members),
         "road": st.road, "roadH2h": {f"{a}|{b}": v for (a, b), v in sorted(st.road_h2h.items())},
     }

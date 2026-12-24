@@ -62,7 +62,9 @@ def milestones(fmt, n_teams):
         tiers.setdefault(n, rnd)
     for n in sorted(tiers):
         if n > 1:
-            out.append((f"bye{n}", n, f"a top-{n} seed (bye to the {fmt['round_names'][tiers[n]].lower()})"))
+            skip = (f"skips the {fmt['round_names'][0].lower()}" if fmt["round_names"][0] == "Play-in" and tiers[n] == 1
+                    else f"bye to the {fmt['round_names'][tiers[n]].lower()}")
+            out.append((f"bye{n}", n, f"a top-{n} seed ({skip})"))
     if fmt["teams"] < n_teams:
         out.append(("tourney", fmt["teams"], "a spot in the conference tournament"))
     return out

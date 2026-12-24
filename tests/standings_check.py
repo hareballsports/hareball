@@ -153,8 +153,50 @@ def caa_scenarios(key, sport):
     return out
 
 
+def reseed_checks(key, sport):
+    """Reseeded brackets (the Horizon League): the path-by-path odds code gives the same answer as the
+    fixed-bracket code on every fixed bracket, the 2026 Horizon games land where the reseeding says,
+    and each round's odds add up to the number of teams in it."""
+    from hareball import outlook
+    rng = random.Random(11)
+    ids = [str(i) for i in range(20)]
+    p = {}
+    for a in ids:
+        for b in ids:
+            if a < b:
+                x = rng.random()
+                p[(a, b)], p[(b, a)] = x, 1 - x
+    for conf, fmts in formats.TOURNAMENT_FORMATS["mbb"].items():
+        for fmt in fmts:
+            if fmt.get("pools"):
+                continue
+            a = outlook._bracket_odds(fmt, ids[:fmt["teams"]], p, {})
+            b = outlook._reseeded_odds(dict(fmt, pools={}), ids[:fmt["teams"]], p, {})
+            assert all(abs(x - y) < 1e-9 for t in a for x, y in zip(a[t], b[t])), f"reseed odds differ for {conf}"
+    fmt = formats.HORIZON_MBB_11
+    odds = outlook._bracket_odds(fmt, ids[:11], p, {})
+    per_round = [round(sum(v[k] for v in odds.values()), 9) for k in range(len(fmt["round_names"]) + 1)]
+    assert per_round == [11, 10, 5, 4, 2, 1], f"Horizon round totals {per_round}"
+    # The real 2026 Horizon tournament: each game's teams follow from the seeds and earlier winners
+    games = storage.load_games(key, 2026)
+    official = formats.OFFICIAL_SEEDS["mbb"]["45"][2026]
+    name_id = {g[f"{s}_team"]: g[f"{s}_id"] for g in games.values() for s in ("home", "away")}
+    seeds = [name_id[n] for n in official]
+    seed_of = {t: i + 1 for i, t in enumerate(seeds)}
+    played = {frozenset((g["home_id"], g["away_id"])): g for g in games.values()
+              if "Horizon" in (g.get("note") or "") and g.get("completed")}
+    winners = {}
+    for gid, _, top, bottom in fmt["games"]:
+        a, b = (formats.slot_team(fmt, x, seeds, winners, seed_of) for x in (top, bottom))
+        g = played.get(frozenset((a, b)))
+        assert g, f"Horizon 2026 {gid}: no game between seeds {seed_of.get(a)} and {seed_of.get(b)}"
+        winners[gid] = g["home_id"] if int(g["home_score"]) > int(g["away_score"]) else g["away_id"]
+    print("Reseeded brackets: matches the fixed-bracket odds everywhere; all 10 Horizon 2026 games in place")
+
+
 def main():
     handbook_examples()
+    reseed_checks("mbb", config.SPORTS["mbb"])
     rng = random.Random(7)
     key, sport = "mbb", config.SPORTS["mbb"]
     cases = []
@@ -203,7 +245,10 @@ def main():
     for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
         for conf in ("46", "6", "20", "22"):
             cases += cases_for(key, sport, 2026, through, 300, rng, "coin", conf)
-    for conf in ("30", "46", "6", "20", "22"):
+    # Horizon League (two left go back to head-to-head; Detroit Mercy not eligible in 2026-27)
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
+        cases += cases_for(key, sport, 2026, through, 300, rng, "coin", "45")
+    for conf in ("30", "46", "6", "20", "22", "45"):
         cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
     # The real 2025-26 final standings must match each conference's official seeds
     for conf, by_season in formats.OFFICIAL_SEEDS["mbb"].items():
