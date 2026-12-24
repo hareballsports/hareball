@@ -199,6 +199,12 @@ def main():
     for conf in ("24", "10", "12", "25", "49", "5"):
         cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
     cases += caa_scenarios(key, sport)
+    # UAC (this season only), ASUN, Big South, OVC (coin toss last) and Patriot League (seed walk)
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01"):
+        for conf in ("46", "6", "20", "22"):
+            cases += cases_for(key, sport, 2026, through, 300, rng, "coin", conf)
+    for conf in ("30", "46", "6", "20", "22"):
+        cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
     # The real 2025-26 final standings must match each conference's official seeds
     for conf, by_season in formats.OFFICIAL_SEEDS["mbb"].items():
         official = by_season[2026]
