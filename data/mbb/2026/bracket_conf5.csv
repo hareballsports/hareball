@@ -1,0 +1,10 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,9,Idaho State,10,Northern Arizona
+G2,First round,7,Idaho,8,Sacramento State
+G3,Quarterfinals,1,Portland State,,Winner of G1
+G4,Quarterfinals,4,Montana,5,Northern Colorado
+G5,Quarterfinals,2,Montana State,,Winner of G2
+G6,Quarterfinals,3,Eastern Washington,6,Weber State
+G7,Semifinals,,Winner of G3,,Winner of G4
+G8,Semifinals,,Winner of G5,,Winner of G6
+Final,Championship,,Winner of G7,,Winner of G8

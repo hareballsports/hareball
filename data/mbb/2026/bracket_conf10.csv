@@ -1,0 +1,13 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,12,North Carolina A&T,13,Northeastern
+G2,Second round,8,Stony Brook,9,Campbell
+G3,Second round,5,Drexel,,Winner of G1
+G4,Second round,7,Towson,10,Hampton
+G5,Second round,6,William & Mary,11,Elon
+G6,Quarterfinals,1,UNC Wilmington,,Winner of G2
+G7,Quarterfinals,4,Monmouth,,Winner of G3
+G8,Quarterfinals,2,Charleston,,Winner of G4
+G9,Quarterfinals,3,Hofstra,,Winner of G5
+G10,Semifinals,,Winner of G6,,Winner of G7
+G11,Semifinals,,Winner of G8,,Winner of G9
+Final,Championship,,Winner of G10,,Winner of G11

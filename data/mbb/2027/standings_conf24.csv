@@ -1,12 +1,12 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
-1,,2635,Tennessee Tech,3,0,1.000,-,12-3,9-3,Tied at 3-0 with East Tennessee State; record vs Division I 9-3,False
-2,,2193,East Tennessee State,3,0,1.000,-,10-5,8-5,Tied at 3-0 with Tennessee Tech; record vs Division I 8-5,False
-3,,231,Furman,2,1,0.667,1,12-3,9-3,"Tied at 2-1 with Mercer, Western Carolina; record vs Division I 9-3",False
-4,,2382,Mercer,2,1,0.667,1,7-8,5-8,"Tied at 2-1 with Furman, Western Carolina; record vs Division I 5-8",False
-5,,2717,Western Carolina,2,1,0.667,1,7-7,3-7,"Tied at 2-1 with Furman, Mercer; record vs Division I 3-7",False
-6,,2678,VMI,1,1,0.500,1.5,8-6,4-6,,False
-7,,2747,Wofford,1,2,0.333,2,7-8,4-8,Tied at 1-2 with Samford; head-to-head among tied teams 1-0,False
-8,,2535,Samford,1,2,0.333,2,8-5,5-5,Tied at 1-2 with Wofford; head-to-head among tied teams 0-1,False
-9,,236,Chattanooga,0,2,0.000,2.5,8-6,5-6,"Tied at 0-2 with The Citadel, UNC Greensboro; record vs Division I 5-6",False
-10,,2643,The Citadel,0,2,0.000,2.5,6-8,3-8,"Tied at 0-2 with Chattanooga, UNC Greensboro; record vs Division I 3-8",False
-11,,2430,UNC Greensboro,0,3,0.000,3,5-9,2-9,"Tied at 0-2 with Chattanooga, The Citadel; record vs Division I 2-9",False
+1,Bye to the quarterfinals,2635,Tennessee Tech,3,0,1.000,-,12-3,9-3,Tied at 3-0 with East Tennessee State; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True
+2,Bye to the quarterfinals,2193,East Tennessee State,3,0,1.000,-,10-5,8-5,Tied at 3-0 with Tennessee Tech; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True
+3,Bye to the quarterfinals,231,Furman,2,1,0.667,1,12-3,9-3,"Tied at 2-1 with Mercer, Western Carolina; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+4,Bye to the quarterfinals,2382,Mercer,2,1,0.667,1,7-8,5-8,"Tied at 2-1 with Furman, Western Carolina; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+5,Bye to the quarterfinals,2717,Western Carolina,2,1,0.667,1,7-7,3-7,"Tied at 2-1 with Furman, Mercer; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+6,Plays in the first round,2678,VMI,1,1,0.500,1.5,8-6,4-6,,False
+7,Plays in the first round,2747,Wofford,1,2,0.333,2,7-8,4-8,Tied at 1-2 with Samford; head-to-head among tied teams 1-0,False
+8,Plays in the first round,2535,Samford,1,2,0.333,2,8-5,5-5,Tied at 1-2 with Wofford; head-to-head among tied teams 0-1,False
+9,Plays in the first round,236,Chattanooga,0,2,0.000,2.5,8-6,5-6,"Tied at 0-2 with The Citadel, UNC Greensboro; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+10,Plays in the first round,2430,UNC Greensboro,0,3,0.000,3,5-9,2-9,"Tied at 0-2 with Chattanooga, The Citadel; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True
+11,Plays in the first round,2643,The Citadel,0,2,0.000,2.5,6-8,3-8,"Tied at 0-2 with Chattanooga, UNC Greensboro; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True

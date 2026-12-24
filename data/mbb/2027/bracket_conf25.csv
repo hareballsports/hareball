@@ -1,0 +1,8 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,5,Northwestern State,8,Stephen F. Austin
+G2,First round,6,Lamar,7,Houston Christian
+G3,Quarterfinals,4,UT Rio Grande Valley,,Winner of G1
+G4,Quarterfinals,3,SE Louisiana,,Winner of G2
+G5,Semifinals,1,McNeese,,Winner of G3
+G6,Semifinals,2,Texas A&M-Corpus Christi,,Winner of G4
+Final,Championship,,Winner of G5,,Winner of G6
