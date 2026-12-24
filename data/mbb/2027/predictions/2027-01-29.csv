@@ -1,11 +1,11 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-01-29,11:00 PM,401902364,Auburn,Alabama,False,83.8,84.6,0.8,0.526,Alabama,0.526,2026-12-23 09:00 PM,False,live,Scheduled,,,,,2,333
+2027-01-29,11:00 PM,401902364,Auburn,Alabama,False,83.8,84.5,0.8,0.526,Alabama,0.526,2026-12-23 10:03 PM,False,live,Scheduled,,,,,2,333
 2027-01-29,11:00 PM,401902369,Florida,Tennessee,False,71.8,69.6,-2.2,0.423,Florida,0.577,2026-12-23 02:55 PM,False,live,Scheduled,,,,,57,2633
-2027-01-29,11:00 PM,401912715,Illinois,North Carolina,True,103.5,82.1,-21.4,0.031,Illinois,0.969,2026-12-23 07:20 PM,False,live,Scheduled,,,,,356,153
+2027-01-29,11:00 PM,401912715,Illinois,North Carolina,True,103.6,82.1,-21.4,0.031,Illinois,0.969,2026-12-23 10:03 PM,False,live,Scheduled,,,,,356,153
 2027-01-29,11:00 PM,401918170,Duke,Clemson,False,75.0,61.9,-13.1,0.127,Duke,0.873,2026-12-23 09:00 PM,False,live,Scheduled,,,,,150,228
 2027-01-29,11:00 PM,401921947,Ohio State,Michigan,False,85.4,87.2,1.7,0.56,Michigan,0.56,2026-12-23 07:20 PM,False,live,Scheduled,,,,,194,130
-2027-01-29,11:00 PM,401921948,Purdue,Michigan State,False,69.0,74.8,5.8,0.693,Michigan State,0.693,2026-12-23 09:00 PM,False,live,Scheduled,,,,,2509,127
-2027-01-29,11:00 PM,401922571,Belmont,Southern Illinois,False,72.6,76.1,3.5,0.618,Southern Illinois,0.618,2026-12-23 07:20 PM,False,live,Scheduled,,,,,2057,79
+2027-01-29,11:00 PM,401921948,Purdue,Michigan State,False,68.9,74.8,5.8,0.693,Michigan State,0.693,2026-12-23 10:03 PM,False,live,Scheduled,,,,,2509,127
+2027-01-29,11:00 PM,401922571,Belmont,Southern Illinois,False,72.6,76.1,3.5,0.619,Southern Illinois,0.619,2026-12-23 10:03 PM,False,live,Scheduled,,,,,2057,79
 2027-01-29,11:00 PM,401922573,Evansville,Indiana State,False,74.9,71.7,-3.2,0.389,Evansville,0.611,2026-12-23 04:52 PM,False,live,Scheduled,,,,,339,282
 2027-01-29,11:00 PM,401922574,Valparaiso,Murray State,False,72.2,89.7,17.5,0.936,Murray State,0.936,2026-12-23 07:20 PM,False,live,Scheduled,,,,,2674,93
 2027-01-29,11:00 PM,401922575,Northern Iowa,Drake,False,69.5,76.9,7.4,0.74,Drake,0.74,2026-12-23 07:20 PM,False,live,Scheduled,,,,,2460,2181
@@ -13,17 +13,17 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-29,11:00 PM,401925673,Alabama State,Bethune-Cookman,False,63.4,79.2,15.8,0.916,Bethune-Cookman,0.916,2026-12-23 07:20 PM,False,live,Scheduled,,,,,2011,2065
 2027-01-29,11:00 PM,401925746,Mississippi Valley State,Arkansas-Pine Bluff,False,75.5,67.0,-8.5,0.229,Mississippi Valley State,0.771,2026-12-23 07:20 PM,False,live,Scheduled,,,,,2400,2029
 2027-01-29,11:00 PM,401926125,Prairie View A&M,Texas Southern,False,73.8,76.1,2.3,0.58,Texas Southern,0.58,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2504,2640
-2027-01-29,5:00 PM,401927265,Saint Louis,Dayton,False,80.4,76.9,-3.5,0.382,Saint Louis,0.618,2026-12-23 09:00 PM,False,live,Scheduled,,,,,139,2168
+2027-01-29,5:00 PM,401927265,Saint Louis,Dayton,False,80.4,77.0,-3.5,0.382,Saint Louis,0.618,2026-12-23 10:03 PM,False,live,Scheduled,,,,,139,2168
 2027-01-29,6:00 PM,401911122,Miami (OH),Ohio,False,86.2,83.1,-3.1,0.395,Miami (OH),0.605,2026-12-23 09:00 PM,False,live,Scheduled,,,,,193,195
-2027-01-29,6:00 PM,401911324,Brown,Dartmouth,False,69.8,76.1,6.3,0.707,Dartmouth,0.707,2026-12-23 07:20 PM,False,live,Scheduled,,,,,225,159
+2027-01-29,6:00 PM,401911324,Brown,Dartmouth,False,69.8,76.1,6.2,0.706,Dartmouth,0.706,2026-12-23 10:03 PM,False,live,Scheduled,,,,,225,159
 2027-01-29,6:00 PM,401911414,Cornell,Pennsylvania,False,80.8,87.9,7.1,0.731,Pennsylvania,0.731,2026-12-23 03:52 PM,False,live,Scheduled,,,,,172,219
 2027-01-29,6:00 PM,401920365,Yale,Harvard,False,62.5,61.2,-1.3,0.456,Yale,0.544,2026-12-23 04:52 PM,False,live,Scheduled,,,,,43,108
-2027-01-29,6:00 PM,401920392,Canisius,Saint Peter's,False,59.1,66.7,7.6,0.745,Saint Peter's,0.745,2026-12-23 07:20 PM,False,live,Scheduled,,,,,2099,2612
+2027-01-29,6:00 PM,401920392,Canisius,Saint Peter's,False,59.1,66.6,7.6,0.744,Saint Peter's,0.744,2026-12-23 10:03 PM,False,live,Scheduled,,,,,2099,2612
 2027-01-29,6:00 PM,401920938,Merrimack,Mount St. Mary's,False,68.2,59.7,-8.5,0.23,Merrimack,0.77,2026-12-22 11:58 PM,False,live,Scheduled,,,,,2771,116
 2027-01-29,6:00 PM,401921203,Iona,Marist,False,59.6,56.4,-3.2,0.391,Iona,0.609,2026-12-23 02:55 PM,False,live,Scheduled,,,,,314,2368
-2027-01-29,6:00 PM,401924713,Columbia,Princeton,False,71.3,72.0,0.7,0.524,Princeton,0.524,2026-12-23 07:20 PM,False,live,Scheduled,,,,,171,163
+2027-01-29,6:00 PM,401924713,Columbia,Princeton,False,71.3,72.0,0.7,0.523,Princeton,0.523,2026-12-23 10:03 PM,False,live,Scheduled,,,,,171,163
 2027-01-29,6:00 PM,401924790,Niagara,Manhattan,False,73.0,79.0,6.0,0.699,Manhattan,0.699,2026-12-23 04:52 PM,False,live,Scheduled,,,,,315,2363
 2027-01-29,6:00 PM,401924867,Quinnipiac,Siena,False,81.5,97.5,16.0,0.918,Siena,0.918,2026-12-23 09:00 PM,False,live,Scheduled,,,,,2514,2561
 2027-01-29,6:00 PM,401924873,Sacred Heart,Rider,False,80.0,78.7,-1.3,0.455,Sacred Heart,0.545,2026-12-23 04:52 PM,False,live,Scheduled,,,,,2529,2520
-2027-01-29,7:00 PM,401920624,UConn,St. John's,False,73.6,76.7,3.1,0.607,St. John's,0.607,2026-12-23 07:20 PM,False,live,Scheduled,,,,,41,2599
-2027-01-29,8:00 PM,401905721,North Dakota State,North Dakota,False,82.2,83.3,1.1,0.538,North Dakota,0.538,2026-12-23 09:00 PM,False,live,Scheduled,,,,,2449,155
+2027-01-29,7:00 PM,401920624,UConn,St. John's,False,73.6,76.9,3.3,0.613,St. John's,0.613,2026-12-23 10:03 PM,False,live,Scheduled,,,,,41,2599
+2027-01-29,8:00 PM,401905721,North Dakota State,North Dakota,False,82.3,83.3,1.0,0.536,North Dakota,0.536,2026-12-23 10:03 PM,False,live,Scheduled,,,,,2449,155
