@@ -1,0 +1,11 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,Play-in,10,Cleveland State,11,IU Indianapolis
+G2,First round,1,Wright State,,Winner of G1
+G3,First round,2,Robert Morris,9,Youngstown State
+G4,First round,3,Detroit Mercy,8,Milwaukee
+G5,First round,4,Oakland,7,Northern Kentucky
+G6,First round,5,Green Bay,6,Purdue Fort Wayne
+G7,Second round,,2nd-lowest seed left,,Lowest seed left
+G8,Semifinals,,Highest seed left,,Lowest seed left
+G9,Semifinals,,2nd-highest seed left,,2nd-lowest seed left
+Final,Championship,,Winner of G8,,Winner of G9

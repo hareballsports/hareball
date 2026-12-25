@@ -1,0 +1,11 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,Play-in,10,Purdue Fort Wayne,11,Robert Morris
+G2,First round,1,Northern Illinois,,Winner of G1
+G3,First round,2,IU Indianapolis,9,Oakland
+G4,First round,3,Youngstown State,8,Milwaukee
+G5,First round,4,Northern Kentucky,7,Cleveland State
+G6,First round,5,Wright State,6,Green Bay
+G7,Second round,,2nd-lowest seed left,,Lowest seed left
+G8,Semifinals,,Highest seed left,,Lowest seed left
+G9,Semifinals,,2nd-highest seed left,,2nd-lowest seed left
+Final,Championship,,Winner of G8,,Winner of G9

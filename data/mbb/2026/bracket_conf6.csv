@@ -1,0 +1,9 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,8,South Carolina Upstate,9,Gardner-Webb
+G2,Quarterfinals,1,High Point,,Winner of G1
+G3,Quarterfinals,4,UNC Asheville,5,Longwood
+G4,Quarterfinals,2,Winthrop,7,Charleston Southern
+G5,Quarterfinals,3,Radford,6,Presbyterian
+G6,Semifinals,,Winner of G2,,Winner of G3
+G7,Semifinals,,Winner of G4,,Winner of G5
+Final,Championship,,Winner of G6,,Winner of G7

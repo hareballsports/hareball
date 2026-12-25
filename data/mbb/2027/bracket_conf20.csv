@@ -1,0 +1,8 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,5,Southern Indiana,8,Eastern Illinois
+G2,First round,6,Lindenwood,7,Southeast Missouri State
+G3,Quarterfinals,4,Morehead State,,Winner of G1
+G4,Quarterfinals,3,SIU Edwardsville,,Winner of G2
+G5,Semifinals,1,Tennessee State,,Winner of G3
+G6,Semifinals,2,UT Martin,,Winner of G4
+Final,Championship,,Winner of G5,,Winner of G6

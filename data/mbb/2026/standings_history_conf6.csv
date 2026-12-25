@@ -1,8 +1,8 @@
 date,position,team_id,team,conf_w,conf_l
 2025-12-31,1,2272,High Point,1,0
 2025-12-31,2,2127,Charleston Southern,1,0
-2025-12-31,3,2344,Longwood,1,0
-2025-12-31,4,2515,Radford,1,0
+2025-12-31,3,2515,Radford,1,0
+2025-12-31,4,2344,Longwood,1,0
 2025-12-31,5,2506,Presbyterian,0,0
 2025-12-31,6,2737,Winthrop,0,1
 2025-12-31,7,2908,South Carolina Upstate,0,1
@@ -10,8 +10,8 @@ date,position,team_id,team,conf_w,conf_l
 2025-12-31,9,2241,Gardner-Webb,0,1
 2026-01-01,1,2272,High Point,1,0
 2026-01-01,2,2127,Charleston Southern,1,0
-2026-01-01,3,2344,Longwood,1,0
-2026-01-01,4,2515,Radford,1,0
+2026-01-01,3,2515,Radford,1,0
+2026-01-01,4,2344,Longwood,1,0
 2026-01-01,5,2506,Presbyterian,0,0
 2026-01-01,6,2737,Winthrop,0,1
 2026-01-01,7,2908,South Carolina Upstate,0,1
@@ -19,8 +19,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-01-01,9,2241,Gardner-Webb,0,1
 2026-01-02,1,2272,High Point,1,0
 2026-01-02,2,2127,Charleston Southern,1,0
-2026-01-02,3,2344,Longwood,1,0
-2026-01-02,4,2515,Radford,1,0
+2026-01-02,3,2515,Radford,1,0
+2026-01-02,4,2344,Longwood,1,0
 2026-01-02,5,2506,Presbyterian,0,0
 2026-01-02,6,2737,Winthrop,0,1
 2026-01-02,7,2908,South Carolina Upstate,0,1
@@ -28,39 +28,39 @@ date,position,team_id,team,conf_w,conf_l
 2026-01-02,9,2241,Gardner-Webb,0,1
 2026-01-03,1,2272,High Point,2,0
 2026-01-03,2,2127,Charleston Southern,2,0
-2026-01-03,3,2506,Presbyterian,1,0
-2026-01-03,4,2515,Radford,1,0
+2026-01-03,3,2515,Radford,1,0
+2026-01-03,4,2506,Presbyterian,1,0
 2026-01-03,5,2344,Longwood,1,1
 2026-01-03,6,2737,Winthrop,1,1
-2026-01-03,7,2908,South Carolina Upstate,0,2
-2026-01-03,8,2427,UNC Asheville,0,2
+2026-01-03,7,2427,UNC Asheville,0,2
+2026-01-03,8,2908,South Carolina Upstate,0,2
 2026-01-03,9,2241,Gardner-Webb,0,2
 2026-01-04,1,2272,High Point,2,0
 2026-01-04,2,2127,Charleston Southern,2,0
-2026-01-04,3,2506,Presbyterian,1,0
-2026-01-04,4,2515,Radford,1,0
+2026-01-04,3,2515,Radford,1,0
+2026-01-04,4,2506,Presbyterian,1,0
 2026-01-04,5,2344,Longwood,1,1
 2026-01-04,6,2737,Winthrop,1,1
-2026-01-04,7,2908,South Carolina Upstate,0,2
-2026-01-04,8,2427,UNC Asheville,0,2
+2026-01-04,7,2427,UNC Asheville,0,2
+2026-01-04,8,2908,South Carolina Upstate,0,2
 2026-01-04,9,2241,Gardner-Webb,0,2
 2026-01-05,1,2272,High Point,2,0
 2026-01-05,2,2127,Charleston Southern,2,0
-2026-01-05,3,2506,Presbyterian,1,0
-2026-01-05,4,2515,Radford,1,0
+2026-01-05,3,2515,Radford,1,0
+2026-01-05,4,2506,Presbyterian,1,0
 2026-01-05,5,2344,Longwood,1,1
 2026-01-05,6,2737,Winthrop,1,1
-2026-01-05,7,2908,South Carolina Upstate,0,2
-2026-01-05,8,2427,UNC Asheville,0,2
+2026-01-05,7,2427,UNC Asheville,0,2
+2026-01-05,8,2908,South Carolina Upstate,0,2
 2026-01-05,9,2241,Gardner-Webb,0,2
 2026-01-06,1,2272,High Point,2,0
 2026-01-06,2,2127,Charleston Southern,2,0
-2026-01-06,3,2506,Presbyterian,1,0
-2026-01-06,4,2515,Radford,1,0
+2026-01-06,3,2515,Radford,1,0
+2026-01-06,4,2506,Presbyterian,1,0
 2026-01-06,5,2344,Longwood,1,1
 2026-01-06,6,2737,Winthrop,1,1
-2026-01-06,7,2908,South Carolina Upstate,0,2
-2026-01-06,8,2427,UNC Asheville,0,2
+2026-01-06,7,2427,UNC Asheville,0,2
+2026-01-06,8,2908,South Carolina Upstate,0,2
 2026-01-06,9,2241,Gardner-Webb,0,2
 2026-01-07,1,2272,High Point,3,0
 2026-01-07,2,2515,Radford,2,0
@@ -264,8 +264,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-01-29,2,2272,High Point,7,1
 2026-01-29,3,2515,Radford,5,3
 2026-01-29,4,2344,Longwood,4,4
-2026-01-29,5,2427,UNC Asheville,4,4
-2026-01-29,6,2506,Presbyterian,4,4
+2026-01-29,5,2506,Presbyterian,4,4
+2026-01-29,6,2427,UNC Asheville,4,4
 2026-01-29,7,2908,South Carolina Upstate,2,6
 2026-01-29,8,2127,Charleston Southern,2,6
 2026-01-29,9,2241,Gardner-Webb,1,7
@@ -273,8 +273,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-01-30,2,2272,High Point,7,1
 2026-01-30,3,2515,Radford,5,3
 2026-01-30,4,2344,Longwood,4,4
-2026-01-30,5,2427,UNC Asheville,4,4
-2026-01-30,6,2506,Presbyterian,4,4
+2026-01-30,5,2506,Presbyterian,4,4
+2026-01-30,6,2427,UNC Asheville,4,4
 2026-01-30,7,2908,South Carolina Upstate,2,6
 2026-01-30,8,2127,Charleston Southern,2,6
 2026-01-30,9,2241,Gardner-Webb,1,7
@@ -282,8 +282,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-01-31,2,2272,High Point,8,1
 2026-01-31,3,2515,Radford,6,3
 2026-01-31,4,2344,Longwood,4,5
-2026-01-31,5,2427,UNC Asheville,4,5
-2026-01-31,6,2506,Presbyterian,4,5
+2026-01-31,5,2506,Presbyterian,4,5
+2026-01-31,6,2427,UNC Asheville,4,5
 2026-01-31,7,2908,South Carolina Upstate,2,6
 2026-01-31,8,2127,Charleston Southern,2,6
 2026-01-31,9,2241,Gardner-Webb,1,7
@@ -291,8 +291,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-02-01,2,2272,High Point,8,1
 2026-02-01,3,2515,Radford,6,3
 2026-02-01,4,2344,Longwood,4,5
-2026-02-01,5,2427,UNC Asheville,4,5
-2026-02-01,6,2506,Presbyterian,4,5
+2026-02-01,5,2506,Presbyterian,4,5
+2026-02-01,6,2427,UNC Asheville,4,5
 2026-02-01,7,2908,South Carolina Upstate,2,6
 2026-02-01,8,2127,Charleston Southern,2,6
 2026-02-01,9,2241,Gardner-Webb,1,7
@@ -300,8 +300,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-02-02,2,2272,High Point,8,1
 2026-02-02,3,2515,Radford,6,3
 2026-02-02,4,2344,Longwood,4,5
-2026-02-02,5,2427,UNC Asheville,4,5
-2026-02-02,6,2506,Presbyterian,4,5
+2026-02-02,5,2506,Presbyterian,4,5
+2026-02-02,6,2427,UNC Asheville,4,5
 2026-02-02,7,2908,South Carolina Upstate,2,6
 2026-02-02,8,2127,Charleston Southern,2,6
 2026-02-02,9,2241,Gardner-Webb,1,7
@@ -309,8 +309,8 @@ date,position,team_id,team,conf_w,conf_l
 2026-02-03,2,2272,High Point,8,1
 2026-02-03,3,2515,Radford,6,3
 2026-02-03,4,2344,Longwood,4,5
-2026-02-03,5,2427,UNC Asheville,4,5
-2026-02-03,6,2506,Presbyterian,4,5
+2026-02-03,5,2506,Presbyterian,4,5
+2026-02-03,6,2427,UNC Asheville,4,5
 2026-02-03,7,2908,South Carolina Upstate,2,6
 2026-02-03,8,2127,Charleston Southern,2,6
 2026-02-03,9,2241,Gardner-Webb,1,7

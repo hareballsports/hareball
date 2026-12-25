@@ -1,0 +1,8 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,5,North Florida,8,West Florida
+G2,First round,6,Queens University,7,Stetson
+G3,Quarterfinals,4,Lipscomb,,Winner of G1
+G4,Quarterfinals,3,Jacksonville,,Winner of G2
+G5,Semifinals,1,Bellarmine,,Winner of G3
+G6,Semifinals,2,Florida Gulf Coast,,Winner of G4
+Final,Championship,,Winner of G5,,Winner of G6
