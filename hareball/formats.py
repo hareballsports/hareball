@@ -7,7 +7,8 @@ Seasons are named by the year they end (2026 = 2025-26).
 
 # Big Ten men's basketball, 18-team bracket (first used 2025-26, from the official 2026 bracket)
 # Each game: (game id, round number, top slot, bottom slot)
-# A slot is ("seed", n) or ("winner", game id).
+# A slot is ("seed", n) or ("winner", game id); brackets that reseed also use ("pick", pool, k, via)
+# (see HORIZON_MBB_11).
 BIG_TEN_MBB_18 = {
     "first_season": 2026,
     "teams": 18,
@@ -512,6 +513,114 @@ BIG_SKY_MBB_11 = {
     ],
 }
 
+# ASUN 2025-26: all 12 teams; seeds 1-4 skip the first round (the real 2026 games)
+ASUN_MBB_12 = {
+    "first_season": 2026,
+    "teams": 12,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 5), ("seed", 12)),
+        ("G3", 0, ("seed", 7), ("seed", 10)),
+        ("G4", 0, ("seed", 6), ("seed", 11)),
+        ("G5", 1, ("seed", 1), ("winner", "G1")),
+        ("G6", 1, ("seed", 4), ("winner", "G2")),
+        ("G7", 1, ("seed", 2), ("winner", "G3")),
+        ("G8", 1, ("seed", 3), ("winner", "G4")),
+        ("G9", 2, ("winner", "G5"), ("winner", "G6")),
+        ("G10", 2, ("winner", "G7"), ("winner", "G8")),
+        ("Final", 3, ("winner", "G9"), ("winner", "G10")),
+    ],
+}
+
+# Top 8 as a stepladder: 5-8 open, 3-4 enter in the quarterfinals, 1-2 in the semifinals.
+# ASUN 2026-27 (asunsports.org, Oct. 2026; pairings per Taylor), OVC (the real 2026 games and the 2027
+# page) and the UAC (its official 2027 bracket)
+def _stepladder_8(first_season):
+    return {
+        "first_season": first_season,
+        "teams": 8,
+        "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+        "games": [
+            ("G1", 0, ("seed", 5), ("seed", 8)),
+            ("G2", 0, ("seed", 6), ("seed", 7)),
+            ("G3", 1, ("seed", 4), ("winner", "G1")),
+            ("G4", 1, ("seed", 3), ("winner", "G2")),
+            ("G5", 2, ("seed", 1), ("winner", "G3")),
+            ("G6", 2, ("seed", 2), ("winner", "G4")),
+            ("Final", 3, ("winner", "G5"), ("winner", "G6")),
+        ],
+    }
+
+
+ASUN_MBB_8 = _stepladder_8(2027)
+OVC_MBB_8 = _stepladder_8(2026)
+UAC_MBB_8 = _stepladder_8(2027)
+
+# Big South: all 9 teams, 8 v 9 first (the real 2026 games; same 9 members in 2026-27)
+BIG_SOUTH_MBB_9 = {
+    "first_season": 2026,
+    "teams": 9,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 1, ("seed", 1), ("winner", "G1")),
+        ("G3", 1, ("seed", 4), ("seed", 5)),
+        ("G4", 1, ("seed", 2), ("seed", 7)),
+        ("G5", 1, ("seed", 3), ("seed", 6)),
+        ("G6", 2, ("winner", "G2"), ("winner", "G3")),
+        ("G7", 2, ("winner", "G4"), ("winner", "G5")),
+        ("Final", 3, ("winner", "G6"), ("winner", "G7")),
+    ],
+}
+
+# Patriot League: all 10 teams at the higher seed's gym; seeds 1-6 skip the first round (the real 2026
+# games; same 10 members in 2026-27)
+PATRIOT_MBB_10 = {
+    "first_season": 2026,
+    "teams": 10,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 1, ("seed", 1), ("winner", "G1")),
+        ("G4", 1, ("seed", 4), ("seed", 5)),
+        ("G5", 1, ("seed", 2), ("winner", "G2")),
+        ("G6", 1, ("seed", 3), ("seed", 6)),
+        ("G7", 2, ("winner", "G3"), ("winner", "G4")),
+        ("G8", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# Horizon League: all 11 eligible teams; the bracket RESEEDS. 10 v 11 play in; the first round is on
+# campuses (1 v the play-in winner, 2v9, 3v8, 4v7, 5v6); of the five winners, the two lowest seeds play
+# each other, then the semifinals are highest seed left v lowest and the other two (the real 2026 games;
+# Taylor: same in 2026-27, with Detroit Mercy not eligible).
+# A ("pick", pool, k, via) slot is the k-th best seed among the teams that pool's slots hold; `via` is
+# only where the bracket picture draws it from (the usual path), not who plays there.
+HORIZON_MBB_11 = {
+    "first_season": 2026,
+    "teams": 11,
+    "round_names": ["Play-in", "First round", "Second round", "Semifinals", "Championship"],
+    "pools": {
+        "R1": [("winner", "G2"), ("winner", "G3"), ("winner", "G4"), ("winner", "G5"), ("winner", "G6")],
+        "SF": [("pick", "R1", 1, "G2"), ("pick", "R1", 2, "G3"), ("pick", "R1", 3, "G4"), ("winner", "G7")],
+    },
+    "games": [
+        ("G1", 0, ("seed", 10), ("seed", 11)),
+        ("G2", 1, ("seed", 1), ("winner", "G1")),
+        ("G3", 1, ("seed", 2), ("seed", 9)),
+        ("G4", 1, ("seed", 3), ("seed", 8)),
+        ("G5", 1, ("seed", 4), ("seed", 7)),
+        ("G6", 1, ("seed", 5), ("seed", 6)),
+        ("G7", 2, ("pick", "R1", 4, "G5"), ("pick", "R1", 5, "G6")),
+        ("G8", 3, ("pick", "SF", 1, "G2"), ("pick", "SF", 4, "G7")),
+        ("G9", 3, ("pick", "SF", 2, "G3"), ("pick", "SF", 3, "G4")),
+        ("Final", 4, ("winner", "G8"), ("winner", "G9")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
     "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16], "23": [SEC_MBB_16],
             "4": [BIG_EAST_MBB_11], "3": [A10_MBB_14], "44": [MW_MBB_12, MW_MBB_10],
@@ -519,7 +628,9 @@ TOURNAMENT_FORMATS = {
             "11": [CUSA_MBB_10], "18": [MVC_MBB_11], "14": [MAC_MBB_8], "27": [SUN_BELT_MBB_14],
             "9": [BIG_WEST_MBB_8], "24": [SOCON_MBB_10, SOCON_MBB_11], "10": [CAA_MBB_13],
             "12": [IVY_MBB_4], "25": [SOUTHLAND_MBB_8], "49": [SUMMIT_MBB_9, SUMMIT_MBB_8],
-            "5": [BIG_SKY_MBB_10, BIG_SKY_MBB_11]},
+            "5": [BIG_SKY_MBB_10, BIG_SKY_MBB_11], "30": [UAC_MBB_8], "46": [ASUN_MBB_12, ASUN_MBB_8],
+            "6": [BIG_SOUTH_MBB_9], "20": [OVC_MBB_8], "22": [PATRIOT_MBB_10],
+            "45": [HORIZON_MBB_11]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -639,6 +750,33 @@ OFFICIAL_SEEDS = {
             2026: ["Portland State", "Montana State", "Eastern Washington", "Montana", "Northern Colorado",
                    "Weber State", "Idaho", "Sacramento State", "Idaho State", "Northern Arizona"],
         },
+        # ASUN 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "46": {
+            2026: ["Central Arkansas", "Austin Peay", "Queens University", "Lipscomb", "Florida Gulf Coast",
+                   "West Georgia", "Eastern Kentucky", "Bellarmine", "Jacksonville", "Stetson", "North Florida",
+                   "North Alabama"],
+        },
+        # Big South 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "6": {
+            2026: ["High Point", "Winthrop", "Radford", "UNC Asheville", "Longwood", "Presbyterian",
+                   "Charleston Southern", "South Carolina Upstate", "Gardner-Webb"],
+        },
+        # OVC 2025-26: seeds from the 2026 tournament page (Taylor); the last three didn't qualify
+        "20": {
+            2026: ["Tennessee State", "Morehead State", "Southeast Missouri State", "UT Martin", "SIU Edwardsville",
+                   "Lindenwood", "Little Rock", "Eastern Illinois", "Tennessee Tech", "Southern Indiana",
+                   "Western Illinois"],
+        },
+        # Horizon League 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "45": {
+            2026: ["Wright State", "Robert Morris", "Detroit Mercy", "Oakland", "Green Bay", "Purdue Fort Wayne",
+                   "Northern Kentucky", "Milwaukee", "Youngstown State", "Cleveland State", "IU Indianapolis"],
+        },
+        # Patriot League 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "22": {
+            2026: ["Navy", "Lehigh", "Colgate", "Boston University", "American University", "Loyola Maryland",
+                   "Lafayette", "Bucknell", "Army", "Holy Cross"],
+        },
     },
 }
 
@@ -669,7 +807,14 @@ OFFICIAL_TIEBREAKERS = {
                   "NET in place of the RPI",
             "49": "Summit League tournament tiebreakers (as listed on Wikipedia; not published by the league)",
             "5": "Big Sky men's basketball championship policies (bigskyconf.com, 2014-15), with the NCAA NET in "
-                 "place of the RPI"},
+                 "place of the RPI",
+            "30": "UAC basketball tiebreakers as reported (not published by the conference)",
+            "46": "ASUN tournament tiebreakers (as listed on Wikipedia's 2026 tournament page)",
+            "6": "Big South men's basketball seeding tiebreaker (bigsouthsports.com), with the NCAA NET in place of "
+                 "the RPI",
+            "20": "OVC men's and women's basketball tiebreaker (ovcsports.com, 2024)",
+            "22": "Patriot League tournament tiebreakers (as listed on Wikipedia's 2026 tournament page)",
+            "45": "Horizon League men's basketball tiebreaker (horizonleague.org, 2019)"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
@@ -680,7 +825,10 @@ CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18, "23": 18, "4": 2
                                      "21": 16, "11": {2026: 20, 2027: 18}, "18": 20,
                                      "14": {2026: 18, 2027: 22}, "27": 18, "9": {2026: 20, 2027: 22},
                                      "24": {2026: 18, 2027: 20}, "10": 18, "12": 14, "25": 22,
-                                     "49": {2026: 16, 2027: 14}, "5": {2026: 18, 2027: 20}}}
+                                     "49": {2026: 16, 2027: 14}, "5": {2026: 18, 2027: 20},
+                                     "30": {2026: None, 2027: 16}, "46": {2026: 18, 2027: 14}, "6": 16,
+                                     "20": {2026: 20, 2027: 16}, "22": 18,
+                                     "45": 20}}
 
 
 def conference_games(sport_key, conf_id, season):
@@ -695,8 +843,21 @@ def conference_games(sport_key, conf_id, season):
 # with this note on their page, until Taylor says they've been properly tested.
 PROVISIONAL_RULES = {
     "mbb": {"21": "The Pac-12 hasn't published its tiebreakers for its first season back, so these are the "
-                  "rules reported so far. Seeds may change once the conference confirms them."},
+                  "rules reported so far. Seeds may change once the conference confirms them.",
+            "30": "The UAC hasn't published its tiebreakers for its first season, so these are the rules reported "
+                  "so far. Seeds may change once the conference confirms them."},
 }
+
+
+# Teams barred from their conference tournament, by season (team ids). They stay in the standings where
+# their record puts them for the tiebreakers, then are listed last so the seeds skip them.
+INELIGIBLE = {
+    "mbb": {"45": {2027: ["2174"]}},   # Detroit Mercy, 2026-27 Horizon League (NCAA APR standards)
+}
+
+
+def ineligible(sport_key, conf_id, season):
+    return list(INELIGIBLE.get(sport_key, {}).get(conf_id, {}).get(season, []))
 
 
 def provisional_note(sport_key, conf_id):
@@ -710,6 +871,37 @@ def tournament_format(sport_key, conf_id, season):
         if fmt["first_season"] <= season and (best is None or fmt["first_season"] > best["first_season"]):
             best = fmt
     return best
+
+
+def slot_team(fmt, slot, seeds, winners, seed_of):
+    """Who fills a bracket slot, or None if not known yet. seeds: team ids by seed (seed 1 first);
+    winners: {game id: winner}; seed_of: {team: seed}. A "pick" slot (reseeded brackets) is the k-th
+    best seed among the teams its pool holds, known once all of them are."""
+    if slot[0] == "seed":
+        return seeds[slot[1] - 1] if slot[1] <= len(seeds) else None
+    if slot[0] == "winner":
+        return winners.get(slot[1])
+    pool = [slot_team(fmt, s, seeds, winners, seed_of) for s in fmt["pools"][slot[1]]]
+    if any(t is None for t in pool):
+        return None
+    return sorted(pool, key=lambda t: seed_of.get(t, 99))[slot[2] - 1]
+
+
+def slot_from(slot):
+    """The game a slot is drawn coming from in the bracket picture (None for a seed)."""
+    if slot[0] == "winner":
+        return slot[1]
+    if slot[0] == "pick":
+        return slot[3]
+    return None
+
+
+def pick_label(fmt, slot):
+    """Plain words for a reseeded slot, e.g. 'Lowest seed left'."""
+    n = len(fmt["pools"][slot[1]])
+    k = slot[2]
+    return ("Highest seed left" if k == 1 else "Lowest seed left" if k == n
+            else "2nd-highest seed left" if k == 2 else "2nd-lowest seed left" if k == n - 1 else f"No. {k} seed left")
 
 
 def entry_round(fmt, seed):
@@ -729,6 +921,8 @@ def seed_note(fmt, seed):
     rnd = entry_round(fmt, seed)
     if rnd is None:
         return ""
+    if fmt["round_names"][0] == "Play-in":     # the Horizon: only 10 v 11 play in; nobody else has a bye
+        return "Plays in the play-in" if rnd == 0 else "Plays in the first round"
     if rnd == 0:
         return "Plays in the first round"
     return f"Bye to the {fmt['round_names'][rnd].lower()}"
@@ -836,6 +1030,30 @@ TIEBREAK_OPTIONS = {
         # down (a tied group taken together), dropping teams that fall behind; two left start over. Then the
         # NCAA NET (the 2014-15 rules say RPI), then a coin toss.
         "5": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # UAC (as reported, not yet official; held as provisional): head-to-head (a mini-conference for three
+        # or more, starting over on a partial split), then record vs the standings from No. 1 down through
+        # No. 9, then the NCAA NET, then a commissioner's drawing.
+        "30": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # ASUN: head-to-head, then winning pct vs the standings from the top down, then the NCAA NET (the day
+        # after the regular season). 2026: Bellarmine and Jacksonville, left level after a four-way split,
+        # started over at head-to-head.
+        "46": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # Big South: head-to-head (combined record for three or more), then winning pct vs the standings top
+        # down (a tied group taken together; 1-0 equals 2-0); after any split the rest start over (two left =
+        # the two-team steps). Then the NCAA NET (the rules say RPI).
+        "6": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # OVC: head-to-head (composite record for three or more; a pair left level uses the two-team steps),
+        # then winning pct vs the highest-seeded common opponent on down (tied groups taken together; 1-0
+        # equals 2-0), then a coin toss.
+        "20": {"restart_always": True, "use_d1": False, "last_resort": "draw"},
+        # Patriot League: head-to-head, then record vs the standings from the top seed down, one team at a
+        # time (2026: Loyola over Lafayette and Army over Holy Cross on their records vs No. 2 Lehigh), then
+        # the NCAA NET (the day after the regular season).
+        "22": {"restart_always": True, "use_d1": False, "seed_walk": True, "last_resort": "net"},
+        # Horizon League: head-to-head (combined record for three or more), then record vs the standings top
+        # down (tied lower positions count as one), until two are left (they go back to head-to-head), then
+        # the NCAA NET (first report after the regular season).
+        "45": {"h2h_restart": True, "restart_when_two_remain": True, "use_d1": False, "last_resort": "net"},
     },
 }
 
@@ -888,6 +1106,18 @@ TIEBREAK_SUMMARY = {
               "coin flip",
         "5": "head-to-head, then record against the standings from the top down (two teams left start over), "
              "then the NCAA NET, then a coin toss",
+        "30": "head-to-head (combined record among three or more), then record against the standings from the "
+              "top down, starting over whenever a step splits the group, then the NCAA NET, then a drawing",
+        "46": "head-to-head, then winning percentage against the standings from the top down, starting over "
+              "whenever a step splits the group, then the NCAA NET",
+        "6": "head-to-head, then winning percentage against the standings from the top down (a tied group "
+             "counts as one; 1-0 equals 2-0), starting over whenever a step splits the group, then the NCAA NET",
+        "20": "head-to-head, then winning percentage against the highest-seeded common opponent and on down "
+              "(a tied group counts as one; 1-0 equals 2-0), then a coin toss",
+        "22": "head-to-head, then record against the standings from the top seed down, one team at a time, then "
+              "the NCAA NET",
+        "45": "head-to-head, then record against the standings from the top down (a tied group counts as one; "
+              "two teams left start over), then the NCAA NET",
     },
 }
 

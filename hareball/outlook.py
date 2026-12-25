@@ -42,6 +42,8 @@ def _orders(chunk):
 
 def _bracket_odds(fmt, seeds, p, real):
     """Exact chance of each team reaching each round, and winning it all, for one seeding."""
+    if fmt.get("pools"):
+        return _reseeded_odds(fmt, seeds, p, real)
     rounds = len(fmt["round_names"])
     reach = {}
     winner = {}
@@ -76,6 +78,58 @@ def _bracket_odds(fmt, seeds, p, real):
         first = next((i for i, x in enumerate(v) if x > 0), rounds)
         for i in range(first):
             v[i] = v[first]
+    return reach
+
+
+def _reseeded_odds(fmt, seeds, p, real):
+    """_bracket_odds for a bracket that reseeds: who plays whom depends on earlier results, so every
+    path through the bracket is followed (2^games at most; 1,024 for the Horizon League). A team still
+    alive counts as reaching every round up to its next game, byes included."""
+    rounds = len(fmt["round_names"])
+    games = fmt["games"]
+    seed_of = {t: i + 1 for i, t in enumerate(seeds) if t}
+    pools = fmt["pools"]
+    reach = {}
+    winners, last = {}, {}
+
+    def who(slot):
+        if slot[0] == "seed":
+            return seeds[slot[1] - 1] if slot[1] <= len(seeds) else None
+        if slot[0] == "winner":
+            return winners.get(slot[1])
+        pool = [who(x) for x in pools[slot[1]]]
+        return None if None in pool else sorted(pool, key=seed_of.__getitem__)[slot[2] - 1]
+
+    def credit(t, upto, q):
+        v = reach.setdefault(t, [0.0] * (rounds + 1))
+        for k in range(last.get(t, -1) + 1, upto + 1):
+            v[k] += q
+
+    def walk(i, q):
+        if i == len(games):
+            credit(winners[games[-1][0]], rounds, q)
+            return
+        gid, rnd, top, bottom = games[i]
+        a, b = who(top), who(bottom)
+        saved = {t: last.get(t, -1) for t in (a, b) if t}
+        for t in saved:
+            credit(t, rnd, q)
+            last[t] = rnd
+        if not a or not b:              # a bye: whoever is there moves on
+            winners[gid] = a or b
+            walk(i + 1, q)
+        else:
+            r = real.get(frozenset((a, b)))
+            pa = (1.0 if r == a else 0.0) if r else p[(a, b)]
+            for t, pt in ((a, pa), (b, 1 - pa)):
+                if pt > 0:
+                    winners[gid] = t
+                    walk(i + 1, q * pt)
+        winners.pop(gid, None)
+        for t, v in saved.items():
+            last[t] = v
+
+    walk(0, 1.0)
     return reach
 
 

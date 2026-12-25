@@ -359,8 +359,9 @@ def tourney_post(season, games, preds, teams, conf, st_rows, fmt, ranks_now, ol,
         by_pair[frozenset((g["home_id"], g["away_id"]))] = g
     name = lambda t: teams.get(t, {}).get("team") or next((r["team"] for r in st_rows if r["team_id"] == t), t)
     winners, out = {}, []
+    seeds = [team_at.get(i) for i in range(1, max(team_at, default=0) + 1)]
     for gid, rnd, top, bottom in fmt["games"]:
-        ids = [team_at.get(x[1]) if x[0] == "seed" else winners.get(x[1]) for x in (top, bottom)]
+        ids = [formats.slot_team(fmt, x, seeds, winners, seed_of) for x in (top, bottom)]
         g = by_pair.get(frozenset(ids)) if all(ids) else None
         pr = preds.get(g["game_id"]) if g else None
         hwp = num(pr.get("home_win_prob")) if pr else None
@@ -381,7 +382,7 @@ def tourney_post(season, games, preds, teams, conf, st_rows, fmt, ranks_now, ol,
             winners[gid] = g["home_id"] if hs > as_ else g["away_id"]
         st = start_local(g) if g else None
         out.append({"id": gid, "r": rnd, "t": sides[0], "b": sides[1], "final": done,
-                    "src": [x[1] if x[0] == "winner" else None for x in (top, bottom)],
+                    "src": [formats.slot_from(x) for x in (top, bottom)],
                     "day": game_day(g) if g else None, "date": g["date_local"] if g else None,
                     "start": st.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ") if st else None,
                     "tv": (g.get("tv") or "") if g else "", "status": g.get("status", "") if g else ""})
@@ -436,15 +437,19 @@ def conference_json(key, sport, season, games, teams, conf, as_of=None):
         "pos": num(r["position"], int), "id": r["team_id"], "team": r["team"],
         "cw": num(r["conf_w"], int), "cl": num(r["conf_l"], int), "gb": r["games_back"],
         "overall": r["overall"], "seed_note": r["seed_note"],
-        "note": r["tiebreaker"] if "Tied" in (r.get("tiebreaker") or "") else "",
+        "note": r["tiebreaker"] if any(k in (r.get("tiebreaker") or "") for k in ("Tied", "Not eligible")) else "",
         "unresolved": is_true(r.get("unresolved")),
     } for r in rows]
     bracket = []
     if fmt:
         seeds = {s["pos"]: s["team"] for s in standings}
+        def slot(x):
+            if x[0] == "seed":
+                return {"seed": x[1], "team": seeds.get(x[1], "")}
+            if x[0] == "pick":   # reseeded: the k-th best seed among a pool; "via" only places the line
+                return {"pool": x[1], "pick": x[2], "via": x[3], "label": formats.pick_label(fmt, x)}
+            return {"from": x[1]}
         for gid, rnd, top, bottom in fmt["games"]:
-            def slot(x):
-                return {"seed": x[1], "team": seeds.get(x[1], "")} if x[0] == "seed" else {"from": x[1]}
             bracket.append({"id": gid, "round": rnd, "top": slot(top), "bottom": slot(bottom)})
     hist = {}
     for r in read_csv(sdir / f"standings_history_conf{conf}.csv"):
@@ -461,6 +466,7 @@ def conference_json(key, sport, season, games, teams, conf, as_of=None):
         "last_resort": formats.last_resort(key, conf),
         "played": played, "left": left, "through": as_of or last_played, "preview": bool(as_of),
         "standings": standings, "rounds": fmt["round_names"] if fmt else [], "bracket": bracket,
+        "pools": {k: [slot(x) for x in v] for k, v in fmt.get("pools", {}).items()} if fmt else {},
         "tourney": inputs["tourney_games"],
         "colors": {t: "#" + (teams.get(t, {}).get("color") or "5A6170") for t in members},
         "short": {t: teams.get(t, {}).get("abbreviation") or "" for t in members},

@@ -75,6 +75,7 @@
   <section class="card section" aria-labelledby="br-h" data-tab="bracket">
     <h2 id="br-h">Tournament · if the season ended today</h2>
     <div class="table-wrap"><div class="bracket" id="bracket"></div></div>
+    <div class="legend" id="reseed-note" hidden style="margin-top: 4px"><span>This bracket reseeds after each round: the highest seed left plays the lowest. Lines show the usual path; who plays where depends on which seeds win.</span></div>
     <div id="odds-wrap" hidden>
       <h3 style="margin: 8px 0 6px; font-size: 15px">Tournament odds</h3>
       <div class="table-wrap"><table class="odds-table" id="odds"></table></div>
@@ -249,7 +250,7 @@
       const lead = order[0];
       rows = order.map((t, i) => {
         const gb = ((st.wins[lead] - st.wins[t]) + (st.losses[t] - st.losses[lead])) / 2;
-        const note = /Tied/.test(st.notes[t] || '') ? st.notes[t] : '';
+        const note = /Tied|Not eligible/.test(st.notes[t] || '') ? st.notes[t] : '';
         return {pos: i + 1, id: t, team: st.name(t), cw: st.wins[t], cl: st.losses[t], gb: gb ? String(gb) : '-',
           overall: st.overall[t].join('-'), note, unresolved: st.unresolved.has(t), cells: []};
       });
@@ -317,9 +318,19 @@
     const played = {};
     (C.tourney || []).forEach(g => { played[[g.h, g.a].sort().join('|')] = g; });
     const games = {}, who = {}, res = {};
+    // A reseeded slot (pick) is the k-th best seed among the teams its pool holds, once all are known
+    const sideOf = s => {
+      if (s.from) return (res[s.from] || {}).winner;
+      if (s.pool) {
+        const pool = (C.pools[s.pool] || []).map(sideOf);
+        if (!pool.length || pool.some(t => !t)) return undefined;
+        return pool.sort((a, b) => seedOf[a] - seedOf[b])[s.pick - 1];
+      }
+      return ids[s.seed - 1];
+    };
     C.bracket.forEach(g => {
       games[g.id] = g;
-      const sides = [g.top, g.bottom].map(s => s.from ? (res[s.from] || {}).winner : ids[s.seed - 1]);
+      const sides = [g.top, g.bottom].map(sideOf);
       who[g.id] = sides;
       const r = sides[0] && sides[1] && played[[sides[0], sides[1]].sort().join('|')];
       if (r) {
@@ -337,7 +348,7 @@
     let leaf = 0;
     const y = {};
     function place(g) {
-      const kids = [g.top, g.bottom].filter(s => s.from).map(s => games[s.from]);
+      const kids = [g.top, g.bottom].filter(s => s.from || s.via).map(s => games[s.from || s.via]);
       if (!kids.length) y[g.id] = leaf++;
       else {
         const ys = kids.map(place);
@@ -349,7 +360,7 @@
     const px = g => ({x: g.round * colW, y: top0 + y[g.id] * unit});
     const slot = (g, i) => {
       const s = i ? g.bottom : g.top, t = who[g.id][i], r = res[g.id];
-      if (!t) return `<div class="slot"><span class="seed"></span><span class="tbd">Winner of ${HB.esc(s.from)}</span></div>`;
+      if (!t) return `<div class="slot"><span class="seed"></span><span class="tbd">${s.from ? 'Winner of ' + HB.esc(s.from) : HB.esc(s.label || '')}</span></div>`;
       const cls = r ? (r.winner === t ? ' won' : ' lost') : '';
       const sc = r ? `<span class="sc">${r.score[t]}</span>` : '';
       return `<div class="slot${cls}"><span class="seed">${seedOf[t] || ''}</span><span class="nm">${HB.esc(nameOf[t] || '')}</span>${sc}</div>`;
@@ -359,8 +370,8 @@
       const p = px(g);
       return `<div class="game${res[g.id] ? ' done' : ''}" style="left: ${p.x}px; top: ${p.y}px" aria-label="${HB.esc(g.id)}">${slot(g, 0)}${slot(g, 1)}</div>`;
     }).join('');
-    const lines = C.bracket.flatMap(g => [g.top, g.bottom].filter(s => s.from).map(s => {
-      const a = px(games[s.from]), b = px(g);
+    const lines = C.bracket.flatMap(g => [g.top, g.bottom].filter(s => s.from || s.via).map(s => {
+      const a = px(games[s.from || s.via]), b = px(g);
       const x1 = a.x + boxW, y1 = a.y + boxH / 2, x2 = b.x, y2 = b.y + boxH / 2, xm = (x1 + x2) / 2;
       return `<path d="M${x1} ${y1}H${xm}V${y2}H${x2}"/>`;
     })).join('');
@@ -368,6 +379,7 @@
     const el = $('bracket');
     el.style.width = w + 'px'; el.style.height = h + 'px';
     el.innerHTML = `<svg width="${w}" height="${h}" aria-hidden="true">${lines}</svg>${heads}${boxes}`;
+    $('reseed-note').hidden = !Object.keys(C.pools || {}).length;
 
     // Tournament odds (current outlook only)
     const ol = C.outlook;

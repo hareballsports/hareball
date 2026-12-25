@@ -63,6 +63,8 @@
     this.equalGamesStop = !!d.equalGamesStop;
     // SoCon: split lower tied groups by their own head-to-head before the walk (see standings.py)
     this.belowH2h = !!d.belowH2h;
+    // Teams barred from the conference tournament: listed after every eligible team (see standings.py)
+    this.ineligible = new Set(d.ineligible || []);
     this.road = {}; this.roadH2h = {};
     for (const t of this.members) this.road[t] = ((d.road || {})[t] || [0, 0]).slice();
     for (const k in (d.roadH2h || {})) this.roadH2h[k] = d.roadH2h[k].slice();
@@ -145,6 +147,13 @@
     },
 
     order() {
+      const result = this.orderAll();
+      if (!this.ineligible.size) return result;
+      for (const t of result) if (this.ineligible.has(t)) this.addNote(t, 'Not eligible for the conference tournament');
+      return result.filter(t => !this.ineligible.has(t)).concat(result.filter(t => this.ineligible.has(t)));
+    },
+
+    orderAll() {
       this.notes = {};
       this.members.forEach(t => { this.notes[t] = ''; });
       this.unresolved = new Set();

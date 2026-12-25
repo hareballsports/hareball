@@ -90,6 +90,9 @@ def build_bracket(fmt, seeds):
                 n = slot[1]
                 row[f"{name}_seed"] = n
                 row[f"{name}_team"] = seeds[n - 1] if n <= len(seeds) else ""
+            elif slot[0] == "pick":       # reseeded bracket
+                row[f"{name}_seed"] = ""
+                row[f"{name}_team"] = formats.pick_label(fmt, slot)
             else:
                 row[f"{name}_seed"] = ""
                 row[f"{name}_team"] = f"Winner of {slot[1]}"
@@ -130,6 +133,7 @@ def build_conference(key, sport, season, conf, games, names, today, checks):
     fmt = formats.tournament_format(key, conf, season)
     opts = dict(formats.tiebreak_options(key, conf))
     opts["conference_overrides"] = load_conference_overrides(key)
+    opts["ineligible"] = formats.ineligible(key, conf, season)
 
     # ---- standings now (or final)
     ratings = load_ratings(key, season)

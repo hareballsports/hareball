@@ -101,7 +101,7 @@ class ConferenceStandings:
                  restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False,
                  seed_walk=False, unequal_games=False, road_walk=True, no_walk=False, even_pool=False,
                  one_at_a_time=False, h2h_all_pairs=False, equal_games_stop=False,
-                 below_h2h=False):
+                 below_h2h=False, ineligible=None):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -153,6 +153,10 @@ class ConferenceStandings:
         #     time (the SoCon: 2026 Wofford, Samford and Mercer compared with Western Carolina alone,
         #     which had beaten Furman twice)
         self.below_h2h = below_h2h
+        #   ineligible: teams barred from the conference tournament that season (e.g. Detroit Mercy in the
+        #     2026-27 Horizon, APR). They count in the standings and tiebreakers where their record puts
+        #     them, then are listed after every eligible team so the seeds skip them.
+        self.ineligible = set(ineligible or [])
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -253,7 +257,17 @@ class ConferenceStandings:
 
     # ------------------------------------------------------------ ordering
     def order(self):
-        """Return team ids in standings order (seed 1 first)."""
+        """Return team ids in standings order (seed 1 first); teams not eligible for the tournament last."""
+        result = self._order_all()
+        if not self.ineligible:
+            return result
+        for t in result:
+            if t in self.ineligible:
+                self._add_note(t, "Not eligible for the conference tournament")
+        return [t for t in result if t not in self.ineligible] + [t for t in result if t in self.ineligible]
+
+    def _order_all(self):
+        """Every team in standings order by record and tiebreakers."""
         self.notes = {t: "" for t in self.members}
         self.unresolved = set()
         if not any(self.wins.values()) and not any(self.losses.values()):
