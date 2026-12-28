@@ -138,6 +138,7 @@ def engine_state(st):
         "unequalGames": st.unequal_games, "roadWalk": st.road_walk,
         "noWalk": st.no_walk, "evenPool": st.even_pool, "oneAtATime": st.one_at_a_time,
         "h2hAllPairs": st.h2h_all_pairs, "equalGamesStop": st.equal_games_stop,
-        "belowH2h": st.below_h2h, "ineligible": sorted(t for t in st.ineligible if t in st.members),
+        "belowH2h": st.below_h2h, "h2hMargin": st.h2h_margin,
+        "margin": {f"{a}|{b}": v for (a, b), v in sorted(st.margin.items())} if st.h2h_margin else {}, "ineligible": sorted(t for t in st.ineligible if t in st.members),
         "road": st.road, "roadH2h": {f"{a}|{b}": v for (a, b), v in sorted(st.road_h2h.items())},
     }

@@ -317,15 +317,25 @@
     // is final, the Ticket Punched graphic instead: on that day, then until it's marked (up to 3 days)
     const T = (POST.tourney || {})[state.conf];
     const team = id => { const t = TEAMS[id] || []; return {abbr: t[0], color: t[1] || '#888888', alt: t[2]}; };
-    const ch = T && T.champ;
-    const tAge = ch ? dayGap(ch.day, state.date) : -1;
-    if (ch && (tAge === 0 || (tAge > 0 && tAge <= ((POST.watch || {}).carry || 3) && !markOf(`p:${state.conf}:ticket:${ch.day}`)))) {
-      const upsetWin = ch.path.filter(x => x.wp !== null && x.wp < 0.5).sort((a, b) => a.wp - b.wp)[0];
-      cards.push({key: `p:${state.conf}:ticket:${ch.day}`, title: 'Ticket Punched', when: 'After the title game', htmls: [P.ticket(C.name, C.slug, ch, team)],
-        caption: `TICKET PUNCHED 🎟️\n\n${ch.name} wins the ${C.name} Tournament and is headed to the NCAA Tournament.` +
-          (ch.seed ? ` The No. ${ch.seed} seed won ${ch.path.length} game${ch.path.length === 1 ? '' : 's'} to get there.` : '') +
+    // Ticket Punched goes to whoever takes the NCAA bid: the champion, or (when the champion can't go to the
+    // NCAA Tournament, Division I transition) the runner-up or the winner of the NEC's extra game
+    const ch = T && T.champ, tk = T && T.ticket;
+    const tAge = tk ? dayGap(tk.day, state.date) : -1;
+    if (tk && (tAge === 0 || (tAge > 0 && tAge <= ((POST.watch || {}).carry || 3) && !markOf(`p:${state.conf}:ticket:${tk.day}`)))) {
+      const wins = tk.path.filter(x => x.us > x.them);
+      const upsetWin = wins.filter(x => x.wp !== null && x.wp < 0.5).sort((a, b) => a.wp - b.wp)[0];
+      const why = tk.how === 'champion'
+        ? `${tk.name} wins the ${C.name} Tournament and is headed to the NCAA Tournament.` +
+          (tk.seed ? ` The No. ${tk.seed} seed won ${wins.length} game${wins.length === 1 ? '' : 's'} to get there.` : '')
+        : tk.how === 'runner_up'
+          ? `${tk.champ_name} won the ${C.name} Tournament but can't play in the NCAA Tournament while it moves up to Division I, so runner-up ${tk.name} takes the ${C.name}'s NCAA bid.`
+          : `${tk.champ_name} won the ${C.name} Tournament, and neither finalist can play in the NCAA Tournament yet, so ${tk.name} takes the ${C.name}'s NCAA bid by winning the extra game.`;
+      cards.push({key: `p:${state.conf}:ticket:${tk.day}`, title: 'Ticket Punched', when: tk.how === 'extra_game' ? 'After the NCAA bid game' : 'After the title game', htmls: [P.ticket(C.name, C.slug, tk, team)],
+        caption: `TICKET PUNCHED 🎟️\n\n${why}` +
           (upsetWin ? `\n\nToughest test: ${upsetWin.opp.name}, with just a ${pctTxt(upsetWin.wp * 100)} chance to win.` : '') + `${ht} #CBB`,
         files: [fileName(C.slug + '-ticket-punched')]});
+    } else if (ch && !tk) {
+      not.push('Ticket Punched (waiting on the NCAA bid game)');
     } else if (T && T.set && !ch) {
       const todayGames = T.games.filter(g => g.day === state.date && g.t && g.b && !g.final).length;
       cards.push({key: `p:${state.date}:${state.conf}:bracket`, links: [`f:${state.conf}:bracket`], title: 'Tournament Bracket', when: 'Daily', htmls: [P.bracket(state.date, C.name, T, team)],

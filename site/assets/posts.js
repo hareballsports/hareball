@@ -422,17 +422,18 @@ ${footer('')}
   }
 
   // ---------------------------------------------------------------- Ticket Punched (conference tournament champion)
-  // slug: the conference's page address (for the ticket number); ch: the champ entry from posting.json ({id, name, seed, rec, rank, day, date, path: [{round, opp, us, them, wp}]})
+  // slug: the conference's page address (for the ticket number); ch: the ticket entry from posting.json ({id, name, seed, rec, rank, day, date, path: [{round, opp, us, them, wp}],
+  // how: 'champion' | 'runner_up' | 'extra_game', champ_name}); not the champion when the champion can't go to the NCAA Tournament
   // team: id -> {color, alt, abbr}
   function ticket(confName, slug, ch, team) {
     const PAPER = '#F6ECD2', INK = '#1B1F2A', RED = '#B3261E', GOLD = '#C9A227', BROWN = '#6B5B3A';
     const dot = (c, s) => `<span style="width: ${s}px; height: ${s}px; border-radius: 50%; background: ${c}; border: 2px solid #00000026; flex-shrink: 0; display: inline-block"></span>`;
-    const me = team(ch.id), last = ch.path[ch.path.length - 1] || {};
+    const last = ch.path[ch.path.length - 1] || {};
     const prow = ch.path.map(p => `<div style="display: flex; align-items: center; flex: 1; gap: 12px; border-bottom: 1px dashed #1B1F2A40; font-size: 24px">
 <span style="width: 170px; font-weight: 700; letter-spacing: 1px; font-size: 15px; color: ${BROWN}">${esc(p.round.toUpperCase())}</span>
 <span style="width: 30px; font-size: 15px; font-weight: 700; color: ${BROWN}; text-align: right">${p.opp.seed ?? ''}</span>${dot(team(p.opp.id).color, 15)}
 <span style="flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden">${esc(p.opp.name)}</span>
-<span style="width: 110px; font-weight: 800">W ${p.us}-${p.them}</span>
+<span style="width: 110px; font-weight: 800">${p.us > p.them ? 'W' : 'L'} ${p.us}-${p.them}</span>
 <span style="width: 70px; text-align: right; font-weight: 800; color: ${p.wp !== null && p.wp !== undefined && p.wp < 0.5 ? RED : INK}">${pct((p.wp ?? NaN) * 100)}</span></div>`).join('');
     const notch = (side, top) => `<span style="position: absolute; ${side}: -22px; top: ${top}; width: 44px; height: 44px; border-radius: 50%; background: ${BG}"></span>`;
     const corner = (v, h) => `<span style="position: absolute; ${v}: -18px; ${h}: -18px; width: 36px; height: 36px; border-radius: 50%; background: ${BG}"></span>`;
@@ -443,17 +444,26 @@ ${footer('')}
     const code = slug === 'big-ten' ? 'B1G' : joined.length <= 5 ? joined : String(slug || confName).split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase()).join('');
     const ns = ch.name.length <= 7 ? 128 : ch.name.length <= 10 ? 104 : ch.name.length <= 14 ? 84 : 66;
     const opp = last.opp || {};
+    const how = ch.how || 'champion';
+    // The title game (or the NCAA bid game) with the winner named first
+    const won = !(last.us < last.them);
+    const fw = won ? {id: ch.id, name: ch.name, s: last.us} : {id: opp.id, name: opp.name || '', s: last.them};
+    const fl = won ? {id: opp.id, name: opp.name || '', s: last.them} : {id: ch.id, name: ch.name, s: last.us};
+    const fdot = id => { const t = team(id); return id ? dot(onDark(t.color, t.alt), 16) : ''; };
+    const sub = how === 'champion' ? `${confName} Tournament Champion · Headed to the NCAA Tournament`
+      : how === 'runner_up' ? `${confName} Tournament runner-up · Takes the ${confName}'s NCAA bid`
+      : `Wins the ${confName}'s NCAA bid game · Headed to the NCAA Tournament`;
     return `<div style="width: ${W}px; height: ${H}px; box-sizing: border-box; background: ${BG}; font-family: Inter, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; gap: 22px; padding: 48px 56px 40px">
-<div style="font-size: 20px; font-weight: 800; letter-spacing: 3px; color: ${GOLD}">${esc(confName.toUpperCase())} · ${longEyebrow(ch.day || ch.date)} · TOURNAMENT FINAL</div>
+<div style="font-size: 20px; font-weight: 800; letter-spacing: 3px; color: ${GOLD}">${esc(confName.toUpperCase())} · ${longEyebrow(ch.day || ch.date)} · ${how === 'extra_game' ? 'NCAA BID GAME' : 'TOURNAMENT FINAL'}</div>
 <div style="position: relative; flex: 1; background: ${PAPER}; color: ${INK}; border-radius: 6px; display: flex; flex-direction: column">
 ${corner('top', 'left')}${corner('top', 'right')}${corner('bottom', 'left')}${corner('bottom', 'right')}
 <div style="margin: 26px 34px 0; border: 3px double #1B1F2A55; border-radius: 4px; flex: 1; display: flex; flex-direction: column; padding: 22px 28px 0; position: relative">
 <div style="display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 800; letter-spacing: 4px; color: ${BROWN}"><span>★ ADMIT ONE ★</span><span style="font-family: ui-monospace, Menlo, monospace; letter-spacing: 2px">No. ${esc(code)}-${String(ch.seed ?? 0).padStart(4, '0')}</span></div>
 <div style="margin-top: 18px; font-family: 'Archivo Black', sans-serif; font-size: 64px; line-height: 1; color: ${RED}; letter-spacing: 1px">TICKET PUNCHED</div>
 <div style="margin-top: 10px; font-family: 'Archivo Black', sans-serif; font-size: ${ns}px; line-height: 1; white-space: nowrap">${esc(ch.name)}</div>
-<div style="margin-top: 10px; max-width: 560px; font-size: 26px; line-height: 1.3; font-weight: 600; color: #4A4030">${esc(confName)} Tournament Champion · Headed to the NCAA Tournament</div>
+<div style="margin-top: 10px; max-width: 560px; font-size: 26px; line-height: 1.3; font-weight: 600; color: #4A4030">${esc(sub)}</div>
 <div style="margin-top: 20px; display: flex; align-items: center; gap: 14px; background: ${INK}; color: ${PAPER}; border-radius: 8px; padding: 14px 20px">
-<span style="font-size: 14px; font-weight: 800; letter-spacing: 2px; color: ${GOLD}">FINAL</span>${dot(onDark(me.color, me.alt), 16)}<span style="font-family: 'Archivo Black', sans-serif; font-size: 28px">${esc(ch.name)} ${last.us ?? ''}</span><span style="font-size: 22px; opacity: 0.7">def.</span>${opp.id ? dot(onDark(team(opp.id).color, team(opp.id).alt), 16) : ''}<span style="font-size: 26px; font-weight: 600; opacity: 0.8">${esc(opp.name || '')} ${last.them ?? ''}</span></div>
+<span style="font-size: 14px; font-weight: 800; letter-spacing: 2px; color: ${GOLD}">FINAL</span>${fdot(fw.id)}<span style="font-family: 'Archivo Black', sans-serif; font-size: 28px">${esc(fw.name)} ${fw.s ?? ''}</span><span style="font-size: 22px; opacity: 0.7">def.</span>${fdot(fl.id)}<span style="font-size: 26px; font-weight: 600; opacity: 0.8">${esc(fl.name)} ${fl.s ?? ''}</span></div>
 <div style="margin-top: 18px; display: flex; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: ${BROWN}; padding-bottom: 6px; border-bottom: 2px solid ${INK}"><span style="width: 170px">THE ROAD</span><span style="width: 30px; text-align: right">SEED</span><span style="flex: 1; padding-left: 27px">OPPONENT</span><span style="width: 110px">SCORE</span><span style="width: 70px; text-align: right">CHANCE</span></div>
 <div style="flex: 1; display: flex; flex-direction: column">${prow}</div>
 <div style="font-size: 14px; color: ${BROWN}; padding: 10px 0 18px">Chance = ${esc(ch.name)}’s pre-game chance to win, from the Hareball model.</div>

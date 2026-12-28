@@ -101,7 +101,7 @@ class ConferenceStandings:
                  restart_always=False, use_d1=True, last_resort="net", h2h_restart=False, road_steps=False,
                  seed_walk=False, unequal_games=False, road_walk=True, no_walk=False, even_pool=False,
                  one_at_a_time=False, h2h_all_pairs=False, equal_games_stop=False,
-                 below_h2h=False, ineligible=None):
+                 below_h2h=False, ineligible=None, h2h_margin=False):
         """games: list of game rows for one season. through_date: 'YYYY-MM-DD' or None for all."""
         self.conf_id = conf_id
         # Interpretation switch: when a 3+ team tie is cut down to two teams at step 2 or later,
@@ -157,6 +157,11 @@ class ConferenceStandings:
         #     2026-27 Horizon, APR). They count in the standings and tiebreakers where their record puts
         #     them, then are listed after every eligible team so the seeds skip them.
         self.ineligible = set(ineligible or [])
+        #   h2h_margin: when head-to-head leaves teams level, point differential in the games among them
+        #     (the SWAC: 2026 Arkansas-Pine Bluff +18 over Jackson State in a split season series). Only
+        #     used once every game among them has a final score; simulated or picked games have none, so
+        #     until then the step is skipped.
+        self.h2h_margin = h2h_margin
         # Games in the conference's own tournament never count (e.g. "Big Ten Tournament - Quarterfinal")
         self.net_ranks = net_ranks or {}
         self.ratings = ratings or {}  # {team_id: Hareball adj. efficiency margin}, NET stand-in
@@ -179,6 +184,7 @@ class ConferenceStandings:
         self.overall = {t: [0, 0] for t in self.members}
         self.road = {t: [0, 0] for t in self.members}   # conference games away from home
         self.road_h2h = {}  # (a, b) -> [wins, losses] of a in games AT b
+        self.margin = {}  # (a, b) -> [points of a minus points of b, games with a final score]
 
         for g in games:
             if not g["completed"] or g.get("season_type") != "Regular":
@@ -204,6 +210,11 @@ class ConferenceStandings:
                 self.losses[loser] += 1
                 self.h2h.setdefault((winner, loser), [0, 0])[0] += 1
                 self.h2h.setdefault((loser, winner), [0, 0])[1] += 1
+                diff = int(g["home_score"]) - int(g["away_score"])
+                for x, y, d in ((h, a, diff), (a, h, -diff)):
+                    m = self.margin.setdefault((x, y), [0, 0])
+                    m[0] += d
+                    m[1] += 1
                 if not g.get("neutral_site"):
                     self.road[a][0 if a == winner else 1] += 1
                     self.road_h2h.setdefault((a, h), [0, 0])[0 if a == winner else 1] += 1
@@ -259,6 +270,7 @@ class ConferenceStandings:
     def order(self):
         """Return team ids in standings order (seed 1 first); teams not eligible for the tournament last."""
         result = self._order_all()
+        self.places = list(result)   # every team by record and tiebreakers (where the site lists them)
         if not self.ineligible:
             return result
         for t in result:
@@ -320,6 +332,27 @@ class ConferenceStandings:
             rest.remove(top)
         return placed + self._break(rest, above + [{x} for x in placed], below, 1)
 
+    def _margin_step(self, tied, above, below):
+        """Point differential in the games among teams head-to-head left level (the SWAC); skipped
+        unless every one of those games has a final score."""
+        if any(self.margin.get((a, b), [0, 0])[1] != self._games(a, b) for a in tied for b in tied if a != b):
+            return self._break(tied, above, below, 2)
+        diff = {t: sum(self.margin.get((t, o), [0, 0])[0] for o in tied if o != t) for t in tied}
+        parts = self._partition(tied, lambda t: Fraction(diff[t]))
+        if len(parts) == 1:
+            return self._break(tied, above, below, 2)
+        out = []
+        for i, part in enumerate(parts):
+            for t in part:
+                self._add_note(t, f"point differential among tied teams {diff[t]:+d}")
+            if len(part) == 1:
+                out.append(part[0])
+            else:
+                sub_above = above + [{x} for x in out]
+                sub_below = [set(p) for p in parts[i + 1:]] + below
+                out += self._break(part, sub_above, sub_below, 1 if self.restart_always else 2)
+        return out
+
     def _games(self, a, b):
         w, l = self.h2h.get((a, b), [0, 0])
         return w + l
@@ -359,7 +392,7 @@ class ConferenceStandings:
                 return out
             parts = self._partition(tied, lambda t: _pct(*recs[t]))
             if len(parts) == 1:
-                return self._break(tied, above, below, 2)
+                return self._margin_step(tied, above, below) if self.h2h_margin else self._break(tied, above, below, 2)
             out = []
             for i, part in enumerate(parts):
                 for t in part:
@@ -594,5 +627,8 @@ class ConferenceStandings:
                 "vs_d1": _rec_text(*self.d1[t]),
                 "tiebreaker": self.notes[t],
                 "unresolved": t in self.unresolved,
+                # barred from the conference tournament: no seed, but listed at its spot by record
+                "ineligible": t in self.ineligible,
+                "place": self.places.index(t) + 1,
             })
         return rows

@@ -314,15 +314,18 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
         fmt = formats.tournament_format(key, cid, season)
         st_rows = read_csv(sdir / f"standings_conf{cid}.csv")
         names = {r["team_id"]: r["team"] for r in st_rows}
-        tp = tourney_post(season, games, preds, teams, cid, st_rows, fmt, current, ol, gday) if fmt and st_rows else None
+        tp = tourney_post(season, games, preds, teams, cid, st_rows, fmt, current, ol, gday,
+                          no_ncaa=formats.ncaa_ineligible(key, season), bid_rule=formats.bid_rule(key, cid)) \
+            if fmt and st_rows else None
         if tp:
             tourney[cid] = tp
         per_day = {d: flags.day_flags(sdir, d, cid, fmt, names, len(st_rows), log) for d in days if d != gday}
         per_day[gday] = flags.today_flags(sdir, gday, cid, ol, fmt, names)
         ch = (tp or {}).get("champ")
+        tk_day = ((tp or {}).get("ticket") or ch or {}).get("day")
         if ch and ch["day"] and ch["day"] >= since:
             # Same id as the Ticket Punched post, so marking either marks both
-            per_day.setdefault(ch["day"], {})["champion"] = [{"k": f"p:{cid}:ticket:{ch['day']}",
+            per_day.setdefault(ch["day"], {})["champion"] = [{"k": f"p:{cid}:ticket:{tk_day}",
                                                              "t": f"{ch['name']} won the {conf_name(cid, season)} Tournament"}]
         em = strength.get(cid) or [0]
         conf_info.append((-sum(em) / len(em), cid))
@@ -342,7 +345,8 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
                       "loser_rank": posting.UPSET_LOSER_MAX_RANK}}
 
 
-def tourney_post(season, games, preds, teams, conf, st_rows, fmt, ranks_now, ol, day):
+def tourney_post(season, games, preds, teams, conf, st_rows, fmt, ranks_now, ol, day, no_ncaa=None,
+                 bid_rule="runner_up"):
     """A conference tournament as the Posting page draws it: every bracket game (teams, seeds, score or
     tip-off time, TV and pre-game win chances) and, once the title game is final, the champion's road.
     Returns None until the bracket is set (every seed locked)."""
@@ -386,27 +390,68 @@ def tourney_post(season, games, preds, teams, conf, st_rows, fmt, ranks_now, ol,
                     "day": game_day(g) if g else None, "date": g["date_local"] if g else None,
                     "start": st.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ") if st else None,
                     "tv": (g.get("tv") or "") if g else "", "status": g.get("status", "") if g else ""})
-    res = {"set": locked, "rounds": fmt["round_names"], "games": out, "champ": None}
+    res = {"set": locked, "rounds": fmt["round_names"], "games": out, "champ": None, "ticket": None}
     last = out[-1]
     champ = winners.get(fmt["games"][-1][0])
-    if champ and last["final"]:
+
+    def road(t, extra=None):
+        """t's games in this tournament (plus an extra NCAA bid game), record and rank, as the Ticket
+        Punched graphic draws them."""
         path = []
         for x in out:
-            if not x["final"] or champ not in ((x["t"] or {}).get("id"), (x["b"] or {}).get("id")):
+            if not x["final"] or t not in ((x["t"] or {}).get("id"), (x["b"] or {}).get("id")):
                 continue
-            me, opp = (x["t"], x["b"]) if x["t"]["id"] == champ else (x["b"], x["t"])
+            me, opp = (x["t"], x["b"]) if x["t"]["id"] == t else (x["b"], x["t"])
             path.append({"round": fmt["round_names"][x["r"]], "opp": {k: opp[k] for k in ("id", "seed", "name")},
                          "us": me["score"], "them": opp["score"], "wp": me.get("wp")})
+        end = last
+        if extra:
+            g, opp = extra
+            h = g["home_id"] == t
+            pr = preds.get(g["game_id"])
+            hwp = num(pr.get("home_win_prob")) if pr else None
+            path.append({"round": "NCAA bid game", "opp": {"id": opp, "seed": seed_of.get(opp), "name": name(opp)},
+                         "us": num(g["home_score" if h else "away_score"], int),
+                         "them": num(g["away_score" if h else "home_score"], int),
+                         "wp": None if hwp is None else round(hwp if h else 1 - hwp, 3)})
+            end = {"day": game_day(g), "date": g["date_local"]}
         w = l = 0
         for g in games.values():
-            if g.get("completed") and champ in (g.get("home_id"), g.get("away_id")) and g["date_local"] <= last["date"]:
+            if g.get("completed") and t in (g.get("home_id"), g.get("away_id")) and g["date_local"] <= end["date"]:
                 hs, as_ = num(g.get("home_score"), int), num(g.get("away_score"), int)
                 if hs is None or as_ is None or hs == as_:
                     continue
-                won = (hs > as_) == (g["home_id"] == champ)
+                won = (hs > as_) == (g["home_id"] == t)
                 w, l = w + won, l + (not won)
-        res["champ"] = {"id": champ, "name": name(champ), "seed": seed_of.get(champ), "rec": f"{w}-{l}",
-                        "rank": ranks_now.get(champ), "day": last["day"], "date": last["date"], "path": path}
+        return {"id": t, "name": name(t), "seed": seed_of.get(t), "rec": f"{w}-{l}",
+                "rank": ranks_now.get(t), "day": end["day"], "date": end["date"], "path": path}
+
+    if champ and last["final"]:
+        res["champ"] = road(champ)
+        # The NCAA bid (and the Ticket Punched post): the champion, unless it can't go to the NCAA
+        # Tournament (Division I transition); then formats.BID_RULES says who does
+        no_ncaa = no_ncaa or set()
+        if champ not in no_ncaa:
+            res["ticket"] = dict(res["champ"], how="champion")
+        else:
+            runner = last["b"]["id"] if last["t"]["id"] == champ else last["t"]["id"]
+            if runner not in no_ncaa:
+                res["ticket"] = dict(road(runner), how="runner_up", champ_name=name(champ))
+            elif bid_rule == "nec":
+                # Both finalists can't go: the two semifinal losers play one more game for the bid
+                semis = [x for x in out if x["id"] in [formats.slot_from(s) for s in fmt["games"][-1][2:]]]
+                losers = [(x["b"] if winners.get(x["id"]) == x["t"]["id"] else x["t"])["id"]
+                          for x in semis if x["final"] and x["id"] in winners]
+                if len(losers) == 2:
+                    extra = [g for g in games.values() if {g.get("home_id"), g.get("away_id")} == set(losers)
+                             and g["date_local"] >= last["date"] and g.get("completed")
+                             and num(g.get("home_score"), int) is not None]
+                    if extra:
+                        g = max(extra, key=lambda g: g["date_local"])
+                        hs, as_ = num(g["home_score"], int), num(g["away_score"], int)
+                        won = g["home_id"] if hs > as_ else g["away_id"]
+                        other = losers[0] if won == losers[1] else losers[1]
+                        res["ticket"] = dict(road(won, (g, other)), how="extra_game", champ_name=name(champ))
     return res
 
 
@@ -439,6 +484,7 @@ def conference_json(key, sport, season, games, teams, conf, as_of=None):
         "overall": r["overall"], "seed_note": r["seed_note"],
         "note": r["tiebreaker"] if any(k in (r.get("tiebreaker") or "") for k in ("Tied", "Not eligible")) else "",
         "unresolved": is_true(r.get("unresolved")),
+        "inel": is_true(r.get("ineligible")), "place": num(r.get("place"), int),
     } for r in rows]
     bracket = []
     if fmt:
@@ -470,6 +516,8 @@ def conference_json(key, sport, season, games, teams, conf, as_of=None):
         "tourney": inputs["tourney_games"],
         "colors": {t: "#" + (teams.get(t, {}).get("color") or "5A6170") for t in members},
         "short": {t: teams.get(t, {}).get("abbreviation") or "" for t in members},
+        # Can't go to the NCAA Tournament (Division I transition), and who takes the bid if one wins
+        "no_ncaa": sorted(members & formats.ncaa_ineligible(key, season)), "bid_rule": formats.bid_rule(key, conf),
     }
 
     # Outlook (finish grid, tournament odds, clinch marks, paths, scenarios), from the hourly data job
@@ -505,8 +553,9 @@ def hub_entry(cj, rk, season_confs, games, final):
         b = max(members, key=lambda t: t["em"])
         e["best"] = {"id": b["id"], "team": b["team"], "rk": b["rk"], "em": b["em"]}
     if st and cj["played"]:
-        top = [r for r in st if (r["cw"], r["cl"]) == (st[0]["cw"], st[0]["cl"])]
-        e["leader"] = {"id": st[0]["id"], "team": st[0]["team"], "rec": f"{st[0]['cw']}-{st[0]['cl']}", "tied": len(top) - 1}
+        lead = min(st, key=lambda r: r.get("place") or r["pos"])   # by record, ineligible teams included
+        top = [r for r in st if (r["cw"], r["cl"]) == (lead["cw"], lead["cl"])]
+        e["leader"] = {"id": lead["id"], "team": lead["team"], "rec": f"{lead['cw']}-{lead['cl']}", "tied": len(top) - 1}
     ol = cj.get("outlook")
     if ol and cj["left"]:
         tt = ol["teams"]
