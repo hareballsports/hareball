@@ -168,7 +168,8 @@ def build_conference(key, sport, season, conf, games, names, today, checks):
             day = ConferenceStandings(games, conf, names=names, through_date=ds, net_ranks=net,
                                      ratings=load_ratings(key, season, ds),
                                      **opts)
-            for pos, t in enumerate(day.order(), start=1):
+            day.order()
+            for pos, t in enumerate(day.places, start=1):   # by record, ineligible teams at their spot
                 history.append({"date": ds, "position": pos, "team_id": t, "team": day.name(t),
                                 "conf_w": day.wins[t], "conf_l": day.losses[t]})
             d += timedelta(days=1)

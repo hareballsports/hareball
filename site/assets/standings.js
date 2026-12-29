@@ -65,6 +65,11 @@
     this.belowH2h = !!d.belowH2h;
     // Teams barred from the conference tournament: listed after every eligible team (see standings.py)
     this.ineligible = new Set(d.ineligible || []);
+    // SWAC: point differential among teams head-to-head leaves level, once all those games have
+    // final scores (picked games have none, so they skip it; see standings.py)
+    this.h2hMargin = !!d.h2hMargin;
+    this.margin = {};
+    for (const k in (d.margin || {})) this.margin[k] = d.margin[k].slice();
     this.road = {}; this.roadH2h = {};
     for (const t of this.members) this.road[t] = ((d.road || {})[t] || [0, 0]).slice();
     for (const k in (d.roadH2h || {})) this.roadH2h[k] = d.roadH2h[k].slice();
@@ -148,6 +153,7 @@
 
     order() {
       const result = this.orderAll();
+      this.places = result.slice();   // every team by record and tiebreakers (where the site lists them)
       if (!this.ineligible.size) return result;
       for (const t of result) if (this.ineligible.has(t)) this.addNote(t, 'Not eligible for the conference tournament');
       return result.filter(t => !this.ineligible.has(t)).concat(result.filter(t => this.ineligible.has(t)));
@@ -195,6 +201,28 @@
       return placed.concat(this.brk(rest, ab(), below, 1, 0));
     },
 
+    /* SWAC: point differential in the games among teams head-to-head left level; skipped unless every
+       one of those games has a final score. */
+    marginStep(tied, above, below) {
+      const m = (a, b) => this.margin[a + '|' + b] || [0, 0];
+      if (tied.some(a => tied.some(b => a !== b && m(a, b)[1] !== this.games(a, b)))) return this.brk(tied, above, below, 2, 0);
+      const diff = {};
+      tied.forEach(t => { diff[t] = tied.reduce((s, o) => s + (o === t ? 0 : m(t, o)[0]), 0); });
+      const parts = this.partition(tied, t => [diff[t], 1]);
+      if (parts.length === 1) return this.brk(tied, above, below, 2, 0);
+      const out = [];
+      parts.forEach((part, i) => {
+        part.forEach(t => this.addNote(t, `point differential among tied teams ${diff[t] >= 0 ? '+' : ''}${diff[t]}`));
+        if (part.length === 1) out.push(part[0]);
+        else {
+          const subAbove = above.concat(out.map(x => new Set([x])));
+          const subBelow = parts.slice(i + 1).map(p => new Set(p)).concat(below);
+          out.push(...this.brk(part, subAbove, subBelow, this.restartAlways ? 1 : 2, 0));
+        }
+      });
+      return out;
+    },
+
     games(a, b) {
       const r = this.h2h[a + '|' + b];
       return r ? r[0] + r[1] : 0;
@@ -232,7 +260,7 @@
           return out;
         }
         const parts = this.partition(tied, t => pct(...recs[t]));
-        if (parts.length === 1) return this.brk(tied, above, below, 2, 0);
+        if (parts.length === 1) return this.h2hMargin ? this.marginStep(tied, above, below) : this.brk(tied, above, below, 2, 0);
         const out = [];
         parts.forEach((part, i) => {
           part.forEach(t => this.addNote(t, `head-to-head among tied teams ${rec(...recs[t])}`));

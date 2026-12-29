@@ -42,6 +42,12 @@ def fingerprint(inputs, n):
         "tourney": sorted(json.dumps(g, sort_keys=True) for g in inputs["tourney_games"]),
         "fmt": json.dumps(fmt["games"]) if fmt else "",
         "ratings": {t: round(v, 1) for t, v in sorted(inputs["base"].ratings.items())},
+        "rules": json.dumps({k: v for k, v in vars(inputs["base"]).items()
+                             if k in ("restart_always", "use_d1", "last_resort", "h2h_restart", "road_steps",
+                                      "seed_walk", "unequal_games", "road_walk", "no_walk", "even_pool",
+                                      "one_at_a_time", "h2h_all_pairs", "equal_games_stop", "below_h2h",
+                                      "h2h_margin", "restart_when_two_remain")}, sort_keys=True)
+                 + json.dumps(sorted(inputs["base"].ineligible)),   # tiebreaker rules and ineligible teams
         "code": 3,   # bump to force every conference to rerun after a change to the outlook code
     }
     return hashlib.sha1(json.dumps(key, sort_keys=True).encode()).hexdigest()[:16]

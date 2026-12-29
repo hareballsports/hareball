@@ -193,9 +193,14 @@
     C.bracket.forEach(g => [g.top, g.bottom].forEach(s => { if (s.seed) r[s.seed] = g.round; }));
     return r;
   }
+  // Seeds: teams barred from the conference tournament ("No tourney") get none
+  const nSeeds = () => C.standings.filter(r => !r.inel).length;
+  const noNcaa = id => (C.no_ncaa || []).includes(id);
+  const FLAG_TOURNEY = '<span class="flag apr" title="Not eligible for the conference tournament">No tourney</span>';
+  const FLAG_NCAA = '<span class="flag trans" title="Not eligible for the NCAA Tournament (moving up to Division I)">No NCAA</span>';
   function bands() {
-    if (!C.bracket.length) return C.standings.map((_, i) => ({label: String(i + 1), from: i + 1, to: i + 1}));
-    const r = seedRounds(), n = C.standings.length, out = [{label: '#1 seed', from: 1, to: 1}];
+    if (!C.bracket.length) return Array.from({length: nSeeds()}, (_, i) => ({label: String(i + 1), from: i + 1, to: i + 1}));
+    const r = seedRounds(), n = nSeeds(), out = [{label: '#1 seed', from: 1, to: 1}];
     let i = 2;
     while (i <= n) {
       let j = i;
@@ -252,10 +257,11 @@
         const gb = ((st.wins[lead] - st.wins[t]) + (st.losses[t] - st.losses[lead])) / 2;
         const note = /Tied|Not eligible/.test(st.notes[t] || '') ? st.notes[t] : '';
         return {pos: i + 1, id: t, team: st.name(t), cw: st.wins[t], cl: st.losses[t], gb: gb ? String(gb) : '-',
-          overall: st.overall[t].join('-'), note, unresolved: st.unresolved.has(t), cells: []};
+          overall: st.overall[t].join('-'), note, unresolved: st.unresolved.has(t), cells: [],
+          inel: st.ineligible.has(t), place: st.places.indexOf(t) + 1};
       });
     } else {
-      if (ol) cols = gridMode === 'seed' ? C.standings.map((_, i) => ({label: String(i + 1), from: i + 1, to: i + 1}))
+      if (ol) cols = gridMode === 'seed' ? Array.from({length: nSeeds()}, (_, i) => ({label: String(i + 1), from: i + 1, to: i + 1}))
         : bands();
       const useCount = ol && ol.exact && countMode === 'n';
       rows = C.standings.map(r => {
@@ -270,19 +276,31 @@
         })});
       });
     }
+    // A team barred from the conference tournament is listed at its spot by record, with no seed
+    if (rows.some(r => r.inel)) rows = rows.slice().sort((a, b) => a.place - b.place);
+    for (const r of rows) {
+      if (r.inel) {
+        const tie = (r.note || '').split('; ').filter(x => !/^Not eligible/.test(x)).join('; ');
+        r.note = /Tied/.test(tie) ? tie : '';
+        r.inelNote = 'Not eligible for the conference tournament. Still counts for the regular-season title and in tiebreakers.';
+        r.tags = (r.tags || '') + FLAG_TOURNEY;
+      } else if (noNcaa(r.id)) r.tags = (r.tags || '') + FLAG_NCAA;
+    }
     const band = gridMode === 'bye' ? ' band' : '';
     $('st-head').innerHTML = `<tr><th scope="col" class="num">#</th><th scope="col" class="stick">Team</th>
       <th scope="col" class="num">Conf</th><th scope="col" class="num">GB</th>
       <th scope="col" class="num${cols.length ? ' split' : ''}">Overall</th>
       ${cols.map(c => `<th scope="col" class="cell${band}">${HB.esc(c.label)}</th>`).join('')}</tr>`;
-    $('standings').innerHTML = rows.map(r => `<tr>
-      <td class="num strong">${r.pos}</td>
-      <td class="stick teamcell"><div class="team">${r.id ? (PREVIEW ? `<a class="tlink" href="${HB.teamUrl(r.id, C.season)}&preview=1">${HB.esc(r.team)}</a>` : HB.teamLink(r.id, r.team, C.final ? C.season : "")) : HB.esc(r.team)}${r.tags || ''}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}</td>
+    $('standings').innerHTML = rows.map(r => `<tr${r.inel ? ' class="inel"' : ''}>
+      <td class="num strong">${r.inel ? '–' : r.pos}</td>
+      <td class="stick teamcell"><div class="team">${r.id ? (PREVIEW ? `<a class="tlink" href="${HB.teamUrl(r.id, C.season)}&preview=1">${HB.esc(r.team)}</a>` : HB.teamLink(r.id, r.team, C.final ? C.season : "")) : HB.esc(r.team)}${r.tags || ''}</div>${r.note ? `<div class="tb${r.unresolved ? ' unres' : ''}">${HB.esc(r.note)}</div>` : ''}${r.inelNote ? `<div class="tb">${HB.esc(r.inelNote)}</div>` : ''}</td>
       <td class="num strong">${r.cw}-${r.cl}</td>
       <td class="num muted">${HB.esc(r.gb)}</td>
       <td class="num muted${cols.length ? ' split' : ''}">${HB.esc(r.overall)}</td>
-      ${r.cells.map(c => cellHtml(c, band)).join('')}</tr>`).join('');
+      ${r.inel ? cols.map(() => `<td class="cell${band} muted">–</td>`).join('') : r.cells.map(c => cellHtml(c, band)).join('')}</tr>`).join('');
     const legend = [];
+    if (rows.some(r => r.inel)) legend.push(`<span>${FLAG_TOURNEY.replace('class="flag', 'style="margin-left: 0" class="flag')} = barred from the conference tournament (for example an NCAA academic, or APR, penalty). Listed in its place by record and still in the regular-season title race and tiebreakers, but it gets no seed, so seed numbers skip it.</span>`);
+    if (rows.some(r => !r.inel && noNcaa(r.id))) legend.push(`<span>${FLAG_NCAA.replace('class="flag', 'style="margin-left: 0" class="flag')} = still moving up to Division I, so it can't play in the NCAA Tournament. It seeds and plays in the ${HB.esc(C.name)} Tournament as normal. If it wins, ${C.bid_rule === 'nec' ? "the runner-up gets the NEC's NCAA bid (if both finalists can't go, the two semifinal losers play for it)" : `the runner-up gets the ${HB.esc(C.name)}'s NCAA bid`}.</span>`);
     if (!scen && ol) {
       legend.push(ol.exact
         ? `<span>Right side: chance of finishing in each spot, from all ${ol.outcomes.toLocaleString()} ways the last ${ol.games_left} games can go, weighted by the model's odds. Outcomes shows how many of those ways put the team there.</span>`

@@ -134,6 +134,33 @@ def check_tourney():
             bad.append(f"conf {conf}: every bracket game should be final")
         else:
             print(f"conf {conf}: {name} (No. {seed} seed) won {len(road)} games, {ch['rec']}")
+    # This batch's brackets follow the real 2026 games, reseeded ones too (NEC, America East), and the
+    # Ticket Punched post goes to the NCAA bid-taker when the champion can't go (Division I transition)
+    names = {t: v.get("team") for t, v in teams.items()}
+    ids = {v: k for k, v in names.items()}
+    for conf, champ, runner, semi_losers in (("19", "Long Island University", "Mercyhurst", {"Wagner", "Stonehill"}),
+                                             ("1", "UMBC", "Vermont", None), ("13", "Siena", "Merrimack", None),
+                                             ("26", "Prairie View A&M", "Southern", None),
+                                             ("16", "Howard", "North Carolina Central", None)):
+        st = build_site.read_csv(sdir / f"standings_conf{conf}.csv")
+        ol = {"teams": {r["team_id"]: {"possible": [int(r["position"]) - 1] * 2} for r in st}}
+        fmt = formats.tournament_format(key, conf, season)
+        run = lambda no, rule="runner_up": build_site.tourney_post(season, games, preds, teams, conf, st, fmt, ranks, ol,
+                                                                  "2026-03-15", no_ncaa=no, bid_rule=rule)
+        tp = run(set())
+        tk = (tp or {}).get("ticket") or {}
+        if not tp or not all(g["final"] and g["t"] and g["b"] for g in tp["games"]):
+            bad.append(f"conf {conf}: every 2026 bracket game should be found and final")
+        elif (tp["champ"] or {}).get("name") != champ or tk.get("how") != "champion":
+            bad.append(f"conf {conf}: champion should be {champ}, got {(tp['champ'] or {}).get('name')}")
+        else:
+            tk2 = run({ids[champ]}).get("ticket") or {}
+            if (tk2.get("name"), tk2.get("how")) != (runner, "runner_up") or tk2["path"][-1]["us"] >= tk2["path"][-1]["them"]:
+                bad.append(f"conf {conf}: with {champ} NCAA-ineligible the ticket should go to {runner}, got {tk2.get('name')}")
+            elif semi_losers and run({ids[champ], ids[runner]}, "nec").get("ticket") is not None:
+                bad.append(f"conf {conf}: with both finalists ineligible the ticket should wait for the extra game")
+            else:
+                print(f"conf {conf}: bracket follows the 2026 games; {champ} champion; ticket to {runner} if {champ} can't go")
     return bad
 
 

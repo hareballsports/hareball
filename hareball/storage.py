@@ -120,7 +120,7 @@ def load_run_summary():
 # --- standings files (rebuilt from games each run)
 STANDINGS_FIELDS = [
     "position", "seed_note", "team_id", "team", "conf_w", "conf_l", "conf_pct", "games_back",
-    "overall", "vs_d1", "tiebreaker", "unresolved",
+    "overall", "vs_d1", "tiebreaker", "unresolved", "ineligible", "place",
 ]
 HISTORY_FIELDS = ["date", "position", "team_id", "team", "conf_w", "conf_l"]
 BRACKET_FIELDS = ["game", "round", "top_seed", "top_team", "bottom_seed", "bottom_team"]

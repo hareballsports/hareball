@@ -621,6 +621,123 @@ HORIZON_MBB_11 = {
     ],
 }
 
+
+# Top 8 at the higher seed's gym, reseeded after the quarterfinals (highest seed left v lowest).
+# NEC (the real 2026 games; necsports.com, July 2026: same in 2026-27) and America East (the real
+# 2025 and 2026 games)
+def _reseeded_8(first_season):
+    return {
+        "first_season": first_season,
+        "teams": 8,
+        "round_names": ["Quarterfinals", "Semifinals", "Championship"],
+        "pools": {"QF": [("winner", "G1"), ("winner", "G2"), ("winner", "G3"), ("winner", "G4")]},
+        "games": [
+            ("G1", 0, ("seed", 1), ("seed", 8)),
+            ("G2", 0, ("seed", 4), ("seed", 5)),
+            ("G3", 0, ("seed", 2), ("seed", 7)),
+            ("G4", 0, ("seed", 3), ("seed", 6)),
+            ("G5", 1, ("pick", "QF", 1, "G1"), ("pick", "QF", 4, "G2")),
+            ("G6", 1, ("pick", "QF", 2, "G3"), ("pick", "QF", 3, "G4")),
+            ("Final", 2, ("winner", "G5"), ("winner", "G6")),
+        ],
+    }
+
+
+NEC_MBB_8 = _reseeded_8(2026)
+AMERICA_EAST_MBB_8 = _reseeded_8(2026)
+
+# Plain top 8: 1v8, 4v5, 2v7, 3v6, no reseeding. MEAC 2026-27 (Taylor: a standard 8-team bracket when
+# all 8 play, as in 2025)
+MEAC_MBB_8 = {
+    "first_season": 2027,
+    "teams": 8,
+    "round_names": ["Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 1), ("seed", 8)),
+        ("G2", 0, ("seed", 4), ("seed", 5)),
+        ("G3", 0, ("seed", 2), ("seed", 7)),
+        ("G4", 0, ("seed", 3), ("seed", 6)),
+        ("G5", 1, ("winner", "G1"), ("winner", "G2")),
+        ("G6", 1, ("winner", "G3"), ("winner", "G4")),
+        ("Final", 2, ("winner", "G5"), ("winner", "G6")),
+    ],
+}
+
+# MEAC 2025-26: 7 eligible teams (Coppin State out, APR) at Norfolk Scope; No. 1 skips the
+# quarterfinals (the real 2026 games)
+MEAC_MBB_7 = {
+    "first_season": 2026,
+    "teams": 7,
+    "round_names": ["Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 2), ("seed", 7)),
+        ("G2", 0, ("seed", 4), ("seed", 5)),
+        ("G3", 0, ("seed", 3), ("seed", 6)),
+        ("G4", 1, ("seed", 1), ("winner", "G2")),
+        ("G5", 1, ("winner", "G3"), ("winner", "G1")),
+        ("Final", 2, ("winner", "G4"), ("winner", "G5")),
+    ],
+}
+
+# MAAC: top 10 of 13 in Atlantic City; seeds 1-6 skip the first round (the real 2026 games; same 13
+# members in 2026-27)
+MAAC_MBB_10 = {
+    "first_season": 2026,
+    "teams": 10,
+    "round_names": ["First round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 1, ("seed", 1), ("winner", "G1")),
+        ("G4", 1, ("seed", 4), ("seed", 5)),
+        ("G5", 1, ("seed", 2), ("winner", "G2")),
+        ("G6", 1, ("seed", 3), ("seed", 6)),
+        ("G7", 2, ("winner", "G3"), ("winner", "G4")),
+        ("G8", 2, ("winner", "G5"), ("winner", "G6")),
+        ("Final", 3, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
+# SWAC 2025-26: all 12 in College Park, Ga.; 9-12 open, 7-8 enter in the second round, 1-6 in the
+# quarterfinals (the real 2026 games)
+SWAC_MBB_12 = {
+    "first_season": 2026,
+    "teams": 12,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 10), ("seed", 11)),
+        ("G2", 0, ("seed", 9), ("seed", 12)),
+        ("G3", 1, ("seed", 8), ("winner", "G1")),
+        ("G4", 1, ("seed", 7), ("winner", "G2")),
+        ("G5", 2, ("seed", 1), ("winner", "G3")),
+        ("G6", 2, ("seed", 4), ("seed", 5)),
+        ("G7", 2, ("seed", 2), ("winner", "G4")),
+        ("G8", 2, ("seed", 3), ("seed", 6)),
+        ("G9", 3, ("winner", "G5"), ("winner", "G6")),
+        ("G10", 3, ("winner", "G7"), ("winner", "G8")),
+        ("Final", 4, ("winner", "G9"), ("winner", "G10")),
+    ],
+}
+
+# SWAC from 2026-27: top 10 as a stepladder; 7-10 open, 5-6 enter in the second round, 3-4 in the
+# quarterfinals, 1-2 in the semifinals (swac.org, June 2026, and the 2027 tournament page)
+SWAC_MBB_10 = {
+    "first_season": 2027,
+    "teams": 10,
+    "round_names": ["First round", "Second round", "Quarterfinals", "Semifinals", "Championship"],
+    "games": [
+        ("G1", 0, ("seed", 8), ("seed", 9)),
+        ("G2", 0, ("seed", 7), ("seed", 10)),
+        ("G3", 1, ("seed", 5), ("winner", "G1")),
+        ("G4", 1, ("seed", 6), ("winner", "G2")),
+        ("G5", 2, ("seed", 4), ("winner", "G3")),
+        ("G6", 2, ("seed", 3), ("winner", "G4")),
+        ("G7", 3, ("seed", 1), ("winner", "G5")),
+        ("G8", 3, ("seed", 2), ("winner", "G6")),
+        ("Final", 4, ("winner", "G7"), ("winner", "G8")),
+    ],
+}
+
 TOURNAMENT_FORMATS = {
     "mbb": {"7": [BIG_TEN_MBB_18], "2": [ACC_MBB_15], "8": [BIG_12_MBB_16], "23": [SEC_MBB_16],
             "4": [BIG_EAST_MBB_11], "3": [A10_MBB_14], "44": [MW_MBB_12, MW_MBB_10],
@@ -630,7 +747,8 @@ TOURNAMENT_FORMATS = {
             "12": [IVY_MBB_4], "25": [SOUTHLAND_MBB_8], "49": [SUMMIT_MBB_9, SUMMIT_MBB_8],
             "5": [BIG_SKY_MBB_10, BIG_SKY_MBB_11], "30": [UAC_MBB_8], "46": [ASUN_MBB_12, ASUN_MBB_8],
             "6": [BIG_SOUTH_MBB_9], "20": [OVC_MBB_8], "22": [PATRIOT_MBB_10],
-            "45": [HORIZON_MBB_11]},
+            "45": [HORIZON_MBB_11], "19": [NEC_MBB_8], "13": [MAAC_MBB_10], "1": [AMERICA_EAST_MBB_8],
+            "26": [SWAC_MBB_12, SWAC_MBB_10], "16": [MEAC_MBB_7, MEAC_MBB_8]},
 }
 
 # Official seeds, used to test the standings and tiebreaker code (seed 1 first)
@@ -777,6 +895,33 @@ OFFICIAL_SEEDS = {
             2026: ["Navy", "Lehigh", "Colgate", "Boston University", "American University", "Loyola Maryland",
                    "Lafayette", "Bucknell", "Army", "Holy Cross"],
         },
+        # NEC 2025-26: seeds from the 2026 tournament page (Taylor); New Haven wasn't eligible (Division I
+        # transition) and Saint Francis finished 9th
+        "19": {
+            2026: ["Long Island University", "Central Connecticut", "Mercyhurst", "Le Moyne", "Stonehill",
+                   "Fairleigh Dickinson", "Wagner", "Chicago State"],
+        },
+        # MAAC 2025-26: seeds from the 2026 tournament page (Taylor); the last three didn't qualify
+        "13": {
+            2026: ["Merrimack", "Saint Peter's", "Siena", "Quinnipiac", "Marist", "Mount St. Mary's", "Fairfield",
+                   "Iona", "Sacred Heart", "Manhattan", "Niagara", "Canisius", "Rider"],
+        },
+        # America East 2025-26: seeds from the 2026 tournament page (Taylor); Binghamton didn't qualify
+        "1": {
+            2026: ["UMBC", "Vermont", "NJIT", "UMass Lowell", "UAlbany", "Maine", "Bryant", "New Hampshire",
+                   "Binghamton"],
+        },
+        # SWAC 2025-26: seeds from the 2026 tournament page (Taylor), matching the real games
+        "26": {
+            2026: ["Bethune-Cookman", "Florida A&M", "Southern", "Texas Southern", "Alabama A&M",
+                   "Arkansas-Pine Bluff", "Jackson State", "Prairie View A&M", "Grambling", "Alabama State",
+                   "Alcorn State", "Mississippi Valley State"],
+        },
+        # MEAC 2025-26: seeds from the 2026 tournament page (Taylor); Coppin State wasn't eligible (APR)
+        "16": {
+            2026: ["Howard", "Morgan State", "North Carolina Central", "Norfolk State", "South Carolina State",
+                   "Maryland Eastern Shore", "Delaware State"],
+        },
     },
 }
 
@@ -814,7 +959,15 @@ OFFICIAL_TIEBREAKERS = {
                  "the RPI",
             "20": "OVC men's and women's basketball tiebreaker (ovcsports.com, 2024)",
             "22": "Patriot League tournament tiebreakers (as listed on Wikipedia's 2026 tournament page)",
-            "45": "Horizon League men's basketball tiebreaker (horizonleague.org, 2019)"},
+            "45": "Horizon League men's basketball tiebreaker (horizonleague.org, 2019)",
+            "19": "NEC men's basketball tiebreaker policy (necsports.com, 2021)",
+            "13": "MAAC men's basketball tiebreaker procedures (themetro.org, 2018; the conference's 2021 listing "
+                  "agrees)",
+            "1": "America East tiebreakers as applied in its 2025 and 2026 tournaments (Wikipedia's tournament "
+                 "pages; the conference doesn't publish them)",
+            "26": "SWAC men's basketball seeding tiebreakers (swac.org, revised June 2026)",
+            "16": "MEAC men's basketball tiebreakers (as listed by ConferenceCentral Sports; the conference doesn't "
+                  "publish them)"},
 }
 
 # Regular-season conference games each team plays (used as a data check)
@@ -828,7 +981,8 @@ CONFERENCE_GAMES_PER_TEAM = {"mbb": {"7": 20, "2": 18, "8": 18, "23": 18, "4": 2
                                      "49": {2026: 16, 2027: 14}, "5": {2026: 18, 2027: 20},
                                      "30": {2026: None, 2027: 16}, "46": {2026: 18, 2027: 14}, "6": 16,
                                      "20": {2026: 20, 2027: 16}, "22": 18,
-                                     "45": 20}}
+                                     "45": 20, "19": {2026: 18, 2027: 16}, "13": 20, "1": 16, "26": 18,
+                                     "16": 14}}
 
 
 def conference_games(sport_key, conf_id, season):
@@ -852,8 +1006,32 @@ PROVISIONAL_RULES = {
 # Teams barred from their conference tournament, by season (team ids). They stay in the standings where
 # their record puts them for the tiebreakers, then are listed last so the seeds skip them.
 INELIGIBLE = {
-    "mbb": {"45": {2027: ["2174"]}},   # Detroit Mercy, 2026-27 Horizon League (NCAA APR standards)
+    "mbb": {"45": {2027: ["2174"]},    # Detroit Mercy, 2026-27 Horizon League (NCAA APR standards)
+            "26": {2027: ["2010"]},    # Alabama A&M, 2026-27 SWAC (APR)
+            "19": {2026: ["2441"]},    # New Haven, 2025-26 NEC (first Division I transition year)
+            "16": {2026: ["2154"]}},   # Coppin State, 2025-26 MEAC (APR)
 }
+
+# Teams that play in their conference tournament but can't go to the NCAA Tournament (Division I
+# transition), by season. UPDATE EVERY SEASON (Taylor's list for 2026-27). If one wins its conference
+# tournament, the NCAA bid (and the Ticket Punched post) goes to someone else: see BID_RULES.
+NCAA_INELIGIBLE = {
+    "mbb": {2027: ["2385", "2441", "2698"]},   # Mercyhurst, New Haven (NEC), West Georgia (UAC)
+}
+
+# Who takes the NCAA bid when an NCAA-ineligible team wins the conference tournament.
+# "runner_up" (the default): the title-game loser.
+# "nec": the runner-up; if both finalists are ineligible, the winner of an extra game between the two
+#   semifinal losers (necsports.com, July 2026).
+BID_RULES = {"mbb": {"19": "nec"}}
+
+
+def ncaa_ineligible(sport_key, season):
+    return set(NCAA_INELIGIBLE.get(sport_key, {}).get(season, []))
+
+
+def bid_rule(sport_key, conf_id):
+    return BID_RULES.get(sport_key, {}).get(conf_id, "runner_up")
 
 
 def ineligible(sport_key, conf_id, season):
@@ -1054,6 +1232,26 @@ TIEBREAK_OPTIONS = {
         # down (tied lower positions count as one), until two are left (they go back to head-to-head), then
         # the NCAA NET (first report after the regular season).
         "45": {"h2h_restart": True, "restart_when_two_remain": True, "use_d1": False, "last_resort": "net"},
+        # NEC: head-to-head (winning pct among three or more; a single best team takes the top spot and the
+        # rest start over, two left use the two-team steps), then record vs the standings top down, then the
+        # NCAA NET at the end of the regular season. 2026: Stonehill, FDU, Wagner on their records vs the
+        # tied group of Mercyhurst and Le Moyne.
+        "19": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # MAAC: head-to-head (a mini-conference for three or more; ties left start over), then record vs
+        # the standings top down (tied groups as one unit), then a coin toss.
+        "13": {"restart_always": True, "use_d1": False, "last_resort": "draw"},
+        # America East: head-to-head, then record vs the standings top down (2026: Bryant over New Hampshire
+        # on their records vs UMBC), then the NCAA NET (2025: UMass Lowell over New Hampshire).
+        "1": {"restart_always": True, "use_d1": False, "last_resort": "net"},
+        # SWAC: record among the tied teams, then point differential among those still level, then record
+        # vs the highest seed down, then a coin toss; with three or more, only the top spot is settled
+        # before the rest start over (2026: Texas Southern, then Alabama A&M, then Arkansas-Pine Bluff on
+        # +18 vs Jackson State).
+        "26": {"restart_always": True, "one_at_a_time": True, "h2h_margin": True, "use_d1": False,
+               "last_resort": "draw"},
+        # MEAC: head-to-head (a mini-conference for three or more, starting over after a partial split),
+        # then record vs the standings top down, then the NCAA NET, then a drawing.
+        "16": {"restart_always": True, "use_d1": False, "last_resort": "net"},
     },
 }
 
@@ -1116,6 +1314,18 @@ TIEBREAK_SUMMARY = {
               "(a tied group counts as one; 1-0 equals 2-0), then a coin toss",
         "22": "head-to-head, then record against the standings from the top seed down, one team at a time, then "
               "the NCAA NET",
+        "19": "head-to-head (winning percentage among three or more), then record against the standings from "
+              "the top down, starting over whenever a step splits the group, then the NCAA NET",
+        "13": "head-to-head (a mini-conference for three or more), then record against the standings from the "
+              "top down (a tied group counts as one), starting over whenever a step splits the group, then a "
+              "coin toss",
+        "1": "head-to-head, then record against the standings from the top down, starting over whenever a step "
+             "splits the group, then the NCAA NET",
+        "26": "head-to-head, then point differential in those games, then record against the highest seed and "
+              "on down, then a coin toss; with three or more tied, only the top spot is settled before the "
+              "rest start over (point differential counts once all those games are played)",
+        "16": "head-to-head (a mini-conference for three or more), then record against the standings from the "
+              "top down, starting over whenever a step splits the group, then the NCAA NET, then a drawing",
         "45": "head-to-head, then record against the standings from the top down (a tied group counts as one; "
               "two teams left start over), then the NCAA NET",
     },

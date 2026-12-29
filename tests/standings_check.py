@@ -250,6 +250,14 @@ def main():
         cases += cases_for(key, sport, 2026, through, 300, rng, "coin", "45")
     for conf in ("30", "46", "6", "20", "22", "45"):
         cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
+    # NEC (New Haven not eligible in 2025-26), MAAC (coin toss last), America East, SWAC (one seed at a
+    # time, point differential after head-to-head; Alabama A&M not eligible in 2026-27) and MEAC (Coppin
+    # State not eligible in 2025-26)
+    for through in ("2026-01-20", "2026-02-10", "2026-03-01", "2026-03-08"):
+        for conf in ("19", "13", "1", "26", "16"):
+            cases += cases_for(key, sport, 2026, through, 300, rng, "coin", conf)
+    for conf in ("19", "13", "1", "26", "16"):
+        cases += cases_for(key, sport, 2027, date.today().isoformat(), 300, rng, "coin", conf)
     # The real 2025-26 final standings must match each conference's official seeds
     for conf, by_season in formats.OFFICIAL_SEEDS["mbb"].items():
         official = by_season[2026]
