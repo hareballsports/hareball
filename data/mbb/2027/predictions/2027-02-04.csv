@@ -1,15 +1,15 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-02-04,10:00 PM,401927789,Boise State,Oregon State,False,86.3,89.7,3.4,0.618,Oregon State,0.618,2026-12-29 12:03 PM,False,live,Scheduled,,,,,68,204
-2027-02-04,5:00 PM,401905279,UNC Wilmington,William & Mary,False,87.6,86.0,-1.6,0.443,UNC Wilmington,0.557,2026-12-29 12:03 PM,False,live,Scheduled,,,,,350,2729
+2027-02-04,5:00 PM,401905279,UNC Wilmington,William & Mary,False,87.6,86.0,-1.6,0.444,UNC Wilmington,0.556,2026-12-29 01:05 PM,False,live,Scheduled,,,,,350,2729
 2027-02-04,5:00 PM,401913308,Maine,UMass Lowell,False,62.1,71.8,9.6,0.799,UMass Lowell,0.799,2026-12-29 12:03 PM,False,live,Scheduled,,,,,311,2349
 2027-02-04,5:00 PM,401913309,Bryant,UMBC,False,66.8,65.4,-1.4,0.45,Bryant,0.55,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2803,2378
-2027-02-04,5:00 PM,401927695,Wichita State,South Florida,False,84.7,81.4,-3.3,0.387,Wichita State,0.613,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2724,58
+2027-02-04,5:00 PM,401927695,Wichita State,South Florida,False,84.7,81.4,-3.3,0.388,Wichita State,0.612,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2724,58
 2027-02-04,5:30 PM,401905277,Elon,Stony Brook,False,67.7,71.3,3.6,0.623,Stony Brook,0.623,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2210,2619
 2027-02-04,5:30 PM,401913307,NJIT,UAlbany,False,68.8,71.4,2.6,0.59,UAlbany,0.59,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2885,399
 2027-02-04,5:30 PM,401919275,Northern Illinois,IU Indianapolis,False,79.7,75.8,-3.9,0.368,Northern Illinois,0.632,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2459,85
-2027-02-04,6:00 PM,401905275,Drexel,Northeastern,False,72.6,77.1,4.6,0.654,Northeastern,0.654,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2182,111
+2027-02-04,6:00 PM,401905275,Drexel,Northeastern,False,72.6,77.1,4.6,0.655,Northeastern,0.655,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2182,111
 2027-02-04,6:00 PM,401905276,North Carolina A&T,Hofstra,False,63.9,68.2,4.3,0.646,Hofstra,0.646,2026-12-28 08:27 PM,False,live,Scheduled,,,,,2448,2275
-2027-02-04,6:00 PM,401905278,Campbell,Monmouth,False,73.4,69.1,-4.3,0.353,Campbell,0.647,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2097,2405
+2027-02-04,6:00 PM,401905278,Campbell,Monmouth,False,73.4,69.1,-4.3,0.354,Campbell,0.646,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2097,2405
 2027-02-04,6:00 PM,401905280,Charleston,Hampton,False,81.5,70.7,-10.8,0.174,Charleston,0.826,2026-12-28 09:43 PM,False,live,Scheduled,,,,,232,2261
 2027-02-04,6:00 PM,401905429,Jacksonville,Bellarmine,False,66.8,70.7,3.9,0.633,Bellarmine,0.633,2026-12-29 12:03 PM,False,live,Scheduled,,,,,294,91
 2027-02-04,6:00 PM,401905648,Florida International,Delaware,False,75.2,81.3,6.0,0.7,Delaware,0.7,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2229,48
@@ -25,7 +25,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-04,6:45 PM,401911583,Southeast Missouri State,Morehead State,False,72.3,77.9,5.5,0.685,Morehead State,0.685,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2546,2413
 2027-02-04,7:00 PM,401905430,North Florida,Lipscomb,False,88.5,84.6,-3.9,0.369,North Florida,0.631,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2454,288
 2027-02-04,7:00 PM,401905651,Western Kentucky,Sam Houston,False,78.4,78.2,-0.2,0.493,Western Kentucky,0.507,2026-12-29 12:03 PM,False,live,Scheduled,,,,,98,2534
-2027-02-04,7:00 PM,401905725,St. Thomas,North Dakota,False,81.5,76.1,-5.5,0.317,St. Thomas,0.683,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2900,155
+2027-02-04,7:00 PM,401905725,St. Thomas,North Dakota,False,81.5,76.1,-5.4,0.318,St. Thomas,0.682,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2900,155
 2027-02-04,7:00 PM,401905726,Omaha,North Dakota State,False,76.5,78.3,1.9,0.564,North Dakota State,0.564,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2437,2449
 2027-02-04,7:00 PM,401905727,Kansas City,South Dakota,False,73.3,76.2,2.8,0.596,South Dakota,0.596,2026-12-29 12:03 PM,False,live,Scheduled,,,,,140,233
 2027-02-04,7:00 PM,401905728,Oral Roberts,South Dakota State,False,74.2,77.0,2.7,0.594,South Dakota State,0.594,2026-12-29 12:03 PM,False,live,Scheduled,,,,,198,2571

@@ -1,27 +1,27 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-29,11:00 AM,401918095,Virginia,Clemson,False,76.8,64.2,-12.6,0.136,Virginia,0.864,2026-12-29 05:06 AM,True,live,Halftime,,,,,258,228
-2026-12-29,1:00 PM,401919046,Houston Christian,Oklahoma State,False,73.5,93.1,19.6,0.956,Oklahoma State,0.956,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2277,197
-2026-12-29,1:00 PM,401919855,Stonehill,Dartmouth,False,69.1,74.2,5.2,0.674,Dartmouth,0.674,2026-12-29 12:03 PM,False,live,Scheduled,,,,,284,159
-2026-12-29,1:00 PM,401920361,Harvard,Bryant,False,62.0,63.3,1.4,0.547,Bryant,0.547,2026-12-29 05:06 AM,False,live,Scheduled,,,,,108,2803
-2026-12-29,1:00 PM,401925102,Texas A&M-Corpus Christi,Houston,False,56.1,82.9,26.8,0.99,Houston,0.99,2026-12-29 12:03 PM,False,live,Scheduled,,,,,357,248
-2026-12-29,4:00 PM,401921752,Bethune-Cookman,Cincinnati,False,65.2,80.7,15.6,0.912,Cincinnati,0.912,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2065,2132
+2026-12-29,11:00 AM,401918095,Virginia,Clemson,False,76.8,64.2,-12.6,0.136,Virginia,0.864,2026-12-29 05:06 AM,True,live,Final,74,65,True,3.6,258,228
+2026-12-29,1:00 PM,401919046,Houston Christian,Oklahoma State,False,73.5,93.1,19.6,0.956,Oklahoma State,0.956,2026-12-28 09:43 PM,True,live,In Progress,,,,,2277,197
+2026-12-29,1:00 PM,401919855,Stonehill,Dartmouth,False,69.1,74.2,5.2,0.674,Dartmouth,0.674,2026-12-29 12:03 PM,True,live,In Progress,,,,,284,159
+2026-12-29,1:00 PM,401920361,Harvard,Bryant,False,62.0,63.3,1.4,0.547,Bryant,0.547,2026-12-29 05:06 AM,True,live,In Progress,,,,,108,2803
+2026-12-29,1:00 PM,401925102,Texas A&M-Corpus Christi,Houston,False,56.1,82.9,26.8,0.99,Houston,0.99,2026-12-29 12:03 PM,True,live,In Progress,,,,,357,248
+2026-12-29,4:00 PM,401921752,Bethune-Cookman,Cincinnati,False,65.1,80.8,15.6,0.913,Cincinnati,0.913,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2065,2132
 2026-12-29,5:00 PM,401906778,Long Island University,Florida,False,59.5,88.1,28.6,0.994,Florida,0.994,2026-12-29 12:03 PM,False,live,Scheduled,,,,,112358,57
 2026-12-29,5:00 PM,401911318,Maine,Brown,False,63.4,69.3,5.9,0.696,Brown,0.696,2026-12-29 12:03 PM,False,live,Scheduled,,,,,311,225
 2026-12-29,5:00 PM,401918093,Syracuse,Florida State,False,83.2,81.6,-1.6,0.444,Syracuse,0.556,2026-12-29 12:03 PM,False,live,Scheduled,,,,,183,52
 2026-12-29,5:00 PM,401921092,Coppin State,UMBC,False,62.5,66.0,3.5,0.62,UMBC,0.62,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2154,2378
 2026-12-29,5:00 PM,401921824,South Carolina State,South Carolina,False,56.8,79.1,22.3,0.974,South Carolina,0.974,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2569,2579
 2026-12-29,5:00 PM,401926137,Delaware State,Rutgers,False,62.7,86.9,24.2,0.982,Rutgers,0.982,2026-12-28 08:27 PM,False,live,Scheduled,,,,,2169,164
-2026-12-29,5:30 PM,401916302,Radford,Maryland,False,65.3,78.0,12.6,0.864,Maryland,0.864,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2515,120
+2026-12-29,5:30 PM,401916302,Radford,Maryland,False,65.4,78.0,12.6,0.864,Maryland,0.864,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2515,120
 2026-12-29,5:30 PM,401923321,Columbia,UAlbany,False,80.4,68.1,-12.4,0.141,Columbia,0.859,2026-12-29 05:06 AM,False,live,Scheduled,,,,,171,399
 2026-12-29,6:00 PM,401906790,North Florida,Georgia,False,72.6,89.1,16.6,0.925,Georgia,0.925,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2454,61
 2026-12-29,6:00 PM,401906859,Norfolk State,Tennessee,False,54.7,82.5,27.8,0.992,Tennessee,0.992,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2450,2633
 2026-12-29,6:00 PM,401909758,Mississippi Valley State,Baylor,False,57.6,84.1,26.6,0.99,Baylor,0.99,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2400,239
 2026-12-29,6:00 PM,401913534,Seattle U,Illinois,False,74.2,99.0,24.8,0.984,Illinois,0.984,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2547,356
-2026-12-29,6:00 PM,401920929,Marist,Mount St. Mary's,False,62.6,60.4,-2.2,0.425,Marist,0.575,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2368,116
+2026-12-29,6:00 PM,401920929,Marist,Mount St. Mary's,False,62.6,60.4,-2.2,0.424,Marist,0.576,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2368,116
 2026-12-29,6:00 PM,401921196,Iona,Merrimack,False,58.6,61.7,3.0,0.604,Merrimack,0.604,2026-12-29 12:03 PM,False,live,Scheduled,,,,,314,2771
 2026-12-29,6:00 PM,401922521,Drake,Indiana State,False,71.7,67.3,-4.5,0.349,Drake,0.651,2026-12-28 08:27 PM,False,live,Scheduled,,,,,2181,282
-2026-12-29,6:00 PM,401922524,Northern Iowa,Belmont,False,69.4,76.4,7.1,0.73,Belmont,0.73,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2460,2057
-2026-12-29,6:00 PM,401924767,Siena,Fairfield,False,89.8,85.1,-4.7,0.343,Siena,0.657,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2561,2217
+2026-12-29,6:00 PM,401922524,Northern Iowa,Belmont,False,69.4,76.5,7.1,0.731,Belmont,0.731,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2460,2057
+2026-12-29,6:00 PM,401924767,Siena,Fairfield,False,89.8,85.1,-4.6,0.343,Siena,0.657,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2561,2217
 2026-12-29,6:00 PM,401924864,Quinnipiac,Rider,False,75.2,72.8,-2.4,0.416,Quinnipiac,0.584,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2514,2520
 2026-12-29,6:00 PM,401928839,Fairleigh Dickinson,Villanova,False,61.7,77.8,16.1,0.919,Villanova,0.919,2026-12-28 09:43 PM,False,live,Scheduled,,,,,161,222
 2026-12-29,6:30 PM,401925082,Northwestern State,Stephen F. Austin,False,66.6,70.7,4.1,0.639,Stephen F. Austin,0.639,2026-12-28 09:43 PM,False,live,Scheduled,,,,,2466,2617
@@ -33,7 +33,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-29,7:00 PM,401916312,UTSA,Minnesota,False,61.1,85.0,23.9,0.981,Minnesota,0.981,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2636,135
 2026-12-29,7:00 PM,401918094,NC State,Miami,False,73.4,79.7,6.3,0.708,Miami,0.708,2026-12-29 12:03 PM,False,live,Scheduled,,,,,152,2390
 2026-12-29,7:00 PM,401919055,Oral Roberts,TCU,False,68.8,86.5,17.7,0.938,TCU,0.938,2026-12-29 12:03 PM,False,live,Scheduled,,,,,198,2628
-2026-12-29,7:00 PM,401919743,Chicago State,Northwestern,False,62.1,73.3,11.1,0.834,Northwestern,0.834,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2130,77
+2026-12-29,7:00 PM,401919743,Chicago State,Northwestern,False,62.1,73.3,11.1,0.833,Northwestern,0.833,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2130,77
 2026-12-29,7:00 PM,401920815,Prairie View A&M,Texas A&M,False,67.3,95.4,28.2,0.993,Texas A&M,0.993,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2504,245
 2026-12-29,7:00 PM,401921190,Pennsylvania,Michigan State,False,70.2,87.0,16.8,0.928,Michigan State,0.928,2026-12-29 05:06 AM,False,live,Scheduled,,,,,219,127
 2026-12-29,7:00 PM,401921830,Alcorn State,Vanderbilt,False,59.7,103.9,44.2,1.0,Vanderbilt,1.0,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2016,238
@@ -53,4 +53,4 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-29,9:00 PM,401917591,Princeton,Saint Mary's,False,69.0,84.4,15.4,0.91,Saint Mary's,0.91,2026-12-29 05:06 AM,False,live,Scheduled,,,,,163,2608
 2026-12-29,9:00 PM,401917594,Pepperdine,Loyola Marymount,False,74.0,71.6,-2.4,0.418,Pepperdine,0.582,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2492,2351
 2026-12-29,9:00 PM,401921070,Yale,San Francisco,False,58.7,65.8,7.1,0.731,San Francisco,0.731,2026-12-29 12:03 PM,False,live,Scheduled,,,,,43,2539
-2026-12-29,9:00 PM,401926140,San Diego State,UCLA,False,72.0,77.7,5.7,0.691,UCLA,0.691,2026-12-29 05:06 AM,False,live,Scheduled,,,,,21,26
+2026-12-29,9:00 PM,401926140,San Diego State,UCLA,False,71.9,77.7,5.7,0.691,UCLA,0.691,2026-12-29 01:05 PM,False,live,Scheduled,,,,,21,26

@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-19,5:00 PM,401911865,Wofford,Furman,False,76.5,89.2,12.7,0.865,Furman,0.865,2026-12-28 08:27 PM,False,live,Scheduled,,,,,2747,231
 2027-01-19,5:30 PM,401911101,Kent State,Eastern Michigan,False,63.6,63.9,0.4,0.512,Eastern Michigan,0.512,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2309,2199
-2027-01-19,5:30 PM,401920611,Xavier,Villanova,False,71.6,73.6,2.0,0.568,Villanova,0.568,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2752,222
+2027-01-19,5:30 PM,401920611,Xavier,Villanova,False,71.6,73.6,2.0,0.569,Villanova,0.569,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2752,222
 2027-01-19,6:00 PM,401902344,Auburn,Vanderbilt,False,70.0,79.1,9.1,0.785,Vanderbilt,0.785,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2,238
 2027-01-19,6:00 PM,401902347,Missouri,Oklahoma,False,69.8,68.7,-1.0,0.464,Missouri,0.536,2026-12-29 05:06 AM,False,live,Scheduled,,,,,142,201
 2027-01-19,6:00 PM,401911099,Western Michigan,Ohio,False,78.1,78.4,0.3,0.511,Ohio,0.511,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2711,195
@@ -17,16 +17,16 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-19,6:00 PM,401922810,Colorado,UCF,False,77.2,79.2,2.0,0.569,UCF,0.569,2026-12-29 12:03 PM,False,live,Scheduled,,,,,38,2116
 2027-01-19,6:00 PM,401922813,Texas Tech,Houston,False,57.1,65.9,8.9,0.78,Houston,0.78,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2641,248
 2027-01-19,6:30 PM,401920610,St. John's,DePaul,False,73.6,68.5,-5.2,0.326,St. John's,0.674,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2599,305
-2027-01-19,7:00 PM,401922812,Kansas State,Arizona State,False,68.6,78.1,9.5,0.796,Arizona State,0.796,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2306,9
+2027-01-19,7:00 PM,401922812,Kansas State,Arizona State,False,68.6,78.1,9.5,0.797,Arizona State,0.797,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2306,9
 2027-01-19,7:30 PM,401911541,UTEP,Wyoming,False,64.8,73.2,8.4,0.767,Wyoming,0.767,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2638,2751
-2027-01-19,7:30 PM,401922811,Kansas,Cincinnati,False,80.2,75.0,-5.2,0.326,Kansas,0.674,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2305,2132
+2027-01-19,7:30 PM,401922811,Kansas,Cincinnati,False,80.2,75.0,-5.1,0.327,Kansas,0.673,2026-12-29 01:05 PM,False,live,Scheduled,,,,,2305,2132
 2027-01-19,8:00 PM,401902343,Texas,LSU,False,80.5,82.7,2.2,0.575,LSU,0.575,2026-12-29 12:03 PM,False,live,Scheduled,,,,,251,99
 2027-01-19,8:00 PM,401902345,Georgia,Arkansas,False,73.2,77.6,4.4,0.65,Arkansas,0.65,2026-12-29 12:03 PM,False,live,Scheduled,,,,,61,8
 2027-01-19,8:00 PM,401918143,NC State,Georgia Tech,False,86.7,74.7,-12.0,0.148,NC State,0.852,2026-12-29 12:03 PM,False,live,Scheduled,,,,,152,59
-2027-01-19,8:00 PM,401918144,Virginia,North Carolina,False,82.5,74.5,-8.0,0.242,Virginia,0.758,2026-12-29 12:03 PM,False,live,Scheduled,,,,,258,153
+2027-01-19,8:00 PM,401918144,Virginia,North Carolina,False,82.3,74.6,-7.8,0.249,Virginia,0.751,2026-12-29 01:05 PM,False,live,Scheduled,,,,,258,153
 2027-01-19,8:00 PM,401921927,Nebraska,Illinois,False,85.1,99.2,14.1,0.89,Illinois,0.89,2026-12-28 08:27 PM,False,live,Scheduled,,,,,158,356
 2027-01-19,8:00 PM,401924908,UNLV,UC Davis,False,80.1,73.8,-6.3,0.292,UNLV,0.708,2026-12-29 05:06 AM,False,live,Scheduled,,,,,2439,302
-2027-01-19,8:30 PM,401922809,Baylor,TCU,False,75.2,77.2,2.1,0.571,TCU,0.571,2026-12-29 12:03 PM,False,live,Scheduled,,,,,239,2628
+2027-01-19,8:30 PM,401922809,Baylor,TCU,False,75.2,77.2,2.1,0.572,TCU,0.572,2026-12-29 01:05 PM,False,live,Scheduled,,,,,239,2628
 2027-01-19,9:00 PM,401911441,Air Force,Nevada,False,79.7,102.2,22.5,0.975,Nevada,0.975,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2005,2440
 2027-01-19,9:00 PM,401917620,Loyola Marymount,San Francisco,False,61.9,69.3,7.4,0.739,San Francisco,0.739,2026-12-29 12:03 PM,False,live,Scheduled,,,,,2351,2539
 2027-01-19,9:30 PM,401921861,Wisconsin,UCLA,False,63.0,75.9,12.9,0.87,UCLA,0.87,2026-12-29 12:03 PM,False,live,Scheduled,,,,,275,26
