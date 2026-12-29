@@ -8,7 +8,7 @@ This README is the short version.
 
 ## In one minute
 
-- Every hour (every 15 minutes on conference and postseason tournament days) a GitHub Actions job downloads games from ESPN, reads the tabs you type into in the
+- Every morning at 5 AM Central, and every 15 minutes during games when there's a new result, a GitHub Actions job downloads games from ESPN, reads the tabs you type into in the
   Google Sheet (Overrides), rebuilds ratings, predictions, standings and every conference's outlook,
   saves them in `data/`, refreshes the Sheet's Status tab, and republishes the website.
 - The Sheet has just two tabs: **Overrides** (you type, rarely needed) and **Status** (the bot writes).
@@ -19,14 +19,16 @@ This README is the short version.
 
 ## How the data job works
 
-A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
-GitHub often skips its own scheduled starts, so an outside timer (cron-job.org) also starts it at
-:05, :20, :35 and :50 past every hour, with the `timer` box ticked. The code treats :05 as the hourly run and the
-others as the 15-minute checks, so the timer never needs changing. Its GitHub key expires each fall and must be renewed.
+A GitHub Actions job (`.github/workflows/update-data.yml`) starts every 15 minutes, all year. An outside timer
+(cron-job.org) starts it at :05, :20, :35 and :50 with the `timer` box ticked, because GitHub often skips its own
+scheduled starts; GitHub's schedule stays on as a backup. The timer's GitHub key expires each fall and must be renewed.
 
 1. **`scripts/update_data.py`** decides what to do and downloads data from ESPN into `data/`:
-   - **In season, hourly:** yesterday's and today's games.
-   - **In season, 5 AM Central:** the whole current-season schedule and the team list.
+   - **5 AM Central, every day in season:** the whole current-season schedule and the team list, then a full update.
+     If it is missed or fails, the next start does it (`data/run_state.json` keeps track).
+   - **During games:** looks for new results from the first tip until every game is final with its box score saved,
+     and updates only when something changed. Selection Sunday evening it also looks for the brackets.
+   - **Any other time in season:** stops within seconds (once an hour it re-publishes the site if a publish failed).
    - **Offseason:** nothing, except a full check every Monday at 5 AM.
    - Box scores for finished Division I vs Division I games, a batch per run until caught up.
 2. **`scripts/pull_inputs.py`** copies the Sheet's Overrides tab into `data/inputs/`.
@@ -63,7 +65,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/publish.py` | When ratings go public each season |
 | `hareball/simulate.py` | Inputs for the outlook: played games, remaining games and their win chances |
 | `hareball/outlook.py` | Finish odds, tournament odds, clinch marks, paths and the final-scenarios list |
-| `tests/schedule_check.py` | Checks that the outside timer does the same as GitHub's schedule on regular days, tournament days and in the offseason |
+| `tests/schedule_check.py` | Checks when updates happen: mornings, during games, days off, Selection Sunday, the offseason, and after a missed or failed run |
 | `tests/outlook_check.py` | Checks that clinch and elimination marks are never wrong, day by day through 2025-26 |
 | `site/assets/standings.js` | The tiebreakers again, in JavaScript, for the scenario generator (kept identical to `standings.py`) |
 | `tests/standings_check.py` | Checks that `standings.js` and `standings.py` agree on thousands of random seasons (needs Node) |
@@ -108,7 +110,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 - **Count a game in the standings, or leave one out:** a row in the Sheet's Overrides tab
   (`field` = `conference_game`, `value` = TRUE or FALSE).
 - **Make the Postseason page appear right after the bracket reveal:** Actions → Update data → Run workflow
-  (otherwise the next hourly run picks it up).
+  (otherwise the 15-minute looks that evening find it).
 - **Which regions meet in the Final Four:** automatic. The first run after Selection Sunday reads it from ESPN's
   bracket page and saves it to `data/<sport>/<season>/ncaa_bracket.json`; it never checks that page again that
   season. If the Actions log says "NCAA bracket page not readable yet", it tries again next run. As a backup, a row
@@ -128,7 +130,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 - **Move or turn off the postseason preview:** change or delete `postseason_preview` in `hareball/config.py`
   (shown at `postseason.html?preview=1`).
 - **Move or turn off the late-season preview:** change or delete `outlook_preview` in `hareball/config.py`;
-  the next hourly run rebuilds it.
+  the next update rebuilds it.
 
 ## Secrets (Settings → Secrets and variables → Actions)
 

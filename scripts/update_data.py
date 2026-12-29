@@ -1,33 +1,35 @@
 """Step 1 of each run: download new ESPN data into the repository's data/ folder.
 
-When it runs (the workflow starts it every hour; this script decides what to do):
-  - In season, hourly: download yesterday's and today's games (fast).
-  - In season, 5 AM daily: re-download the whole current-season schedule and team list,
-    to catch postponements, new tournament games and time changes.
-  - Offseason: does nothing except one full check on Monday at 5 AM (new schedules appear
-    over the summer and fall), plus a small "heartbeat" so GitHub keeps the job switched on.
-  - Tournament days: the workflow also starts every 15 minutes. Those extra runs only go ahead
-    on a day with a conference tournament or postseason game (NCAA, NIT, Crown, CBI) on the
-    schedule; any other day they stop within seconds.
-  - Outside timer (cron-job.org): starts the workflow every 15 minutes all year with "timer" ticked,
-    and follows the same rules as GitHub's own schedule. Its run at :05 past the hour is the
-    hourly one; the others are the 15-minute checks.
-  - Manual run: an hourly-style check in season, a full check in the offseason.
+The workflow is started every 15 minutes all year, by the outside timer (cron-job.org) and by
+GitHub's own schedule as a backup. This script decides what each start does:
+  - Morning update: the first start at or after 5 AM Central, every day in season. Re-downloads the
+    whole current-season schedule and the team list, then updates everything. If it is missed or
+    fails, the next start does it.
+  - During games: from a game's tip until it is final with its box score saved, look for new
+    results. Update everything only when something changed; otherwise stop.
+  - Selection Sunday evening: also look for the new brackets.
+  - Any other time in season: stop within seconds.
+  - Offseason: one full check on Monday at 5 AM (new schedules appear over the summer and fall).
+  - Run workflow button: always updates. In the offseason it does a full check.
     Tick "full refresh" to re-download everything for every kept season.
 
+If a later step of an update fails, the next start tries again (after three failures, once an hour).
 Seasons are worked out from the date, so a new season starts on its own.
 """
 
 import json
 import os
+import subprocess
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import requests
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import config, espn, postseason, seasons, storage  # noqa: E402
+from hareball import config, espn, posting, postseason, seasons, storage  # noqa: E402
 
 
 def same_row(a, b, fields):
@@ -57,33 +59,81 @@ def heartbeat(today):
                         encoding="utf-8")
 
 
-QUICK_SCHEDULE = "2,32,47 * * * *"   # must match the extra cron line in .github/workflows/update-data.yml
-
-# The outside timer starts at :05, :20, :35 and :50. A run that begins in this window is the hourly
-# one, which leaves it 15 minutes of slack if GitHub is slow to start it.
-TIMER_HOURLY_MINUTES = range(5, 20)
-
-
-def run_kind(event, schedule, timer, full, minute):
-    """What started this run: "manual", "quick" (a 15-minute check) or "hourly"."""
-    if full or (event == "workflow_dispatch" and not timer):
-        return "manual"
-    if timer:
-        return "hourly" if minute in TIMER_HOURLY_MINUTES else "quick"
-    return "quick" if schedule.strip() == QUICK_SCHEDULE else "hourly"
+# ESPN statuses that take a game off (or back onto) the schedule
+OFF_STATUSES = {"Postponed", "Canceled", "Cancelled", "Suspended", "Forfeit"}
+# Differences that don't call for an update on their own (they are saved with the next one)
+MINOR_FIELDS = {"status", "tv", "venue"}
 
 
-def tournament_day(sport_key, sport, today_local, today_espn):
-    """True when today's slate (or last night's, still finishing) has a tournament game."""
-    games = storage.load_games(sport_key, seasons.current_season(sport, today_local))
-    days = {today_espn.isoformat(), (today_espn - timedelta(days=1)).isoformat()}
-    return any(g.get("date_local") in days and postseason.is_tourney_day_game(g)
-               and not (g.get("completed") and g.get("date_local") != today_espn.isoformat())
-               for g in games.values())
+def real_change(old, new):
+    """True when a game's change is worth an update: a final, a new time, a postponement...
+    A game merely tipping off or reaching halftime is not."""
+    if old is None or not same_row(old, new, [f for f in storage.GAME_FIELDS if f not in MINOR_FIELDS]):
+        return True
+    return old.get("status") != new.get("status") and bool(OFF_STATUSES & {old.get("status"), new.get("status")})
 
 
-def update_sport(key, sport, *, full, schedule_refresh, today_espn, today_local):
-    """Download what's needed for one sport. Returns (changed, report_rows)."""
+def games_on(games, boxed, failures, now):
+    """True while any game has tipped off and isn't finished, or is final but its box score isn't in."""
+    for g in games.values():
+        start = posting.start_local(g, now.tzinfo)
+        if (start is None or not start <= now < start + timedelta(hours=config.GAME_WATCH_HOURS)
+                or not g.get("on_schedule", True) or g.get("status") in OFF_STATUSES):
+            continue
+        if not g["completed"]:
+            return True
+        if (g["home_d1"] and g["away_d1"] and g["game_id"] not in boxed
+                and failures.get(g["game_id"], 0) < config.MAX_BOX_ATTEMPTS):
+            return True
+    return False
+
+
+def selection_evening(now):
+    """Selection Sunday from 4 PM Central (NCAA Tournament bracket, then the NIT and others).
+    Some years a second Sunday matches too, which only costs a few extra looks."""
+    return now.month == 3 and 10 <= now.day <= 18 and now.weekday() == 6 and now.hour >= 16
+
+
+def sport_busy(key, sport, now):
+    season = seasons.current_season(sport, now.date())
+    boxed = {r["game_id"] for r in storage.load_box(key, season)} if sport.get("box_scores") else set()
+    return (selection_evening(now) or
+            games_on(storage.load_games(key, season), boxed, storage.load_state(key).get("box_failures", {}), now))
+
+
+def site_behind():
+    """True when the website isn't showing the newest saved data (its last publish failed)."""
+    try:
+        live = requests.get(f"{config.SITE_URL}/data/meta.json", params={"t": datetime.now().timestamp()},
+                            timeout=20).json().get("version")
+        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    except (requests.RequestException, ValueError, OSError, subprocess.CalledProcessError):
+        return False
+    return bool(live) and live != head
+
+
+def stop(message, first_of_hour):
+    """End this start without an update. Once an hour, publish the site again if it fell behind."""
+    print(message)
+    behind = first_of_hour and site_behind()
+    if behind:
+        print("The website is missing the newest data, so it will be published again.")
+    write_output(skip="true", changed="false", republish="true" if behind else "false")
+
+
+def finish():
+    """Run after every other step worked: this update is complete."""
+    state = storage.load_run_state()
+    state["unfinished"] = 0
+    if (storage.load_run_summary() or {}).get("morning"):
+        state["morning"] = storage.load_run_summary()["morning"]
+    storage.save_run_state(state)
+
+
+def update_sport(key, sport, *, full, schedule_refresh, today_espn, today_local, check=False, ahead=False):
+    """Download what's needed for one sport. Returns (changed, report_rows).
+    check: a look during games; small changes (a game tipping off) are neither saved nor counted.
+    ahead: also look at every day left in the season (Selection Sunday)."""
     report = []
     state = storage.load_state(key)
     failures = state.setdefault("box_failures", {})
@@ -123,7 +173,8 @@ def update_sport(key, sport, *, full, schedule_refresh, today_espn, today_local)
         if whole_season:
             days = list(seasons.all_days(start, end))
         elif season == current:
-            days = [d for d in (today_espn - timedelta(days=1), today_espn) if start <= d <= end]
+            last = end if ahead else today_espn
+            days = [d for d in seasons.all_days(today_espn - timedelta(days=1), last) if start <= d <= end]
         else:
             days = []
 
@@ -156,6 +207,8 @@ def update_sport(key, sport, *, full, schedule_refresh, today_espn, today_local)
                       if g["completed"] and not (before.get(gid) or {}).get("completed")]
         games_changed = len(games) != len(before) or any(
             not same_row(before.get(gid), g, storage.GAME_FIELDS) for gid, g in games.items())
+        if check:
+            games_changed = any(real_change(before.get(gid), g) for gid, g in games.items())
         if games_changed:
             storage.save_games(key, season, games)
         if season == current and save_ncaa_bracket(key, sport, season, games):
@@ -280,64 +333,75 @@ def save_ncaa_bracket(key, sport, season, games):
 def main():
     full = os.environ.get("FULL_REFRESH", "").lower() == "true"
     timer = os.environ.get("TIMER", "").lower() == "true"
+    manual = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch" and not timer
     now = datetime.now(ZoneInfo(config.TIMEZONE))
-    kind = run_kind(os.environ.get("GITHUB_EVENT_NAME", ""), os.environ.get("SCHEDULE", ""),
-                    timer, full, now.minute)
-    manual = kind == "manual"
     today_local = now.date()
     today_espn = datetime.now(ZoneInfo(config.ESPN_DAY_TIMEZONE)).date()
-    refresh_hour = now.hour == config.DAILY_REFRESH_HOUR
-    weekly = refresh_hour and now.weekday() == config.OFFSEASON_WEEKDAY
+    first_of_hour = now.minute < 15
 
     sports = {k: s for k, s in config.SPORTS.items() if s.get("enabled")}
     active = {k: seasons.in_season(s, today_local) for k, s in sports.items()}
+    state = storage.load_run_state()
 
-    # The 15-minute runs go ahead only on tournament days, and only for sports with games today
-    if kind == "quick":
-        busy = {k for k, s in sports.items() if active[k] and tournament_day(k, s, today_local, today_espn)}
-        if not busy:
-            print("15-minute check: no tournament games today, so nothing to do until the hourly update.")
-            write_output(skip="true", changed="false")
-            return
-        sports = {k: s for k, s in sports.items() if k in busy}
-        refresh_hour = weekly = False   # the daily full refresh stays with the hourly run
-        print("15-minute check: tournament games today, updating", ", ".join(s["label"] for s in sports.values()))
+    # Is today's morning update (in the offseason: Monday's check) still to be done?
+    morning = (now.hour >= config.DAILY_REFRESH_HOUR and state.get("morning") != today_local.isoformat()
+               and (any(active.values()) or now.weekday() == config.OFFSEASON_WEEKDAY))
+    unfinished = state.get("unfinished", 0)     # updates in a row that failed partway
+    check = False
+    if not (full or manual):
+        if unfinished >= 3 and not first_of_hour:
+            return stop("The last updates failed; trying again at the top of the hour.", first_of_hour)
+        if not (morning or unfinished):
+            busy = {k for k, s in sports.items() if active[k] and sport_busy(k, s, now)}
+            if not busy:
+                return stop("No games on and today's morning update is done: nothing to do."
+                            if any(active.values()) else "Offseason: nothing to do until Monday morning.", first_of_hour)
+            check = True
+            sports = {k: s for k, s in sports.items() if k in busy}
 
-    if not (full or manual or weekly or any(active.values())):
-        print("Offseason for every sport: nothing to do this hour.")
-        write_output(skip="true", changed="false")
-        return
-
-    heartbeat(today_local)
     any_changed = False
-    summary = {"last_run": now.strftime("%Y-%m-%d %I:%M %p %Z"), "sports": {}}
+    summary = {"last_run": now.strftime("%Y-%m-%d %I:%M %p %Z"), "sports": {},
+               "morning": today_local.isoformat() if morning else ""}
 
     for key, sport in sports.items():
-        if not (active[key] or full or manual or weekly):
+        if not (active[key] or full or manual or morning):
             continue
-        # Full current-season schedule: daily at 5 AM in season; on every (weekly/manual) run offseason
-        schedule_refresh = refresh_hour or not active[key]
+        # Full current-season schedule: every morning in season; on every run offseason
+        schedule_refresh = morning or not active[key]
         if full:
             run_type = "full refresh (manual)"
         elif not active[key]:
             run_type = "offseason check"
-        elif refresh_hour:
-            run_type = "daily schedule refresh"
+        elif morning:
+            run_type = "morning update"
+        elif check:
+            run_type = "update during games"
         else:
-            run_type = "hourly check" + (" (manual)" if manual else "")
+            run_type = "manual update" if manual else "retry of an unfinished update"
         missing = [s for s in seasons.kept_seasons(sport, today_local) if not storage.load_games(key, s)]
         if missing and not full:
             run_type += " + first download of " + ", ".join(seasons.label(sport, s) for s in missing)
         print(f"[{sport['label']}] {run_type}, current season {seasons.label(sport, seasons.current_season(sport, today_local))}")
-        changed, report = update_sport(key, sport, full=full, schedule_refresh=schedule_refresh,
-                                       today_espn=today_espn, today_local=today_local)
+        try:
+            changed, report = update_sport(key, sport, full=full, schedule_refresh=schedule_refresh,
+                                           today_espn=today_espn, today_local=today_local,
+                                           check=check, ahead=active[key] and selection_evening(now))
+        except Exception:       # some files may be saved already, so make the next start finish the job
+            storage.save_run_state(dict(state, unfinished=unfinished + 1))
+            raise
         any_changed = any_changed or changed
         summary["sports"][key] = {"run_type": run_type, "changed": changed, "report": report}
 
+    if check and not any_changed:
+        return stop("Games are on, but nothing new yet.", first_of_hour)
+
+    heartbeat(today_local)
+    state["unfinished"] = unfinished + 1        # back to 0 once every later step has worked (see finish)
+    storage.save_run_state(state)
     storage.save_run_summary(summary)
-    write_output(skip="false", changed="true" if any_changed else "false")
+    write_output(skip="false", changed="true" if any_changed else "false", republish="false")
     print("Done. Anything changed:", any_changed)
 
 
 if __name__ == "__main__":
-    main()
+    finish() if "--finish" in sys.argv else main()

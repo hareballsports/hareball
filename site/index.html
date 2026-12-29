@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hareball · Division I men's basketball rankings</title>
-<meta name="description" content="Hareball's adjusted efficiency ratings for every Division I men's basketball team, updated hourly.">
+<meta name="description" content="Hareball's adjusted efficiency ratings for every Division I men's basketball team, updated every 15 minutes during games.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,7 +122,7 @@
     }
     const t = s.through;
     const thru = t ? `through ${t.done} of ${t.total} games on ${HB.longDay(t.date)}` : 'no games played yet';
-    return `${s.label} season · ${thru} · ${s.teams} teams · updated hourly`;
+    return `${s.label} season · ${thru} · ${s.teams} teams · updated every 15 minutes during games`;
   }
 
   function show(season) {

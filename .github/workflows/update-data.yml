@@ -2,8 +2,7 @@ name: Update data
 
 on:
   schedule:
-    - cron: "17 * * * *"   # every hour at :17 (the scripts decide whether there's anything to do)
-    - cron: "2,32,47 * * * *"  # extra checks every 15 minutes, used only on conference and postseason tournament days
+    - cron: "2,17,32,47 * * * *"   # a backup for the outside timer; the script decides whether there's anything to do
   workflow_dispatch:       # adds the "Run workflow" button
     inputs:
       full_refresh:
@@ -28,8 +27,11 @@ jobs:
     timeout-minutes: 120
     outputs:
       skip: ${{ steps.fetch.outputs.skip }}
+      republish: ${{ steps.fetch.outputs.republish }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}   # the newest data, even if this run waited for another
 
       - uses: actions/setup-python@v6
         with:
@@ -43,7 +45,6 @@ jobs:
         run: python scripts/update_data.py
         env:
           FULL_REFRESH: ${{ inputs.full_refresh }}
-          SCHEDULE: ${{ github.event.schedule }}
           TIMER: ${{ inputs.timer }}
 
       - name: Copy your Overrides tab from the Sheet
@@ -70,6 +71,10 @@ jobs:
         if: always() && steps.fetch.outputs.skip != 'true'
         run: python scripts/simulate_season.py
 
+      - name: Note that the update is complete
+        if: success() && steps.fetch.outputs.skip != 'true'   # otherwise the next start tries again
+        run: python scripts/update_data.py --finish
+
       - name: Save data files to the repository
         if: always()        # save whatever was built, even if a later part failed
         run: |
@@ -92,9 +97,9 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
 
   website:
-    # Rebuild and publish the website with the new data (skipped when nothing was checked this hour)
+    # Rebuild and publish the website with the new data (skipped when there was no update)
     needs: update
-    if: always() && needs.update.outputs.skip != 'true'
+    if: always() && (needs.update.outputs.skip != 'true' || needs.update.outputs.republish == 'true')
     permissions:
       contents: read
       pages: write
