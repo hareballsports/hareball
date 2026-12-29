@@ -10,6 +10,10 @@ on:
         description: "Full refresh: re-download everything for every kept season"
         type: boolean
         default: false
+      timer:
+        description: "For the outside timer only: leave this unticked"
+        type: boolean
+        default: false
 
 permissions:
   contents: write          # lets the job save data files back into the repository
@@ -40,6 +44,7 @@ jobs:
         env:
           FULL_REFRESH: ${{ inputs.full_refresh }}
           SCHEDULE: ${{ github.event.schedule }}
+          TIMER: ${{ inputs.timer }}
 
       - name: Copy your Overrides tab from the Sheet
         if: steps.fetch.outputs.skip != 'true'

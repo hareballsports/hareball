@@ -20,6 +20,9 @@ This README is the short version.
 ## How the data job works
 
 A GitHub Actions job (`.github/workflows/update-data.yml`) starts every hour.
+GitHub often skips its own scheduled starts, so an outside timer (cron-job.org) also starts it at
+:05, :20, :35 and :50 past every hour, with the `timer` box ticked. The code treats :05 as the hourly run and the
+others as the 15-minute checks, so the timer never needs changing. Its GitHub key expires each fall and must be renewed.
 
 1. **`scripts/update_data.py`** decides what to do and downloads data from ESPN into `data/`:
    - **In season, hourly:** yesterday's and today's games.
@@ -60,6 +63,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `hareball/publish.py` | When ratings go public each season |
 | `hareball/simulate.py` | Inputs for the outlook: played games, remaining games and their win chances |
 | `hareball/outlook.py` | Finish odds, tournament odds, clinch marks, paths and the final-scenarios list |
+| `tests/schedule_check.py` | Checks that the outside timer does the same as GitHub's schedule on regular days, tournament days and in the offseason |
 | `tests/outlook_check.py` | Checks that clinch and elimination marks are never wrong, day by day through 2025-26 |
 | `site/assets/standings.js` | The tiebreakers again, in JavaScript, for the scenario generator (kept identical to `standings.py`) |
 | `tests/standings_check.py` | Checks that `standings.js` and `standings.py` agree on thousands of random seasons (needs Node) |

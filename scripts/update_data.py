@@ -9,6 +9,9 @@ When it runs (the workflow starts it every hour; this script decides what to do)
   - Tournament days: the workflow also starts every 15 minutes. Those extra runs only go ahead
     on a day with a conference tournament or postseason game (NCAA, NIT, Crown, CBI) on the
     schedule; any other day they stop within seconds.
+  - Outside timer (cron-job.org): starts the workflow every 15 minutes all year with "timer" ticked,
+    and follows the same rules as GitHub's own schedule. Its run at :05 past the hour is the
+    hourly one; the others are the 15-minute checks.
   - Manual run: an hourly-style check in season, a full check in the offseason.
     Tick "full refresh" to re-download everything for every kept season.
 
@@ -55,6 +58,19 @@ def heartbeat(today):
 
 
 QUICK_SCHEDULE = "2,32,47 * * * *"   # must match the extra cron line in .github/workflows/update-data.yml
+
+# The outside timer starts at :05, :20, :35 and :50. A run that begins in this window is the hourly
+# one, which leaves it 15 minutes of slack if GitHub is slow to start it.
+TIMER_HOURLY_MINUTES = range(5, 20)
+
+
+def run_kind(event, schedule, timer, full, minute):
+    """What started this run: "manual", "quick" (a 15-minute check) or "hourly"."""
+    if full or (event == "workflow_dispatch" and not timer):
+        return "manual"
+    if timer:
+        return "hourly" if minute in TIMER_HOURLY_MINUTES else "quick"
+    return "quick" if schedule.strip() == QUICK_SCHEDULE else "hourly"
 
 
 def tournament_day(sport_key, sport, today_local, today_espn):
@@ -263,8 +279,11 @@ def save_ncaa_bracket(key, sport, season, games):
 
 def main():
     full = os.environ.get("FULL_REFRESH", "").lower() == "true"
-    manual = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"
+    timer = os.environ.get("TIMER", "").lower() == "true"
     now = datetime.now(ZoneInfo(config.TIMEZONE))
+    kind = run_kind(os.environ.get("GITHUB_EVENT_NAME", ""), os.environ.get("SCHEDULE", ""),
+                    timer, full, now.minute)
+    manual = kind == "manual"
     today_local = now.date()
     today_espn = datetime.now(ZoneInfo(config.ESPN_DAY_TIMEZONE)).date()
     refresh_hour = now.hour == config.DAILY_REFRESH_HOUR
@@ -274,7 +293,7 @@ def main():
     active = {k: seasons.in_season(s, today_local) for k, s in sports.items()}
 
     # The 15-minute runs go ahead only on tournament days, and only for sports with games today
-    if os.environ.get("SCHEDULE", "").strip() == QUICK_SCHEDULE and not (full or manual):
+    if kind == "quick":
         busy = {k for k, s in sports.items() if active[k] and tournament_day(k, s, today_local, today_espn)}
         if not busy:
             print("15-minute check: no tournament games today, so nothing to do until the hourly update.")
