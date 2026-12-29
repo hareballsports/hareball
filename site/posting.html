@@ -357,6 +357,23 @@
   }
 
   // ---------------------------------------------------------------- conference posts
+  const teamOf = id => { const t = TEAMS[id] || []; return {abbr: t[0], color: t[1] || '#888888', alt: t[2]}; };
+  function titlePost(C, t, ht) {
+    const f = t.final, own = f && f.w.id === t.id;
+    const how = !f ? '' : own ? ` with ${/^8|^1[18]$/.test(f.w.s) ? 'an' : 'a'} ${f.w.s}-${f.l.s} win over ${f.l.name}` : ` when ${f.w.name} beat ${f.l.name} ${f.w.s}-${f.l.s}`;
+    const me = (t.race || []).find(r => r.id === t.id) || {};
+    const others = (t.race || []).filter(r => r.in && r.id !== t.id).map(r => r.name);
+    const share = x => x > 99 ? '>99%' : x < 1 ? '<1%' : Math.round(x) + '%';
+    const text = t.kind === 'outright'
+      ? `OUTRIGHT CHAMPIONS 🏆\n\n${t.name} clinched the outright ${C.name} regular-season title${how}.\n\n${t.conf_rec} in conference play${t.left ? `, with ${t.left} game${t.left === 1 ? '' : 's'} to spare` : ''}.`
+      : t.shared
+        ? `CO-CHAMPIONS 🏆\n\n${t.name} clinched a share of the ${C.name} regular-season title${how}, alongside ${others.length > 1 ? others.slice(0, -1).join(', ') + ' and ' + others[others.length - 1] : others[0]}.`
+        : `SHARE CLINCHED 🏆\n\n${t.name} clinched at least a share of the ${C.name} regular-season title${how}.` +
+          (me.pct !== null && me.pct !== undefined ? `\n\nChance to win it outright: ${share(me.pct)}.` : '');
+    return {key: t.k, title: t.kind === 'outright' ? 'Outright Champions' : t.shared ? 'Co-Champions' : 'Share of the Title', when: 'After a title is clinched',
+      htmls: [P.titleClinch(C.name, POST.season, t, teamOf)], caption: `${text}${ht} #CBB`,
+      files: [fileName(C.slug + '-title-' + t.kind, (teamOf(t.id).abbr || t.id).toLowerCase().replace(/[^a-z0-9]+/g, ''))]};
+  }
   async function renderConference() {
     const row = $('conf-row'), not = [];
     row.innerHTML = '';
@@ -375,6 +392,12 @@
       return;
     }
     const cards = [], ht = tags[C.name] || '';
+    // Title clinch banners (a share or the outright title): on the day of the flag, then until marked (up to 3 days)
+    const clinches = ((POST.titles || {})[state.conf] || []).filter(t => {
+      const age = dayGap(t.flagged, state.date);
+      return age === 0 || (age > 0 && age <= ((POST.watch || {}).carry || 3) && !markOf(t.k));
+    });
+    clinches.forEach(t => cards.push(titlePost(C, t, ht)));
     const byPos = id => (C.standings.find(s => s.id === id) || {}).team || id;
     if (C.left > 0) {
       const T = ol.teams;
@@ -418,7 +441,7 @@
     // Conference tournament: the bracket every day from the day every seed is locked; once the title game
     // is final, the Ticket Punched graphic instead: on that day, then until it's marked (up to 3 days)
     const T = (POST.tourney || {})[state.conf];
-    const team = id => { const t = TEAMS[id] || []; return {abbr: t[0], color: t[1] || '#888888', alt: t[2]}; };
+    const team = teamOf;
     // Ticket Punched goes to whoever takes the NCAA bid: the champion, or (when the champion can't go to the
     // NCAA Tournament, Division I transition) the runner-up or the winner of the NEC's extra game
     const ch = T && T.champ, tk = T && T.ticket;
@@ -456,9 +479,10 @@
   // ---------------------------------------------------------------- Posted / Skip marks
   // Saved in this browser only (localStorage), as {id: {s: 'posted' | 'skipped', t: when}}. Ids:
   //   posts  p:<date>:top, p:upset:<game>, p:<date>:<conf>:race / finish / nets / bracket,
-  //          p:<conf>:scenarios:<games left> (new after each game), p:<conf>:ticket:<title game day>
+  //          p:<conf>:scenarios:<games left> (new after each game), p:<conf>:ticket:<title game day>,
+  //          p:<conf>:title-share:<team>, p:<conf>:title-outright:<team>
   //   flags  f:<conf>:<team>:<key>:in|out, f:<conf>:bracket, f:<date>:<conf>:swing:<team>
-  // A flag and its own post share one mark (Final Scenarios and Ticket Punched use the post's id;
+  // A flag and its own post share one mark (Final Scenarios, Title Clinched and Ticket Punched use the post's id;
   // Bracket Set is linked to that day's Tournament Bracket post). Marks older than 60 days are dropped.
   const MARKS_KEY = 'hb-post-marks';
   let MARKS = (() => { try { return JSON.parse(localStorage.getItem(MARKS_KEY)) || {}; } catch (e) { return {}; } })();
@@ -494,9 +518,9 @@
   // One card per conference with flags (worked out hourly in scripts/build_site.py + hareball/flags.py).
   // On today's date: today's flags plus unmarked ones from the last 3 days ("From Wed · 2 days left");
   // a newer, bigger flag for the same team replaces an older one. On a past date: that day's flags and
-  // what was done with them. Chips in the order Champion Crowned, Bracket Set, Locked In, Knocked Out,
+  // what was done with them. Chips in the order Champion Crowned, Title Clinched, Bracket Set, Locked In, Knocked Out,
   // Title Swing, Final Scenarios. 3 lines to post are shown, then "+N more"; marked lines fold into "✓ N done".
-  const CHIP = {champion: ['CHAMPION CROWNED', '#8A6D0B', '#F6EBC8'], bracket: ['BRACKET SET', '#7A4FD0', '#E9E2F8'],
+  const CHIP = {champion: ['CHAMPION CROWNED', '#8A6D0B', '#F6EBC8'], title: ['TITLE CLINCHED', '#8A1610', '#F6DFA0'], bracket: ['BRACKET SET', '#7A4FD0', '#E9E2F8'],
     locked: ['LOCKED IN', '#B4541A', '#FBE3CF'], knocked: ['KNOCKED OUT', '#5A6170', '#E4E6EA'],
     swing: ['TITLE SWING', '#2F6BD8', '#DDE7FA'], scenarios: ['FINAL SCENARIOS', '#0E7C7B', '#D7ECEB']};
   const CHIP_ORDER = Object.keys(CHIP);

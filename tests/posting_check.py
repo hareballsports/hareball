@@ -1,5 +1,6 @@
 """Check the Posting page's data rules: Watch Score, upset labels, the once-a-morning Top Games lock,
-Conferences to watch flags, and the conference tournament bracket / champion (2025-26 Big Ten and A-10).
+Conferences to watch flags, the conference tournament bracket / champion (2025-26 Big Ten and A-10), and
+the title clinch banners (2025-26 clinches, from the real games).
 
 Uses a temporary copy of this season's folder, so nothing in data/ changes. Run: python tests/posting_check.py
 """
@@ -14,7 +15,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from hareball import flags, formats, posting, storage  # noqa: E402
+from hareball import conferences, config, flags, formats, outlook, posting, simulate, storage, titles  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
 
@@ -67,6 +68,7 @@ def main():
 
     bad += check_flags()
     bad += check_tourney()
+    bad += check_titles()
     for b in bad:
         print("FAIL:", b)
     print("OK" if not bad else f"{len(bad)} problem(s)")
@@ -162,6 +164,81 @@ def check_tourney():
             else:
                 print(f"conf {conf}: bracket follows the 2026 games; {champ} champion; ticket to {runner} if {champ} can't go")
     return bad
+
+
+def check_titles():
+    """2025-26 title clinches: right day, right clinching game, right teams still in the race."""
+    bad = []
+    key, season, conf = "mbb", 2026, "7"
+    games = storage.load_games(key, season)
+    names = {t: v.get("team") for t, v in storage.load_teams(key).items()}
+    day_of = build_site.game_day
+    sdir = storage.sport_dir(key) / str(season)
+
+    def conf_games(cid):
+        members = {r["team_id"] for r in build_site.read_csv(sdir / f"standings_conf{cid}.csv")}
+        return members, [g for g in games.values() if g.get("status") not in build_site.DROP_STATUSES
+                         and titles_conf_game(g, members)]
+
+    # The whole path for the Big Ten: outlook -> saved flags and odds -> banner
+    fmt = formats.tournament_format(key, conf, season)
+    members, cg = conf_games(conf)
+    with tempfile.TemporaryDirectory() as tmp:
+        tdir = Path(tmp)
+
+        def banner(today):
+            log, odds = build_site.read_csv(tdir / "watch_log.csv"), build_site.read_csv(tdir / "title_odds.csv")
+            return titles.posts(log, odds, conf, members, cg, games.values(), lambda t: names.get(t, t),
+                                lambda d: {}, today, "2026-02-20", day_of)
+        for day in ("2026-02-22", "2026-02-24", "2026-02-27"):
+            inputs = simulate.conference_inputs(key, config.SPORTS[key], season, games, conf, as_of=day)
+            ol = outlook.analyze(inputs, n_sims=1000)
+            flags.record(tdir, day, {conf: ol}, {conf: fmt})
+            chips = flags.day_flags(tdir, day, conf, fmt, names, 18)
+            got = [(it["t"], it["k"]) for it in chips.get("title", [])]
+            want = {"2026-02-24": [("Michigan clinched a share of the regular-season title", "p:7:title-share:130")],
+                    "2026-02-27": [("Michigan clinched the outright regular-season title", "p:7:title-outright:130")]}.get(day, [])
+            if got != want:
+                bad.append(f"Big Ten {day}: Title Clinched flag should be {want}, got {got}")
+            if any("title" in it["t"] for it in chips.get("locked", [])):
+                bad.append(f"Big Ten {day}: a title clinch should not also be in Locked In")
+            b = banner(day)
+            if day == "2026-02-24":
+                p = b[0] if b else {}
+                if [p.get(k) for k in ("kind", "day", "conf_rec", "rec", "left", "shared")] != ["share", day, "16-1", "26-2", 3, False] \
+                        or {r["name"] for r in p["race"]} != {"Michigan", "Illinois", "Nebraska", "Michigan State", "Purdue"} \
+                        or p["race"][0]["name"] != "Michigan" or not 90 < p["race"][0]["pct"] < 100 \
+                        or any(r["pct"] > 10 for r in p["race"][1:]):
+                    bad.append(f"Big Ten share banner wrong: {p}")
+            if day == "2026-02-27":
+                p = b[0] if b else {}
+                if [p.get(k) for k in ("kind", "day", "conf_rec", "rec", "left")] != ["outright", day, "17-1", "27-2", 2] or len(b) != 1 \
+                        or len(p["road"]) != 20 or [r["name"] for r in p["road"] if r["us"] is None] != ["Iowa", "Michigan State"]:
+                    bad.append(f"Big Ten outright banner wrong: {p}")
+
+    # Other conferences: (team, kind) -> day clinched and the game that did it
+    want = {("18", "Belmont", "share"): ("2026-02-18", None), ("4", "St. John's", "share"): ("2026-03-06", "St. John's"),
+            ("4", "St. John's", "outright"): ("2026-03-07", None), ("8", "Arizona", "outright"): ("2026-03-02", "Arizona"),
+            ("24", "East Tennessee State", "outright"): ("2026-02-21", "East Tennessee State"),
+            ("29", "Saint Mary's", "share"): ("2026-02-28", "Saint Mary's"), ("3", "VCU", "share"): ("2026-03-07", None)}
+    found = 0
+    ids = {v: k for k, v in names.items()}
+    for (cid, team, kind), (day, winner) in want.items():
+        members, cg = conf_games(cid)
+        t = ids[team]
+        d = titles.clinch_day(cg, members, t, kind == "outright", "2026-04-10", day_of)
+        g = titles.clinching_game(cg, members, t, kind == "outright", d, day_of)
+        won = names[g["home_id"] if int(g["home_score"]) > int(g["away_score"]) else g["away_id"]] if g else None
+        if d != day or not g or (winner and won != winner) or (not winner and won == team):
+            bad.append(f"{conferences.name(cid, season)} {team} {kind}: expected {day} {winner or 'a rival losing'}, got {d} {won}")
+        else:
+            found += 1
+    print(f"title clinches: Big Ten flags and banners checked; {found} of {len(want)} other 2025-26 clinches on the right day")
+    return bad
+
+
+def titles_conf_game(g, members):
+    return build_site.is_conference_game(g, members, build_site.load_conference_overrides("mbb"))
 
 
 if __name__ == "__main__":

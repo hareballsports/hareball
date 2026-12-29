@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import conferences, config, flags, formats, posting, postseason, publish, seasons, simulate, storage  # noqa: E402
+from hareball import conferences, config, flags, formats, posting, postseason, publish, seasons, simulate, storage, titles  # noqa: E402
 from hareball.simulate import Model  # noqa: E402
 from hareball.standings import is_conference_game, is_own_tourney  # noqa: E402
 import site_teams  # noqa: E402  (same folder)
@@ -304,7 +304,14 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
     since = (date.fromisoformat(gday) - timedelta(days=flags.DAYS_KEPT)).isoformat()
     days = [d for d in flags.log_days(sdir, since) if d <= gday]
     log = read_csv(sdir / "watch_log.csv")
-    tourney, watch, strength = {}, {}, {}
+    odds = read_csv(sdir / "title_odds.csv")
+    conf_overrides = load_conference_overrides(key)
+    carry_from = (date.fromisoformat(gday) - timedelta(days=flags.CARRY_DAYS)).isoformat()
+    tourney, watch, strength, title = {}, {}, {}, {}
+
+    def ranks_after(d):
+        rows = snap(d) if d < gday else None
+        return {r["team_id"]: num(r["rank"], int) for r in rows} if rows else current
     for r in ratings_rows:
         if num(r.get("adj_em")) is not None:
             strength.setdefault(r["conf_id"], []).append(num(r["adj_em"]))
@@ -320,6 +327,13 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
             if fmt and st_rows else None
         if tp:
             tourney[cid] = tp
+        # Title clinch banners: a share or the outright regular-season title, for as long as the flag carries forward
+        cg = [g for g in games.values() if g.get("status") not in DROP_STATUSES and is_conference_game(g, set(names), conf_overrides)]
+        clinches = titles.posts(
+            log, odds, cid, set(names),
+            cg, games.values(), lambda t: teams.get(t, {}).get("team") or names.get(t, t), ranks_after, gday, carry_from, game_day)
+        if clinches:
+            title[cid] = [dict(p, k=flags.title_id(cid, p["id"], "title_" + p["kind"])) for p in clinches]
         per_day = {d: flags.day_flags(sdir, d, cid, fmt, names, len(st_rows), log) for d in days if d != gday}
         per_day[gday] = flags.today_flags(sdir, gday, cid, ol, fmt, names)
         ch = (tp or {}).get("champ")
@@ -340,7 +354,7 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
             "teams": {t: [v.get("abbreviation") or v.get("team", ""), "#" + (v.get("color") or "5A6170"),
                           "#" + v["alt_color"] if v.get("alt_color") else None]
                       for t, v in teams.items()},
-            "top": top, "upsets": upsets, "weekly": weekly, "tourney": tourney,
+            "top": top, "upsets": upsets, "weekly": weekly, "tourney": tourney, "titles": title,
             "watch": {"days": watch, "strength": strong, "carry": flags.CARRY_DAYS},
             "rules": {"upset": posting.UPSET_MAX_CHANCE, "stunner": posting.STUNNER_MAX_CHANCE,
                       "loser_rank": posting.UPSET_LOSER_MAX_RANK}}
