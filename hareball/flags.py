@@ -8,8 +8,8 @@ worked out. It keeps two small files per season:
       bye<N> (top-N seed with a bye), tourney (makes the conference tournament)), plus key "bracket"
       the day every seed was locked. The very first run of a season saves what is already settled
       with an empty day, so old news never shows up as today's flag.
-  data/<sport>/<season>/title_odds.csv   day, conf_id, team_id, share
-      Each team's chance to win at least a share of the regular-season title, the latest run of each
+  data/<sport>/<season>/title_odds.csv   day, conf_id, team_id, share, outright
+      Each team's chance to win at least a share of the regular-season title, or all of it, the latest run of each
       day (kept for the last KEEP_DAYS days). Today vs the day before = the Title Swing flag.
 
 scripts/build_site.py turns these into the flag chips for today and the last DAYS_KEPT days (today_flags,
@@ -28,10 +28,10 @@ DAYS_KEPT = 14         # past days of flags sent to the Posting page (step back 
 CARRY_DAYS = 3         # days an unmarked flag (or Ticket Punched) carries forward on the Posting page (Taylor)
 
 LOG_FIELDS = ["day", "conf_id", "team_id", "key", "status"]
-ODDS_FIELDS = ["day", "conf_id", "team_id", "share"]
+ODDS_FIELDS = ["day", "conf_id", "team_id", "share", "outright"]
 
 # Chip order inside a card (and for ordering the cards): biggest, rarest news first
-CHIPS = ["champion", "bracket", "locked", "knocked", "swing", "scenarios"]
+CHIPS = ["champion", "title", "bracket", "locked", "knocked", "swing", "scenarios"]
 
 
 def _read(path):
@@ -116,14 +116,20 @@ def record(sdir, day, outlooks, fmts):
         if not ol.get("games_left"):
             continue   # regular season over: no title race left
         for t, v in sorted((ol.get("teams") or {}).items()):
-            rows.append({"day": day, "conf_id": conf, "team_id": t, "share": v["title"][0]})
+            rows.append({"day": day, "conf_id": conf, "team_id": t, "share": v["title"][0], "outright": v["title"][1]})
     rows.sort(key=lambda r: (r["day"], int(r["conf_id"]) if r["conf_id"].isdigit() else 0, r["team_id"]))
     _write(odds_path, ODDS_FIELDS, rows)
     return added
 
 
+def title_id(conf, team, key):
+    """The Posted / Skip id shared by a Title Clinched flag and its banner."""
+    return f"p:{conf}:{key.replace('title_', 'title-')}:{team}"
+
+
 def day_flags(sdir, day, conf, fmt, names, n_teams, log=None):
-    """Chips saved in watch_log.csv for one conference and day: Bracket Set, Locked In, Knocked Out.
+    """Chips saved in watch_log.csv for one conference and day: Title Clinched, Bracket Set, Locked In,
+    Knocked Out.
     Returns {chip: [item, ...]}; each item is {"k": id for the Posted/Skip mark, "t": text, ...}."""
     chips = {}
     rows = [r for r in (log if log is not None else _read(sdir / "watch_log.csv")) if r["conf_id"] == conf and r["day"] == day]
@@ -142,6 +148,11 @@ def day_flags(sdir, day, conf, fmt, names, n_teams, log=None):
         order = order_in if status == "in" else order_out
         k = next((k for k in order if k in keys), None)
         if not k or k not in words:
+            continue
+        if k in ("title_outright", "title_share") and status == "in":
+            # Same id as the title clinch banner, so marking either marks both
+            chips.setdefault("title", []).append({"k": title_id(conf, t, k), "team": t, "dir": "title",
+                                                  "t": f"{names.get(t, t)} clinched {words[k]}"})
             continue
         item = {"k": f"f:{conf}:{t}:{k}:{status}", "team": t, "dir": status, "rank": order.index(k)}
         if status == "in":

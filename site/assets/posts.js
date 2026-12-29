@@ -479,6 +479,83 @@ ${footer('')}
 </div>`;
   }
 
+  // ---------------------------------------------------------------- Title clinch (a share of, or the outright, regular-season title)
+  // A championship banner on a rod: cream for a share, gold for the outright title.
+  // t: an entry of posting.json "titles" ({kind: 'share' | 'outright', name, day, final: {w, l}, conf_rec, rec, rank,
+  //    shared, race: [{id, name, rec, left, in, pct}] or road: [{opp, name, at, day, us, them}]}); see hareball/titles.py
+  // season: the year the season ends; team: id -> {color, alt, abbr}
+  function chance(x) {   // under 1% is never rounded up to 1%, so the column doesn't look like it adds to more than 100
+    if (x === null || x === undefined) return '—';
+    return x < 1 ? '&lt;1%' : x > 99 ? '&gt;99%' : Math.round(x) + '%';
+  }
+  const RACE_ROWS = 12;
+  function titleClinch(confName, season, t, team) {
+    const INK = '#1B1F2A', GOLD = '#C9A227', gold = t.kind === 'outright';
+    const [PAPER, FOLD, BROWN, RED, SUB] = gold ? ['#E3B53C', '#C39A2B', '#4F3C0C', '#8A1610', '#3A2D0C'] : ['#F6ECD2', '#DCCFAE', '#6B5B3A', '#B3261E', '#4A4030'];
+    const AB = "font-family: 'Archivo Black', sans-serif";
+    const dot = (c, s) => `<span style="width: ${s}px; height: ${s}px; border-radius: 50%; background: ${c}; border: 2px solid #00000026; flex-shrink: 0; display: inline-block"></span>`;
+    const fdot = id => { const x = team(id); return dot(onDark(x.color, x.alt), 16); };
+    const abbr = id => team(id).abbr;
+    const head = body => `<div style="margin-top: 20px; display: flex; gap: 12px; padding: 0 16px 8px; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; color: ${BROWN}; border-bottom: 2px solid ${INK}; white-space: nowrap">${body}</div>`;
+    const CONF = esc(confName.toUpperCase());
+    let table;
+    if (gold) {
+      const half = Math.ceil(t.road.length / 2);
+      const cell = g => {
+        const up = g.us === null || g.us === undefined, won = g.us > g.them, p = parts(g.day), nm = fitName(g.name, abbr(g.opp), 17);
+        return `<div style="display: flex; align-items: center; flex: 1; max-height: 64px; gap: 10px; padding: 0 6px; border-bottom: 1px dashed ${INK}55; font-size: 22px; white-space: nowrap">${dot(team(g.opp).color, 15)}
+<span style="flex: 1; min-width: 0; overflow: hidden; font-weight: 700${nm.length > 14 ? '; font-size: 19px' : ''}"><span style="display: inline-block; width: 30px; font-size: 16px; color: ${BROWN}">${g.at}</span>${esc(nm)}</span>
+<span style="font-weight: ${up ? 600 : 800}; color: ${up ? BROWN : won ? INK : RED}">${up ? `${p.month.slice(0, 3)} ${p.day}` : `${won ? 'W' : 'L'} ${g.us}-${g.them}`}</span></div>`;
+      };
+      const col = xs => `<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">${xs.map(cell).join('')}</div>`;
+      table = head(`<span style="flex: 1">THE ROAD TO THE TITLE</span><span>${CONF} GAMES</span>`) +
+        `<div style="flex: 1; min-height: 0; display: flex; gap: 36px">${col(t.road.slice(0, half))}${col(t.road.slice(half))}</div>`;
+    } else {
+      const extra = t.race.length > RACE_ROWS ? t.race.length - RACE_ROWS + 1 : 0;
+      const list = extra ? t.race.slice(0, RACE_ROWS - 1) : t.race;
+      const n = list.length, fs = n > 8 ? 23 : n > 3 ? 26 : n === 3 ? 30 : 34;   // fewer teams, bigger rows
+      const rows = list.map(r => {
+        const me = r.id === t.id, nm = fitName(r.name, abbr(r.id), 24);
+        const nf = nm.length <= 12 ? fs : nm.length <= 17 ? Math.min(fs, 27) : Math.min(fs, 22);
+        const val = r.in && t.shared ? '✓' : chance(r.pct);
+        return `<div style="display: flex; align-items: center; flex: 1; max-height: ${n > 3 ? 104 : n === 3 ? 135 : 165}px; gap: 12px; padding: 0 16px; ${me ? `background: ${INK}14; border-bottom: 2px solid ${INK}` : `border-bottom: 1px dashed ${INK}55`}; font-size: ${fs}px; white-space: nowrap">
+${dot(team(r.id).color, 16)}<span style="flex: 1; min-width: 0; overflow: hidden; font-weight: ${me ? 800 : 700}; font-size: ${nf}px">${esc(nm)}</span><span style="width: 110px; font-weight: 800; text-align: right">${r.rec}</span><span style="width: 130px; font-weight: 700; text-align: right">${r.left}</span><span style="width: 110px; text-align: right; font-weight: 800; font-size: ${fs + 4}px">${val}</span><span style="width: 86px; font-size: 17px; font-weight: 700; color: ${BROWN}">${r.in && !t.shared ? 'outright' : 'share'}</span></div>`;
+      }).join('') + (extra ? `<div style="padding: 8px 16px 0; font-size: 18px; font-weight: 700; color: ${BROWN}">+${extra} more can still get a share</div>` : '');
+      const over = t.race.every(r => r.in);
+      table = head(`<span style="flex: 1">${over ? 'CO-CHAMPIONS' : 'STILL IN THE HUNT'}</span><span style="width: 110px; text-align: right">${CONF.length <= 9 ? CONF : 'CONF.'}</span><span style="width: 130px; text-align: right">GAMES LEFT</span><span style="width: 208px; text-align: right">${over ? 'TITLE' : 'TITLE CHANCE'}</span>`) +
+        `<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">${rows}</div>`;
+    }
+    const long = t.name.length > 9;    // longer names need the full width, so the stamp moves below the name
+    const ns = t.name.length <= 9 ? 104 : t.name.length <= 13 ? 88 : t.name.length <= 17 ? 70 : t.name.length <= 20 ? 60 : 50;
+    const stat = (k, v) => `<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; white-space: nowrap"><span style="font-size: ${confName.length > 14 ? 12 : 14}px; font-weight: 800; letter-spacing: 1.5px; color: ${BROWN}">${k}</span><span style="${AB}; font-size: 38px; line-height: 1.1">${v}</span></div>`;
+    const knob = side => `<span style="position: absolute; ${side}: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: ${GOLD}"></span>`;
+    const p = parts(t.day), f = t.final;
+    const len = f ? (f.w.name + f.l.name).length : 0, cs = len > 38 ? 20 : len > 28 ? 23 : 28;   // long names, smaller type
+    const sub = gold ? `${confName} Regular‑Season Champion`
+      : t.shared ? `${confName} Regular‑Season Co‑Champion` : `At Least a Share of the ${confName} Regular‑Season Title`;
+    return `<div style="width: ${W}px; height: ${H}px; box-sizing: border-box; background: ${BG}; font-family: Inter, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; padding: 48px 56px 40px">
+<div style="font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: 3px; color: ${GOLD}">${CONF} · ${longEyebrow(t.day)} · TITLE CLINCH</div>
+<div style="position: relative; height: 30px; margin-top: 22px; flex-shrink: 0"><span style="position: absolute; left: 14px; right: 14px; top: 8px; height: 14px; background: ${GOLD}"></span>${knob('left')}${knob('right')}</div>
+<div style="flex: 1; min-height: 0; margin: -9px 34px 0; position: relative; background: ${PAPER}; color: ${INK}; clip-path: polygon(0 0, 100% 0, 100% 89%, 50% 100%, 0 89%); display: flex; flex-direction: column">
+<div style="height: 14px; flex-shrink: 0; background: ${FOLD}"></div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 24px 42px 0; position: relative">
+<div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; letter-spacing: 4px; color: ${BROWN}"><span>★ ${CONF} ★</span><span>REGULAR SEASON</span></div>
+<div style="margin-top: 18px; ${AB}; font-size: 60px; line-height: 1; color: ${RED}; letter-spacing: 1px; white-space: nowrap">${gold ? 'OUTRIGHT CHAMPIONS' : t.shared ? 'CO-CHAMPIONS' : 'SHARE OF THE TITLE'}</div>
+<div style="margin-top: 14px; ${AB}; font-size: ${ns}px; line-height: 1; white-space: nowrap">${esc(t.name)}</div>
+<div style="margin-top: 12px; max-width: 520px; ${long ? 'min-height: 118px; ' : ''}font-size: 26px; line-height: 1.3; font-weight: 600; color: ${SUB}">${esc(sub)}</div>
+${f ? `<div style="margin-top: 20px; display: flex; align-items: center; gap: 14px; background: ${INK}; color: #F6ECD2; border-radius: 8px; padding: 14px 20px; white-space: nowrap">
+<span style="font-size: 14px; font-weight: 800; letter-spacing: 2px; color: ${GOLD}">CLINCHER</span>${fdot(f.w.id)}<span style="${AB}; font-size: ${cs}px">${esc(fitName(f.w.name, abbr(f.w.id), 24))} ${f.w.s}</span><span style="font-size: 22px; opacity: 0.7">def.</span>${fdot(f.l.id)}<span style="font-size: ${cs - 2}px; font-weight: 600; opacity: 0.8">${esc(fitName(f.l.name, abbr(f.l.id), 24))} ${f.l.s}</span></div>` : ''}
+${table}
+<div style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1fr">${stat(`${CONF} RECORD`, esc(t.conf_rec))}${stat('OVERALL', esc(t.rec))}${stat('HAREBALL RANK', t.rank ? '#' + t.rank : '—')}</div>
+<div style="height: 128px; flex-shrink: 0; box-sizing: border-box; padding-top: 32px; text-align: center; ${AB}; font-size: 38px; line-height: 1; letter-spacing: 2px; color: ${RED}">${season - 1}-${String(season).slice(-2)}</div>
+<div style="position: absolute; right: 34px; top: ${long ? 131 + ns + 26 : 158}px; transform: rotate(${long ? 6 : 12}deg); border: 5px solid ${RED}; border-radius: 14px; padding: 8px 18px; color: ${RED}; opacity: 0.88; text-align: center; ${AB}">
+<div style="font-size: 36px; letter-spacing: 2px; line-height: 1">CLINCHED</div><div style="font-size: 15px; letter-spacing: 2px; border-top: 2px solid ${RED}; margin-top: 6px; padding-top: 4px">${p.month.slice(0, 3).toUpperCase()} ${p.day} · ${t.day.slice(0, 4)}</div></div>
+</div>
+</div>
+${footer('margin-top: 22px')}
+</div>`;
+  }
+
   // ---------------------------------------------------------------- HTML -> PNG
   let fontCSS = null;
   function toDataURL(blob) {
@@ -512,5 +589,5 @@ ${footer('')}
     return new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png'));
   }
 
-  window.HBPosts = {topGames, top25, titleRace, finalScenarios, finish, nets, upset, bracket, ticket, onDark, png, confShape, W, H, FOOTER};
+  window.HBPosts = {topGames, top25, titleRace, finalScenarios, finish, nets, upset, bracket, ticket, titleClinch, onDark, png, confShape, W, H, FOOTER};
 })();
