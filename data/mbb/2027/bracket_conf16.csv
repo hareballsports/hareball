@@ -1,0 +1,8 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,Quarterfinals,1,Coppin State,8,South Carolina State
+G2,Quarterfinals,4,Maryland Eastern Shore,5,Morgan State
+G3,Quarterfinals,2,Delaware State,7,North Carolina Central
+G4,Quarterfinals,3,Howard,6,Norfolk State
+G5,Semifinals,,Winner of G1,,Winner of G2
+G6,Semifinals,,Winner of G3,,Winner of G4
+Final,Championship,,Winner of G5,,Winner of G6

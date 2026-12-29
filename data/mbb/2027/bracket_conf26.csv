@@ -1,0 +1,10 @@
+game,round,top_seed,top_team,bottom_seed,bottom_team
+G1,First round,8,Mississippi Valley State,9,Prairie View A&M
+G2,First round,7,Jackson State,10,Southern
+G3,Second round,5,Florida A&M,,Winner of G1
+G4,Second round,6,Grambling,,Winner of G2
+G5,Quarterfinals,4,Bethune-Cookman,,Winner of G3
+G6,Quarterfinals,3,Arkansas-Pine Bluff,,Winner of G4
+G7,Semifinals,1,Alabama State,,Winner of G5
+G8,Semifinals,2,Alcorn State,,Winner of G6
+Final,Championship,,Winner of G7,,Winner of G8

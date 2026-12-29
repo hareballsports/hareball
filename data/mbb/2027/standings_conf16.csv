@@ -1,9 +1,9 @@
-position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved
-1,,2154,Coppin State,0,0,0.000,-,3-13,1-13,,False
-2,,2169,Delaware State,0,0,0.000,-,6-8,3-8,,False
-3,,47,Howard,0,0,0.000,-,8-7,7-7,,False
-4,,2379,Maryland Eastern Shore,0,0,0.000,-,2-15,0-15,,False
-5,,2415,Morgan State,0,0,0.000,-,4-10,2-10,,False
-6,,2450,Norfolk State,0,0,0.000,-,5-12,1-12,,False
-7,,2428,North Carolina Central,0,0,0.000,-,3-12,0-12,,False
-8,,2569,South Carolina State,0,0,0.000,-,4-10,3-10,,False
+position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved,ineligible,place
+1,Plays in the first round,2154,Coppin State,0,0,0.000,-,3-13,1-13,,False,False,1
+2,Plays in the first round,2169,Delaware State,0,0,0.000,-,6-8,3-8,,False,False,2
+3,Plays in the first round,47,Howard,0,0,0.000,-,8-7,7-7,,False,False,3
+4,Plays in the first round,2379,Maryland Eastern Shore,0,0,0.000,-,2-15,0-15,,False,False,4
+5,Plays in the first round,2415,Morgan State,0,0,0.000,-,4-10,2-10,,False,False,5
+6,Plays in the first round,2450,Norfolk State,0,0,0.000,-,5-12,1-12,,False,False,6
+7,Plays in the first round,2428,North Carolina Central,0,0,0.000,-,4-12,0-12,,False,False,7
+8,Plays in the first round,2569,South Carolina State,0,0,0.000,-,4-10,3-10,,False,False,8
