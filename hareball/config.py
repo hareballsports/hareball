@@ -55,12 +55,12 @@ SPORTS = {
 # How many finished seasons to keep collecting alongside the current one (used for testing models)
 HISTORY_SEASONS = 1
 
-# Hourly checks run from this many days before the season starts until this many days after it ends.
+# Daily updates run from this many days before the season starts until this many days after it ends.
 # Outside that window the job only does one full check a week.
 PRESEASON_LEAD_DAYS = 14
 POSTSEASON_TAIL_DAYS = 3
 
-# Local time zone, the hour of the daily full schedule refresh, and the offseason weekly check day
+# Local time zone, the hour of the daily morning update, and the offseason weekly check day
 TIMEZONE = "America/Chicago"
 DAILY_REFRESH_HOUR = 5
 OFFSEASON_WEEKDAY = 0  # 0 = Monday
@@ -70,7 +70,13 @@ ESPN_DAY_TIMEZONE = "America/New_York"
 
 # Box scores to download per run; the first runs catch up on older games a batch at a time
 BOX_SCORES_PER_RUN = 1500
-MAX_BOX_ATTEMPTS = 3
+MAX_BOX_ATTEMPTS = 8        # looks are 15 minutes apart, so about two hours
+
+# Stop looking for a game's result this many hours after its tip (the next morning update catches it)
+GAME_WATCH_HOURS = 7
+
+# The website's address, used to notice when a publish failed
+SITE_URL = "https://hareballsports.github.io/hareball"
 
 # Pause between ESPN requests, in seconds
 REQUEST_DELAY = 0.25

@@ -106,6 +106,16 @@ def save_state(sport_key, state):
     path.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
 
 
+# --- what the last updates did (saved to the repo, so the next start knows)
+def load_run_state():
+    path = DATA_ROOT / "run_state.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def save_run_state(state):
+    (DATA_ROOT / "run_state.json").write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
+
+
 # --- run summary, passed from the data step to the Sheet step (not saved to the repo)
 def save_run_summary(summary):
     RUN_DIR.mkdir(exist_ok=True)

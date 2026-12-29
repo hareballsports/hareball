@@ -20,6 +20,7 @@ Finished seasons stay in the season picker for good, using their final ratings.c
 import csv
 import json
 import shutil
+import subprocess
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -816,6 +817,12 @@ def main():
                                "high_major_ids": sorted(HIGH_MAJOR_IDS, key=int),
                                "high_major": sorted(conf_name(c, cur) for c in HIGH_MAJOR_IDS)}
         print(f"[{sport['label']}] site data: {', '.join(s['label'] for s in season_list)}")
+    # Which saved data this is, so the data job can tell when a publish failed
+    try:
+        meta["version"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=SITE_DATA.parent, capture_output=True,
+                                         text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        pass
     write_json(SITE_DATA / "meta.json", meta)
 
 

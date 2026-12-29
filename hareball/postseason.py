@@ -108,10 +108,6 @@ def conference_tourney_results(games):
     return out
 
 
-def is_tourney_day_game(g):
-    return bool(tournament_of(g) or is_conf_tourney(g))
-
-
 # ---------------------------------------------------------------- helpers
 
 def real(tid):
