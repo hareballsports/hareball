@@ -31,6 +31,21 @@
   .pics .pic img { width: 100%; height: 100%; display: block; }
   .pics .pic .fallback { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
   .pics .pic .wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #B8BDC8; font-size: 13px; }
+  .pics .pic.ready { cursor: zoom-in; }
+  .pics .pic.ready:hover { box-shadow: 0 0 0 3px var(--teal); }
+  /* Pop-up with the full picture */
+  .viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10,12,18,.9); color: #FFFFFF; overflow: hidden; }
+  .viewer[open] { display: flex; flex-direction: column; }
+  .viewer::backdrop { background: transparent; }
+  .viewer .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; }
+  .viewer .bar .name { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; }
+  .viewer .stage { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 0 14px 14px; }
+  .viewer .sheet { flex: none; margin: auto; position: relative; overflow: hidden; border-radius: 10px; cursor: zoom-in; }
+  .viewer .sheet.actual { cursor: default; }
+  .viewer .sheet.big { cursor: zoom-out; }
+  .viewer .sheet img { width: 100%; height: 100%; display: block; }
+  .viewer .sheet .fallback { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  body.viewing { overflow: hidden; }
   .cap { width: 100%; min-height: 200px; resize: vertical; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); color: var(--text); padding: 12px 14px; font: 14px/1.5 Inter, sans-serif; }
   .post-card .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .count.over { color: var(--bad); font-weight: 700; }
@@ -69,7 +84,7 @@
   <div class="page-head">
     <div class="title">
       <div style="display: flex; align-items: center; gap: 12px"><h1>Posting</h1><span class="unlisted">UNLISTED</span></div>
-      <div class="muted" style="max-width: 680px">Ready-made posts for the day. Copy the caption, download the image, post, then mark it Posted (or Skip). Marks are saved in this browser. Only posts that apply that day are shown; upset posts appear within an hour of the final.</div>
+      <div class="muted" style="max-width: 680px">Ready-made posts for the day. Click a picture to see it bigger. Copy the caption, download the image, post, then mark it Posted (or Skip). Marks are saved in this browser. Only posts that apply that day are shown; upset posts appear within an hour of the final.</div>
     </div>
     <div class="day-nav">
       <button type="button" class="btn icon" id="prev" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -101,6 +116,16 @@
 
   <p class="note" style="margin-top: 24px">Images are 1080 × 1350 PNGs. Captions keep the site link out (X charges more for posts with links). You can edit a caption before copying it.</p>
 </main>
+<dialog class="viewer" id="viewer" aria-labelledby="v-name">
+  <div class="bar">
+    <span class="name" id="v-name" aria-live="polite"></span>
+    <button type="button" class="btn icon" id="v-prev" aria-label="Previous picture"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="btn icon" id="v-next" aria-label="Next picture"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="btn" id="v-zoom">Full size</button>
+    <button type="button" class="btn icon" id="v-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="stage" id="v-stage"><div class="sheet" id="v-sheet"></div></div>
+</dialog>
 <script>
 (function () {
   HB.header('posting');
@@ -115,6 +140,67 @@
   const weekday = iso => HB.parseDay(iso).toLocaleDateString('en-US', {weekday: 'long'});
   const pctTxt = x => x >= 99.5 && x < 100 ? '>99%' : x > 0 && x < 0.5 ? '<1%' : Math.round(x) + '%';
   const etTime = utc => new Date(utc).toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'});
+
+  // ---------------------------------------------------------------- pop-up with the full picture
+  // Opens fitted to the window; clicking the picture (or Full size) switches to 1080 x 1350 at the spot
+  // clicked. Esc, the X or a click beside the picture closes it; arrows move between a post's pictures.
+  const viewer = (() => {
+    const box = $('viewer'), stage = $('v-stage'), sheet = $('v-sheet');
+    let title = '', views = [], at = 0, big = false;
+    const fit = () => Math.min(1, (stage.clientWidth - 28) / P.W, (stage.clientHeight - 14) / P.H);
+    function draw() {
+      const canZoom = fit() < 1, scale = big ? 1 : fit(), many = views.length > 1;
+      sheet.style.width = P.W * scale + 'px';
+      sheet.style.height = P.H * scale + 'px';
+      sheet.innerHTML = views[at] ? views[at](scale) : '';
+      sheet.classList.toggle('big', big && canZoom);
+      sheet.classList.toggle('actual', !canZoom);
+      $('v-name').textContent = title + (many ? ` · ${at + 1} of ${views.length}` : '');
+      $('v-prev').hidden = $('v-next').hidden = !many;
+      $('v-prev').disabled = !views[at - 1];
+      $('v-next').disabled = !views[at + 1];
+      $('v-zoom').hidden = !canZoom;
+      $('v-zoom').textContent = big ? 'Fit to screen' : 'Full size';
+    }
+    // fx, fy: the spot on the picture (0 to 1) to keep in the middle of the window
+    function zoom(fx, fy) {
+      if (fit() >= 1) return;
+      big = !big;
+      draw();
+      stage.scrollLeft = big ? 14 + fx * P.W - stage.clientWidth / 2 : 0;
+      stage.scrollTop = big ? fy * P.H - stage.clientHeight / 2 : 0;
+    }
+    function go(step) {
+      if (!views[at + step]) return;
+      at += step;
+      draw();
+      stage.scrollTo(0, 0);
+    }
+    sheet.addEventListener('click', e => {
+      const r = sheet.getBoundingClientRect();
+      zoom((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    stage.addEventListener('click', e => { if (e.target === stage) box.close(); });
+    $('v-zoom').addEventListener('click', () => zoom(0.5, 0));
+    $('v-prev').addEventListener('click', () => go(-1));
+    $('v-next').addEventListener('click', () => go(1));
+    $('v-close').addEventListener('click', () => box.close());
+    box.addEventListener('keydown', e => {
+      if (big || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;   // full size: arrows scroll
+      e.preventDefault();
+      go(e.key === 'ArrowLeft' ? -1 : 1);
+    });
+    box.addEventListener('close', () => { document.body.classList.remove('viewing'); sheet.innerHTML = ''; });
+    window.addEventListener('resize', () => { if (box.open) draw(); });
+    return {show(name, list, i) {
+      title = name; views = list; at = i; big = false;
+      document.body.classList.add('viewing');
+      box.showModal();
+      draw();
+      stage.scrollTo(0, 0);
+      $('v-close').focus();
+    }};
+  })();
 
   // ---------------------------------------------------------------- cards
   function card(row, o) {
@@ -143,14 +229,30 @@
     const blobs = [];
     const pics = el.querySelectorAll('.pic');
     const seq = drawSeq;
+    // Once a picture is drawn, clicking it (or Enter) opens it in the pop-up
+    const views = [];
+    const ready = (i, view) => {
+      views[i] = view;
+      const pic = pics[i];
+      pic.classList.add('ready');
+      pic.tabIndex = 0;
+      pic.setAttribute('role', 'button');
+      pic.setAttribute('aria-label', `See ${o.title}${o.htmls.length > 1 ? ' picture ' + (i + 1) : ''} bigger`);
+      const show = () => viewer.show(o.title, views, i);
+      pic.addEventListener('click', show);
+      pic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    };
     o.htmls.reduce((chain, html, i) => chain.then(() => P.png(html).then(b => {
       if (seq !== drawSeq) return;
       blobs[i] = b;
-      pics[i].innerHTML = `<img alt="${HB.esc(o.title)} graphic${o.htmls.length > 1 ? ' ' + (i + 1) : ''}" src="${URL.createObjectURL(b)}">`;
+      const img = `<img alt="${HB.esc(o.title)} graphic${o.htmls.length > 1 ? ' ' + (i + 1) : ''}" src="${URL.createObjectURL(b)}">`;
+      pics[i].innerHTML = img;
+      ready(i, () => img);
     }).catch(() => {
       // This browser can't turn the layout into a picture: show the layout itself, and say so
       const w = pics[i].clientWidth || 348;
       pics[i].innerHTML = `<div class="fallback" style="transform: scale(${w / P.W})">${html}</div>`;
+      ready(i, scale => `<div class="fallback" style="transform: scale(${scale})">${html}</div>`);
       el.querySelector('.dl').title = 'Downloading needs Chrome, Edge or Firefox';
     })), Promise.resolve()).then(() => {
       if (blobs.filter(Boolean).length === o.htmls.length) el.querySelector('.dl').disabled = false;
