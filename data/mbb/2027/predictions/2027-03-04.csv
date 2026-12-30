@@ -1,22 +1,22 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-03-04,11:00 PM,401911173,Kent State,Akron,False,65.1,72.2,7.1,0.731,Akron,0.731,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2309,2006
-2027-03-04,4:30 PM,401925680,Alabama State,Grambling,False,65.9,76.4,10.5,0.819,Grambling,0.819,2026-12-30 03:05 PM,False,live,Scheduled,,,,,2011,2755
-2027-03-04,5:30 PM,401922009,Maryland,Michigan,False,77.3,84.5,7.2,0.735,Michigan,0.735,2026-12-30 05:05 PM,False,live,Scheduled,,,,,120,130
-2027-03-04,6:00 PM,401905684,Sam Houston,Florida International,False,84.4,80.1,-4.3,0.354,Sam Houston,0.646,2026-12-30 03:05 PM,False,live,Scheduled,,,,,2534,2229
-2027-03-04,6:00 PM,401927741,Memphis,Temple,False,85.8,76.8,-8.9,0.218,Memphis,0.782,2026-12-30 05:05 PM,False,live,Scheduled,,,,,235,218
+2027-03-04,4:30 PM,401925680,Alabama State,Grambling,False,65.9,76.5,10.6,0.821,Grambling,0.821,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2011,2755
+2027-03-04,5:30 PM,401922009,Maryland,Michigan,False,77.3,84.6,7.3,0.736,Michigan,0.736,2026-12-30 05:20 PM,False,live,Scheduled,,,,,120,130
+2027-03-04,6:00 PM,401905684,Sam Houston,Florida International,False,84.4,80.1,-4.3,0.355,Sam Houston,0.645,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2534,2229
+2027-03-04,6:00 PM,401927741,Memphis,Temple,False,85.7,76.8,-8.9,0.219,Memphis,0.781,2026-12-30 05:20 PM,False,live,Scheduled,,,,,235,218
 2027-03-04,6:30 PM,401905685,Jacksonville State,Western Kentucky,False,69.6,82.5,12.9,0.869,Western Kentucky,0.869,2026-12-30 05:05 PM,False,live,Scheduled,,,,,55,98
-2027-03-04,6:30 PM,401925856,Maryland Eastern Shore,Delaware State,False,56.9,66.3,9.4,0.793,Delaware State,0.793,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2379,2169
-2027-03-04,7:00 PM,401905686,Kennesaw State,Middle Tennessee,False,73.3,72.8,-0.5,0.482,Kennesaw State,0.518,2026-12-30 05:05 PM,False,live,Scheduled,,,,,338,2393
-2027-03-04,7:00 PM,401905687,New Mexico State,Missouri State,False,63.9,59.8,-4.1,0.361,New Mexico State,0.639,2026-12-29 11:50 PM,False,live,Scheduled,,,,,166,2623
-2027-03-04,7:00 PM,401925701,Alcorn State,Arkansas-Pine Bluff,False,84.1,79.8,-4.3,0.355,Alcorn State,0.645,2026-12-30 03:05 PM,False,live,Scheduled,,,,,2016,2029
-2027-03-04,7:00 PM,401925770,Morgan State,Coppin State,False,64.0,73.2,9.2,0.789,Coppin State,0.789,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2415,2154
+2027-03-04,6:30 PM,401925856,Maryland Eastern Shore,Delaware State,False,56.9,66.3,9.4,0.792,Delaware State,0.792,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2379,2169
+2027-03-04,7:00 PM,401905686,Kennesaw State,Middle Tennessee,False,73.3,72.8,-0.5,0.483,Kennesaw State,0.517,2026-12-30 05:20 PM,False,live,Scheduled,,,,,338,2393
+2027-03-04,7:00 PM,401905687,New Mexico State,Missouri State,False,63.9,59.8,-4.1,0.362,New Mexico State,0.638,2026-12-30 05:20 PM,False,live,Scheduled,,,,,166,2623
+2027-03-04,7:00 PM,401925701,Alcorn State,Arkansas-Pine Bluff,False,84.1,79.8,-4.2,0.356,Alcorn State,0.644,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2016,2029
+2027-03-04,7:00 PM,401925770,Morgan State,Coppin State,False,63.9,73.2,9.2,0.789,Coppin State,0.789,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2415,2154
 2027-03-04,7:00 PM,401925913,Norfolk State,Howard,False,65.7,76.9,11.1,0.834,Howard,0.834,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2450,47
-2027-03-04,7:30 PM,401922010,Ohio State,Minnesota,False,72.0,75.6,3.7,0.625,Minnesota,0.625,2026-12-30 05:05 PM,False,live,Scheduled,,,,,194,135
-2027-03-04,8:00 PM,401917496,Sacramento State,UC Santa Barbara,False,61.9,79.0,17.1,0.931,UC Santa Barbara,0.931,2026-12-30 02:50 PM,False,live,Scheduled,,,,,16,2540
-2027-03-04,8:00 PM,401927739,UTSA,UAB,False,75.6,82.4,6.9,0.724,UAB,0.724,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2636,5
-2027-03-04,8:00 PM,401927740,Florida Atlantic,South Florida,False,80.8,90.7,9.9,0.806,South Florida,0.806,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2226,58
-2027-03-04,8:30 PM,401917498,UC San Diego,Cal State Bakersfield,False,74.1,86.4,12.3,0.857,Cal State Bakersfield,0.857,2026-12-30 05:05 PM,False,live,Scheduled,,,,,28,2934
-2027-03-04,9:00 PM,401917494,Utah Valley,Cal Poly,False,78.8,81.3,2.5,0.586,Cal Poly,0.586,2026-12-30 03:05 PM,False,live,Scheduled,,,,,3084,13
-2027-03-04,9:00 PM,401917495,UC Riverside,Long Beach State,False,72.9,75.3,2.3,0.58,Long Beach State,0.58,2026-12-30 05:05 PM,False,live,Scheduled,,,,,27,299
-2027-03-04,9:00 PM,401917497,California Baptist,Cal State Fullerton,False,71.8,89.1,17.3,0.933,Cal State Fullerton,0.933,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2856,2239
-2027-03-04,9:00 PM,401917499,UC Irvine,Cal State Northridge,False,84.2,76.3,-7.9,0.245,UC Irvine,0.755,2026-12-30 05:05 PM,False,live,Scheduled,,,,,300,2463
+2027-03-04,7:30 PM,401922010,Ohio State,Minnesota,False,72.0,75.6,3.6,0.623,Minnesota,0.623,2026-12-30 05:20 PM,False,live,Scheduled,,,,,194,135
+2027-03-04,8:00 PM,401917496,Sacramento State,UC Santa Barbara,False,61.9,79.0,17.1,0.932,UC Santa Barbara,0.932,2026-12-30 05:20 PM,False,live,Scheduled,,,,,16,2540
+2027-03-04,8:00 PM,401927739,UTSA,UAB,False,75.6,82.4,6.9,0.725,UAB,0.725,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2636,5
+2027-03-04,8:00 PM,401927740,Florida Atlantic,South Florida,False,80.7,90.7,10.0,0.807,South Florida,0.807,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2226,58
+2027-03-04,8:30 PM,401917498,UC San Diego,Cal State Bakersfield,False,74.1,86.4,12.3,0.858,Cal State Bakersfield,0.858,2026-12-30 05:20 PM,False,live,Scheduled,,,,,28,2934
+2027-03-04,9:00 PM,401917494,Utah Valley,Cal Poly,False,78.8,81.3,2.5,0.587,Cal Poly,0.587,2026-12-30 05:20 PM,False,live,Scheduled,,,,,3084,13
+2027-03-04,9:00 PM,401917495,UC Riverside,Long Beach State,False,72.9,75.4,2.4,0.584,Long Beach State,0.584,2026-12-30 05:20 PM,False,live,Scheduled,,,,,27,299
+2027-03-04,9:00 PM,401917497,California Baptist,Cal State Fullerton,False,71.8,89.1,17.3,0.934,Cal State Fullerton,0.934,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2856,2239
+2027-03-04,9:00 PM,401917499,UC Irvine,Cal State Northridge,False,84.2,76.3,-7.9,0.246,UC Irvine,0.754,2026-12-30 05:20 PM,False,live,Scheduled,,,,,300,2463
