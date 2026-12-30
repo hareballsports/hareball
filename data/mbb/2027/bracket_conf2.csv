@@ -1,15 +1,15 @@
 game,round,top_seed,top_team,bottom_seed,bottom_team
-G1,First round,12,North Carolina,13,Stanford
-G2,First round,10,Wake Forest,15,Georgia Tech
-G3,First round,11,California,14,Boston College
-G4,Second round,8,SMU,9,Notre Dame
-G5,Second round,,Winner of G1,5,Pittsburgh
-G6,Second round,,Winner of G2,7,Virginia Tech
-G7,Second round,,Winner of G3,6,Louisville
+G1,First round,12,North Carolina,13,Boston College
+G2,First round,10,Wake Forest,15,NC State
+G3,First round,11,California,14,Georgia Tech
+G4,Second round,8,Virginia Tech,9,SMU
+G5,Second round,,Winner of G1,5,Duke
+G6,Second round,,Winner of G2,7,Louisville
+G7,Second round,,Winner of G3,6,Pittsburgh
 G8,Quarterfinals,1,Virginia,,Winner of G4
-G9,Quarterfinals,4,Duke,,Winner of G5
+G9,Quarterfinals,4,Florida State,,Winner of G5
 G10,Quarterfinals,2,Miami,,Winner of G6
-G11,Quarterfinals,3,Florida State,,Winner of G7
+G11,Quarterfinals,3,Notre Dame,,Winner of G7
 G12,Semifinals,,Winner of G8,,Winner of G9
 G13,Semifinals,,Winner of G10,,Winner of G11
 Final,Championship,,Winner of G12,,Winner of G13
