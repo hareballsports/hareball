@@ -1,10 +1,10 @@
 game,round,top_seed,top_team,bottom_seed,bottom_team
-G1,First round,8,Navy,9,Holy Cross
-G2,First round,7,Bucknell,10,Loyola Maryland
+G1,First round,8,Lafayette,9,Loyola Maryland
+G2,First round,7,Bucknell,10,Holy Cross
 G3,Quarterfinals,1,Boston University,,Winner of G1
-G4,Quarterfinals,4,American University,5,Lafayette
+G4,Quarterfinals,4,Colgate,5,American University
 G5,Quarterfinals,2,Army,,Winner of G2
-G6,Quarterfinals,3,Colgate,6,Lehigh
+G6,Quarterfinals,3,Navy,6,Lehigh
 G7,Semifinals,,Winner of G3,,Winner of G4
 G8,Semifinals,,Winner of G5,,Winner of G6
 Final,Championship,,Winner of G7,,Winner of G8
