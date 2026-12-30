@@ -1,15 +1,15 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-26,10:00 PM,401911371,San José State,Grand Canyon,False,72.8,87.6,14.8,0.901,Grand Canyon,0.901,2026-12-29 09:05 PM,False,live,Scheduled,,,,,23,2253
+2027-02-26,10:00 PM,401911371,San José State,Grand Canyon,False,72.8,87.6,14.8,0.902,Grand Canyon,0.902,2026-12-29 10:05 PM,False,live,Scheduled,,,,,23,2253
 2027-02-26,11:00 PM,401902427,Auburn,Kentucky,False,74.2,73.3,-0.8,0.472,Auburn,0.528,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2,96
-2027-02-26,11:00 PM,401902430,Tennessee,Texas,False,67.8,75.9,8.1,0.761,Texas,0.761,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2633,251
-2027-02-26,11:00 PM,401917666,San Diego,Denver,False,71.7,66.6,-5.1,0.329,San Diego,0.671,2026-12-29 09:35 PM,False,live,Scheduled,,,,,301,2172
+2027-02-26,11:00 PM,401902430,Tennessee,Texas,False,67.8,76.0,8.2,0.761,Texas,0.761,2026-12-29 10:05 PM,False,live,Scheduled,,,,,2633,251
+2027-02-26,11:00 PM,401917666,San Diego,Denver,False,71.7,66.5,-5.1,0.327,San Diego,0.673,2026-12-29 10:05 PM,False,live,Scheduled,,,,,301,2172
 2027-02-26,11:00 PM,401918231,Boston College,Stanford,False,61.7,63.9,2.2,0.576,Stanford,0.576,2026-12-29 09:35 PM,False,live,Scheduled,,,,,103,24
 2027-02-26,11:00 PM,401918233,Pittsburgh,Miami,False,72.7,79.1,6.4,0.712,Miami,0.712,2026-12-29 09:21 PM,False,live,Scheduled,,,,,221,2390
-2027-02-26,11:00 PM,401922752,Cincinnati,Texas Tech,False,63.1,66.8,3.7,0.625,Texas Tech,0.625,2026-12-29 09:21 PM,False,live,Scheduled,,,,,2132,2641
+2027-02-26,11:00 PM,401922752,Cincinnati,Texas Tech,False,63.1,66.7,3.7,0.625,Texas Tech,0.625,2026-12-29 10:05 PM,False,live,Scheduled,,,,,2132,2641
 2027-02-26,11:00 PM,401925658,Alabama A&M,Alabama State,False,68.7,68.7,-0.1,0.498,Alabama A&M,0.502,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2010,2011
-2027-02-26,11:00 PM,401925727,Southern,Bethune-Cookman,False,74.4,86.0,11.6,0.843,Bethune-Cookman,0.843,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2582,2065
+2027-02-26,11:00 PM,401925727,Southern,Bethune-Cookman,False,74.5,86.1,11.6,0.844,Bethune-Cookman,0.844,2026-12-29 10:05 PM,False,live,Scheduled,,,,,2582,2065
 2027-02-26,11:00 PM,401925749,Arkansas-Pine Bluff,Mississippi Valley State,False,66.7,79.1,12.4,0.859,Mississippi Valley State,0.859,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2029,2400
-2027-02-26,11:00 PM,401925854,Maryland Eastern Shore,South Carolina State,False,56.2,67.4,11.2,0.834,South Carolina State,0.834,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2379,2569
+2027-02-26,11:00 PM,401925854,Maryland Eastern Shore,South Carolina State,False,56.2,67.4,11.2,0.835,South Carolina State,0.835,2026-12-29 10:05 PM,False,live,Scheduled,,,,,2379,2569
 2027-02-26,11:00 PM,401928857,Morgan State,Howard,False,63.7,81.6,17.9,0.94,Howard,0.94,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2415,47
 2027-02-26,11:00 PM,401929423,Grambling,Florida A&M,False,79.7,64.6,-15.1,0.094,Grambling,0.906,2026-12-29 09:05 PM,False,live,Scheduled,,,,,2755,50
 2027-02-26,5:30 PM,401912062,James Madison,App State,False,66.9,67.0,0.1,0.504,App State,0.504,2026-12-29 09:35 PM,False,live,Scheduled,,,,,256,2026
@@ -25,10 +25,10 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-26,6:00 PM,401924855,Niagara,Rider,False,76.0,74.3,-1.7,0.442,Niagara,0.558,2026-12-29 09:21 PM,False,live,Scheduled,,,,,315,2520
 2027-02-26,6:00 PM,401924869,Quinnipiac,Saint Peter's,False,62.6,62.6,0.0,0.501,Saint Peter's,0.501,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2514,2612
 2027-02-26,6:00 PM,401927314,VCU,George Mason,False,71.1,69.7,-1.4,0.452,VCU,0.548,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2670,2244
-2027-02-26,6:30 PM,401912066,Louisiana,UL Monroe,False,63.5,62.8,-0.7,0.476,Louisiana,0.524,2026-12-29 09:35 PM,False,live,Scheduled,,,,,309,2433
+2027-02-26,6:30 PM,401912066,Louisiana,UL Monroe,False,63.5,62.8,-0.7,0.477,Louisiana,0.523,2026-12-29 10:05 PM,False,live,Scheduled,,,,,309,2433
 2027-02-26,7:00 PM,401912063,Georgia State,Georgia Southern,False,80.6,75.0,-5.7,0.311,Georgia State,0.689,2026-12-29 09:21 PM,False,live,Scheduled,,,,,2247,290
-2027-02-26,7:00 PM,401921997,Michigan,Michigan State,False,78.8,87.6,8.7,0.776,Michigan State,0.776,2026-12-29 09:21 PM,False,live,Scheduled,,,,,130,127
+2027-02-26,7:00 PM,401921997,Michigan,Michigan State,False,78.9,87.6,8.7,0.776,Michigan State,0.776,2026-12-29 10:05 PM,False,live,Scheduled,,,,,130,127
 2027-02-26,7:30 PM,401912067,Louisiana Tech,Arkansas State,False,71.9,75.5,3.6,0.623,Arkansas State,0.623,2026-12-29 09:21 PM,False,live,Scheduled,,,,,2348,2032
-2027-02-26,8:00 PM,401912065,Troy,Marshall,False,67.1,79.8,12.7,0.865,Marshall,0.865,2026-12-29 09:35 PM,False,live,Scheduled,,,,,2653,276
-2027-02-26,8:00 PM,401912068,South Alabama,Southern Miss,False,72.9,74.7,1.8,0.563,Southern Miss,0.563,2026-12-29 09:21 PM,False,live,Scheduled,,,,,6,2572
+2027-02-26,8:00 PM,401912065,Troy,Marshall,False,67.1,79.9,12.7,0.866,Marshall,0.866,2026-12-29 10:05 PM,False,live,Scheduled,,,,,2653,276
+2027-02-26,8:00 PM,401912068,South Alabama,Southern Miss,False,72.9,74.7,1.8,0.564,Southern Miss,0.564,2026-12-29 10:05 PM,False,live,Scheduled,,,,,6,2572
 2027-02-26,8:00 PM,401920664,Villanova,Marquette,False,60.6,71.4,10.7,0.824,Marquette,0.824,2026-12-29 09:35 PM,False,live,Scheduled,,,,,222,269
