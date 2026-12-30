@@ -22,7 +22,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-29,6:00 PM,401922524,Northern Iowa,Belmont,False,69.4,76.4,7.0,0.73,Belmont,0.73,2026-12-29 03:05 PM,True,live,Final,69,58,False,-18.0,2460,2057
 2026-12-29,6:00 PM,401924767,Siena,Fairfield,False,89.7,85.1,-4.7,0.343,Siena,0.657,2026-12-29 03:05 PM,True,live,Final,79,72,True,-2.3,2561,2217
 2026-12-29,6:00 PM,401924864,Quinnipiac,Rider,False,75.1,72.8,-2.3,0.422,Quinnipiac,0.578,2026-12-29 03:05 PM,True,live,Final,70,61,True,-6.7,2514,2520
-2026-12-29,6:00 PM,401928839,Fairleigh Dickinson,Villanova,False,61.7,77.7,16.1,0.919,Villanova,0.919,2026-12-29 03:05 PM,True,live,Final,59,76,True,0.9,161,222
+2026-12-29,6:00 PM,401928839,Fairleigh Dickinson,Villanova,False,61.7,77.7,16.1,0.919,Villanova,0.919,2026-12-29 03:05 PM,True,live,Final,59,78,True,2.9,161,222
 2026-12-29,6:30 PM,401921196,Iona,Merrimack,False,58.5,61.6,3.1,0.606,Merrimack,0.606,2026-12-29 03:05 PM,True,live,Final,61,64,True,-0.1,314,2771
 2026-12-29,6:30 PM,401925082,Northwestern State,Stephen F. Austin,False,66.6,70.6,4.0,0.637,Stephen F. Austin,0.637,2026-12-29 03:05 PM,True,live,Final,74,73,False,-5.0,2466,2617
 2026-12-29,7:00 PM,401906875,East Texas A&M,Texas,False,62.8,92.3,29.5,0.995,Texas,0.995,2026-12-29 03:05 PM,True,live,Final,66,97,True,1.5,2837,251
@@ -40,8 +40,8 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-29,7:00 PM,401922522,Illinois State,Evansville,False,75.7,71.5,-4.3,0.356,Illinois State,0.644,2026-12-29 06:05 PM,True,live,Final,82,59,True,-18.7,2287,339
 2026-12-29,7:00 PM,401922523,UIC,Murray State,False,66.8,81.4,14.6,0.899,Murray State,0.899,2026-12-29 03:05 PM,True,live,Final,64,102,True,23.4,82,93
 2026-12-29,7:00 PM,401925111,UT Rio Grande Valley,Arkansas,False,61.4,78.2,16.8,0.928,Arkansas,0.928,2026-12-29 05:06 AM,True,live,Final,67,84,True,0.2,292,8
-2026-12-29,7:30 PM,401920731,South Dakota,Iowa,False,60.2,78.2,18.0,0.941,Iowa,0.941,2026-12-29 07:05 PM,True,live,In Progress,,,,,233,2294
-2026-12-29,7:30 PM,401920805,Morgan State,Auburn,False,55.2,92.7,37.5,0.999,Auburn,0.999,2026-12-29 07:20 PM,True,live,In Progress,,,,,2415,2
+2026-12-29,7:30 PM,401920731,South Dakota,Iowa,False,60.2,78.2,18.0,0.941,Iowa,0.941,2026-12-29 07:05 PM,True,live,Final,45,72,True,9.0,233,2294
+2026-12-29,7:30 PM,401920805,Morgan State,Auburn,False,55.2,92.7,37.5,0.999,Auburn,0.999,2026-12-29 07:20 PM,True,live,Final,56,109,True,15.5,2415,2
 2026-12-29,8:00 PM,401917592,Pacific,Utah State,False,65.2,85.2,20.0,0.959,Utah State,0.959,2026-12-29 07:20 PM,True,live,In Progress,,,,,279,328
 2026-12-29,8:00 PM,401920958,Southern Illinois,Arizona State,False,69.0,81.8,12.8,0.867,Arizona State,0.867,2026-12-28 09:43 PM,True,live,In Progress,,,,,79,9
 2026-12-29,8:00 PM,401922525,Valparaiso,Bradley,False,71.4,62.8,-8.5,0.229,Valparaiso,0.771,2026-12-29 07:35 PM,True,live,In Progress,,,,,2674,71
