@@ -1,8 +1,8 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-16,10:00 PM,401917653,Santa Clara,Seattle U,False,75.1,77.6,2.5,0.585,Seattle U,0.585,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2541,2547
-2027-02-16,10:00 PM,401924904,New Mexico,Wyoming,False,73.7,72.7,-1.0,0.464,New Mexico,0.536,2026-12-29 08:20 PM,False,live,Scheduled,,,,,167,2751
-2027-02-16,10:59 PM,401911433,San José State,Hawai'i,False,72.2,72.8,0.7,0.523,Hawai'i,0.523,2026-12-29 08:20 PM,False,live,Scheduled,,,,,23,62
-2027-02-16,11:00 PM,401917654,Denver,Portland,False,70.9,72.1,1.2,0.542,Portland,0.542,2026-12-29 08:05 PM,False,live,Scheduled,,,,,2172,2501
+2027-02-16,10:00 PM,401917653,Santa Clara,Seattle U,False,75.1,77.5,2.4,0.584,Seattle U,0.584,2026-12-29 08:51 PM,False,live,Scheduled,,,,,2541,2547
+2027-02-16,10:00 PM,401924904,New Mexico,Wyoming,False,73.7,72.7,-1.1,0.464,New Mexico,0.536,2026-12-29 08:51 PM,False,live,Scheduled,,,,,167,2751
+2027-02-16,10:59 PM,401911433,San José State,Hawai'i,False,72.1,72.8,0.7,0.524,Hawai'i,0.524,2026-12-29 08:51 PM,False,live,Scheduled,,,,,23,62
+2027-02-16,11:00 PM,401917654,Denver,Portland,False,70.9,72.1,1.2,0.543,Portland,0.543,2026-12-29 08:51 PM,False,live,Scheduled,,,,,2172,2501
 2027-02-16,5:30 PM,401911143,Ohio,Eastern Michigan,False,72.8,73.5,0.8,0.527,Eastern Michigan,0.527,2026-12-29 08:20 PM,False,live,Scheduled,,,,,195,2199
 2027-02-16,5:30 PM,401911146,Central Michigan,Buffalo,False,70.2,77.4,7.2,0.733,Buffalo,0.733,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2117,2084
 2027-02-16,6:00 PM,401902401,Kentucky,Georgia,False,74.3,75.4,1.1,0.54,Georgia,0.54,2026-12-29 08:20 PM,False,live,Scheduled,,,,,96,61
@@ -11,7 +11,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-16,6:00 PM,401911142,Western Michigan,Kent State,False,68.1,68.7,0.6,0.521,Kent State,0.521,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2711,2309
 2027-02-16,6:00 PM,401911144,Akron,Bowling Green,False,77.8,74.7,-3.1,0.395,Akron,0.605,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2006,189
 2027-02-16,6:00 PM,401911145,Massachusetts,Ball State,False,69.3,63.3,-6.0,0.301,Massachusetts,0.699,2026-12-29 08:20 PM,False,live,Scheduled,,,,,113,2050
-2027-02-16,6:00 PM,401918206,SMU,Boston College,False,72.0,70.4,-1.6,0.444,SMU,0.556,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2567,103
+2027-02-16,6:00 PM,401918206,SMU,Boston College,False,71.9,70.4,-1.6,0.445,SMU,0.555,2026-12-29 08:51 PM,False,live,Scheduled,,,,,2567,103
 2027-02-16,6:00 PM,401918207,Florida State,Duke,False,72.7,85.6,12.9,0.87,Duke,0.87,2026-12-29 08:20 PM,False,live,Scheduled,,,,,52,150
 2027-02-16,6:00 PM,401918208,Clemson,Georgia Tech,False,75.0,71.8,-3.2,0.391,Clemson,0.609,2026-12-29 08:05 PM,False,live,Scheduled,,,,,228,59
 2027-02-16,6:00 PM,401921795,Purdue,Indiana,False,68.8,79.4,10.6,0.821,Indiana,0.821,2026-12-29 08:05 PM,False,live,Scheduled,,,,,2509,84
@@ -22,15 +22,15 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-16,6:00 PM,401927299,Loyola Chicago,Saint Joseph's,False,65.2,65.6,0.4,0.514,Saint Joseph's,0.514,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2350,2603
 2027-02-16,6:00 PM,401927300,VCU,Fordham,False,77.7,74.3,-3.3,0.386,VCU,0.614,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2670,2230
 2027-02-16,7:00 PM,401911544,UNLV,UTEP,False,76.8,75.2,-1.6,0.446,UNLV,0.554,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2439,2638
-2027-02-16,7:00 PM,401921977,Michigan,Minnesota,False,76.0,81.1,5.1,0.67,Minnesota,0.67,2026-12-29 08:20 PM,False,live,Scheduled,,,,,130,135
-2027-02-16,7:00 PM,401922730,Cincinnati,Iowa State,False,64.7,68.3,3.6,0.622,Iowa State,0.622,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2132,66
+2027-02-16,7:00 PM,401921977,Michigan,Minnesota,False,75.9,81.2,5.3,0.679,Minnesota,0.679,2026-12-29 08:51 PM,False,live,Scheduled,,,,,130,135
+2027-02-16,7:00 PM,401922730,Cincinnati,Iowa State,False,64.7,68.3,3.5,0.621,Iowa State,0.621,2026-12-29 08:51 PM,False,live,Scheduled,,,,,2132,66
 2027-02-16,7:00 PM,401922731,Utah,TCU,False,63.7,82.2,18.5,0.946,TCU,0.946,2026-12-29 08:05 PM,False,live,Scheduled,,,,,254,2628
 2027-02-16,8:00 PM,401902400,Auburn,Arkansas,False,74.3,73.2,-1.1,0.461,Auburn,0.539,2026-12-29 08:20 PM,False,live,Scheduled,,,,,2,8
-2027-02-16,8:00 PM,401902402,Mississippi State,Alabama,False,83.4,87.1,3.7,0.625,Alabama,0.625,2026-12-29 08:05 PM,False,live,Scheduled,,,,,344,333
+2027-02-16,8:00 PM,401902402,Mississippi State,Alabama,False,83.4,87.0,3.6,0.624,Alabama,0.624,2026-12-29 08:51 PM,False,live,Scheduled,,,,,344,333
 2027-02-16,8:00 PM,401920649,Georgetown,DePaul,False,70.5,78.5,8.0,0.756,DePaul,0.756,2026-12-29 08:20 PM,False,live,Scheduled,,,,,46,305
 2027-02-16,8:00 PM,401921975,Northwestern,Illinois,False,70.5,102.6,32.1,0.997,Illinois,0.997,2026-12-29 08:20 PM,False,live,Scheduled,,,,,77,356
-2027-02-16,8:00 PM,401921976,Michigan State,Iowa,False,69.8,70.0,0.2,0.509,Iowa,0.509,2026-12-29 08:20 PM,False,live,Scheduled,,,,,127,2294
-2027-02-16,8:00 PM,401922727,Arizona,Oklahoma State,False,83.5,82.8,-0.8,0.473,Arizona,0.527,2026-12-29 08:20 PM,False,live,Scheduled,,,,,12,197
+2027-02-16,8:00 PM,401921976,Michigan State,Iowa,False,69.8,70.0,0.2,0.508,Iowa,0.508,2026-12-29 08:51 PM,False,live,Scheduled,,,,,127,2294
+2027-02-16,8:00 PM,401922727,Arizona,Oklahoma State,False,83.5,82.8,-0.8,0.474,Arizona,0.526,2026-12-29 08:51 PM,False,live,Scheduled,,,,,12,197
 2027-02-16,8:00 PM,401922728,Arizona State,Kansas State,False,75.7,70.8,-4.9,0.335,Arizona State,0.665,2026-12-29 08:05 PM,False,live,Scheduled,,,,,9,2306
-2027-02-16,9:00 PM,401911407,Grand Canyon,Air Force,False,102.4,82.8,-19.6,0.044,Grand Canyon,0.956,2026-12-29 07:05 PM,False,live,Scheduled,,,,,2253,2005
+2027-02-16,9:00 PM,401911407,Grand Canyon,Air Force,False,102.4,82.7,-19.7,0.043,Grand Canyon,0.957,2026-12-29 08:51 PM,False,live,Scheduled,,,,,2253,2005
 2027-02-16,9:00 PM,401911447,UC Davis,Nevada,False,66.6,83.8,17.2,0.932,Nevada,0.932,2026-12-29 08:20 PM,False,live,Scheduled,,,,,302,2440
