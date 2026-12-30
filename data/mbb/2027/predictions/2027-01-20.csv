@@ -2,14 +2,14 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-20,10:00 PM,401911483,San José State,New Mexico,False,71.8,84.6,12.8,0.868,New Mexico,0.868,2026-12-29 11:05 PM,False,live,Scheduled,,,,,23,167
 2027-01-20,10:00 PM,401917621,Pacific,Saint Mary's,False,68.6,81.6,13.0,0.871,Saint Mary's,0.871,2026-12-30 01:05 PM,False,live,Scheduled,,,,,279,2608
 2027-01-20,11:00 AM,401919748,Wagner,Chicago State,False,61.6,64.3,2.7,0.592,Chicago State,0.592,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2681,2130
-2027-01-20,11:00 PM,401922556,Evansville,Bradley,False,69.2,65.4,-3.9,0.369,Evansville,0.631,2026-12-29 11:50 PM,False,live,Scheduled,,,,,339,71
+2027-01-20,11:00 PM,401922556,Evansville,Bradley,False,69.2,65.4,-3.9,0.368,Evansville,0.632,2026-12-30 02:05 PM,False,live,Scheduled,,,,,339,71
 2027-01-20,11:00 PM,401922558,Murray State,Northern Iowa,False,90.1,72.8,-17.3,0.066,Murray State,0.934,2026-12-29 10:21 PM,False,live,Scheduled,,,,,93,2460
 2027-01-20,4:00 PM,401927668,Tulsa,Florida Atlantic,False,80.8,72.0,-8.8,0.221,Tulsa,0.779,2026-12-29 11:20 PM,False,live,Scheduled,,,,,202,2226
 2027-01-20,5:00 PM,401902349,Alabama,South Carolina,False,82.6,80.8,-1.8,0.439,Alabama,0.561,2026-12-29 11:05 PM,False,live,Scheduled,,,,,333,2579
-2027-01-20,5:00 PM,401911869,VMI,Mercer,False,73.1,79.7,6.5,0.715,Mercer,0.715,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2678,2382
+2027-01-20,5:00 PM,401911869,VMI,Mercer,False,73.2,79.7,6.5,0.715,Mercer,0.715,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2678,2382
 2027-01-20,5:30 PM,401911998,Coastal Carolina,App State,False,62.5,71.2,8.7,0.775,App State,0.775,2026-12-29 11:20 PM,False,live,Scheduled,,,,,324,2026
-2027-01-20,5:30 PM,401919251,IU Indianapolis,Youngstown State,False,78.0,79.7,1.7,0.56,Youngstown State,0.56,2026-12-29 11:05 PM,False,live,Scheduled,,,,,85,2754
-2027-01-20,5:30 PM,401921930,Purdue,Penn State,False,73.4,69.2,-4.2,0.357,Purdue,0.643,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2509,213
+2027-01-20,5:30 PM,401919251,IU Indianapolis,Youngstown State,False,78.0,79.7,1.7,0.559,Youngstown State,0.559,2026-12-30 02:05 PM,False,live,Scheduled,,,,,85,2754
+2027-01-20,5:30 PM,401921930,Purdue,Penn State,False,73.4,69.2,-4.2,0.358,Purdue,0.642,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2509,213
 2027-01-20,5:30 PM,401924056,High Point,Winthrop,False,94.1,77.8,-16.3,0.078,High Point,0.922,2026-12-29 11:35 PM,False,live,Scheduled,,,,,2272,2737
 2027-01-20,6:00 PM,401902348,Texas A&M,Florida,False,82.3,88.5,6.1,0.703,Florida,0.703,2026-12-29 11:35 PM,False,live,Scheduled,,,,,245,57
 2027-01-20,6:00 PM,401911999,Georgia Southern,Georgia State,False,72.6,83.0,10.4,0.816,Georgia State,0.816,2026-12-29 11:05 PM,False,live,Scheduled,,,,,290,2247
@@ -25,9 +25,9 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-20,6:00 PM,401921294,Holy Cross,Bucknell,False,65.3,72.2,6.9,0.726,Bucknell,0.726,2026-12-30 01:05 PM,False,live,Scheduled,,,,,107,2083
 2027-01-20,6:00 PM,401924055,Gardner-Webb,Longwood,False,73.5,80.7,7.2,0.735,Longwood,0.735,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2241,2344
 2027-01-20,6:00 PM,401924057,UNC Asheville,Radford,False,65.2,72.8,7.6,0.747,Radford,0.747,2026-12-29 11:20 PM,False,live,Scheduled,,,,,2427,2515
-2027-01-20,6:00 PM,401924058,South Carolina Upstate,Presbyterian,False,67.8,78.8,11.0,0.831,Presbyterian,0.831,2026-12-29 11:35 PM,False,live,Scheduled,,,,,2908,2506
+2027-01-20,6:00 PM,401924058,South Carolina Upstate,Presbyterian,False,67.7,78.7,11.0,0.831,Presbyterian,0.831,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2908,2506
 2027-01-20,6:00 PM,401924937,Army,Lehigh,False,66.9,72.1,5.3,0.677,Lehigh,0.677,2026-12-29 11:50 PM,False,live,Scheduled,,,,,349,2329
-2027-01-20,6:00 PM,401927249,Duquesne,Richmond,False,71.4,78.6,7.3,0.737,Richmond,0.737,2026-12-29 11:35 PM,False,live,Scheduled,,,,,2184,257
+2027-01-20,6:00 PM,401927249,Duquesne,Richmond,False,71.3,78.6,7.3,0.737,Richmond,0.737,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2184,257
 2027-01-20,6:00 PM,401927250,Fordham,Davidson,False,65.7,72.9,7.2,0.734,Davidson,0.734,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2230,2166
 2027-01-20,6:00 PM,401927251,Saint Louis,La Salle,False,87.4,75.4,-11.9,0.15,Saint Louis,0.85,2026-12-29 11:05 PM,False,live,Scheduled,,,,,139,2325
 2027-01-20,6:00 PM,401927669,Wichita State,North Texas,False,75.2,67.2,-7.9,0.245,Wichita State,0.755,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2724,249

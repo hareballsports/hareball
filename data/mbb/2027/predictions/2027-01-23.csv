@@ -13,7 +13,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-23,11:00 PM,401927778,Gonzaga,Oregon State,False,87.3,81.5,-5.7,0.31,Gonzaga,0.69,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2250,204
 2027-01-23,11:30 AM,401927255,George Washington,St. Bonaventure,False,73.9,68.2,-5.7,0.309,George Washington,0.691,2026-12-29 11:20 PM,False,live,Scheduled,,,,,45,179
 2027-01-23,12:00 PM,401902352,South Carolina,Mississippi State,False,69.9,75.2,5.2,0.675,Mississippi State,0.675,2026-12-29 10:21 PM,False,live,Scheduled,,,,,2579,344
-2027-01-23,12:00 PM,401911874,Samford,The Citadel,False,71.8,68.5,-3.3,0.386,Samford,0.614,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2535,2643
+2027-01-23,12:00 PM,401911874,Samford,The Citadel,False,71.9,68.5,-3.3,0.386,Samford,0.614,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2535,2643
 2027-01-23,12:00 PM,401913296,UMass Lowell,UMBC,False,71.0,65.8,-5.1,0.328,UMass Lowell,0.672,2026-12-29 10:21 PM,False,live,Scheduled,,,,,2349,2378
 2027-01-23,12:00 PM,401919258,IU Indianapolis,Robert Morris,False,75.4,67.5,-7.9,0.247,IU Indianapolis,0.753,2026-12-30 01:05 PM,False,live,Scheduled,,,,,85,2523
 2027-01-23,12:00 PM,401919722,Fairleigh Dickinson,Central Connecticut,False,66.4,61.4,-5.0,0.332,Fairleigh Dickinson,0.668,2026-12-29 11:50 PM,False,live,Scheduled,,,,,161,2115
@@ -69,12 +69,12 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-23,2:30 PM,401902351,Auburn,LSU,False,75.8,81.9,6.2,0.705,LSU,0.705,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2,99
 2027-01-23,2:30 PM,401911108,Ball State,Eastern Michigan,False,57.0,66.5,9.5,0.796,Eastern Michigan,0.796,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2050,2199
 2027-01-23,2:30 PM,401911581,SIU Edwardsville,Morehead State,False,65.1,66.3,1.2,0.542,Morehead State,0.542,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2565,2413
-2027-01-23,2:30 PM,401912008,Louisiana Tech,UL Monroe,False,67.1,61.4,-5.7,0.31,Louisiana Tech,0.69,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2348,2433
+2027-01-23,2:30 PM,401912008,Louisiana Tech,UL Monroe,False,67.1,61.4,-5.7,0.309,Louisiana Tech,0.691,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2348,2433
 2027-01-23,2:30 PM,401921047,Bethune-Cookman,Jackson State,False,75.2,68.2,-7.0,0.272,Bethune-Cookman,0.728,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2065,2296
 2027-01-23,2:30 PM,401925848,South Carolina State,Maryland Eastern Shore,False,65.1,58.5,-6.6,0.282,South Carolina State,0.718,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2569,2379
-2027-01-23,3:00 PM,401902353,Florida,Georgia,False,78.5,74.1,-4.3,0.353,Florida,0.647,2026-12-29 11:05 PM,False,live,Scheduled,,,,,57,61
+2027-01-23,3:00 PM,401902353,Florida,Georgia,False,78.5,74.1,-4.4,0.353,Florida,0.647,2026-12-30 02:05 PM,False,live,Scheduled,,,,,57,61
 2027-01-23,3:00 PM,401905257,Stony Brook,Northeastern,False,74.0,73.6,-0.4,0.485,Stony Brook,0.515,2026-12-29 11:20 PM,False,live,Scheduled,,,,,2619,111
-2027-01-23,3:00 PM,401905260,Elon,Charleston,False,79.1,82.1,3.1,0.605,Charleston,0.605,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2210,232
+2027-01-23,3:00 PM,401905260,Elon,Charleston,False,79.1,82.1,3.0,0.604,Charleston,0.604,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2210,232
 2027-01-23,3:00 PM,401905262,UNC Wilmington,Hofstra,False,75.5,68.1,-7.4,0.261,UNC Wilmington,0.739,2026-12-30 01:05 PM,False,live,Scheduled,,,,,350,2275
 2027-01-23,3:00 PM,401905638,Sam Houston,New Mexico State,False,72.7,67.8,-4.9,0.336,Sam Houston,0.664,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2534,166
 2027-01-23,3:00 PM,401913297,Vermont,NJIT,False,73.8,68.1,-5.7,0.309,Vermont,0.691,2026-12-30 01:05 PM,False,live,Scheduled,,,,,261,2885
@@ -88,7 +88,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-23,3:30 PM,401911405,Grand Canyon,New Mexico,False,79.4,80.4,1.0,0.535,New Mexico,0.535,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2253,167
 2027-01-23,3:30 PM,401911553,UT Martin,Eastern Illinois,False,75.7,66.2,-9.6,0.203,UT Martin,0.797,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2630,2197
 2027-01-23,3:30 PM,401911702,Tennessee State,Southeast Missouri State,False,82.1,70.6,-11.5,0.159,Tennessee State,0.841,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2634,2546
-2027-01-23,3:30 PM,401911878,Western Carolina,Chattanooga,False,72.7,75.5,2.8,0.595,Chattanooga,0.595,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2717,236
+2027-01-23,3:30 PM,401911878,Western Carolina,Chattanooga,False,72.4,75.3,2.9,0.599,Chattanooga,0.599,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2717,236
 2027-01-23,3:30 PM,401918150,Georgia Tech,SMU,False,72.8,88.8,16.0,0.917,SMU,0.917,2026-12-29 11:35 PM,False,live,Scheduled,,,,,59,2567
 2027-01-23,3:30 PM,401919259,Purdue Fort Wayne,Youngstown State,False,68.0,78.2,10.2,0.813,Youngstown State,0.813,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2870,2754
 2027-01-23,3:30 PM,401919335,Western Illinois,Southern Indiana,False,63.6,67.4,3.7,0.627,Southern Indiana,0.627,2026-12-29 10:21 PM,False,live,Scheduled,,,,,2710,88
@@ -118,7 +118,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-23,5:00 PM,401920994,East Texas A&M,LSU New Orleans,False,76.1,76.9,0.8,0.529,LSU New Orleans,0.529,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2837,2443
 2027-01-23,5:45 PM,401927777,Washington State,Utah State,False,66.5,87.8,21.3,0.968,Utah State,0.968,2026-12-29 10:21 PM,False,live,Scheduled,,,,,265,328
 2027-01-23,6:00 PM,401905635,Florida International,Western Kentucky,False,77.1,89.2,12.1,0.854,Western Kentucky,0.854,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2229,98
-2027-01-23,6:00 PM,401912007,Arkansas State,Old Dominion,False,75.9,80.5,4.6,0.655,Old Dominion,0.655,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2032,295
+2027-01-23,6:00 PM,401912007,Arkansas State,Old Dominion,False,75.9,80.5,4.6,0.654,Old Dominion,0.654,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2032,295
 2027-01-23,6:00 PM,401917624,Pepperdine,San Francisco,False,68.2,71.8,3.6,0.624,San Francisco,0.624,2026-12-29 11:35 PM,False,live,Scheduled,,,,,2492,2539
 2027-01-23,6:00 PM,401917625,Pacific,Santa Clara,False,68.4,78.6,10.3,0.814,Santa Clara,0.814,2026-12-29 11:50 PM,False,live,Scheduled,,,,,279,2541
 2027-01-23,6:00 PM,401918151,Boston College,Pittsburgh,False,66.0,73.9,7.9,0.755,Pittsburgh,0.755,2026-12-29 10:21 PM,False,live,Scheduled,,,,,103,221
@@ -127,7 +127,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-23,7:00 PM,401902357,Missouri,Vanderbilt,False,69.2,82.2,13.0,0.872,Vanderbilt,0.872,2026-12-30 01:05 PM,False,live,Scheduled,,,,,142,238
 2027-01-23,7:00 PM,401905417,Bellarmine,Lipscomb,False,78.1,75.5,-2.6,0.41,Bellarmine,0.59,2026-12-29 11:05 PM,False,live,Scheduled,,,,,91,288
 2027-01-23,7:00 PM,401905717,St. Thomas,Kansas City,False,78.2,75.5,-2.7,0.407,St. Thomas,0.593,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2900,140
-2027-01-23,7:00 PM,401905718,Omaha,Oral Roberts,False,67.7,75.5,7.8,0.752,Oral Roberts,0.752,2026-12-29 11:20 PM,False,live,Scheduled,,,,,2437,198
+2027-01-23,7:00 PM,401905718,Omaha,Oral Roberts,False,67.7,75.5,7.8,0.751,Oral Roberts,0.751,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2437,198
 2027-01-23,7:00 PM,401905831,Tarleton State,Little Rock,False,77.6,78.4,0.9,0.53,Little Rock,0.53,2026-12-29 10:21 PM,False,live,Scheduled,,,,,2627,2031
 2027-01-23,7:00 PM,401913463,Northern Colorado,Northern Arizona,False,71.7,81.2,9.4,0.794,Northern Arizona,0.794,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2458,2464
 2027-01-23,7:00 PM,401922818,Houston,Arizona State,False,73.6,64.1,-9.5,0.205,Houston,0.795,2026-12-29 11:05 PM,False,live,Scheduled,,,,,248,9

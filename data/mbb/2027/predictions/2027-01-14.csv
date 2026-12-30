@@ -4,7 +4,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-14,5:00 PM,401905410,North Florida,West Florida,False,82.3,76.2,-6.1,0.297,North Florida,0.703,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2454,2697
 2027-01-14,5:00 PM,401913283,UMBC,Bryant,False,63.8,69.4,5.6,0.686,Bryant,0.686,2026-12-29 11:20 PM,False,live,Scheduled,,,,,2378,2803
 2027-01-14,5:00 PM,401913284,Vermont,New Hampshire,False,68.6,67.6,-1.1,0.463,Vermont,0.537,2026-12-30 01:05 PM,False,live,Scheduled,,,,,261,160
-2027-01-14,5:00 PM,401913286,Binghamton,UMass Lowell,False,64.7,71.9,7.2,0.736,UMass Lowell,0.736,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2066,2349
+2027-01-14,5:00 PM,401913286,Binghamton,UMass Lowell,False,64.7,71.9,7.2,0.735,UMass Lowell,0.735,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2066,2349
 2027-01-14,5:30 PM,401905236,Hofstra,Elon,False,64.5,69.6,5.1,0.672,Elon,0.672,2026-12-29 11:20 PM,False,live,Scheduled,,,,,2275,2210
 2027-01-14,5:30 PM,401919240,Northern Kentucky,IU Indianapolis,False,74.9,81.8,6.9,0.725,IU Indianapolis,0.725,2026-12-30 01:05 PM,False,live,Scheduled,,,,,94,85
 2027-01-14,5:30 PM,401927660,South Florida,Temple,False,84.9,81.6,-3.4,0.385,South Florida,0.615,2026-12-29 11:20 PM,False,live,Scheduled,,,,,58,218
@@ -20,7 +20,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-14,6:00 PM,401919239,Northern Illinois,Detroit Mercy,False,82.7,68.5,-14.2,0.108,Northern Illinois,0.892,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2459,2174
 2027-01-14,6:00 PM,401919241,Oakland,Purdue Fort Wayne,False,76.8,74.8,-2.0,0.43,Oakland,0.57,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2473,2870
 2027-01-14,6:00 PM,401919243,Robert Morris,Wright State,False,57.2,78.1,20.9,0.965,Wright State,0.965,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2523,2750
-2027-01-14,6:00 PM,401919720,New Haven,Central Connecticut,False,56.0,58.7,2.7,0.594,Central Connecticut,0.594,2026-12-29 10:21 PM,False,live,Scheduled,,,,,2441,2115
+2027-01-14,6:00 PM,401919720,New Haven,Central Connecticut,False,56.0,58.7,2.7,0.593,Central Connecticut,0.593,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2441,2115
 2027-01-14,6:00 PM,401919770,Le Moyne,Fairleigh Dickinson,False,67.2,73.8,6.6,0.717,Fairleigh Dickinson,0.717,2026-12-29 10:21 PM,False,live,Scheduled,,,,,2330,161
 2027-01-14,6:00 PM,401919837,Mercyhurst,Wagner,False,60.3,60.8,0.5,0.518,Wagner,0.518,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2385,2681
 2027-01-14,6:00 PM,401927658,Wichita State,Memphis,False,81.1,83.6,2.5,0.586,Memphis,0.586,2026-12-29 11:50 PM,False,live,Scheduled,,,,,2724,235
@@ -29,8 +29,8 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-14,6:30 PM,401911989,Arkansas State,Louisiana Tech,False,73.1,74.6,1.4,0.549,Louisiana Tech,0.549,2026-12-30 01:05 PM,False,live,Scheduled,,,,,2032,2348
 2027-01-14,6:30 PM,401911990,South Alabama,UL Monroe,False,68.3,69.7,1.4,0.55,UL Monroe,0.55,2026-12-29 11:50 PM,False,live,Scheduled,,,,,6,2433
 2027-01-14,6:30 PM,401919242,Youngstown State,Green Bay,False,73.4,75.7,2.3,0.58,Green Bay,0.58,2026-12-29 11:05 PM,False,live,Scheduled,,,,,2754,2739
-2027-01-14,7:00 PM,401905408,Stetson,Lipscomb,False,83.3,84.9,1.7,0.558,Lipscomb,0.558,2026-12-30 01:05 PM,False,live,Scheduled,,,,,56,288
-2027-01-14,7:00 PM,401905705,Oral Roberts,North Dakota,False,79.7,75.0,-4.7,0.34,Oral Roberts,0.66,2026-12-29 11:05 PM,False,live,Scheduled,,,,,198,155
+2027-01-14,7:00 PM,401905408,Stetson,Lipscomb,False,83.3,85.0,1.7,0.557,Lipscomb,0.557,2026-12-30 02:05 PM,False,live,Scheduled,,,,,56,288
+2027-01-14,7:00 PM,401905705,Oral Roberts,North Dakota,False,79.7,75.0,-4.8,0.34,Oral Roberts,0.66,2026-12-30 02:05 PM,False,live,Scheduled,,,,,198,155
 2027-01-14,7:00 PM,401905706,Kansas City,North Dakota State,False,80.2,81.2,1.0,0.534,North Dakota State,0.534,2026-12-29 11:50 PM,False,live,Scheduled,,,,,140,2449
 2027-01-14,7:00 PM,401913447,Idaho State,Northern Colorado,False,73.4,76.4,3.0,0.602,Northern Colorado,0.602,2026-12-29 11:50 PM,False,live,Scheduled,,,,,304,2458
 2027-01-14,7:00 PM,401913448,Utah Tech,Northern Arizona,False,76.2,81.9,5.7,0.691,Northern Arizona,0.691,2026-12-29 11:50 PM,False,live,Scheduled,,,,,3101,2464
