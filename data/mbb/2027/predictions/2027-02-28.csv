@@ -1,17 +1,17 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-02-28,11:00 AM,401920668,Xavier,Seton Hall,False,65.4,69.4,4.0,0.637,Seton Hall,0.637,2026-12-29 07:05 PM,False,live,Scheduled,,,,,2752,2550
-2027-02-28,11:00 AM,401927735,South Florida,Memphis,False,82.4,91.0,8.6,0.772,Memphis,0.772,2026-12-29 07:20 PM,False,live,Scheduled,,,,,58,235
-2027-02-28,11:00 PM,401925937,Delaware State,South Carolina State,False,67.0,71.0,4.0,0.638,South Carolina State,0.638,2026-12-29 07:20 PM,False,live,Scheduled,,,,,2169,2569
-2027-02-28,12:00 PM,401921231,Saint Peter's,Iona,False,52.4,61.3,8.9,0.781,Iona,0.781,2026-12-29 07:20 PM,False,live,Scheduled,,,,,2612,314
-2027-02-28,12:30 PM,401921870,Wisconsin,Illinois,False,72.9,96.9,23.9,0.981,Illinois,0.981,2026-12-29 07:05 PM,False,live,Scheduled,,,,,275,356
-2027-02-28,1:00 PM,401920401,Canisius,Rider,False,71.1,76.2,5.1,0.67,Rider,0.67,2026-12-29 07:20 PM,False,live,Scheduled,,,,,2099,2520
-2027-02-28,1:00 PM,401920945,Niagara,Mount St. Mary's,False,73.0,72.8,-0.2,0.493,Niagara,0.507,2026-12-29 07:20 PM,False,live,Scheduled,,,,,315,116
-2027-02-28,1:00 PM,401924778,Sacred Heart,Fairfield,False,73.4,82.1,8.7,0.774,Fairfield,0.774,2026-12-29 07:20 PM,False,live,Scheduled,,,,,2529,2217
-2027-02-28,1:00 PM,401924809,Marist,Siena,False,71.3,86.3,15.0,0.904,Siena,0.904,2026-12-29 07:05 PM,False,live,Scheduled,,,,,2368,2561
-2027-02-28,1:00 PM,401924822,Merrimack,Quinnipiac,False,69.2,64.2,-5.0,0.333,Merrimack,0.667,2026-12-29 07:05 PM,False,live,Scheduled,,,,,2771,2514
-2027-02-28,1:00 PM,401927732,Charlotte,Wichita State,False,73.1,80.1,7.0,0.73,Wichita State,0.73,2026-12-29 07:20 PM,False,live,Scheduled,,,,,2429,2724
-2027-02-28,1:00 PM,401927734,Florida Atlantic,Rice,False,78.0,82.8,4.9,0.663,Rice,0.663,2026-12-29 07:20 PM,False,live,Scheduled,,,,,2226,242
-2027-02-28,2:45 PM,401921798,Ohio State,Indiana,False,74.6,86.1,11.5,0.841,Indiana,0.841,2026-12-29 07:20 PM,False,live,Scheduled,,,,,194,84
+2027-02-28,11:00 AM,401927735,South Florida,Memphis,False,82.4,91.0,8.6,0.773,Memphis,0.773,2026-12-29 07:35 PM,False,live,Scheduled,,,,,58,235
+2027-02-28,11:00 PM,401925937,Delaware State,South Carolina State,False,66.9,71.0,4.1,0.638,South Carolina State,0.638,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2169,2569
+2027-02-28,12:00 PM,401921231,Saint Peter's,Iona,False,52.3,61.3,9.0,0.783,Iona,0.783,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2612,314
+2027-02-28,12:30 PM,401921870,Wisconsin,Illinois,False,72.9,96.9,24.0,0.981,Illinois,0.981,2026-12-29 07:35 PM,False,live,Scheduled,,,,,275,356
+2027-02-28,1:00 PM,401920401,Canisius,Rider,False,71.1,76.2,5.0,0.669,Rider,0.669,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2099,2520
+2027-02-28,1:00 PM,401920945,Niagara,Mount St. Mary's,False,73.0,72.8,-0.2,0.494,Niagara,0.506,2026-12-29 07:35 PM,False,live,Scheduled,,,,,315,116
+2027-02-28,1:00 PM,401924778,Sacred Heart,Fairfield,False,73.4,82.1,8.7,0.775,Fairfield,0.775,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2529,2217
+2027-02-28,1:00 PM,401924809,Marist,Siena,False,71.2,86.3,15.1,0.905,Siena,0.905,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2368,2561
+2027-02-28,1:00 PM,401924822,Merrimack,Quinnipiac,False,69.1,64.2,-5.0,0.333,Merrimack,0.667,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2771,2514
+2027-02-28,1:00 PM,401927732,Charlotte,Wichita State,False,73.1,80.2,7.0,0.73,Wichita State,0.73,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2429,2724
+2027-02-28,1:00 PM,401927734,Florida Atlantic,Rice,False,78.0,82.8,4.9,0.664,Rice,0.664,2026-12-29 07:35 PM,False,live,Scheduled,,,,,2226,242
+2027-02-28,2:45 PM,401921798,Ohio State,Indiana,False,74.7,86.1,11.5,0.841,Indiana,0.841,2026-12-29 07:35 PM,False,live,Scheduled,,,,,194,84
 2027-02-28,3:00 PM,401922619,Southern Illinois,Evansville,False,78.5,78.8,0.2,0.508,Evansville,0.508,2026-12-29 07:20 PM,False,live,Scheduled,,,,,79,339
-2027-02-28,3:00 PM,401927733,Tulsa,UAB,False,79.0,67.5,-11.6,0.157,Tulsa,0.843,2026-12-29 07:20 PM,False,live,Scheduled,,,,,202,5
-2027-02-28,4:00 PM,401922003,Maryland,Rutgers,False,74.8,81.6,6.8,0.724,Rutgers,0.724,2026-12-29 07:20 PM,False,live,Scheduled,,,,,120,164
+2027-02-28,3:00 PM,401927733,Tulsa,UAB,False,79.0,67.5,-11.5,0.158,Tulsa,0.842,2026-12-29 07:35 PM,False,live,Scheduled,,,,,202,5
+2027-02-28,4:00 PM,401922003,Maryland,Rutgers,False,74.2,80.6,6.4,0.711,Rutgers,0.711,2026-12-29 07:35 PM,False,live,Scheduled,,,,,120,164
