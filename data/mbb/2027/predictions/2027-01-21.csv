@@ -1,20 +1,20 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-21,5:00 PM,401911870,The Citadel,Wofford,False,73.4,77.6,4.2,0.642,Wofford,0.642,2026-12-29 03:05 PM,False,live,Scheduled,,,,,2643,2747
 2027-01-21,5:00 PM,401913292,NJIT,Bryant,False,62.4,69.4,7.0,0.728,Bryant,0.728,2026-12-29 02:50 PM,False,live,Scheduled,,,,,2885,2803
-2027-01-21,5:00 PM,401913293,Vermont,UMBC,False,72.7,69.6,-3.1,0.394,Vermont,0.606,2026-12-29 03:05 PM,False,live,Scheduled,,,,,261,2378
-2027-01-21,5:07 PM,401913291,Maine,Binghamton,False,64.8,69.5,4.7,0.659,Binghamton,0.659,2026-12-29 03:05 PM,False,live,Scheduled,,,,,311,2066
-2027-01-21,5:30 PM,401905253,William & Mary,Stony Brook,False,77.8,78.4,0.6,0.521,Stony Brook,0.521,2026-12-29 02:50 PM,False,live,Scheduled,,,,,2729,2619
-2027-01-21,5:30 PM,401913294,New Hampshire,UAlbany,False,68.4,65.2,-3.2,0.389,New Hampshire,0.611,2026-12-29 03:05 PM,False,live,Scheduled,,,,,160,399
+2027-01-21,5:00 PM,401913293,Vermont,UMBC,False,72.7,69.6,-3.2,0.392,Vermont,0.608,2026-12-29 06:50 PM,False,live,Scheduled,,,,,261,2378
+2027-01-21,5:07 PM,401913291,Maine,Binghamton,False,64.8,69.5,4.6,0.657,Binghamton,0.657,2026-12-29 06:50 PM,False,live,Scheduled,,,,,311,2066
+2027-01-21,5:30 PM,401905253,William & Mary,Stony Brook,False,77.8,78.4,0.6,0.522,Stony Brook,0.522,2026-12-29 06:50 PM,False,live,Scheduled,,,,,2729,2619
+2027-01-21,5:30 PM,401913294,New Hampshire,UAlbany,False,68.4,65.2,-3.3,0.389,New Hampshire,0.611,2026-12-29 06:50 PM,False,live,Scheduled,,,,,160,399
 2027-01-21,6:00 PM,401905252,Northeastern,Hofstra,False,71.7,71.8,0.0,0.501,Hofstra,0.501,2026-12-29 03:05 PM,False,live,Scheduled,,,,,111,2275
-2027-01-21,6:00 PM,401905254,North Carolina A&T,Towson,False,60.6,70.5,9.9,0.804,Towson,0.804,2026-12-29 06:05 PM,False,live,Scheduled,,,,,2448,119
-2027-01-21,6:00 PM,401905255,Elon,Hampton,False,73.0,63.6,-9.4,0.208,Elon,0.792,2026-12-29 06:05 PM,False,live,Scheduled,,,,,2210,2261
-2027-01-21,6:00 PM,401905256,UNC Wilmington,Monmouth,False,78.6,67.8,-10.9,0.173,UNC Wilmington,0.827,2026-12-29 06:05 PM,False,live,Scheduled,,,,,350,2405
-2027-01-21,6:00 PM,401905415,Queens University,Stetson,False,88.3,83.7,-4.6,0.343,Queens University,0.657,2026-12-29 06:05 PM,False,live,Scheduled,,,,,2511,56
+2027-01-21,6:00 PM,401905254,North Carolina A&T,Towson,False,60.6,70.5,9.9,0.806,Towson,0.806,2026-12-29 06:50 PM,False,live,Scheduled,,,,,2448,119
+2027-01-21,6:00 PM,401905255,Elon,Hampton,False,73.0,63.6,-9.3,0.208,Elon,0.792,2026-12-29 06:50 PM,False,live,Scheduled,,,,,2210,2261
+2027-01-21,6:00 PM,401905256,UNC Wilmington,Monmouth,False,78.6,67.8,-10.8,0.173,UNC Wilmington,0.827,2026-12-29 06:50 PM,False,live,Scheduled,,,,,350,2405
+2027-01-21,6:00 PM,401905415,Queens University,Stetson,False,88.3,83.7,-4.7,0.343,Queens University,0.657,2026-12-29 06:50 PM,False,live,Scheduled,,,,,2511,56
 2027-01-21,6:00 PM,401905416,West Florida,Florida Gulf Coast,False,68.2,80.7,12.5,0.861,Florida Gulf Coast,0.861,2026-12-29 02:50 PM,False,live,Scheduled,,,,,2697,526
 2027-01-21,6:00 PM,401905630,Delaware,Kennesaw State,False,71.7,73.3,1.5,0.553,Kennesaw State,0.553,2026-12-29 03:05 PM,False,live,Scheduled,,,,,48,338
-2027-01-21,6:00 PM,401905632,Liberty,Jacksonville State,False,75.4,72.0,-3.4,0.385,Liberty,0.615,2026-12-29 06:05 PM,False,live,Scheduled,,,,,2335,55
-2027-01-21,6:00 PM,401911871,Chattanooga,East Tennessee State,False,71.7,75.7,4.0,0.637,East Tennessee State,0.637,2026-12-29 03:05 PM,False,live,Scheduled,,,,,236,2193
-2027-01-21,6:00 PM,401912001,Marshall,James Madison,False,71.8,76.8,5.0,0.67,James Madison,0.67,2026-12-29 06:05 PM,False,live,Scheduled,,,,,276,256
+2027-01-21,6:00 PM,401905632,Liberty,Jacksonville State,False,75.4,72.0,-3.3,0.385,Liberty,0.615,2026-12-29 06:50 PM,False,live,Scheduled,,,,,2335,55
+2027-01-21,6:00 PM,401911871,Chattanooga,East Tennessee State,False,71.6,75.7,4.1,0.639,East Tennessee State,0.639,2026-12-29 06:50 PM,False,live,Scheduled,,,,,236,2193
+2027-01-21,6:00 PM,401912001,Marshall,James Madison,False,71.8,76.8,5.0,0.669,James Madison,0.669,2026-12-29 06:50 PM,False,live,Scheduled,,,,,276,256
 2027-01-21,6:00 PM,401919254,Northern Illinois,Northern Kentucky,False,78.1,70.3,-7.8,0.249,Northern Illinois,0.751,2026-12-29 03:05 PM,False,live,Scheduled,,,,,2459,94
 2027-01-21,6:00 PM,401919255,Detroit Mercy,Wright State,False,64.4,87.3,22.9,0.977,Wright State,0.977,2026-12-29 03:05 PM,False,live,Scheduled,,,,,2174,2750
 2027-01-21,6:00 PM,401919772,Fairleigh Dickinson,New Haven,False,67.3,61.4,-5.9,0.305,Fairleigh Dickinson,0.695,2026-12-29 03:05 PM,False,live,Scheduled,,,,,161,2441
@@ -40,7 +40,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-21,8:00 PM,401905633,Missouri State,Western Kentucky,False,60.2,79.0,18.8,0.949,Western Kentucky,0.949,2026-12-22 10:03 PM,False,live,Scheduled,,,,,2623,98
 2027-01-21,8:00 PM,401917424,Cal State Bakersfield,Cal Poly,False,82.5,80.2,-2.3,0.42,Cal State Bakersfield,0.58,2026-12-29 02:50 PM,False,live,Scheduled,,,,,2934,13
 2027-01-21,8:00 PM,401917427,Cal State Northridge,UC Santa Barbara,False,67.8,81.3,13.6,0.881,UC Santa Barbara,0.881,2026-12-29 06:05 PM,False,live,Scheduled,,,,,2463,2540
-2027-01-21,9:00 PM,401913459,Northern Arizona,Portland State,False,75.3,79.3,4.1,0.638,Portland State,0.638,2026-12-29 06:05 PM,False,live,Scheduled,,,,,2464,2502
+2027-01-21,9:00 PM,401913459,Northern Arizona,Portland State,False,75.3,79.3,4.0,0.638,Portland State,0.638,2026-12-29 06:50 PM,False,live,Scheduled,,,,,2464,2502
 2027-01-21,9:00 PM,401917422,UC Riverside,Sacramento State,False,73.4,75.7,2.3,0.579,Sacramento State,0.579,2026-12-29 03:05 PM,False,live,Scheduled,,,,,27,16
 2027-01-21,9:00 PM,401917423,Long Beach State,UC San Diego,False,79.4,78.9,-0.5,0.483,Long Beach State,0.517,2026-12-29 12:03 PM,False,live,Scheduled,,,,,299,28
 2027-01-21,9:00 PM,401917425,Cal State Fullerton,UC Irvine,False,80.4,84.5,4.2,0.642,UC Irvine,0.642,2026-12-29 06:05 PM,False,live,Scheduled,,,,,2239,300
