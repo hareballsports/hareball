@@ -70,9 +70,11 @@
   .watch-card .chips { display: flex; gap: 6px; }
   .watch-card .chip.when { color: var(--muted); background: var(--chip); }
   .watch-card.all-done { opacity: .6; }
-  /* Weekly posting schedule: one box per day, Sunday first */
-  .week-row { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(400px, 3.2fr) repeat(5, minmax(130px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  /* Weekly posting schedule: one box per day, Sunday first; Tue/Wed and Thu/Fri are stacked */
+  .week-row { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-template-columns: minmax(130px, 1fr) minmax(400px, 2.6fr) repeat(3, minmax(130px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 4px; }
   .day-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .day-box.tall { grid-row: span 2; }
+  .day-box.open { background: transparent; border-style: dashed; }
   .day-box.on { border: 2px solid var(--teal); padding: 11px; }
   .day-box .dh { align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
   .day-box .dh b { font-size: 14px; font-weight: 800; color: var(--text); }
@@ -554,8 +556,9 @@
           body.push(`<span class="sub">${HB.esc(`${S.names[p.id] || p.id} is the closest race: ${p.fav} leads at ${pctTxt(p.pct)}`)}</span>`));
         if (!picks.length) body.push('<span class="sub">No picks saved</span>');
       }
-      if (!body.length) body.push('<span class="sub">No conference</span>');
-      return `<div class="day-box${d === state.date ? ' on' : ''}"${d === state.date ? ' aria-current="date"' : ''}>
+      const tall = i < 2 || i === 6, open = !body.length;
+      if (open) body.push('<span class="sub">No conference</span>');
+      return `<div class="day-box${tall ? ' tall' : ''}${open ? ' open' : ''}${d === state.date ? ' on' : ''}"${d === state.date ? ' aria-current="date"' : ''}>
         <div class="dh"><b>${d === today ? 'Today' : shortDay(d)}</b><span>${HB.esc(HB.shortMonthDay(d))}</span></div>${body.join('')}</div>`;
     }).join('');
     row.querySelectorAll('.c').forEach(b => b.addEventListener('click', () => {
