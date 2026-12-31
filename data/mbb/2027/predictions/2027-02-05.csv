@@ -1,13 +1,13 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-05,11:00 PM,401902385,Arkansas,Vanderbilt,False,71.0,82.3,11.3,0.836,Vanderbilt,0.836,2026-12-31 04:20 PM,False,live,Scheduled,,,,,8,238
+2027-02-05,11:00 PM,401902385,Arkansas,Vanderbilt,False,71.0,82.3,11.3,0.837,Vanderbilt,0.837,2026-12-31 04:35 PM,False,live,Scheduled,,,,,8,238
 2027-02-05,11:00 PM,401917641,Loyola Marymount,Portland,False,71.6,71.7,0.1,0.504,Portland,0.504,2026-12-31 04:05 PM,False,live,Scheduled,,,,,2351,2501
 2027-02-05,11:00 PM,401918187,Duke,Virginia,False,74.1,75.1,1.0,0.535,Virginia,0.535,2026-12-31 04:20 PM,False,live,Scheduled,,,,,150,258
 2027-02-05,11:00 PM,401921792,Indiana,Nebraska,False,79.7,79.1,-0.6,0.479,Indiana,0.521,2026-12-31 04:05 PM,False,live,Scheduled,,,,,84,158
-2027-02-05,11:00 PM,401921866,Michigan,Wisconsin,False,76.2,75.8,-0.4,0.488,Michigan,0.512,2026-12-31 04:20 PM,False,live,Scheduled,,,,,130,275
+2027-02-05,11:00 PM,401921866,Michigan,Wisconsin,False,76.2,75.8,-0.3,0.488,Michigan,0.512,2026-12-31 04:35 PM,False,live,Scheduled,,,,,130,275
 2027-02-05,11:00 PM,401921959,Iowa,UCLA,False,65.8,72.2,6.4,0.711,UCLA,0.711,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2294,26
 2027-02-05,11:00 PM,401922581,Belmont,Murray State,False,65.7,85.6,19.8,0.958,Murray State,0.958,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2057,93
-2027-02-05,11:00 PM,401922582,Evansville,Drake,False,69.3,73.7,4.4,0.649,Drake,0.649,2026-12-31 04:20 PM,False,live,Scheduled,,,,,339,2181
-2027-02-05,11:00 PM,401922583,UIC,Bradley,False,66.3,58.9,-7.3,0.262,UIC,0.738,2026-12-31 04:05 PM,False,live,Scheduled,,,,,82,71
+2027-02-05,11:00 PM,401922582,Evansville,Drake,False,69.3,73.8,4.4,0.649,Drake,0.649,2026-12-31 04:35 PM,False,live,Scheduled,,,,,339,2181
+2027-02-05,11:00 PM,401922583,UIC,Bradley,False,66.2,58.9,-7.3,0.262,UIC,0.738,2026-12-31 04:35 PM,False,live,Scheduled,,,,,82,71
 2027-02-05,11:00 PM,401922584,Illinois State,Indiana State,False,75.5,65.8,-9.7,0.201,Illinois State,0.799,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2287,282
 2027-02-05,11:00 PM,401922585,Southern Illinois,Northern Iowa,False,80.4,78.9,-1.5,0.448,Southern Illinois,0.552,2026-12-31 04:20 PM,False,live,Scheduled,,,,,79,2460
 2027-02-05,11:00 PM,401922710,Houston,Arizona,False,77.2,75.6,-1.6,0.445,Houston,0.555,2026-12-31 04:20 PM,False,live,Scheduled,,,,,248,12
@@ -16,7 +16,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-05,11:00 PM,401929417,Florida A&M,Texas Southern,False,66.4,82.5,16.1,0.92,Texas Southern,0.92,2026-12-31 04:20 PM,False,live,Scheduled,,,,,50,2640
 2027-02-05,5:00 PM,401924714,Columbia,Cornell,False,81.2,80.5,-0.7,0.477,Columbia,0.523,2026-12-31 04:20 PM,False,live,Scheduled,,,,,171,172
 2027-02-05,5:30 PM,401924806,Marist,Niagara,False,66.1,67.1,1.0,0.534,Niagara,0.534,2026-12-31 04:05 PM,False,live,Scheduled,,,,,2368,315
-2027-02-05,6:00 PM,401911326,Yale,Brown,False,65.3,62.8,-2.5,0.415,Yale,0.585,2026-12-31 04:20 PM,False,live,Scheduled,,,,,43,225
+2027-02-05,6:00 PM,401911326,Yale,Brown,False,65.3,62.9,-2.5,0.415,Yale,0.585,2026-12-31 04:35 PM,False,live,Scheduled,,,,,43,225
 2027-02-05,6:00 PM,401920394,Quinnipiac,Canisius,False,75.7,70.0,-5.7,0.311,Quinnipiac,0.689,2026-12-31 04:05 PM,False,live,Scheduled,,,,,2514,2099
 2027-02-05,6:00 PM,401920940,Mount St. Mary's,Siena,False,75.9,95.9,20.0,0.959,Siena,0.959,2026-12-31 03:19 PM,False,live,Scheduled,,,,,116,2561
 2027-02-05,6:00 PM,401921225,Manhattan,Iona,False,64.2,70.3,6.1,0.703,Iona,0.703,2026-12-31 04:05 PM,False,live,Scheduled,,,,,2363,314

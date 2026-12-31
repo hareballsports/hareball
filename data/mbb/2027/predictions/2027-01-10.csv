@@ -2,13 +2,13 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-10,11:00 AM,401920387,Iona,Canisius,False,72.4,61.3,-11.1,0.168,Iona,0.832,2026-12-31 04:05 PM,False,live,Scheduled,,,,,314,2099
 2027-01-10,11:00 AM,401921913,Northwestern,Penn State,False,68.4,74.2,5.8,0.692,Penn State,0.692,2026-12-31 03:35 PM,False,live,Scheduled,,,,,77,213
 2027-01-10,11:00 PM,401925742,Texas Southern,Mississippi Valley State,False,73.9,74.4,0.4,0.515,Mississippi Valley State,0.515,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2640,2400
-2027-01-10,11:00 PM,401926124,Prairie View A&M,Arkansas-Pine Bluff,False,79.4,70.1,-9.3,0.209,Prairie View A&M,0.791,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2504,2029
+2027-01-10,11:00 PM,401926124,Prairie View A&M,Arkansas-Pine Bluff,False,79.4,70.1,-9.3,0.21,Prairie View A&M,0.79,2026-12-31 04:35 PM,False,live,Scheduled,,,,,2504,2029
 2027-01-10,12:00 PM,401919745,Chicago State,Wagner,False,62.3,63.8,1.6,0.554,Wagner,0.554,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2130,2681
-2027-01-10,12:00 PM,401919769,Fairleigh Dickinson,Long Island University,False,69.5,68.7,-0.8,0.473,Fairleigh Dickinson,0.527,2026-12-31 04:20 PM,False,live,Scheduled,,,,,161,112358
+2027-01-10,12:00 PM,401919769,Fairleigh Dickinson,Long Island University,False,69.5,68.7,-0.8,0.474,Fairleigh Dickinson,0.526,2026-12-31 04:35 PM,False,live,Scheduled,,,,,161,112358
 2027-01-10,12:00 PM,401919795,Stonehill,Le Moyne,False,65.4,65.2,-0.3,0.491,Stonehill,0.509,2026-12-31 04:05 PM,False,live,Scheduled,,,,,284,2330
 2027-01-10,12:00 PM,401927652,Memphis,Florida Atlantic,False,90.4,80.2,-10.2,0.188,Memphis,0.812,2026-12-31 04:20 PM,False,live,Scheduled,,,,,235,2226
 2027-01-10,12:00 PM,401927762,Utah State,Texas State,False,80.8,74.9,-5.9,0.304,Utah State,0.696,2026-12-31 04:20 PM,False,live,Scheduled,,,,,328,326
-2027-01-10,1:00 PM,401905704,North Dakota,St. Thomas,False,73.8,84.0,10.1,0.811,St. Thomas,0.811,2026-12-31 04:20 PM,False,live,Scheduled,,,,,155,2900
+2027-01-10,1:00 PM,401905704,North Dakota,St. Thomas,False,73.8,84.0,10.2,0.811,St. Thomas,0.811,2026-12-31 04:35 PM,False,live,Scheduled,,,,,155,2900
 2027-01-10,1:00 PM,401919599,Central Connecticut,Mercyhurst,False,57.1,62.9,5.9,0.696,Mercyhurst,0.696,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2115,2385
 2027-01-10,1:00 PM,401920932,Siena,Mount St. Mary's,False,93.3,78.6,-14.7,0.1,Siena,0.9,2026-12-31 04:05 PM,False,live,Scheduled,,,,,2561,116
 2027-01-10,1:00 PM,401924769,Merrimack,Fairfield,False,64.4,64.3,-0.2,0.494,Merrimack,0.506,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2771,2217
@@ -16,8 +16,8 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-10,1:00 PM,401924801,Marist,Quinnipiac,False,62.9,65.7,2.8,0.597,Quinnipiac,0.597,2026-12-31 04:05 PM,False,live,Scheduled,,,,,2368,2514
 2027-01-10,1:00 PM,401924850,Saint Peter's,Niagara,False,63.6,66.1,2.6,0.588,Niagara,0.588,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2612,315
 2027-01-10,1:00 PM,401927651,UTSA,East Carolina,False,73.7,78.6,4.9,0.664,East Carolina,0.664,2026-12-31 04:20 PM,False,live,Scheduled,,,,,2636,151
-2027-01-10,2:00 PM,401927654,South Florida,Tulane,False,86.7,81.0,-5.7,0.31,South Florida,0.69,2026-12-31 04:20 PM,False,live,Scheduled,,,,,58,2655
+2027-01-10,2:00 PM,401927654,South Florida,Tulane,False,86.7,81.0,-5.7,0.309,South Florida,0.691,2026-12-31 04:35 PM,False,live,Scheduled,,,,,58,2655
 2027-01-10,3:00 PM,401927650,Temple,Charlotte,False,71.3,79.6,8.3,0.765,Charlotte,0.765,2026-12-31 04:20 PM,False,live,Scheduled,,,,,218,2429
 2027-01-10,4:00 PM,401922792,Houston,Baylor,False,74.7,68.1,-6.5,0.285,Houston,0.715,2026-12-31 04:20 PM,False,live,Scheduled,,,,,248,239
-2027-01-10,4:00 PM,401927653,North Texas,Rice,False,67.3,69.7,2.5,0.585,Rice,0.585,2026-12-31 04:20 PM,False,live,Scheduled,,,,,249,242
+2027-01-10,4:00 PM,401927653,North Texas,Rice,False,67.3,69.8,2.5,0.585,Rice,0.585,2026-12-31 04:35 PM,False,live,Scheduled,,,,,249,242
 2027-01-10,5:30 PM,401921912,Nebraska,Oregon,False,85.3,78.2,-7.2,0.266,Nebraska,0.734,2026-12-31 04:20 PM,False,live,Scheduled,,,,,158,2483
