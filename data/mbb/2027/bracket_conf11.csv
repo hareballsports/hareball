@@ -1,10 +1,10 @@
 game,round,top_seed,top_team,bottom_seed,bottom_team
-G1,First round,8,New Mexico State,9,Jacksonville State
-G2,First round,7,Middle Tennessee,10,Sam Houston
-G3,Quarterfinals,1,Missouri State,,Winner of G1
-G4,Quarterfinals,4,Delaware,5,Kennesaw State
-G5,Quarterfinals,2,Western Kentucky,,Winner of G2
-G6,Quarterfinals,3,Liberty,6,Florida International
+G1,First round,8,Jacksonville State,9,Sam Houston
+G2,First round,7,Middle Tennessee,10,New Mexico State
+G3,Quarterfinals,1,Florida International,,Winner of G1
+G4,Quarterfinals,4,Liberty,5,Delaware
+G5,Quarterfinals,2,Missouri State,,Winner of G2
+G6,Quarterfinals,3,Western Kentucky,6,Kennesaw State
 G7,Semifinals,,Winner of G3,,Winner of G4
 G8,Semifinals,,Winner of G5,,Winner of G6
 Final,Championship,,Winner of G7,,Winner of G8
