@@ -7,7 +7,8 @@ Writes data/<sport>/<season>/outlook_conf<id>.json for each conference with, for
   title  % sharing / winning outright the regular-season title
 Only the current season is simulated; finished seasons are left alone.
 Afterwards it saves today's clinches, eliminations and title odds for the Posting page's
-"Conferences to watch" row (hareball/flags.py: watch_log.csv and title_odds.csv).
+"Conferences to watch" row (hareball/flags.py: watch_log.csv and title_odds.csv) and, on Mondays, picks
+that week's Mid-Major Monday conferences (hareball/post_schedule.py: mid_major_monday.csv).
 Run after the ratings step so the newest win chances are used.
 
 To keep the hourly job quick with 30+ conferences, a conference is only worked out again when
@@ -26,7 +27,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import conferences, config, flags, formats, outlook, posting, seasons, simulate, storage  # noqa: E402
+from hareball import conferences, config, flags, formats, outlook, post_schedule, posting, seasons, simulate, storage  # noqa: E402
 from build_standings import load_conference_overrides, load_net_ranks, seasons_label_cache  # noqa: E402
 
 SKIP_TOLERANCE = 0.01   # largest change in any remaining game's win chance that doesn't trigger a new run
@@ -130,9 +131,11 @@ def main():
             if ol and "teams" in ol:
                 all_ol[conf] = ol
                 fmts[conf] = formats.tournament_format(key, conf, season)
-        day = (now - timedelta(hours=posting.GAME_DAY_CUTOFF_HOUR)).date().isoformat()
-        added = flags.record(sdir, day, all_ol, fmts)
+        game_day = (now - timedelta(hours=posting.GAME_DAY_CUTOFF_HOUR)).date()
+        added = flags.record(sdir, game_day.isoformat(), all_ol, fmts)
         print(f"[{sport['label']}] {label}: {added} new clinches/eliminations saved for Conferences to watch")
+        if post_schedule.lock_monday(sdir, key, game_day, all_ol, now.strftime("%Y-%m-%d %I:%M %p")):
+            print(f"[{sport['label']}] {label}: this week's Mid-Major Monday conferences saved")
 
 
 if __name__ == "__main__":

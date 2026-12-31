@@ -90,6 +90,7 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 | `data/<sport>/<season>/top_games/<date>.csv` | Today's Top Games for the Posting page, picked once at the first run after 5 AM Central and never changed |
 | `hareball/posting.py` | Posting page rules: Watch Score, Top Games lock, upset limits (25% Upset Alert, under 10% Stunner, loser top 100 or AP ranked) |
 | `hareball/flags.py` | Posting page "Conferences to watch" flags: saves each day's clinches/eliminations (`data/<sport>/<season>/watch_log.csv`) and title odds (`title_odds.csv`, last 8 days) after the outlooks run; Title Clinched is its own flag; Title Swing = 20+ points since yesterday |
+| `hareball/post_schedule.py` | Posting page weekly schedule: each high major's day, and Mid-Major Monday (top five mid-majors by average rating plus the closest title race among the rest), saved once on Monday morning to `data/<sport>/<season>/mid_major_monday.csv` |
 | `site/assets/posts.js` | Draws each social graphic and turns it into a 1080×1350 PNG in the browser |
 | `hareball/titles.py` | Posting page title clinch banners: the day and game that clinched it, the teams still in the race (share) or the champion's conference schedule (outright) |
 | `tests/posting_check.py` | Checks the title clinch banners against 2025-26, Watch Score, upset labels, that the Top Games list locks once each morning, the Conferences to watch flags, and the 2025-26 Big Ten and A-10 brackets and champions |

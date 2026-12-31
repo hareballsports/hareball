@@ -70,6 +70,16 @@
   .watch-card .chips { display: flex; gap: 6px; }
   .watch-card .chip.when { color: var(--muted); background: var(--chip); }
   .watch-card.all-done { opacity: .6; }
+  /* Weekly posting schedule: one box per day, Sunday first */
+  .week-row { display: grid; grid-template-columns: repeat(7, minmax(148px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .day-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .day-box.on { border: 2px solid var(--teal); padding: 11px; }
+  .day-box .dh { align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .day-box .dh b { font-size: 14px; font-weight: 800; color: var(--text); }
+  .day-box.on .dh, .day-box.on .dh b { color: var(--teal); }
+  .day-box .c { font: inherit; font-size: 15px; font-weight: 700; color: var(--text); background: none; border: 0; padding: 2px 0; cursor: pointer; text-align: left; }
+  .day-box .c:hover, .day-box .c:focus-visible { color: var(--teal); text-decoration: underline; }
+  .day-box .sub { font-size: 12px; line-height: 1.35; color: var(--muted); }
   .btn.sm { font-size: 12px; padding: 3px 8px; min-height: 0; white-space: nowrap; }
   .btn.posted { border-color: var(--good); color: var(--good); }
   .linkbtn { align-self: flex-start; font: inherit; font-size: 12px; font-weight: 700; color: var(--teal); background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline; }
@@ -103,6 +113,7 @@
 
   <section class="post-sec" aria-labelledby="watch-h">
     <div class="sec-head"><h2 id="watch-h">Conferences to watch</h2><span class="note" id="watch-count" style="margin-left: auto"></span></div>
+    <div class="week-row" id="week-row" role="group" aria-label="Weekly posting schedule"></div>
     <div class="watch-row" id="watch-row"></div>
   </section>
 
@@ -406,7 +417,7 @@
       const capTR = `${C.name} Title Race 📈\n\n${fav[0][0].team} has a ${pctTxt(fav[0][1].title[0])} chance to win at least a share of the title. ` +
         `${fav[1][0].team} is next at ${pctTxt(fav[1][1].title[0])}` + (others.length && Math.max(...others) < 10 ? `, and nobody else tops ${pctTxt(Math.max(...others))}.` : '.') +
         `\n\nWho's your pick?${ht} #CBB`;
-      cards.push({key: `p:${state.date}:${state.conf}:race`, title: `${C.name} Title Race`, when: 'Daily', htmls: [P.titleRace(state.date, C)], caption: capTR, files: [fileName(C.slug + '-title-race')]});
+      cards.push({key: `p:${state.date}:${state.conf}:race`, title: `${C.name} Title Race`, when: 'Weekly', htmls: [P.titleRace(state.date, C)], caption: capTR, files: [fileName(C.slug + '-title-race')]});
       if (ol.scenarios && ol.scenarios.length) {
         const s0 = ol.scenarios[0], N = ol.scenarios.length;
         const htmls = P.finalScenarios(state.date, C);
@@ -512,6 +523,43 @@
       : '<button type="button" class="btn posted">✓ Mark posted</button><button type="button" class="btn skip">Skip</button>';
     const on = (sel, s) => { const b = box.querySelector(sel); if (b) b.addEventListener('click', () => setMarks([key, ...links], s)); };
     on('.posted', 'posted'); on('.skip', 'skipped'); on('.undo', null);
+  }
+
+  // ---------------------------------------------------------------- weekly posting schedule
+  // Seven boxes for the week of the date shown, Sunday first (hareball/post_schedule.py). The high majors have
+  // fixed days. Mid-Major Monday is saved on Monday morning; until then it shows who it would be right now.
+  function renderWeek() {
+    const S = POST.schedule, row = $('week-row');
+    row.hidden = !S;
+    if (!S) return;
+    const today = HB.today(), sunday = HB.addDays(state.date, -HB.parseDay(state.date).getDay());
+    const conf = (id, sub) => {
+      // Once a conference is in its final stretch it's posted daily, not only on its day of the week
+      const st = sunday === HB.addDays(today, -HB.parseDay(today).getDay()) ? S.stage[id] : '';
+      const now = st === 'scenarios' ? 'Final Scenarios: post daily' : st === 'tourney' ? 'Regular season over' : '';
+      return `<button type="button" class="c" data-c="${HB.esc(id)}">${HB.esc(S.names[id] || id)}</button>` +
+        [sub, now].filter(Boolean).map(t => `<span class="sub">${HB.esc(t)}</span>`).join('');
+    };
+    row.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
+      const d = HB.addDays(sunday, i), body = (S.days[i] || []).map(id => conf(id));
+      if (i === 0) body.push('<span class="sub">Plus the Top 25</span>');
+      if (i === 1) {
+        const saved = S.mondays[d], past = HB.addDays(sunday, 6) < today;
+        const picks = saved || (past ? [] : S.now);
+        body.push(`<span class="sub">Mid-Major Monday${saved || !picks.length ? '' : d < today ? ' · if picked today' : ' · so far, set Monday morning'}</span>`);
+        picks.forEach(p => body.push(conf(p.id, p.why === 'race' ? `Closest race: ${p.fav} leads at ${pctTxt(p.pct)}` : '')));
+        if (!picks.length) body.push('<span class="sub">No picks saved</span>');
+      }
+      if (!body.length) body.push('<span class="sub">No conference</span>');
+      return `<div class="day-box${d === state.date ? ' on' : ''}"${d === state.date ? ' aria-current="date"' : ''}>
+        <div class="dh"><b>${d === today ? 'Today' : shortDay(d)}</b><span>${HB.esc(HB.shortMonthDay(d))}</span></div>${body.join('')}</div>`;
+    }).join('');
+    row.querySelectorAll('.c').forEach(b => b.addEventListener('click', () => {
+      pickConf(b.dataset.c);
+      $('conf-h').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }));
+    const on = row.querySelector('.on');
+    if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft;   // phones: start at the day shown
   }
 
   // ---------------------------------------------------------------- conferences to watch
@@ -635,6 +683,7 @@
     $('date').value = state.date;
     HB.setParam('d', state.date === HB.today() ? '' : state.date);
     renderNational().catch(() => { $('nat-row').innerHTML = '<div class="note">Could not load this date.</div>'; });
+    renderWeek();
     renderWatch();
     renderConference().catch(() => { $('conf-row').innerHTML = '<div class="note">Could not load this conference.</div>'; });
   }

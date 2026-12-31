@@ -1,6 +1,6 @@
 """Check the Posting page's data rules: Watch Score, upset labels, the once-a-morning Top Games lock,
 Conferences to watch flags, the conference tournament bracket / champion (2025-26 Big Ten and A-10), and
-the title clinch banners (2025-26 clinches, from the real games).
+the title clinch banners (2025-26 clinches, from the real games), and the weekly posting schedule.
 
 Uses a temporary copy of this season's folder, so nothing in data/ changes. Run: python tests/posting_check.py
 """
@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from hareball import conferences, config, flags, formats, outlook, posting, simulate, storage, titles  # noqa: E402
+from hareball import conferences, config, flags, formats, outlook, post_schedule, posting, simulate, storage, titles  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
 
@@ -69,10 +69,50 @@ def main():
     bad += check_flags()
     bad += check_tourney()
     bad += check_titles()
+    bad += check_schedule()
     for b in bad:
         print("FAIL:", b)
     print("OK" if not bad else f"{len(bad)} problem(s)")
     sys.exit(1 if bad else 0)
+
+
+def check_schedule():
+    """Mid-Major Monday: the right six, saved once on Monday and never changed; every high major has one day."""
+    bad = []
+    days = [c for ids in post_schedule.HIGH_MAJOR_DAYS["mbb"].values() for c in ids]
+    if sorted(days) != sorted(config.SPORTS["mbb"]["high_major"]):
+        bad.append(f"every high major should have exactly one posting day, got {days}")
+
+    def ol(fav, left=50, scenarios=None):
+        return {"games_left": left, "scenarios": scenarios, "teams": {"a": {"title": [fav, 1]}, "b": {"title": [5, 1]}}}
+    # Strongest first: Big Ten (high major), Pac-12 (provisional rules, still counts), then mid-majors. The MVC is in Final Scenarios
+    # and the MAC's regular season is over, so both are skipped. The Ivy has the closest race outside the five.
+    order = ["7", "21", "3", "44", "18", "29", "62", "14", "11", "27", "12", "49"]
+    ols = {c: ol(60) for c in order}
+    ols.update({"3": ol(20), "7": ol(10), "18": ol(10, 8, [{}]), "14": ol(10, 0), "12": ol(41), "49": ol(45)})
+    with tempfile.TemporaryDirectory() as tmp:
+        sdir = Path(tmp)
+
+        def ratings(o):
+            (sdir / "ratings.csv").write_text("conf_id,adj_em\n" + "".join(f"{c},{50 - i}\n" for i, c in enumerate(o)))
+        saved = lambda: [(r["day"], r["conf_id"], r["why"]) for r in posting._read_csv(sdir / "mid_major_monday.csv")]
+        ratings(order)
+        monday = datetime(2027, 1, 4).date()
+        if post_schedule.lock_monday(sdir, "mbb", datetime(2027, 1, 3).date(), ols, "") or saved():
+            bad.append("Mid-Major Monday should only be saved on a Monday")
+        post_schedule.lock_monday(sdir, "mbb", monday, ols, "")
+        want = [("2027-01-04", c, w) for c, w in (("21", "rank"), ("3", "rank"), ("44", "rank"), ("29", "rank"),
+                                                 ("62", "rank"), ("12", "race"))]
+        if saved() != want:
+            bad.append(f"Mid-Major Monday picks wrong: {saved()}")
+        ratings(order[::-1])
+        if post_schedule.lock_monday(sdir, "mbb", monday, ols, "") or saved() != want:
+            bad.append("Mid-Major Monday changed after it was saved")
+        post_schedule.lock_monday(sdir, "mbb", datetime(2027, 1, 11).date(), ols, "")
+        if saved()[:6] != want or len(saved()) != 12:
+            bad.append("a new Monday should add its own six and keep the old ones")
+    print("weekly schedule: one day per high major; Mid-Major Monday picks saved once a week")
+    return bad
 
 
 def check_flags():
