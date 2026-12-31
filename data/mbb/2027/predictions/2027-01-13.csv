@@ -18,7 +18,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-13,6:00 PM,401911985,App State,Old Dominion,False,62.3,65.2,2.9,0.599,Old Dominion,0.599,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2026,295
 2027-01-13,6:00 PM,401911986,James Madison,Georgia Southern,False,81.9,70.7,-11.2,0.165,James Madison,0.835,2026-12-30 05:05 PM,False,live,Scheduled,,,,,256,290
 2027-01-13,6:00 PM,401918130,California,Louisville,False,71.5,77.5,6.0,0.7,Louisville,0.7,2026-12-30 05:20 PM,False,live,Scheduled,,,,,25,97
-2027-01-13,6:00 PM,401918132,North Carolina,Florida State,False,80.9,83.1,2.3,0.578,Florida State,0.578,2026-12-30 05:35 PM,False,live,Scheduled,,,,,153,52
+2027-01-13,6:00 PM,401918132,North Carolina,Florida State,False,80.9,83.2,2.3,0.578,Florida State,0.578,2026-12-30 07:05 PM,False,live,Scheduled,,,,,153,52
 2027-01-13,6:00 PM,401919746,Long Island University,Chicago State,False,67.5,68.2,0.7,0.525,Chicago State,0.525,2026-12-30 05:35 PM,False,live,Scheduled,,,,,112358,2130
 2027-01-13,6:00 PM,401920602,Providence,St. John's,False,67.9,79.8,11.9,0.85,St. John's,0.85,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2507,2599
 2027-01-13,6:00 PM,401921200,Rider,Iona,False,60.1,72.9,12.7,0.866,Iona,0.866,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2520,314
@@ -27,7 +27,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-13,6:00 PM,401924047,South Carolina Upstate,Charleston Southern,False,69.2,79.1,9.9,0.806,Charleston Southern,0.806,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2908,2127
 2027-01-13,6:00 PM,401924048,Gardner-Webb,High Point,False,61.1,83.2,22.0,0.972,High Point,0.972,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2241,2272
 2027-01-13,6:00 PM,401924770,Fairfield,Siena,False,80.3,90.7,10.4,0.817,Siena,0.817,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2217,2561
-2027-01-13,6:00 PM,401924786,Manhattan,Marist,False,65.0,65.0,0.0,0.502,Marist,0.502,2026-12-30 05:35 PM,False,live,Scheduled,,,,,2363,2368
+2027-01-13,6:00 PM,401924786,Manhattan,Marist,False,65.0,65.0,0.1,0.502,Marist,0.502,2026-12-30 07:05 PM,False,live,Scheduled,,,,,2363,2368
 2027-01-13,6:00 PM,401924815,Merrimack,Saint Peter's,False,59.5,53.6,-5.9,0.305,Merrimack,0.695,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2771,2612
 2027-01-13,6:00 PM,401927237,George Washington,Rhode Island,False,75.3,70.4,-4.9,0.335,George Washington,0.665,2026-12-30 05:35 PM,False,live,Scheduled,,,,,45,227
 2027-01-13,6:00 PM,401927239,Loyola Chicago,Saint Louis,False,71.9,76.7,4.8,0.663,Saint Louis,0.663,2026-12-30 05:35 PM,False,live,Scheduled,,,,,2350,139
@@ -41,10 +41,10 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-13,7:00 PM,401905821,West Georgia,Little Rock,False,80.6,86.5,5.8,0.694,Little Rock,0.694,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2698,2031
 2027-01-13,7:00 PM,401918133,Boston College,Virginia,False,64.1,77.2,13.1,0.872,Virginia,0.872,2026-12-30 05:05 PM,False,live,Scheduled,,,,,103,258
 2027-01-13,7:00 PM,401922798,Baylor,UCF,False,80.2,77.0,-3.2,0.39,Baylor,0.61,2026-12-30 05:35 PM,False,live,Scheduled,,,,,239,2116
-2027-01-13,7:30 PM,401905818,Abilene Christian,Central Arkansas,False,71.4,82.2,10.7,0.824,Central Arkansas,0.824,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2000,2110
+2027-01-13,7:30 PM,401905818,Abilene Christian,Central Arkansas,False,71.4,82.2,10.7,0.825,Central Arkansas,0.825,2026-12-30 07:05 PM,False,live,Scheduled,,,,,2000,2110
 2027-01-13,7:30 PM,401911987,Troy,Southern Miss,False,73.2,76.3,3.0,0.604,Southern Miss,0.604,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2653,2572
 2027-01-13,8:00 PM,401902327,Florida,Mississippi State,False,77.1,74.5,-2.6,0.412,Florida,0.588,2026-12-30 05:20 PM,False,live,Scheduled,,,,,57,344
-2027-01-13,8:00 PM,401902331,Ole Miss,Alabama,False,83.2,79.4,-3.8,0.37,Ole Miss,0.63,2026-12-30 05:20 PM,False,live,Scheduled,,,,,145,333
+2027-01-13,8:00 PM,401902331,Ole Miss,Alabama,False,83.2,79.3,-3.8,0.369,Ole Miss,0.631,2026-12-30 07:05 PM,False,live,Scheduled,,,,,145,333
 2027-01-13,8:00 PM,401918131,Stanford,Duke,False,58.7,73.6,14.8,0.902,Duke,0.902,2026-12-30 05:20 PM,False,live,Scheduled,,,,,24,150
 2027-01-13,8:00 PM,401920603,DePaul,Creighton,False,68.2,72.3,4.1,0.639,Creighton,0.639,2026-12-30 05:20 PM,False,live,Scheduled,,,,,305,156
 2027-01-13,8:00 PM,401921918,Illinois,Northwestern,False,99.9,74.0,-26.0,0.012,Illinois,0.988,2026-12-30 05:20 PM,False,live,Scheduled,,,,,356,77

@@ -9,14 +9,14 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-27,5:30 PM,401911879,The Citadel,Furman,False,67.5,81.5,14.0,0.888,Furman,0.888,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2643,231
 2027-01-27,5:30 PM,401912011,Old Dominion,App State,False,63.1,64.3,1.2,0.542,App State,0.542,2026-12-30 03:05 PM,False,live,Scheduled,,,,,295,2026
 2027-01-27,5:30 PM,401919262,Green Bay,IU Indianapolis,False,76.4,79.6,3.2,0.609,IU Indianapolis,0.609,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2739,85
-2027-01-27,5:30 PM,401920622,Marquette,Seton Hall,False,64.4,59.5,-4.8,0.337,Marquette,0.663,2026-12-30 05:20 PM,False,live,Scheduled,,,,,269,2550
+2027-01-27,5:30 PM,401920622,Marquette,Seton Hall,False,64.3,59.5,-4.8,0.337,Marquette,0.663,2026-12-30 07:05 PM,False,live,Scheduled,,,,,269,2550
 2027-01-27,6:00 PM,401911880,Mercer,East Tennessee State,False,73.8,77.0,3.2,0.608,East Tennessee State,0.608,2026-12-30 02:05 PM,False,live,Scheduled,,,,,2382,2193
 2027-01-27,6:00 PM,401912012,Georgia Southern,Coastal Carolina,False,72.3,79.5,7.1,0.732,Coastal Carolina,0.732,2026-12-30 05:05 PM,False,live,Scheduled,,,,,290,324
 2027-01-27,6:00 PM,401912014,South Alabama,Troy,False,67.4,68.4,1.1,0.536,Troy,0.536,2026-12-30 05:35 PM,False,live,Scheduled,,,,,6,2653
 2027-01-27,6:00 PM,401918161,Louisville,Boston College,False,71.5,68.9,-2.6,0.41,Louisville,0.59,2026-12-30 05:20 PM,False,live,Scheduled,,,,,97,103
 2027-01-27,6:00 PM,401918164,Clemson,Miami,False,62.6,77.5,14.9,0.902,Miami,0.902,2026-12-30 05:35 PM,False,live,Scheduled,,,,,228,2390
-2027-01-27,6:00 PM,401919263,Oakland,Northern Illinois,False,70.8,82.6,11.8,0.847,Northern Illinois,0.847,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2473,2459
-2027-01-27,6:00 PM,401919264,Youngstown State,Detroit Mercy,False,80.7,72.3,-8.3,0.235,Youngstown State,0.765,2026-12-30 05:35 PM,False,live,Scheduled,,,,,2754,2174
+2027-01-27,6:00 PM,401919263,Oakland,Northern Illinois,False,71.0,82.6,11.6,0.844,Northern Illinois,0.844,2026-12-30 07:05 PM,False,live,Scheduled,,,,,2473,2459
+2027-01-27,6:00 PM,401919264,Youngstown State,Detroit Mercy,False,80.9,72.5,-8.4,0.233,Youngstown State,0.767,2026-12-30 07:05 PM,False,live,Scheduled,,,,,2754,2174
 2027-01-27,6:00 PM,401919842,New Haven,Stonehill,False,55.8,63.8,8.0,0.757,Stonehill,0.757,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2441,284
 2027-01-27,6:00 PM,401920621,Creighton,Villanova,False,74.1,72.6,-1.6,0.446,Creighton,0.554,2026-12-30 05:20 PM,False,live,Scheduled,,,,,156,222
 2027-01-27,6:00 PM,401920623,Providence,Butler,False,72.3,74.1,1.9,0.565,Butler,0.565,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2507,2086
@@ -29,12 +29,12 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-27,6:00 PM,401927262,Richmond,George Washington,False,72.1,82.8,10.6,0.823,George Washington,0.823,2026-12-30 05:35 PM,False,live,Scheduled,,,,,257,45
 2027-01-27,6:00 PM,401927263,Saint Joseph's,Davidson,False,62.0,69.5,7.5,0.742,Davidson,0.742,2026-12-30 05:05 PM,False,live,Scheduled,,,,,2603,2166
 2027-01-27,6:30 PM,401922566,Drake,Belmont,False,66.2,67.7,1.5,0.552,Belmont,0.552,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2181,2057
-2027-01-27,7:00 PM,401902363,Texas,South Carolina,False,77.9,71.4,-6.5,0.286,Texas,0.714,2026-12-30 05:05 PM,False,live,Scheduled,,,,,251,2579
+2027-01-27,7:00 PM,401902363,Texas,South Carolina,False,77.9,71.4,-6.5,0.287,Texas,0.713,2026-12-30 07:05 PM,False,live,Scheduled,,,,,251,2579
 2027-01-27,7:00 PM,401905834,Austin Peay,Abilene Christian,False,71.2,75.4,4.3,0.645,Abilene Christian,0.645,2026-12-30 05:35 PM,False,live,Scheduled,,,,,2046,2000
 2027-01-27,7:00 PM,401905836,Little Rock,UT Arlington,False,84.2,87.4,3.2,0.608,UT Arlington,0.608,2026-12-30 05:35 PM,False,live,Scheduled,,,,,2031,250
 2027-01-27,7:00 PM,401912013,Louisiana,Arkansas State,False,68.4,77.2,8.8,0.778,Arkansas State,0.778,2026-12-30 05:05 PM,False,live,Scheduled,,,,,309,2032
 2027-01-27,7:00 PM,401918162,Georgia Tech,Virginia,False,68.6,92.5,23.9,0.981,Virginia,0.981,2026-12-30 05:05 PM,False,live,Scheduled,,,,,59,258
-2027-01-27,7:00 PM,401919265,Robert Morris,Milwaukee,False,63.9,73.7,9.7,0.801,Milwaukee,0.801,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2523,270
+2027-01-27,7:00 PM,401919265,Robert Morris,Milwaukee,False,63.9,73.6,9.7,0.801,Milwaukee,0.801,2026-12-30 07:05 PM,False,live,Scheduled,,,,,2523,270
 2027-01-27,7:00 PM,401922570,Indiana State,Valparaiso,False,71.1,79.0,7.9,0.754,Valparaiso,0.754,2026-12-30 05:20 PM,False,live,Scheduled,,,,,282,2674
 2027-01-27,7:00 PM,401922826,Colorado,Baylor,False,70.4,78.6,8.2,0.763,Baylor,0.763,2026-12-30 05:20 PM,False,live,Scheduled,,,,,38,239
 2027-01-27,7:00 PM,401927264,St. Bonaventure,Loyola Chicago,False,63.1,68.2,5.1,0.672,Loyola Chicago,0.672,2026-12-30 05:05 PM,False,live,Scheduled,,,,,179,2350
@@ -42,7 +42,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-27,7:30 PM,401905837,North Alabama,Central Arkansas,False,73.0,87.8,14.8,0.901,Central Arkansas,0.901,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2453,2110
 2027-01-27,7:30 PM,401922824,Arizona State,West Virginia,False,65.1,74.0,8.9,0.781,West Virginia,0.781,2026-12-30 05:20 PM,False,live,Scheduled,,,,,9,277
 2027-01-27,7:45 PM,401905835,West Georgia,Tarleton State,False,73.0,80.4,7.4,0.74,Tarleton State,0.74,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2698,2627
-2027-01-27,8:00 PM,401902362,Vanderbilt,Ole Miss,False,72.7,73.9,1.2,0.542,Ole Miss,0.542,2026-12-30 05:20 PM,False,live,Scheduled,,,,,238,145
+2027-01-27,8:00 PM,401902362,Vanderbilt,Ole Miss,False,72.7,73.9,1.2,0.543,Ole Miss,0.543,2026-12-30 07:05 PM,False,live,Scheduled,,,,,238,145
 2027-01-27,8:00 PM,401918159,Virginia Tech,Pittsburgh,False,73.4,77.2,3.8,0.628,Pittsburgh,0.628,2026-12-30 05:20 PM,False,live,Scheduled,,,,,259,221
 2027-01-27,8:00 PM,401918163,NC State,California,False,75.6,74.1,-1.5,0.446,NC State,0.554,2026-12-30 05:35 PM,False,live,Scheduled,,,,,152,25
 2027-01-27,8:00 PM,401921944,USC,Illinois,False,83.6,98.1,14.5,0.896,Illinois,0.896,2026-12-30 05:20 PM,False,live,Scheduled,,,,,30,356
