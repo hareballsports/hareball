@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2026-12-31,12:00 PM,401905212,Monmouth,Stony Brook,False,60.3,69.9,9.7,0.8,Stony Brook,0.8,2026-12-30 10:20 PM,False,live,Scheduled,,,,,2405,2619
-2026-12-31,12:00 PM,401911957,Troy,App State,False,59.6,71.6,12.0,0.851,App State,0.851,2026-12-30 11:05 PM,False,live,Scheduled,,,,,2653,2026
-2026-12-31,12:00 PM,401911960,Southern Miss,Georgia State,False,72.6,82.0,9.4,0.793,Georgia State,0.793,2026-12-30 09:20 PM,False,live,Scheduled,,,,,2572,2247
+2026-12-31,12:00 PM,401905212,Monmouth,Stony Brook,False,60.3,69.9,9.7,0.8,Stony Brook,0.8,2026-12-30 10:20 PM,True,live,In Progress,,,,,2405,2619
+2026-12-31,12:00 PM,401911957,Troy,App State,False,59.6,71.6,12.0,0.851,App State,0.851,2026-12-30 11:05 PM,True,live,In Progress,,,,,2653,2026
+2026-12-31,12:00 PM,401911960,Southern Miss,Georgia State,False,72.6,82.0,9.4,0.793,Georgia State,0.793,2026-12-30 09:20 PM,True,live,In Progress,,,,,2572,2247
 2026-12-31,1:00 PM,401905213,Drexel,William & Mary,False,74.2,84.0,9.8,0.803,William & Mary,0.803,2026-12-30 09:35 PM,False,live,Scheduled,,,,,2182,2729
 2026-12-31,1:00 PM,401905214,North Carolina A&T,Elon,False,66.9,74.9,7.9,0.755,Elon,0.755,2026-12-30 11:05 PM,False,live,Scheduled,,,,,2448,2210
 2026-12-31,1:00 PM,401905215,Campbell,UNC Wilmington,False,76.5,84.7,8.2,0.763,UNC Wilmington,0.763,2026-12-30 09:20 PM,False,live,Scheduled,,,,,2097,350
@@ -35,8 +35,8 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2026-12-31,5:00 PM,401917388,UC Irvine,Long Beach State,False,80.4,69.8,-10.6,0.178,UC Irvine,0.822,2026-12-30 10:05 PM,False,live,Scheduled,,,,,300,299
 2026-12-31,5:00 PM,401927752,Charlotte,Florida Atlantic,False,81.8,76.5,-5.3,0.323,Charlotte,0.677,2026-12-30 11:05 PM,False,live,Scheduled,,,,,2429,2226
 2026-12-31,6:00 PM,401920583,UConn,Butler,False,77.8,71.7,-6.1,0.298,UConn,0.702,2026-12-30 09:35 PM,False,live,Scheduled,,,,,41,2086
-2026-12-31,7:00 PM,401913427,Utah Tech,Idaho,False,76.4,80.4,4.1,0.638,Idaho,0.638,2026-12-30 09:20 PM,False,live,Scheduled,,,,,3101,70
 2026-12-31,7:00 PM,401924727,Cornell,Gonzaga,False,69.7,94.2,24.5,0.983,Gonzaga,0.983,2026-12-30 09:35 PM,False,live,Scheduled,,,,,172,2250
 2026-12-31,7:00 PM,401927753,North Texas,Wichita State,False,64.8,77.4,12.5,0.862,Wichita State,0.862,2026-12-30 09:50 PM,False,live,Scheduled,,,,,249,2724
 2026-12-31,7:30 PM,401911711,Tennessee State,Southern Indiana,False,75.7,66.7,-9.1,0.215,Tennessee State,0.785,2026-12-30 11:05 PM,False,live,Scheduled,,,,,2634,88
+2026-12-31,8:00 PM,401913427,Utah Tech,Idaho,False,76.4,80.4,4.1,0.638,Idaho,0.638,2026-12-30 09:20 PM,False,live,Scheduled,,,,,3101,70
 2026-12-31,8:00 PM,401917389,UC Santa Barbara,California Baptist,False,75.3,60.4,-14.9,0.097,UC Santa Barbara,0.903,2026-12-30 09:35 PM,False,live,Scheduled,,,,,2540,2856
