@@ -13,6 +13,7 @@ Nothing here is saved back to the repository: the files are rebuilt from data/ o
   site/data/<sport>/<season>/postseason.json  NCAA Tournament, NIT, Crown, CBI brackets and odds
   site/data/<sport>/<season>/posting.json     the Posting page: locked Top Games, upsets, Sunday Top 25s,
                                               conference tournament brackets/champions, Conferences to watch
+                                              (weekly schedule and flags)
 
 Finished seasons stay in the season picker for good, using their final ratings.csv.
 """
@@ -28,7 +29,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hareball import conferences, config, flags, formats, posting, postseason, publish, seasons, simulate, storage, titles  # noqa: E402
+from hareball import conferences, config, flags, formats, post_schedule, posting, postseason, publish, seasons, simulate, storage, titles  # noqa: E402
 from hareball.simulate import Model  # noqa: E402
 from hareball.standings import is_conference_game, is_own_tourney  # noqa: E402
 import site_teams  # noqa: E402  (same folder)
@@ -307,18 +308,16 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
     odds = read_csv(sdir / "title_odds.csv")
     conf_overrides = load_conference_overrides(key)
     carry_from = (date.fromisoformat(gday) - timedelta(days=flags.CARRY_DAYS)).isoformat()
-    tourney, watch, strength, title = {}, {}, {}, {}
+    tourney, watch, title, outlooks = {}, {}, {}, {}
 
     def ranks_after(d):
         rows = snap(d) if d < gday else None
         return {r["team_id"]: num(r["rank"], int) for r in rows} if rows else current
-    for r in ratings_rows:
-        if num(r.get("adj_em")) is not None:
-            strength.setdefault(r["conf_id"], []).append(num(r["adj_em"]))
-    conf_info = []
     for cid in conf_ids:
         ol_path = sdir / f"outlook_conf{cid}.json"
         ol = json.loads(ol_path.read_text(encoding="utf-8")) if ol_path.exists() else None
+        if ol:
+            outlooks[cid] = ol
         fmt = formats.tournament_format(key, cid, season)
         st_rows = read_csv(sdir / f"standings_conf{cid}.csv")
         names = {r["team_id"]: r["team"] for r in st_rows}
@@ -342,13 +341,13 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
             # Same id as the Ticket Punched post, so marking either marks both
             per_day.setdefault(ch["day"], {})["champion"] = [{"k": f"p:{cid}:ticket:{tk_day}",
                                                              "t": f"{ch['name']} won the {conf_name(cid, season)} Tournament"}]
-        em = strength.get(cid) or [0]
-        conf_info.append((-sum(em) / len(em), cid))
         for d, chips in per_day.items():
             if chips:
                 watch.setdefault(d, []).append({"id": cid, "name": conf_name(cid, season), "slug": conferences.slug(cid),
                                                 "chips": [[k, chips[k]] for k in flags.CHIPS if k in chips]})
-    strong = [c for _, c in sorted(conf_info)]   # strongest conference first (the Conferences page order)
+    strong = post_schedule.strength_order(ratings_rows, conf_ids)   # the Conferences page order
+    schedule = post_schedule.page_data(sdir, key, season, strong, outlooks,
+                                       lambda t: teams.get(t, {}).get("team", ""))
 
     return {"season": season, "day": gday,
             "teams": {t: [v.get("abbreviation") or v.get("team", ""), "#" + (v.get("color") or "5A6170"),
@@ -356,6 +355,7 @@ def posting_json(key, season, games, preds, ratings_rows, teams, conf_ids=(), as
                       for t, v in teams.items()},
             "top": top, "upsets": upsets, "weekly": weekly, "tourney": tourney, "titles": title,
             "watch": {"days": watch, "strength": strong, "carry": flags.CARRY_DAYS},
+            "schedule": schedule,
             "rules": {"upset": posting.UPSET_MAX_CHANCE, "stunner": posting.STUNNER_MAX_CHANCE,
                       "loser_rank": posting.UPSET_LOSER_MAX_RANK}}
 
