@@ -1,15 +1,15 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-03-05,10:00 PM,401911491,San José State,Wyoming,False,69.0,77.8,8.8,0.779,Wyoming,0.779,2026-12-30 08:36 PM,False,live,Scheduled,,,,,23,2751
-2027-03-05,11:00 PM,401902444,Kentucky,Florida,False,71.2,78.9,7.6,0.746,Florida,0.746,2026-12-30 08:51 PM,False,live,Scheduled,,,,,96,57
+2027-03-05,10:00 PM,401911491,San José State,Wyoming,False,69.0,77.9,8.8,0.779,Wyoming,0.779,2026-12-30 09:20 PM,False,live,Scheduled,,,,,23,2751
+2027-03-05,11:00 PM,401902444,Kentucky,Florida,False,71.2,78.9,7.6,0.747,Florida,0.747,2026-12-30 09:20 PM,False,live,Scheduled,,,,,96,57
 2027-03-05,11:00 PM,401918251,Duke,North Carolina,False,79.3,71.3,-8.0,0.244,Duke,0.756,2026-12-30 08:51 PM,False,live,Scheduled,,,,,150,153
-2027-03-05,11:00 PM,401925750,Jackson State,Mississippi Valley State,False,69.3,69.9,0.6,0.52,Mississippi Valley State,0.52,2026-12-30 08:51 PM,False,live,Scheduled,,,,,2296,2400
-2027-03-05,5:00 PM,401920369,Harvard,Columbia,False,65.1,71.7,6.6,0.717,Columbia,0.717,2026-12-30 08:51 PM,False,live,Scheduled,,,,,108,171
-2027-03-05,5:30 PM,401911171,Western Michigan,Buffalo,False,69.1,67.3,-1.8,0.438,Western Michigan,0.562,2026-12-30 08:05 PM,False,live,Scheduled,,,,,2711,2084
-2027-03-05,6:00 PM,401911172,Eastern Michigan,Bowling Green,False,69.2,72.7,3.4,0.618,Bowling Green,0.618,2026-12-30 08:36 PM,False,live,Scheduled,,,,,2199,189
-2027-03-05,6:00 PM,401911174,Ohio,Toledo,False,81.4,80.9,-0.5,0.482,Ohio,0.518,2026-12-30 08:36 PM,False,live,Scheduled,,,,,195,2649
-2027-03-05,6:00 PM,401911175,Massachusetts,Miami (OH),False,70.3,80.3,10.1,0.809,Miami (OH),0.809,2026-12-30 08:51 PM,False,live,Scheduled,,,,,113,193
-2027-03-05,6:00 PM,401911176,Ball State,Central Michigan,False,69.6,74.4,4.8,0.661,Central Michigan,0.661,2026-12-30 08:20 PM,False,live,Scheduled,,,,,2050,2117
-2027-03-05,6:00 PM,401911332,Brown,Pennsylvania,False,67.9,80.3,12.4,0.859,Pennsylvania,0.859,2026-12-30 08:36 PM,False,live,Scheduled,,,,,225,219
-2027-03-05,6:00 PM,401927327,Dayton,VCU,False,69.5,78.0,8.5,0.769,VCU,0.769,2026-12-30 08:36 PM,False,live,Scheduled,,,,,2168,2670
-2027-03-05,7:00 PM,401921799,Indiana,Purdue,False,77.3,71.8,-5.4,0.319,Indiana,0.681,2026-12-30 08:51 PM,False,live,Scheduled,,,,,84,2509
-2027-03-05,8:00 PM,401921746,BYU,Texas Tech,False,67.8,69.6,1.8,0.561,Texas Tech,0.561,2026-12-30 08:51 PM,False,live,Scheduled,,,,,252,2641
+2027-03-05,11:00 PM,401925750,Jackson State,Mississippi Valley State,False,69.3,69.9,0.6,0.521,Mississippi Valley State,0.521,2026-12-30 09:20 PM,False,live,Scheduled,,,,,2296,2400
+2027-03-05,5:00 PM,401920369,Harvard,Columbia,False,65.1,71.7,6.6,0.718,Columbia,0.718,2026-12-30 09:20 PM,False,live,Scheduled,,,,,108,171
+2027-03-05,5:30 PM,401911171,Western Michigan,Buffalo,False,69.0,67.3,-1.7,0.443,Western Michigan,0.557,2026-12-30 09:20 PM,False,live,Scheduled,,,,,2711,2084
+2027-03-05,6:00 PM,401911172,Eastern Michigan,Bowling Green,False,69.2,72.7,3.5,0.619,Bowling Green,0.619,2026-12-30 09:20 PM,False,live,Scheduled,,,,,2199,189
+2027-03-05,6:00 PM,401911174,Ohio,Toledo,False,81.4,80.9,-0.5,0.483,Ohio,0.517,2026-12-30 09:20 PM,False,live,Scheduled,,,,,195,2649
+2027-03-05,6:00 PM,401911175,Massachusetts,Miami (OH),False,70.2,80.4,10.1,0.811,Miami (OH),0.811,2026-12-30 09:20 PM,False,live,Scheduled,,,,,113,193
+2027-03-05,6:00 PM,401911176,Ball State,Central Michigan,False,69.6,74.4,4.8,0.662,Central Michigan,0.662,2026-12-30 09:20 PM,False,live,Scheduled,,,,,2050,2117
+2027-03-05,6:00 PM,401911332,Brown,Pennsylvania,False,67.9,80.3,12.4,0.86,Pennsylvania,0.86,2026-12-30 09:20 PM,False,live,Scheduled,,,,,225,219
+2027-03-05,6:00 PM,401927327,Dayton,VCU,False,70.1,77.3,7.3,0.736,VCU,0.736,2026-12-30 09:20 PM,False,live,Scheduled,,,,,2168,2670
+2027-03-05,7:00 PM,401921799,Indiana,Purdue,False,77.3,71.9,-5.4,0.319,Indiana,0.681,2026-12-30 09:20 PM,False,live,Scheduled,,,,,84,2509
+2027-03-05,8:00 PM,401921746,BYU,Texas Tech,False,67.8,69.6,1.8,0.562,Texas Tech,0.562,2026-12-30 09:20 PM,False,live,Scheduled,,,,,252,2641
