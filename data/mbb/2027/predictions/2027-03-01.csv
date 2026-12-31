@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-03-01,11:00 PM,401911450,Nevada,Air Force,False,99.3,82.6,-16.7,0.073,Nevada,0.927,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2440,2005
 2027-03-01,11:00 PM,401911490,UTEP,San José State,False,73.0,75.2,2.3,0.578,San José State,0.578,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2638,23
-2027-03-01,11:00 PM,401921058,Jackson State,Arkansas-Pine Bluff,False,77.5,67.6,-9.9,0.194,Jackson State,0.806,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2296,2029
+2027-03-01,11:00 PM,401921058,Jackson State,Arkansas-Pine Bluff,False,77.5,67.6,-10.0,0.193,Jackson State,0.807,2026-12-30 07:35 PM,False,live,Scheduled,,,,,2296,2029
 2027-03-01,11:00 PM,401925679,Alabama State,Southern,False,74.4,81.0,6.6,0.716,Southern,0.716,2026-12-30 05:20 PM,False,live,Scheduled,,,,,2011,2582
 2027-03-01,6:00 PM,401918238,Virginia,Duke,False,73.5,76.9,3.4,0.616,Duke,0.616,2026-12-30 07:20 PM,False,live,Scheduled,,,,,258,150
 2027-03-01,6:00 PM,401924993,Houston Christian,Lamar,False,87.4,91.0,3.5,0.621,Lamar,0.621,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2277,2320
@@ -9,13 +9,13 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-03-01,6:00 PM,401925855,Maryland Eastern Shore,North Carolina Central,False,57.5,65.7,8.2,0.761,North Carolina Central,0.761,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2379,2428
 2027-03-01,6:00 PM,401925912,Morgan State,Norfolk State,False,70.8,79.2,8.4,0.768,Norfolk State,0.768,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2415,2450
 2027-03-01,6:30 PM,401920841,SE Louisiana,Nicholls,False,72.3,69.7,-2.7,0.408,SE Louisiana,0.592,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2545,2447
-2027-03-01,6:30 PM,401921004,Texas A&M-Corpus Christi,East Texas A&M,False,77.2,73.4,-3.8,0.371,Texas A&M-Corpus Christi,0.629,2026-12-30 07:05 PM,False,live,Scheduled,,,,,357,2837
+2027-03-01,6:30 PM,401921004,Texas A&M-Corpus Christi,East Texas A&M,False,77.2,73.4,-3.8,0.372,Texas A&M-Corpus Christi,0.628,2026-12-30 07:35 PM,False,live,Scheduled,,,,,357,2837
 2027-03-01,6:30 PM,401925009,Incarnate Word,Stephen F. Austin,False,66.0,78.0,12.0,0.851,Stephen F. Austin,0.851,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2916,2617
 2027-03-01,6:30 PM,401925046,LSU New Orleans,McNeese,False,68.6,84.6,16.0,0.918,McNeese,0.918,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2443,2377
 2027-03-01,7:00 PM,401913520,Eastern Washington,Weber State,False,82.9,80.9,-2.0,0.431,Eastern Washington,0.569,2026-12-30 07:20 PM,False,live,Scheduled,,,,,331,2692
-2027-03-01,7:00 PM,401913524,Northern Arizona,Northern Colorado,False,79.0,74.0,-4.9,0.334,Northern Arizona,0.666,2026-12-30 07:20 PM,False,live,Scheduled,,,,,2464,2458
+2027-03-01,7:00 PM,401913524,Northern Arizona,Northern Colorado,False,79.0,74.0,-5.0,0.333,Northern Arizona,0.667,2026-12-30 07:35 PM,False,live,Scheduled,,,,,2464,2458
 2027-03-01,7:30 PM,401913522,Montana,Southern Utah,False,67.3,63.7,-3.5,0.379,Montana,0.621,2026-12-30 07:20 PM,False,live,Scheduled,,,,,149,253
 2027-03-01,8:00 PM,401913521,Idaho,Idaho State,False,75.0,71.5,-3.5,0.38,Idaho,0.62,2026-12-30 07:20 PM,False,live,Scheduled,,,,,70,304
-2027-03-01,8:00 PM,401913523,Montana State,Utah Tech,False,78.3,72.9,-5.4,0.319,Montana State,0.681,2026-12-30 07:20 PM,False,live,Scheduled,,,,,147,3101
-2027-03-01,8:00 PM,401920527,Iowa State,Kansas,False,67.8,74.8,6.9,0.727,Kansas,0.727,2026-12-30 07:20 PM,False,live,Scheduled,,,,,66,2305
-2027-03-01,8:00 PM,401925087,UT Rio Grande Valley,Northwestern State,False,60.9,65.3,4.4,0.649,Northwestern State,0.649,2026-12-30 07:20 PM,False,live,Scheduled,,,,,292,2466
+2027-03-01,8:00 PM,401913523,Montana State,Utah Tech,False,78.3,72.9,-5.4,0.318,Montana State,0.682,2026-12-30 07:35 PM,False,live,Scheduled,,,,,147,3101
+2027-03-01,8:00 PM,401920527,Iowa State,Kansas,False,67.8,74.7,6.9,0.726,Kansas,0.726,2026-12-30 07:35 PM,False,live,Scheduled,,,,,66,2305
+2027-03-01,8:00 PM,401925087,UT Rio Grande Valley,Northwestern State,False,60.8,65.3,4.4,0.649,Northwestern State,0.649,2026-12-30 07:35 PM,False,live,Scheduled,,,,,292,2466

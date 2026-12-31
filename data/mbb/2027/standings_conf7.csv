@@ -1,17 +1,17 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved,ineligible,place
-1,Bye to the quarterfinals,84,Indiana,2,0,1.000,-,14-0,14-0,"Tied at 2-0 with Illinois, Michigan State, UCLA, USC; record vs Division I 14-0",False,False,1
-2,Bye to the quarterfinals,26,UCLA,2,0,1.000,-,13-1,13-1,"Tied at 2-0 with Illinois, Indiana, Michigan State, USC; record vs Division I 13-1; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,2
-3,Bye to the quarterfinals,30,USC,2,0,1.000,-,13-1,13-1,"Tied at 2-0 with Illinois, Indiana, Michigan State, UCLA; record vs Division I 13-1; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,3
-4,Bye to the quarterfinals,127,Michigan State,2,0,1.000,-,13-1,13-1,"Tied at 2-0 with Illinois, Indiana, UCLA, USC; record vs Division I 13-1; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,4
-5,Bye to the third round,356,Illinois,2,0,1.000,-,12-1,12-1,"Tied at 2-0 with Indiana, Michigan State, UCLA, USC; record vs Division I 12-1",False,False,5
-6,Bye to the third round,194,Ohio State,2,1,0.667,0.5,9-6,9-6,,False,False,6
-7,Bye to the third round,158,Nebraska,1,1,0.500,1,13-1,13-1,"Tied at 1-1 with Iowa, Maryland, Michigan, Purdue, Rutgers, Wisconsin; record vs Division I 13-1",False,False,7
-8,Bye to the third round,2294,Iowa,1,1,0.500,1,10-4,10-4,"Tied at 1-1 with Maryland, Michigan, Nebraska, Purdue, Rutgers, Wisconsin; record vs Division I 10-4",False,False,8
-9,Bye to the second round,164,Rutgers,1,1,0.500,1,9-4,9-4,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Purdue, Wisconsin; record vs Division I 9-4",False,False,9
-10,Bye to the second round,130,Michigan,1,1,0.500,1,9-5,9-5,"Tied at 1-1 with Iowa, Maryland, Nebraska, Purdue, Rutgers, Wisconsin; record vs Division I 9-5",False,False,10
-11,Bye to the second round,275,Wisconsin,1,1,0.500,1,8-5,8-5,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Purdue, Rutgers; record vs Division I 8-5",False,False,11
-12,Bye to the second round,2509,Purdue,1,1,0.500,1,8-6,8-6,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Rutgers, Wisconsin; record vs Division I 8-6",False,False,12
-13,Bye to the second round,120,Maryland,1,1,0.500,1,7-7,7-7,"Tied at 1-1 with Iowa, Michigan, Nebraska, Purdue, Rutgers, Wisconsin; record vs Division I 7-7",False,False,13
+1,Bye to the quarterfinals,84,Indiana,2,0,1.000,-,14-0,14-0,"Tied at 2-0 with Illinois, Michigan State, UCLA; record vs Division I 14-0",False,False,1
+2,Bye to the quarterfinals,26,UCLA,2,0,1.000,-,13-1,13-1,"Tied at 2-0 with Illinois, Indiana, Michigan State; record vs Division I 13-1; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,2
+3,Bye to the quarterfinals,127,Michigan State,2,0,1.000,-,13-1,13-1,"Tied at 2-0 with Illinois, Indiana, UCLA; record vs Division I 13-1; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,3
+4,Bye to the quarterfinals,356,Illinois,2,0,1.000,-,12-1,12-1,"Tied at 2-0 with Indiana, Michigan State, UCLA; record vs Division I 12-1",False,False,4
+5,Bye to the third round,30,USC,2,1,0.667,0.5,13-2,13-2,"Tied at 2-1 with Ohio State, Purdue; record vs Division I 13-2",False,False,5
+6,Bye to the third round,194,Ohio State,2,1,0.667,0.5,9-6,9-6,"Tied at 2-1 with Purdue, USC; record vs Division I 9-6; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,6
+7,Bye to the third round,2509,Purdue,2,1,0.667,0.5,9-6,9-6,"Tied at 2-1 with Ohio State, USC; record vs Division I 9-6; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,7
+8,Bye to the third round,158,Nebraska,1,1,0.500,1,13-1,13-1,"Tied at 1-1 with Iowa, Maryland, Michigan, Rutgers, Wisconsin; record vs Division I 13-1",False,False,8
+9,Bye to the second round,2294,Iowa,1,1,0.500,1,10-4,10-4,"Tied at 1-1 with Maryland, Michigan, Nebraska, Rutgers, Wisconsin; record vs Division I 10-4",False,False,9
+10,Bye to the second round,164,Rutgers,1,1,0.500,1,9-4,9-4,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Wisconsin; record vs Division I 9-4",False,False,10
+11,Bye to the second round,130,Michigan,1,1,0.500,1,9-5,9-5,"Tied at 1-1 with Iowa, Maryland, Nebraska, Rutgers, Wisconsin; record vs Division I 9-5",False,False,11
+12,Bye to the second round,275,Wisconsin,1,1,0.500,1,8-5,8-5,"Tied at 1-1 with Iowa, Maryland, Michigan, Nebraska, Rutgers; record vs Division I 8-5",False,False,12
+13,Bye to the second round,120,Maryland,1,1,0.500,1,7-7,7-7,"Tied at 1-1 with Iowa, Michigan, Nebraska, Rutgers, Wisconsin; record vs Division I 7-7",False,False,13
 14,Bye to the second round,135,Minnesota,0,2,0.000,2,10-4,10-4,"Tied at 0-2 with Northwestern, Oregon, Penn State, Washington; record vs Division I 10-4",False,False,14
 15,Plays in the first round,213,Penn State,0,2,0.000,2,9-5,9-5,"Tied at 0-2 with Minnesota, Northwestern, Oregon, Washington; record vs Division I 9-5",False,False,15
 16,Plays in the first round,2483,Oregon,0,3,0.000,2.5,8-6,7-6,"Tied at 0-2 with Minnesota, Northwestern, Penn State, Washington; record vs Division I 7-6; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,16
