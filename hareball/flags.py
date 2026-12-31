@@ -49,30 +49,11 @@ def _write(path, fields, rows):
         w.writerows(rows)
 
 
-def milestones(fmt, n_teams):
-    """[(key, N, words)] for the spots a team can clinch or lose, best first.
-    words finishes "clinched ..." / "can no longer get ...", e.g. "a top-4 seed (bye to the quarterfinals)"."""
-    out = [("seed1", 1, "the #1 seed")]
-    if not fmt:
-        return out
-    entry = {s: formats.entry_round(fmt, s) for s in range(1, fmt["teams"] + 1)}
-    tiers = {}
-    for rnd in sorted({r for r in entry.values() if r}, reverse=True):
-        n = max(s for s, r in entry.items() if r is not None and r >= rnd)
-        tiers.setdefault(n, rnd)
-    for n in sorted(tiers):
-        if n > 1:
-            skip = (f"skips the {fmt['round_names'][0].lower()}" if fmt["round_names"][0] == "Play-in" and tiers[n] == 1
-                    else f"bye to the {fmt['round_names'][tiers[n]].lower()}")
-            out.append((f"bye{n}", n, f"a top-{n} seed ({skip})"))
-    if fmt["teams"] < n_teams:
-        out.append(("tourney", fmt["teams"], "a spot in the conference tournament"))
-    return out
-
-
 def statuses(outlook, fmt):
     """{(team_id, key, status)} settled for certain in this outlook, plus ("", "bracket", "set")."""
     teams = outlook.get("teams") or {}
+    barred = outlook.get("barred") or []
+    goals = formats.milestones(fmt, len(teams) - len(barred))
     out = set()
     for t, v in teams.items():
         lo, hi = v.get("possible") or [0, len(teams) - 1]
@@ -83,7 +64,10 @@ def statuses(outlook, fmt):
             out.add((t, "title_outright", "in"))
         if title == "eliminated":
             out.add((t, "title_share", "out"))
-        for key, n, _ in milestones(fmt, len(teams)):
+        if t in barred:
+            continue        # barred from the conference tournament: gets no seed
+        for m in goals:
+            key, n = m["key"], m["n"]
             if hi < n:
                 out.add((t, key, "in"))
             elif lo >= n:
@@ -133,13 +117,15 @@ def day_flags(sdir, day, conf, fmt, names, n_teams, log=None):
     Returns {chip: [item, ...]}; each item is {"k": id for the Posted/Skip mark, "t": text, ...}."""
     chips = {}
     rows = [r for r in (log if log is not None else _read(sdir / "watch_log.csv")) if r["conf_id"] == conf and r["day"] == day]
-    words = {k: w for k, _, w in milestones(fmt, n_teams or 99)}
+    goals = formats.milestones(fmt, 99)
+    byes = [m["key"] for m in goals if m["key"].startswith("bye")]
+    words = {m["key"]: m["words"] for m in goals}
     words.update({"title_share": "a share of the regular-season title", "title_outright": "the outright regular-season title"})
     if any(r["key"] == "bracket" for r in rows):
         chips["bracket"] = [{"k": f"f:{conf}:bracket", "t": f"All {fmt['teams'] if fmt else n_teams} seeds locked", "link": "bracket"}]
     # One line per team and direction: the biggest thing clinched, the biggest thing lost
-    order_in = ["title_outright", "title_share", "seed1"] + [k for k, _, _ in milestones(fmt, 99) if k.startswith("bye")] + ["tourney"]
-    order_out = ["tourney"] + [k for k, _, _ in reversed(milestones(fmt, 99)) if k.startswith("bye")] + ["seed1", "title_share"]
+    order_in = ["title_outright", "title_share", "seed1"] + byes + ["tourney"]
+    order_out = ["tourney"] + byes[::-1] + ["seed1", "title_share"]
     by_team = {}
     for r in rows:
         if r["key"] != "bracket":

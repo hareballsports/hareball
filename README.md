@@ -105,6 +105,8 @@ Seasons are worked out from the date (`hareball/seasons.py`), so a new season st
 - **Add a conference's official tiebreakers or tournament bracket:** see "Conference rules" in the Hareball Guide.
   Until then its page uses stand-in tiebreakers (the Big Ten's steps, labelled as such) and has no Bracket tab.
 
+- **Clinch tags and flags:** each conference's own (the #1 seed, its byes, and a tournament spot when not everyone
+  gets in), read from its bracket by `milestones` in `hareball/formats.py`. A new bracket changes them automatically.
 - **Keep more past seasons for testing:** raise `HISTORY_SEASONS` in `hareball/config.py`.
 - **Re-download everything:** Actions → Update data → Run workflow → tick "Full refresh".
 - **Change ratings settings or the publish date:** the `ratings` section in `hareball/config.py`.

@@ -49,7 +49,7 @@ def fingerprint(inputs, n):
                                       "one_at_a_time", "h2h_all_pairs", "equal_games_stop", "below_h2h",
                                       "h2h_margin", "restart_when_two_remain")}, sort_keys=True)
                  + json.dumps(sorted(inputs["base"].ineligible)),   # tiebreaker rules and ineligible teams
-        "code": 3,   # bump to force every conference to rerun after a change to the outlook code
+        "code": 4,   # bump to force every conference to rerun after a change to the outlook code
     }
     return hashlib.sha1(json.dumps(key, sort_keys=True).encode()).hexdigest()[:16]
 

@@ -1090,6 +1090,35 @@ def entry_round(fmt, seed):
     return None
 
 
+def milestones(fmt, n_teams):
+    """What a team can clinch or lose in this conference, best first: the #1 seed, each group of seeds with
+    a bye, and a tournament spot when not everyone gets in. Read from the bracket, so every conference has
+    its own. n_teams = teams that can be seeded (leave out any barred from the conference tournament).
+    Each is a dict: key; n (the worst seed that has it); words (Posting page flags, finishes "clinched ..." /
+    "can no longer get ..."); tag (short, finishes "Clinched ..."); label (team page tile); short (table column)."""
+    out = [{"key": "seed1", "n": 1, "words": "the #1 seed", "tag": "the #1 seed", "label": "#1 seed", "short": "#1 seed"}]
+    if not fmt:
+        return out
+    entry = {s: entry_round(fmt, s) for s in range(1, fmt["teams"] + 1)}
+    tiers = {}
+    for rnd in sorted({r for r in entry.values() if r}, reverse=True):
+        n = max(s for s, r in entry.items() if r is not None and r >= rnd)
+        tiers.setdefault(n, rnd)
+    for n in sorted(tiers):
+        if n > 1:
+            to = fmt["round_names"][tiers[n]].lower()
+            skips = fmt["round_names"][0] == "Play-in" and tiers[n] == 1     # past the play-in, but not a real bye
+            out.append({"key": f"bye{n}", "n": n,
+                        "words": f"a top-{n} seed ({'skips the play-in' if skips else 'bye to the ' + to})",
+                        "tag": f"a top-{n} seed (no play-in)" if skips else f"a bye to the {to}",
+                        "label": f"Top {n} ({'no play-in' if skips else 'bye to ' + to})", "short": f"Top {n}"})
+    if fmt["teams"] < n_teams:
+        out.append({"key": "tourney", "n": fmt["teams"], "words": "a spot in the conference tournament",
+                    "tag": "a conference tournament spot", "label": f"Makes tournament (top {fmt['teams']})",
+                    "short": "Makes tourney"})
+    return out
+
+
 def seed_note(fmt, seed):
     """Plain-English bye description for a seed, e.g. 'Bye to the quarterfinals'."""
     if fmt is None:
