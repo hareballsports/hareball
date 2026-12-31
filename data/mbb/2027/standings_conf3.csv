@@ -1,15 +1,15 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved,ineligible,place
-1,Bye to the quarterfinals,2166,Davidson,0,0,0.000,-,12-2,12-2,,False,False,1
-2,Bye to the quarterfinals,2168,Dayton,0,0,0.000,-,7-7,7-7,,False,False,2
-3,Bye to the quarterfinals,2184,Duquesne,0,0,0.000,-,9-5,7-5,,False,False,3
-4,Bye to the quarterfinals,2230,Fordham,0,0,0.000,-,12-2,10-2,,False,False,4
-5,Bye to the second round,2244,George Mason,0,0,0.000,-,12-2,11-2,,False,False,5
-6,Bye to the second round,45,George Washington,0,0,0.000,-,12-2,11-2,,False,False,6
-7,Bye to the second round,2325,La Salle,0,0,0.000,-,8-6,6-6,,False,False,7
-8,Bye to the second round,2350,Loyola Chicago,0,0,0.000,-,8-5,7-5,,False,False,8
-9,Bye to the second round,227,Rhode Island,0,0,0.000,-,11-2,10-2,,False,False,9
-10,Bye to the second round,257,Richmond,0,0,0.000,-,9-5,8-5,,False,False,10
-11,Plays in the first round,2603,Saint Joseph's,0,0,0.000,-,11-2,10-2,,False,False,11
-12,Plays in the first round,139,Saint Louis,0,0,0.000,-,10-4,9-4,,False,False,12
-13,Plays in the first round,179,St. Bonaventure,0,0,0.000,-,10-4,9-4,,False,False,13
-14,Plays in the first round,2670,VCU,0,0,0.000,-,10-3,10-3,,False,False,14
+1,Bye to the quarterfinals,2166,Davidson,1,0,1.000,-,13-2,13-2,Tied at 1-0 with Saint Joseph's; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,1
+2,Bye to the quarterfinals,2603,Saint Joseph's,1,0,1.000,-,12-2,11-2,Tied at 1-0 with Davidson; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,2
+3,Bye to the quarterfinals,45,George Washington,0,0,0.000,0.5,12-2,11-2,"Tied at 0-0 with Dayton, Fordham, George Mason, La Salle, Loyola Chicago, Richmond, Saint Louis, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,3
+4,Bye to the quarterfinals,2670,VCU,0,0,0.000,0.5,10-3,10-3,"Tied at 0-0 with Dayton, Fordham, George Mason, George Washington, La Salle, Loyola Chicago, Richmond, Saint Louis, St. Bonaventure; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,4
+5,Bye to the second round,139,Saint Louis,0,0,0.000,0.5,10-4,9-4,"Tied at 0-0 with Dayton, Fordham, George Mason, George Washington, La Salle, Loyola Chicago, Richmond, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,5
+6,Bye to the second round,2350,Loyola Chicago,0,0,0.000,0.5,8-5,7-5,"Tied at 0-0 with Dayton, Fordham, George Mason, George Washington, La Salle, Richmond, Saint Louis, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,6
+7,Bye to the second round,2244,George Mason,0,0,0.000,0.5,12-2,11-2,"Tied at 0-0 with Dayton, Fordham, George Washington, La Salle, Loyola Chicago, Richmond, Saint Louis, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,7
+8,Bye to the second round,2230,Fordham,0,0,0.000,0.5,12-2,10-2,"Tied at 0-0 with Dayton, George Mason, George Washington, La Salle, Loyola Chicago, Richmond, Saint Louis, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,8
+9,Bye to the second round,257,Richmond,0,0,0.000,0.5,9-5,8-5,"Tied at 0-0 with Dayton, Fordham, George Mason, George Washington, La Salle, Loyola Chicago, Saint Louis, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,9
+10,Bye to the second round,179,St. Bonaventure,0,0,0.000,0.5,10-4,9-4,"Tied at 0-0 with Dayton, Fordham, George Mason, George Washington, La Salle, Loyola Chicago, Richmond, Saint Louis, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,10
+11,Plays in the first round,2168,Dayton,0,0,0.000,0.5,7-7,7-7,"Tied at 0-0 with Fordham, George Mason, George Washington, La Salle, Loyola Chicago, Richmond, Saint Louis, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,11
+12,Plays in the first round,2325,La Salle,0,0,0.000,0.5,8-6,6-6,"Tied at 0-0 with Dayton, Fordham, George Mason, George Washington, Loyola Chicago, Richmond, Saint Louis, St. Bonaventure, VCU; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,12
+13,Plays in the first round,227,Rhode Island,0,1,0.000,1,11-3,10-3,Tied at 0-1 with Duquesne; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,13
+14,Plays in the first round,2184,Duquesne,0,1,0.000,1,9-6,7-6,Tied at 0-1 with Rhode Island; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,14
