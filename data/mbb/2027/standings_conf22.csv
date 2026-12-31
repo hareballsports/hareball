@@ -1,11 +1,11 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved,ineligible,place
-1,Bye to the quarterfinals,104,Boston University,1,0,1.000,-,10-4,9-4,"Tied at 1-0 with American University, Army, Navy; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,1
-2,Bye to the quarterfinals,44,American University,1,0,1.000,-,8-7,7-7,"Tied at 1-0 with Army, Boston University, Navy; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,2
-3,Bye to the quarterfinals,349,Army,1,0,1.000,-,7-8,5-8,"Tied at 1-0 with American University, Boston University, Navy; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,3
-4,Bye to the quarterfinals,2426,Navy,1,0,1.000,-,8-7,6-7,"Tied at 1-0 with American University, Army, Boston University; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,4
-5,Bye to the quarterfinals,2142,Colgate,0,0,0.000,0.5,7-7,5-7,Tied at 0-0 with Bucknell; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True,False,5
-6,Bye to the quarterfinals,2083,Bucknell,0,0,0.000,0.5,5-9,4-9,Tied at 0-0 with Colgate; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True,False,6
-7,Plays in the first round,322,Lafayette,0,1,0.000,1,5-10,3-10,"Tied at 0-1 with Holy Cross, Lehigh, Loyola Maryland; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,7
-8,Plays in the first round,2329,Lehigh,0,1,0.000,1,6-8,4-8,"Tied at 0-1 with Holy Cross, Lafayette, Loyola Maryland; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,8
-9,Plays in the first round,2352,Loyola Maryland,0,1,0.000,1,4-10,2-10,"Tied at 0-1 with Holy Cross, Lafayette, Lehigh; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,9
-10,Plays in the first round,107,Holy Cross,0,1,0.000,1,3-12,1-12,"Tied at 0-1 with Lafayette, Lehigh, Loyola Maryland; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,10
+1,Bye to the quarterfinals,104,Boston University,1,0,1.000,-,10-4,9-4,"Tied at 1-0 with American University, Army, Colgate, Navy; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,1
+2,Bye to the quarterfinals,2142,Colgate,1,0,1.000,-,8-7,6-7,"Tied at 1-0 with American University, Army, Boston University, Navy; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,2
+3,Bye to the quarterfinals,44,American University,1,0,1.000,-,8-7,7-7,"Tied at 1-0 with Army, Boston University, Colgate, Navy; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,3
+4,Bye to the quarterfinals,349,Army,1,0,1.000,-,7-8,5-8,"Tied at 1-0 with American University, Boston University, Colgate, Navy; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,4
+5,Bye to the quarterfinals,2426,Navy,1,0,1.000,-,8-7,6-7,"Tied at 1-0 with American University, Army, Boston University, Colgate; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,5
+6,Bye to the quarterfinals,322,Lafayette,0,1,0.000,1,5-10,3-10,"Tied at 0-1 with Bucknell, Holy Cross, Lehigh, Loyola Maryland; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,6
+7,Plays in the first round,2083,Bucknell,0,1,0.000,1,5-10,4-10,"Tied at 0-1 with Holy Cross, Lafayette, Lehigh, Loyola Maryland; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,7
+8,Plays in the first round,2329,Lehigh,0,1,0.000,1,6-8,4-8,"Tied at 0-1 with Bucknell, Holy Cross, Lafayette, Loyola Maryland; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,8
+9,Plays in the first round,2352,Loyola Maryland,0,1,0.000,1,4-10,2-10,"Tied at 0-1 with Bucknell, Holy Cross, Lafayette, Lehigh; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,9
+10,Plays in the first round,107,Holy Cross,0,1,0.000,1,3-12,1-12,"Tied at 0-1 with Bucknell, Lafayette, Lehigh, Loyola Maryland; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,10
