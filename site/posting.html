@@ -71,12 +71,14 @@
   .watch-card .chip.when { color: var(--muted); background: var(--chip); }
   .watch-card.all-done { opacity: .6; }
   /* Weekly posting schedule: one box per day, Sunday first */
-  .week-row { display: grid; grid-template-columns: repeat(7, minmax(148px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .week-row { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(400px, 3.2fr) repeat(5, minmax(130px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 4px; }
   .day-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
   .day-box.on { border: 2px solid var(--teal); padding: 11px; }
   .day-box .dh { align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
   .day-box .dh b { font-size: 14px; font-weight: 800; color: var(--text); }
   .day-box.on .dh, .day-box.on .dh b { color: var(--teal); }
+  .day-box .mm { align-self: stretch; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px 14px; }
+  .day-box .mm > div { display: flex; flex-direction: column; align-items: flex-start; }
   .day-box .c { font: inherit; font-size: 15px; font-weight: 700; color: var(--text); background: none; border: 0; padding: 2px 0; cursor: pointer; text-align: left; }
   .day-box .c:hover, .day-box .c:focus-visible { color: var(--teal); text-decoration: underline; }
   .day-box .sub { font-size: 12px; line-height: 1.35; color: var(--muted); }
@@ -533,12 +535,12 @@
     row.hidden = !S;
     if (!S) return;
     const today = HB.today(), sunday = HB.addDays(state.date, -HB.parseDay(state.date).getDay());
-    const conf = (id, sub) => {
+    const conf = id => {
       // Once a conference is in its final stretch it's posted daily, not only on its day of the week
       const st = sunday === HB.addDays(today, -HB.parseDay(today).getDay()) ? S.stage[id] : '';
       const now = st === 'scenarios' ? 'Final Scenarios: post daily' : st === 'tourney' ? 'Regular season over' : '';
       return `<button type="button" class="c" data-c="${HB.esc(id)}">${HB.esc(S.names[id] || id)}</button>` +
-        [sub, now].filter(Boolean).map(t => `<span class="sub">${HB.esc(t)}</span>`).join('');
+        (now ? `<span class="sub">${HB.esc(now)}</span>` : '');
     };
     row.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
       const d = HB.addDays(sunday, i), body = (S.days[i] || []).map(id => conf(id));
@@ -547,7 +549,9 @@
         const saved = S.mondays[d], past = HB.addDays(sunday, 6) < today;
         const picks = saved || (past ? [] : S.now);
         body.push(`<span class="sub">Mid-Major Monday${saved || !picks.length ? '' : d < today ? ' · if picked today' : ' · so far, set Monday morning'}</span>`);
-        picks.forEach(p => body.push(conf(p.id, p.why === 'race' ? `Closest race: ${p.fav} leads at ${pctTxt(p.pct)}` : '')));
+        if (picks.length) body.push(`<div class="mm">${picks.map(p => `<div>${conf(p.id)}</div>`).join('')}</div>`);
+        picks.filter(p => p.why === 'race').forEach(p =>
+          body.push(`<span class="sub">${HB.esc(`${S.names[p.id] || p.id} is the closest race: ${p.fav} leads at ${pctTxt(p.pct)}`)}</span>`));
         if (!picks.length) body.push('<span class="sub">No picks saved</span>');
       }
       if (!body.length) body.push('<span class="sub">No conference</span>');
