@@ -6,55 +6,55 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 5,84,Indiana,7,big10,2,29.4,125.4,96.0,69.4,14,14,0,False
 6,238,Vanderbilt,23,sec,1,29.4,121.4,92.0,70.8,14,14,0,False
 7,12,Arizona,8,big12,3,29.4,124.1,94.7,72.9,14,12,2,False
-8,145,Ole Miss,23,sec,2,28.1,117.8,89.7,69.2,14,13,1,False
-9,258,Virginia,2,acc,2,27.5,121.9,94.4,69.9,14,13,1,False
-10,277,West Virginia,8,big12,4,27.4,123.4,96.0,65.1,14,12,2,False
-11,99,LSU,23,sec,3,27.4,123.9,96.5,71.5,14,14,0,False
+8,145,Ole Miss,23,sec,2,28.2,117.9,89.7,69.2,14,13,1,False
+9,99,LSU,23,sec,3,27.5,123.9,96.4,71.5,14,14,0,False
+10,258,Virginia,2,acc,2,27.5,121.9,94.4,69.9,14,13,1,False
+11,277,West Virginia,8,big12,4,27.4,123.4,96.0,65.1,14,12,2,False
 12,328,Utah State,21,pac12,1,27.3,124.4,97.1,71.8,14,12,2,False
-13,26,UCLA,7,big10,3,27.2,121.3,94.1,69.4,14,13,1,False
+13,26,UCLA,7,big10,3,27.3,121.3,94.0,69.4,14,13,1,False
 14,251,Texas,23,sec,4,26.7,120.4,93.7,71.4,14,14,0,False
 15,57,Florida,23,sec,5,25.8,125.1,99.3,67.1,14,12,2,False
-16,2390,Miami,2,acc,3,25.4,119.4,94.0,70.7,15,12,3,False
-17,158,Nebraska,7,big10,4,25.4,123.2,97.8,69.1,14,13,1,False
-18,41,UConn,4,bige,1,25.3,119.9,94.6,66.1,14,10,4,False
-19,197,Oklahoma State,8,big12,5,25.2,120.1,94.9,71.8,14,11,3,False
-20,30,USC,7,big10,5,24.8,116.2,91.4,72.6,15,13,2,False
-21,2250,Gonzaga,21,pac12,2,24.7,119.9,95.2,70.6,11,6,5,False
+16,2250,Gonzaga,21,pac12,2,25.6,120.9,95.3,70.7,12,7,5,False
+17,2390,Miami,2,acc,3,25.4,119.4,94.0,70.7,15,12,3,False
+18,158,Nebraska,7,big10,4,25.4,123.2,97.8,69.1,14,13,1,False
+19,41,UConn,4,bige,1,25.3,119.9,94.6,66.1,14,10,4,False
+20,197,Oklahoma State,8,big12,5,25.3,120.2,94.9,71.8,14,11,3,False
+21,30,USC,7,big10,5,24.8,116.2,91.4,72.6,15,13,2,False
 22,269,Marquette,4,bige,2,24.6,117.2,92.6,66.7,15,10,5,False
-23,66,Iowa State,8,big12,6,24.3,110.4,86.1,68.9,14,11,3,False
-24,127,Michigan State,7,big10,6,24.2,119.6,95.4,69.9,14,13,1,False
-25,252,BYU,8,big12,7,24.1,120.3,96.2,71.6,14,11,3,False
-26,2599,St. John's,4,bige,3,23.5,118.9,95.4,72.3,15,12,3,False
+23,66,Iowa State,8,big12,6,24.4,110.5,86.1,68.9,14,11,3,False
+24,127,Michigan State,7,big10,6,24.3,119.6,95.3,69.8,14,13,1,False
+25,252,BYU,8,big12,7,24.0,120.3,96.3,71.6,14,11,3,False
+26,2641,Texas Tech,8,big12,8,23.5,111.5,88.0,65.4,13,10,3,False
 27,21,San Diego State,21,pac12,3,23.5,118.9,95.4,70.5,13,10,3,False
-28,2641,Texas Tech,8,big12,8,23.4,111.5,88.1,65.4,13,10,3,False
-29,239,Baylor,8,big12,9,22.0,116.6,94.6,70.6,12,9,3,False
-30,2,Auburn,23,sec,6,21.8,118.3,96.5,68.9,14,10,4,False
+28,2599,St. John's,4,bige,3,23.5,118.9,95.4,72.3,15,12,3,False
+29,239,Baylor,8,big12,9,22.1,116.6,94.5,70.6,12,9,3,False
+30,2,Auburn,23,sec,6,21.8,118.3,96.5,69.0,14,10,4,False
 31,2132,Cincinnati,8,big12,10,21.5,116.1,94.6,69.9,14,13,1,False
-32,93,Murray State,18,mvc,1,20.9,117.9,97.0,74.4,15,14,1,False
+32,93,Murray State,18,mvc,1,21.0,117.9,96.9,74.4,15,14,1,False
 33,245,Texas A&M,23,sec,7,20.5,118.9,98.4,77.2,14,13,1,False
 34,2294,Iowa,7,big10,7,20.3,121.5,101.2,61.4,14,10,4,False
 35,135,Minnesota,7,big10,8,20.0,118.6,98.6,64.7,14,10,4,False
-36,2628,TCU,8,big12,11,19.9,119.3,99.4,69.5,14,12,2,False
-37,156,Creighton,4,bige,4,19.8,117.5,97.7,71.7,15,11,4,False
+36,156,Creighton,4,bige,4,19.9,117.5,97.6,71.7,15,11,4,False
+37,2628,TCU,8,big12,11,19.9,119.3,99.4,69.5,14,12,2,False
 38,333,Alabama,23,sec,8,19.7,121.7,102.0,74.8,14,9,5,False
 39,221,Pittsburgh,2,acc,4,19.7,114.8,95.1,71.0,14,13,1,False
 40,152,NC State,2,acc,5,18.9,124.0,105.1,65.9,15,10,5,False
 41,97,Louisville,2,acc,6,18.7,117.8,99.1,69.7,14,10,4,False
-42,2633,Tennessee,23,sec,9,18.5,112.3,93.8,67.0,14,11,3,False
+42,2633,Tennessee,23,sec,9,18.6,112.4,93.8,67.0,14,11,3,False
 43,2253,Grand Canyon,44,mwest,1,18.0,116.6,98.6,72.4,13,11,2,False
 44,344,Mississippi State,23,sec,10,18.0,116.9,98.9,69.0,14,10,4,False
 45,2509,Purdue,7,big10,9,18.0,121.5,103.5,63.8,15,9,6,False
 46,194,Ohio State,7,big10,10,17.7,120.8,103.1,69.4,15,9,6,False
 47,96,Kentucky,23,sec,11,17.4,118.0,100.6,67.4,14,11,3,False
-48,183,Syracuse,2,acc,7,17.3,115.1,97.8,68.9,14,11,3,False
-49,259,Virginia Tech,2,acc,8,17.2,116.5,99.3,69.3,15,11,4,False
+48,259,Virginia Tech,2,acc,7,17.2,116.5,99.3,69.3,15,11,4,False
+49,183,Syracuse,2,acc,8,17.2,115.0,97.8,68.9,14,11,3,False
 50,8,Arkansas,23,sec,12,17.1,117.3,100.2,68.9,14,10,4,False
 51,2567,SMU,2,acc,9,17.0,114.5,97.5,71.5,14,12,2,False
 52,9,Arizona State,8,big12,12,16.9,116.0,99.1,66.9,14,11,3,False
 53,130,Michigan,7,big10,11,16.8,116.7,99.9,75.0,14,9,5,False
 54,2608,Saint Mary's,29,wcc,1,16.7,123.4,106.7,70.2,15,11,4,False
 55,87,Notre Dame,2,acc,10,16.7,119.3,102.6,68.1,15,12,3,False
-56,2724,Wichita State,62,American,1,16.2,118.0,101.8,69.4,12,9,3,False
+56,2724,Wichita State,62,American,1,16.3,118.1,101.8,69.4,12,9,3,False
 57,305,DePaul,4,bige,5,16.2,109.2,93.0,67.3,14,10,4,False
 58,2440,Nevada,44,mwest,2,16.2,115.7,99.5,70.7,13,11,2,False
 59,61,Georgia,23,sec,13,16.1,116.6,100.5,69.4,14,11,3,False
@@ -73,15 +73,15 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 72,142,Missouri,23,sec,14,14.4,115.6,101.2,68.1,14,8,6,False
 73,2579,South Carolina,23,sec,15,14.2,113.4,99.2,67.6,14,12,2,False
 74,38,Colorado,8,big12,14,13.7,115.3,101.6,68.3,14,8,6,False
-75,202,Tulsa,62,American,3,13.3,112.6,99.3,68.1,13,8,5,False
-76,2272,High Point,6,bsou,1,13.3,110.5,97.2,71.8,14,13,1,False
+75,202,Tulsa,62,American,3,13.4,112.6,99.2,68.1,13,8,5,False
+76,2272,High Point,6,bsou,1,13.2,110.5,97.3,71.8,14,13,1,False
 77,222,Villanova,4,bige,8,13.2,110.4,97.2,68.5,14,10,4,False
 78,2752,Xavier,4,bige,9,13.1,109.2,96.1,73.5,15,10,5,False
 79,204,Oregon State,21,pac12,5,13.0,120.0,107.0,72.0,15,13,2,False
 80,2547,Seattle U,29,wcc,2,12.7,108.5,95.8,69.7,14,10,4,False
 81,25,California,2,acc,14,12.7,114.0,101.3,68.0,14,10,4,False
 82,275,Wisconsin,7,big10,13,12.6,107.5,94.9,68.0,14,9,5,False
-83,2540,UC Santa Barbara,9,bigw,1,12.3,110.7,98.4,66.1,10,8,2,False
+83,2540,UC Santa Barbara,9,bigw,1,12.2,110.7,98.5,66.1,10,8,2,False
 84,2541,Santa Clara,29,wcc,3,12.1,115.4,103.3,72.4,15,10,5,False
 85,68,Boise State,21,pac12,6,12.1,115.1,103.0,74.2,14,9,5,False
 86,2670,VCU,3,atl10,3,12.0,117.1,105.1,67.7,14,10,4,False
@@ -95,7 +95,7 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 94,2635,Tennessee Tech,24,south,1,10.6,120.2,109.6,76.5,13,10,3,False
 95,2751,Wyoming,44,mwest,4,10.5,114.1,103.6,65.2,13,9,4,False
 96,201,Oklahoma,23,sec,16,10.2,110.1,99.9,66.0,14,9,5,False
-97,120,Maryland,7,big10,15,10.0,112.6,102.6,68.3,14,7,7,False
+97,120,Maryland,7,big10,15,10.1,112.7,102.6,68.3,14,7,7,False
 98,2750,Wright State,45,hor,1,9.4,114.7,105.3,68.0,13,8,5,False
 99,58,South Florida,62,American,4,9.3,118.4,109.1,71.3,15,10,5,False
 100,2244,George Mason,3,atl10,5,9.1,107.8,98.7,67.4,14,12,2,False
@@ -111,14 +111,14 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 110,350,UNC Wilmington,10,col,1,7.2,117.5,110.3,68.8,12,11,1,False
 111,193,Miami (OH),14,midam,2,7.1,112.5,105.4,71.1,11,9,2,False
 112,256,James Madison,27,belt,1,7.1,113.9,106.8,66.7,14,10,4,False
-113,213,Penn State,7,big10,17,7.0,111.2,104.2,68.5,14,9,5,False
+113,213,Penn State,7,big10,17,6.9,111.2,104.3,68.5,14,9,5,False
 114,2439,UNLV,44,mwest,5,6.8,112.1,105.3,72.0,13,7,6,False
 115,228,Clemson,2,acc,17,6.6,107.1,100.5,66.2,15,7,8,False
 116,2603,Saint Joseph's,3,atl10,7,6.5,102.5,96.0,71.5,13,11,2,False
-117,2230,Fordham,3,atl10,8,6.2,110.9,104.7,69.6,13,11,2,False
-118,2306,Kansas State,8,big12,15,6.2,108.5,102.3,71.2,14,8,6,False
-119,179,St. Bonaventure,3,atl10,9,5.9,109.7,103.8,66.4,14,10,4,False
-120,147,Montana State,5,bsky,1,5.0,110.3,105.3,66.8,11,5,6,False
+117,2306,Kansas State,8,big12,15,6.3,108.5,102.2,71.2,14,8,6,False
+118,2230,Fordham,3,atl10,8,6.2,110.9,104.7,69.6,13,11,2,False
+119,179,St. Bonaventure,3,atl10,9,5.8,109.6,103.8,66.4,14,10,4,False
+120,147,Montana State,5,bsky,1,5.1,110.3,105.2,66.8,11,5,6,False
 121,2534,Sam Houston,11,usa,2,4.9,107.6,102.7,72.4,12,5,7,False
 122,295,Old Dominion,27,belt,2,4.5,110.4,105.9,64.0,14,10,4,False
 123,2168,Dayton,3,atl10,10,4.5,109.5,105.0,67.5,15,8,7,False
@@ -136,49 +136,49 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 135,2729,William & Mary,10,col,2,2.6,112.8,110.2,73.6,12,7,5,False
 136,2459,Northern Illinois,45,hor,2,2.4,116.2,113.8,63.9,14,9,5,False
 137,2711,Western Michigan,14,midam,3,2.3,106.0,103.7,68.0,10,6,4,False
-138,338,Kennesaw State,11,usa,5,2.1,101.7,99.6,72.9,11,7,4,False
+138,338,Kennesaw State,11,usa,5,2.2,101.8,99.6,72.9,11,7,4,False
 139,2630,UT Martin,20,ovc,2,2.1,110.5,108.4,67.5,13,6,7,False
 140,276,Marshall,27,belt,5,1.9,104.3,102.4,72.8,13,6,7,False
 141,2026,App State,27,belt,6,1.8,106.7,104.9,65.2,13,7,6,False
-142,23,San José State,44,mwest,6,1.6,111.4,109.8,69.1,13,8,5,False
-143,2492,Pepperdine,29,wcc,6,1.4,112.4,111.0,67.6,13,8,5,False
-144,77,Northwestern,7,big10,18,1.4,108.6,107.2,66.2,14,7,7,False
+142,23,San José State,44,mwest,6,1.7,111.5,109.8,69.1,13,8,5,False
+143,77,Northwestern,7,big10,18,1.4,108.6,107.2,66.2,14,7,7,False
+144,2492,Pepperdine,29,wcc,6,1.3,112.3,111.0,67.6,13,8,5,False
 145,219,Pennsylvania,12,ivy,1,1.1,110.2,109.1,72.0,13,8,5,False
 146,249,North Texas,62,American,6,1.0,100.8,99.8,68.6,12,7,5,False
 147,2502,Portland State,5,bsky,2,1.0,107.2,106.2,71.6,11,5,6,False
 148,242,Rice,62,American,7,1.0,108.6,107.6,68.0,13,8,5,False
 149,2638,UTEP,44,mwest,7,1.0,106.9,105.9,67.4,11,7,4,False
 150,82,UIC,18,mvc,3,0.9,105.5,104.6,66.1,13,8,5,False
-151,2561,Siena,13,Metro,1,0.8,113.4,112.6,78.5,15,11,4,False
-152,279,Pacific,29,wcc,7,0.7,105.0,104.3,65.7,14,8,6,False
+151,279,Pacific,29,wcc,7,0.7,105.0,104.3,65.7,14,8,6,False
+152,2561,Siena,13,Metro,1,0.7,113.4,112.7,78.5,15,11,4,False
 153,218,Temple,62,American,8,0.6,110.5,109.9,68.2,14,7,7,False
 154,2229,Florida International,11,usa,6,0.5,108.7,108.2,74.4,12,8,4,False
 155,2320,Lamar,25,land,2,0.5,112.4,111.9,75.8,12,5,7,False
 156,2247,Georgia State,27,belt,7,0.4,110.5,110.1,67.1,14,5,9,False
 157,2900,St. Thomas,49,summ,1,0.3,112.6,112.3,67.7,15,7,8,False
 158,79,Southern Illinois,18,mvc,4,0.3,110.7,110.4,70.7,13,6,7,False
-159,119,Towson,10,col,3,0.2,99.5,99.3,67.5,12,6,6,False
-160,2617,Stephen F. Austin,25,land,3,0.2,110.3,110.1,69.2,12,6,6,False
-161,232,Charleston,10,col,4,0.2,112.0,111.8,73.1,12,6,6,False
+159,2617,Stephen F. Austin,25,land,3,0.2,110.3,110.1,69.2,12,6,6,False
+160,232,Charleston,10,col,3,0.2,112.0,111.8,73.1,12,6,6,False
+161,119,Towson,10,col,4,0.1,99.5,99.4,67.5,12,6,6,False
 162,2309,Kent State,14,midam,4,0.1,104.4,104.3,68.1,11,8,3,False
 163,2065,Bethune-Cookman,26,swac,1,0.1,105.7,105.6,69.8,13,1,12,False
 164,104,Boston University,22,pat,1,0.1,108.7,108.6,67.9,13,9,4,False
 165,195,Ohio,14,midam,5,0.0,111.3,111.3,72.9,11,8,3,False
 166,265,Washington State,21,pac12,8,0.0,106.4,106.4,67.0,15,5,10,False
 167,2934,Cal State Bakersfield,9,bigw,4,-0.2,102.3,102.5,72.8,11,5,6,False
-168,2142,Colgate,22,pat,2,-0.2,104.3,104.5,66.5,13,6,7,False
-169,2464,Northern Arizona,5,bsky,3,-0.3,114.0,114.3,64.8,11,3,8,False
+168,2464,Northern Arizona,5,bsky,3,-0.3,114.0,114.3,64.8,11,3,8,False
+169,2142,Colgate,22,pat,2,-0.4,104.2,104.6,66.5,13,6,7,False
 170,2226,Florida Atlantic,62,American,9,-0.4,112.5,112.9,70.0,12,6,6,False
-171,171,Columbia,12,ivy,2,-0.4,110.0,110.4,68.1,13,9,4,False
-172,189,Bowling Green,14,midam,6,-0.5,114.4,114.9,68.7,11,5,6,False
+171,189,Bowling Green,14,midam,6,-0.5,114.4,114.9,68.7,11,5,6,False
+172,171,Columbia,12,ivy,2,-0.5,110.0,110.5,68.1,13,9,4,False
 173,2277,Houston Christian,25,land,4,-0.6,112.1,112.7,69.2,12,7,5,False
 174,526,Florida Gulf Coast,46,ASUN,1,-0.7,108.8,109.5,68.4,13,5,8,False
 175,2463,Cal State Northridge,9,bigw,5,-1.0,103.9,104.9,76.0,11,6,5,False
 176,2511,Queens University,46,ASUN,2,-1.0,113.8,114.8,72.0,17,9,8,False
 177,198,Oral Roberts,49,summ,2,-1.1,109.3,110.4,68.0,11,4,7,False
 178,62,Hawai'i,44,mwest,8,-1.2,101.9,103.1,68.8,10,6,4,False
-179,163,Princeton,12,ivy,3,-1.4,105.0,106.4,68.3,13,6,7,False
-180,59,Georgia Tech,2,acc,18,-1.4,107.6,109.0,72.3,15,8,7,False
+179,59,Georgia Tech,2,acc,18,-1.4,107.6,109.0,72.3,15,8,7,False
+180,163,Princeton,12,ivy,3,-1.4,105.0,106.4,68.3,13,6,7,False
 181,2097,Campbell,10,col,5,-1.4,113.1,114.5,67.1,15,6,9,False
 182,2619,Stony Brook,10,col,6,-1.5,106.2,107.7,64.6,12,8,4,False
 183,2193,East Tennessee State,24,south,3,-1.5,107.1,108.6,66.5,14,9,5,False
@@ -188,18 +188,18 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 187,357,Texas A&M-Corpus Christi,25,land,6,-1.8,104.4,106.2,70.2,12,5,7,False
 188,2393,Middle Tennessee,11,usa,7,-1.9,105.6,107.5,66.8,12,6,6,False
 189,2655,Tulane,62,American,10,-2.1,108.1,110.2,70.2,14,7,7,False
-190,2571,South Dakota State,49,summ,3,-2.4,111.1,113.5,66.4,13,8,5,False
+190,2571,South Dakota State,49,summ,3,-2.3,111.2,113.5,66.4,13,8,5,False
 191,2199,Eastern Michigan,14,midam,7,-2.6,101.1,103.7,64.9,11,6,5,False
 192,113,Massachusetts,14,midam,8,-2.7,98.2,100.9,72.1,12,6,6,False
 193,2057,Belmont,18,mvc,7,-2.8,102.4,105.2,67.3,13,7,6,False
 194,2382,Mercer,24,south,4,-3.0,105.8,108.8,73.1,14,5,9,False
 195,3084,Utah Valley,9,bigw,6,-3.1,102.1,105.2,71.0,11,6,5,False
-196,44,American University,22,pat,3,-3.1,106.9,110.0,66.9,14,7,7,False
+196,44,American University,22,pat,3,-3.2,106.9,110.1,66.9,14,7,7,False
 197,2351,Loyola Marymount,29,wcc,8,-3.2,103.5,106.7,68.5,15,7,8,False
-198,2084,Buffalo,14,midam,9,-3.7,104.6,108.3,66.4,11,3,8,False
+198,2084,Buffalo,14,midam,9,-3.9,104.5,108.4,66.4,11,3,8,False
 199,55,Jacksonville State,11,usa,8,-3.9,108.1,112.0,65.5,13,7,6,False
-200,278,Fresno State,21,pac12,9,-4.1,108.3,112.4,68.9,14,8,6,False
-201,166,New Mexico State,11,usa,9,-4.2,100.5,104.7,66.9,11,2,9,False
+200,166,New Mexico State,11,usa,9,-4.1,100.5,104.6,66.9,11,2,9,False
+201,278,Fresno State,21,pac12,9,-4.1,108.3,112.4,68.9,14,8,6,False
 202,2649,Toledo,14,midam,10,-4.3,103.1,107.4,70.1,13,6,7,False
 203,70,Idaho,5,bsky,4,-4.3,108.7,113.0,66.8,10,2,8,False
 204,13,Cal Poly,9,bigw,7,-4.4,107.3,111.7,71.9,11,3,8,False
@@ -207,18 +207,18 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 206,2172,Denver,29,wcc,9,-4.5,107.2,111.7,65.3,14,4,10,False
 207,254,Utah,8,big12,16,-4.7,103.1,107.8,67.0,14,7,7,False
 208,2210,Elon,10,col,7,-4.8,104.3,109.1,68.3,13,5,8,False
-209,172,Cornell,12,ivy,4,-4.9,106.2,111.1,73.2,11,5,6,False
-210,2184,Duquesne,3,atl10,13,-5.1,107.1,112.2,65.7,13,7,6,False
-211,339,Evansville,18,mvc,8,-5.2,105.2,110.4,69.2,12,5,7,False
+209,2184,Duquesne,3,atl10,13,-5.1,107.1,112.2,65.7,13,7,6,False
+210,339,Evansville,18,mvc,8,-5.2,105.2,110.4,69.2,12,5,7,False
+211,292,UT Rio Grande Valley,25,land,7,-5.4,102.7,108.1,66.1,12,5,7,False
 212,2771,Merrimack,13,Metro,2,-5.4,103.0,108.4,63.1,14,6,8,False
-213,292,UT Rio Grande Valley,25,land,7,-5.4,102.7,108.1,66.1,12,5,7,False
-214,302,UC Davis,44,mwest,9,-5.4,102.2,107.6,69.6,12,7,5,False
-215,2535,Samford,24,south,6,-5.4,107.2,112.6,67.1,11,5,6,False
-216,2717,Western Carolina,24,south,7,-5.5,103.8,109.3,67.2,11,4,7,False
-217,47,Howard,16,meac,1,-5.6,97.7,103.3,71.1,14,7,7,False
-218,85,IU Indianapolis,45,hor,3,-5.6,107.1,112.7,71.0,13,7,6,False
-219,2454,North Florida,46,ASUN,3,-5.7,102.0,107.7,75.7,14,7,7,False
-220,2460,Northern Iowa,18,mvc,9,-5.7,107.4,113.1,68.5,13,5,8,False
+213,302,UC Davis,44,mwest,9,-5.4,102.2,107.6,69.6,12,7,5,False
+214,2535,Samford,24,south,6,-5.4,107.2,112.6,67.1,11,5,6,False
+215,2717,Western Carolina,24,south,7,-5.5,103.8,109.3,67.2,11,4,7,False
+216,47,Howard,16,meac,1,-5.6,97.7,103.3,71.1,14,7,7,False
+217,85,IU Indianapolis,45,hor,3,-5.6,107.1,112.7,71.0,13,7,6,False
+218,2454,North Florida,46,ASUN,3,-5.7,102.0,107.7,75.7,14,7,7,False
+219,2460,Northern Iowa,18,mvc,9,-5.7,107.4,113.1,68.5,13,5,8,False
+220,172,Cornell,12,ivy,4,-5.7,106.4,112.1,73.4,12,5,7,False
 221,43,Yale,12,ivy,5,-6.0,102.3,108.3,65.0,12,5,7,False
 222,2627,Tarleton State,30,UAC,2,-6.2,101.8,108.0,69.5,11,6,5,False
 223,294,Jacksonville,46,ASUN,4,-6.4,105.6,112.0,66.3,12,2,10,False
@@ -235,29 +235,29 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 234,140,Kansas City,49,summ,4,-7.0,105.7,112.7,68.3,14,7,7,False
 235,314,Iona,13,Metro,3,-7.4,98.5,105.9,65.8,15,6,9,False
 236,108,Harvard,12,ivy,6,-7.4,99.4,106.8,65.2,12,2,10,False
-237,309,Louisiana,27,belt,9,-7.5,97.5,105.0,64.2,12,2,10,False
+237,309,Louisiana,27,belt,9,-7.4,97.6,105.0,64.2,12,2,10,False
 238,2344,Longwood,6,bsou,4,-7.6,108.6,116.2,71.1,13,6,7,False
 239,299,Long Beach State,9,bigw,8,-7.7,105.0,112.7,66.6,13,4,9,False
 240,2275,Hofstra,10,col,9,-7.7,103.0,110.7,63.5,12,3,9,False
 241,2000,Abilene Christian,30,UAC,3,-7.8,105.0,112.8,68.5,11,4,7,False
 242,91,Bellarmine,46,ASUN,5,-7.8,106.0,113.8,63.4,14,6,8,False
-243,2349,UMass Lowell,1,aeast,1,-7.9,100.9,108.8,67.6,13,6,7,False
-244,233,South Dakota,49,summ,5,-7.9,103.4,111.3,68.0,14,5,9,False
-245,161,Fairleigh Dickinson,19,neast,1,-8.3,102.1,110.4,68.1,13,6,7,False
-246,2678,VMI,24,south,8,-8.3,101.0,109.3,69.1,11,4,7,False
-247,2005,Air Force,44,mwest,10,-8.4,109.5,117.9,77.8,13,8,5,False
-248,27,UC Riverside,9,bigw,9,-8.4,95.9,104.3,72.2,11,2,9,False
+243,233,South Dakota,49,summ,5,-7.9,103.4,111.3,68.0,14,5,9,False
+244,2349,UMass Lowell,1,aeast,1,-7.9,100.9,108.8,67.6,13,6,7,False
+245,2678,VMI,24,south,8,-8.3,101.0,109.3,69.1,11,4,7,False
+246,161,Fairleigh Dickinson,19,neast,1,-8.3,102.1,110.4,68.1,13,6,7,False
+247,27,UC Riverside,9,bigw,9,-8.4,95.9,104.3,72.2,11,2,9,False
+248,2005,Air Force,44,mwest,10,-8.4,109.5,117.9,77.8,13,8,5,False
 249,2127,Charleston Southern,6,bsou,5,-8.4,102.1,110.5,71.5,13,4,9,False
 250,2739,Green Bay,45,hor,5,-8.5,101.7,110.2,68.7,13,4,9,False
-251,2182,Drexel,10,col,10,-8.5,101.5,110.0,67.5,14,7,7,False
-252,6,South Alabama,27,belt,10,-8.5,107.3,115.8,63.3,14,7,7,False
+251,6,South Alabama,27,belt,10,-8.5,107.3,115.8,63.3,14,7,7,False
+252,2182,Drexel,10,col,10,-8.5,101.5,110.0,67.5,14,7,7,False
 253,261,Vermont,1,aeast,2,-8.7,111.7,120.4,63.3,14,4,10,False
 254,331,Eastern Washington,5,bsky,7,-8.8,100.1,108.9,72.4,12,3,9,False
 255,28,UC San Diego,9,bigw,10,-8.9,109.7,118.6,69.1,11,4,7,False
 256,2565,SIU Edwardsville,20,ovc,3,-8.9,94.1,103.0,68.1,12,4,8,False
-257,2325,La Salle,3,atl10,14,-8.9,106.7,115.6,67.9,13,6,7,False
-258,2031,Little Rock,30,UAC,4,-9.0,108.8,117.8,69.7,13,4,9,False
-259,2217,Fairfield,13,Metro,4,-9.0,99.4,108.4,68.7,13,8,5,False
+257,2031,Little Rock,30,UAC,4,-8.9,108.9,117.8,69.7,13,4,9,False
+258,2217,Fairfield,13,Metro,4,-9.0,99.4,108.4,68.7,13,8,5,False
+259,2325,La Salle,3,atl10,14,-9.0,106.7,115.7,67.9,13,6,7,False
 260,2653,Troy,27,belt,11,-9.0,107.5,116.5,64.7,13,5,8,False
 261,2623,Missouri State,11,usa,10,-9.1,95.8,104.9,67.0,9,3,6,False
 262,2448,North Carolina A&T,10,col,11,-9.3,103.1,112.4,66.4,11,5,6,False
@@ -272,45 +272,45 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 271,2430,UNC Greensboro,24,south,10,-9.9,104.8,114.7,67.8,12,3,9,False
 272,2473,Oakland,45,hor,7,-10.1,108.2,118.3,67.6,15,2,13,False
 273,159,Dartmouth,12,ivy,7,-10.3,102.5,112.8,69.2,11,4,7,False
-274,2545,SE Louisiana,25,land,8,-10.4,102.2,112.6,67.8,15,6,9,False
+274,2545,SE Louisiana,25,land,8,-10.4,102.2,112.6,67.9,15,6,9,False
 275,16,Sacramento State,9,bigw,11,-10.5,97.9,108.4,72.4,10,1,9,False
 276,2117,Central Michigan,14,midam,11,-10.7,103.9,114.6,70.6,11,3,8,False
 277,2433,UL Monroe,27,belt,12,-10.7,100.1,110.8,68.2,14,1,13,False
 278,2046,Austin Peay,30,UAC,7,-10.8,96.2,107.0,70.7,11,2,9,False
-279,322,Lafayette,22,pat,4,-11.0,100.8,111.8,68.7,13,3,10,False
-280,2837,East Texas A&M,25,land,9,-11.0,103.9,114.9,68.7,13,3,10,False
-281,2405,Monmouth,10,col,12,-11.0,93.4,104.4,68.7,15,2,13,False
-282,284,Stonehill,19,neast,2,-11.1,94.4,105.5,67.3,12,4,8,False
+279,2837,East Texas A&M,25,land,9,-11.0,103.9,114.9,68.7,13,3,10,False
+280,322,Lafayette,22,pat,4,-11.0,100.8,111.8,68.7,13,3,10,False
+281,284,Stonehill,19,neast,2,-11.1,94.4,105.5,67.3,12,4,8,False
+282,2405,Monmouth,10,col,12,-11.1,93.3,104.4,68.7,15,2,13,False
 283,155,North Dakota,49,summ,8,-11.2,103.1,114.3,70.4,14,6,8,False
 284,56,Stetson,46,ASUN,6,-11.3,107.5,118.8,68.0,13,1,12,False
 285,2737,Winthrop,6,bsou,6,-11.3,109.2,120.5,74.0,12,1,11,False
 286,2198,Eastern Kentucky,30,UAC,8,-11.3,99.2,110.5,69.4,11,3,8,False
-287,290,Georgia Southern,27,belt,13,-11.8,100.5,112.3,73.2,15,5,10,False
+287,290,Georgia Southern,27,belt,13,-11.7,100.6,112.3,73.2,15,5,10,False
 288,2413,Morehead State,20,ovc,4,-11.8,104.5,116.3,66.2,13,4,9,False
 289,2572,Southern Miss,27,belt,14,-11.8,101.4,113.2,71.4,14,4,10,False
-290,94,Northern Kentucky,45,hor,8,-11.9,98.9,110.8,70.7,13,6,7,False
-291,288,Lipscomb,46,ASUN,7,-11.9,104.7,116.6,72.5,15,4,11,False
+290,288,Lipscomb,46,ASUN,7,-11.8,104.8,116.6,72.5,15,4,11,False
+291,94,Northern Kentucky,45,hor,8,-11.9,98.9,110.8,70.7,13,6,7,False
 292,2458,Northern Colorado,5,bsky,8,-12.3,101.7,114.0,70.5,11,3,8,False
-293,112358,Long Island University,19,neast,3,-12.6,94.9,107.5,69.7,15,2,13,False
-294,2640,Texas Southern,26,swac,3,-12.6,97.7,110.3,73.3,12,1,11,False
+293,2640,Texas Southern,26,swac,3,-12.6,97.7,110.3,73.3,12,1,11,False
+294,112358,Long Island University,19,neast,3,-12.6,94.9,107.5,69.7,15,2,13,False
 295,2443,LSU New Orleans,25,land,10,-12.7,101.6,114.3,69.9,12,1,11,False
 296,2582,Southern,26,swac,4,-12.7,103.2,115.9,73.2,11,0,11,False
 297,2296,Jackson State,26,swac,5,-13.0,94.5,107.5,70.8,14,2,12,False
 298,88,Southern Indiana,20,ovc,5,-13.1,97.2,110.3,68.8,11,2,9,False
 299,2546,Southeast Missouri State,20,ovc,6,-13.2,103.3,116.5,69.6,12,4,8,False
-300,225,Brown,12,ivy,8,-13.2,95.1,108.3,68.1,13,5,8,False
-301,2636,UTSA,62,American,13,-13.2,102.7,115.9,70.2,12,4,8,False
-302,2385,Mercyhurst,19,neast,4,-13.2,96.9,110.1,65.9,13,5,8,False
-303,304,Idaho State,5,bsky,9,-13.3,100.7,114.0,68.0,11,2,9,False
+300,2636,UTSA,62,American,13,-13.2,102.7,115.9,70.2,12,4,8,False
+301,225,Brown,12,ivy,8,-13.2,95.1,108.3,68.1,13,5,8,False
+302,304,Idaho State,5,bsky,9,-13.3,100.7,114.0,68.0,11,2,9,False
+303,2385,Mercyhurst,19,neast,4,-13.3,96.9,110.2,65.9,13,5,8,False
 304,2363,Manhattan,13,Metro,5,-13.3,101.0,114.3,68.6,13,6,7,False
-305,2803,Bryant,1,aeast,3,-13.6,97.4,111.0,66.2,14,4,10,False
-306,2916,Incarnate Word,25,land,11,-13.8,94.0,107.8,69.0,14,1,13,False
-307,2329,Lehigh,22,pat,5,-13.9,99.2,113.1,69.5,12,4,8,False
-308,2698,West Georgia,30,UAC,9,-13.9,98.7,112.6,73.4,12,3,9,False
+305,2803,Bryant,1,aeast,3,-13.7,97.3,111.0,66.2,14,4,10,False
+306,2916,Incarnate Word,25,land,11,-13.7,94.0,107.7,69.0,14,1,13,False
+307,2698,West Georgia,30,UAC,9,-13.9,98.7,112.6,73.4,12,3,9,False
+308,2329,Lehigh,22,pat,5,-14.0,99.1,113.1,69.5,12,4,8,False
 309,2504,Prairie View A&M,26,swac,6,-14.1,99.2,113.3,69.5,10,0,10,False
-310,2050,Ball State,14,midam,12,-14.2,96.0,110.2,66.7,10,2,8,False
-311,160,New Hampshire,1,aeast,4,-14.2,91.6,105.8,68.7,15,5,10,False
-312,2856,California Baptist,9,bigw,12,-14.3,102.4,116.7,66.6,12,5,7,False
+310,2050,Ball State,14,midam,12,-14.1,96.0,110.1,66.7,10,2,8,False
+311,2856,California Baptist,9,bigw,12,-14.1,102.5,116.6,66.6,12,5,7,False
+312,160,New Hampshire,1,aeast,4,-14.2,91.6,105.8,68.7,15,5,10,False
 313,2010,Alabama A&M,26,swac,7,-14.4,99.2,113.6,66.9,10,3,7,False
 314,71,Bradley,18,mvc,11,-14.4,95.3,109.7,65.1,12,3,9,False
 315,2241,Gardner-Webb,6,bsou,7,-14.5,98.8,113.3,67.1,12,1,11,False
@@ -319,9 +319,9 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 318,2427,UNC Asheville,6,bsou,8,-14.8,99.0,113.8,68.2,13,3,10,False
 319,2130,Chicago State,19,neast,6,-15.1,99.3,114.4,66.2,16,4,12,False
 320,2710,Western Illinois,20,ovc,7,-15.3,94.9,110.2,66.2,12,1,11,False
-321,2083,Bucknell,22,pat,6,-15.4,95.7,111.1,67.1,14,4,10,False
-322,2815,Lindenwood,20,ovc,8,-15.4,92.7,108.1,71.7,11,1,10,False
-323,2569,South Carolina State,16,meac,2,-15.4,91.8,107.2,71.9,14,3,11,False
+321,2815,Lindenwood,20,ovc,8,-15.4,92.7,108.1,71.7,11,1,10,False
+322,2569,South Carolina State,16,meac,2,-15.4,91.8,107.2,71.9,14,3,11,False
+323,2083,Bucknell,22,pat,6,-15.5,95.6,111.1,67.1,14,4,10,False
 324,2692,Weber State,5,bsky,10,-15.5,102.0,117.5,73.3,13,3,10,False
 325,349,Army,22,pat,7,-15.5,97.4,112.9,65.9,13,5,8,False
 326,2400,Mississippi Valley State,26,swac,8,-15.6,97.4,113.0,68.3,14,0,14,False
@@ -331,7 +331,7 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 330,253,Southern Utah,5,bsky,11,-16.1,99.5,115.6,69.2,12,0,12,False
 331,2368,Marist,13,Metro,7,-16.7,89.5,106.2,66.3,12,3,9,False
 332,2154,Coppin State,16,meac,3,-16.7,91.9,108.6,67.0,15,2,13,False
-333,2447,Nicholls,25,land,12,-17.3,93.2,110.5,70.4,12,2,10,False
+333,2447,Nicholls,25,land,12,-17.2,93.3,110.5,70.4,12,2,10,False
 334,2169,Delaware State,16,meac,4,-17.3,94.9,112.2,68.9,12,3,9,False
 335,2697,West Florida,46,ASUN,8,-17.5,100.1,117.6,66.4,14,1,13,False
 336,2529,Sacred Heart,13,Metro,8,-18.2,106.1,124.3,69.0,13,3,10,False
@@ -347,19 +347,19 @@ rank,team_id,team,conf_id,conference,conf_rank,adj_em,adj_o,adj_d,adj_t,d1_games
 346,2870,Purdue Fort Wayne,45,hor,10,-19.7,97.0,116.7,67.4,12,4,8,False
 347,2523,Robert Morris,45,hor,11,-19.7,91.6,111.3,66.2,14,3,11,False
 348,2261,Hampton,10,col,13,-20.0,91.8,111.8,67.7,11,2,9,False
-349,399,UAlbany,1,aeast,7,-20.3,94.4,114.7,70.6,15,3,12,False
-350,311,Maine,1,aeast,8,-20.3,91.0,111.3,68.2,15,4,11,False
+349,311,Maine,1,aeast,7,-20.3,91.0,111.3,68.2,15,4,11,False
+350,399,UAlbany,1,aeast,8,-20.3,94.4,114.7,70.6,15,3,12,False
 351,2441,New Haven,19,neast,9,-20.3,90.6,110.9,65.5,12,3,9,False
-352,2352,Loyola Maryland,22,pat,8,-20.4,91.6,112.0,67.5,12,2,10,False
+352,2352,Loyola Maryland,22,pat,8,-20.5,91.6,112.1,67.5,12,2,10,False
 353,2197,Eastern Illinois,20,ovc,9,-20.6,98.1,118.7,66.2,13,1,12,False
 354,2016,Alcorn State,26,swac,10,-20.7,97.4,118.1,75.2,14,0,14,False
-355,2885,NJIT,1,aeast,9,-21.0,90.1,111.1,70.3,15,3,12,False
-356,2426,Navy,22,pat,9,-21.0,93.4,114.4,64.6,13,6,7,False
-357,116,Mount St. Mary's,13,Metro,11,-21.2,93.2,114.4,68.7,13,4,9,False
+355,2426,Navy,22,pat,9,-21.0,93.4,114.4,64.6,13,6,7,False
+356,2885,NJIT,1,aeast,9,-21.0,90.1,111.1,70.3,15,3,12,False
+357,116,Mount St. Mary's,13,Metro,11,-21.3,93.2,114.5,68.7,13,4,9,False
 358,2174,Detroit Mercy,45,hor,12,-21.8,97.5,119.3,70.4,11,1,10,False
 359,107,Holy Cross,22,pat,10,-22.7,90.5,113.2,70.8,13,1,12,False
 360,2520,Rider,13,Metro,12,-23.7,96.5,120.2,67.6,13,2,11,False
-361,2415,Morgan State,16,meac,7,-26.3,91.2,117.5,72.0,13,2,11,False
+361,2415,Morgan State,16,meac,7,-26.4,91.1,117.5,72.0,13,2,11,False
 362,2099,Canisius,13,Metro,13,-27.3,91.7,119.0,69.8,13,3,10,False
 363,2379,Maryland Eastern Shore,16,meac,8,-28.7,84.2,112.9,65.1,15,0,15,False
 364,2029,Arkansas-Pine Bluff,26,swac,11,-30.2,89.0,119.2,71.8,12,0,12,False
