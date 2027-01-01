@@ -1,7 +1,6 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-14,10:00 AM,401913285,UAlbany,NJIT,False,69.6,71.5,1.8,0.563,NJIT,0.563,2026-12-31 10:05 PM,False,live,Scheduled,,,,,399,2885
 2027-01-14,2:00 PM,401911988,Marshall,Georgia State,False,75.0,76.2,1.2,0.542,Georgia State,0.542,2026-12-31 10:05 PM,False,live,Scheduled,,,,,276,2247
-2027-01-14,5:00 PM,401905410,North Florida,West Florida,False,81.1,74.9,-6.3,0.293,North Florida,0.707,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2454,2697
 2027-01-14,5:00 PM,401913283,UMBC,Bryant,False,63.7,69.2,5.5,0.683,Bryant,0.683,2026-12-31 09:35 PM,False,live,Scheduled,,,,,2378,2803
 2027-01-14,5:00 PM,401913284,Vermont,New Hampshire,False,68.6,67.3,-1.4,0.453,Vermont,0.547,2026-12-31 10:05 PM,False,live,Scheduled,,,,,261,160
 2027-01-14,5:00 PM,401913286,Binghamton,UMass Lowell,False,64.6,71.8,7.2,0.734,UMass Lowell,0.734,2026-12-31 05:20 PM,False,live,Scheduled,,,,,2066,2349
@@ -15,6 +14,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-14,6:00 PM,401905239,Campbell,Charleston,False,82.8,86.3,3.5,0.619,Charleston,0.619,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2097,232
 2027-01-14,6:00 PM,401905407,Florida Gulf Coast,Bellarmine,False,71.5,69.1,-2.4,0.417,Florida Gulf Coast,0.583,2026-12-31 10:05 PM,False,live,Scheduled,,,,,526,91
 2027-01-14,6:00 PM,401905409,Jacksonville,Queens University,False,77.5,83.5,6.0,0.7,Queens University,0.7,2026-12-31 10:05 PM,False,live,Scheduled,,,,,294,2511
+2027-01-14,6:00 PM,401905410,North Florida,West Florida,False,81.1,74.9,-6.3,0.293,North Florida,0.707,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2454,2697
 2027-01-14,6:00 PM,401905621,Western Kentucky,Delaware,False,74.9,71.7,-3.2,0.389,Western Kentucky,0.611,2026-12-31 10:05 PM,False,live,Scheduled,,,,,98,48
 2027-01-14,6:00 PM,401919238,Milwaukee,Cleveland State,False,78.7,74.7,-4.0,0.365,Milwaukee,0.635,2026-12-31 10:05 PM,False,live,Scheduled,,,,,270,325
 2027-01-14,6:00 PM,401919239,Northern Illinois,Detroit Mercy,False,82.8,69.1,-13.7,0.117,Northern Illinois,0.883,2026-12-31 07:06 PM,False,live,Scheduled,,,,,2459,2174
