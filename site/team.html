@@ -17,7 +17,8 @@
 </head>
 <body>
 <main>
-  <div class="row" style="justify-content: space-between">
+  <div class="pm-bar" id="pm-bar" hidden><span><b>Posting mode</b> · Click any stat to make a post. Visitors don’t see this.</span><a class="btn" href="posting.html">← Back to Posting</a></div>
+  <div class="row" id="top-row" style="justify-content: space-between">
     <a href="index.html" id="back" style="font-size: 14px; font-weight: 600; text-decoration: none">← Rankings</a>
     <label class="field">Season <select id="season"></select></label>
   </div>
@@ -35,12 +36,26 @@
 
   <div class="two-col">
     <section class="card section" aria-labelledby="ts-h" id="stats-card" hidden>
+      <div id="pm-picks-box" hidden>
+        <div class="small muted strong" style="margin-bottom: 8px">In the national top 25 or bottom 25</div>
+        <div class="pm-picks" id="pm-picks"></div>
+      </div>
       <h2 id="ts-h">Team stats <span class="small muted" style="font-weight: 500" id="ts-sub">· Division I games · small number = national rank</span></h2>
       <div class="table-wrap"><table class="stat-table" id="stats"></table></div>
       <div class="legend">
         <span class="key"><i style="background: var(--good-soft)"></i>top 60 nationally</span>
         <span class="key"><i style="background: var(--bad-soft)"></i>bottom 60</span>
       </div>
+    </section>
+    <section class="card section" aria-labelledby="pm-title" id="pm-card" hidden>
+      <h2 id="pm-title">Team post</h2>
+      <div class="pm-sizes" id="pm-sizes"></div>
+      <div class="small muted" id="pm-note" role="status"></div>
+      <div class="pm-pic" id="pm-pic"></div>
+      <textarea class="pm-cap" id="pm-cap" aria-label="Caption"></textarea>
+      <div class="pm-foot"><span class="small muted" id="pm-count"></span>
+        <span style="display: flex; gap: 8px"><button type="button" class="btn" id="pm-copy">Copy caption</button>
+        <button type="button" class="btn primary" id="pm-dl" disabled>Download image</button></span></div>
     </section>
     <section class="card section" aria-labelledby="ol-h" id="outlook-card" hidden>
       <h2 id="ol-h">Outlook</h2>
@@ -132,11 +147,11 @@
     const n = t.stats_n;
     const cls = (rk, shade) => (!shade || !rk ? '' : rk <= 60 ? 'g' : rk > n - 60 ? 'b' : '');
     let sec = '', rows = '';
-    if (t.published) rows += `<tr><th scope="row">Adj. tempo</th><td>${t.rating.t.toFixed(1)}<small>${t.rating.trank}</small></td><td></td></tr>`;
+    if (t.published) rows += `<tr><th scope="row">Adj. tempo</th><td data-k="tempo">${t.rating.t.toFixed(1)}<small>${t.rating.trank}</small></td><td></td></tr>`;
     t.stats.forEach(s => {
       if (s.section !== sec) { sec = s.section; rows += `<tr class="sec"><td colspan="3">${HB.esc(sec)}</td></tr>`; }
-      rows += `<tr><th scope="row">${HB.esc(s.label)}</th><td class="${cls(s.or, s.shade)}">${pct1(s.o)}<small>${s.or || ''}</small></td>` +
-        `<td class="${cls(s.dr, s.shade)}">${pct1(s.d)}<small>${s.dr || ''}</small></td></tr>`;
+      rows += `<tr><th scope="row">${HB.esc(s.label)}</th><td data-k="${s.key}_o" class="${cls(s.or, s.shade)}">${pct1(s.o)}<small>${s.or || ''}</small></td>` +
+        `<td data-k="${s.key}_d" class="${cls(s.dr, s.shade)}">${pct1(s.d)}<small>${s.dr || ''}</small></td></tr>`;
     });
     $('stats').innerHTML = `<thead><tr><th scope="col">Category</th><th scope="col">Offense</th><th scope="col">Defense</th></tr></thead><tbody>${rows}</tbody>`;
   }
@@ -297,6 +312,23 @@
     $('proj').textContent = t.projected ? `Projected record: ${t.projected[0]}-${t.projected[1]}` + (t.projected_conf ? ` (${t.projected_conf[0]}-${t.projected_conf[1]} ${t.conf})` : '') : '';
   }
 
+  // Posting mode (&post=1, unlisted: opened from the Posting page) swaps the rest of the page for a post maker.
+  // Its code is only loaded here, so visitors' pages stay as they are.
+  const script = src => new Promise((res, rej) => { const e = document.createElement('script'); e.src = src; e.onload = res; e.onerror = rej; document.head.appendChild(e); });
+  function postMode(t, season) {
+    ['top-row', 'tiles', 'post-card'].forEach(x => { $(x).style.display = 'none'; });
+    $('sched').closest('section').style.display = 'none';
+    $('pm-bar').hidden = false;
+    $('pm-card').hidden = false;
+    const robots = document.createElement('meta');
+    robots.name = 'robots'; robots.content = 'noindex, nofollow';
+    document.head.appendChild(robots);
+    stats(t);
+    return Promise.all([HB.load(`${season}/stat_ranks.json`), script('assets/posts.js'), script('assets/team-post.js')])
+      .then(([R]) => HBTeamPost.start(t, R))
+      .catch(e => { console.error(e); $('pm-note').textContent = 'Could not load the national ranks. Try again after the next update.'; });
+  }
+
   HB.meta().then(m => {
     HB.footer(m);
     const sp = m.sports[HB.SPORT];
@@ -308,7 +340,9 @@
     const preview = HB.param('preview') === '1' && s.preview;
     return HB.load(`${s.season}/teams/${id}.json`).then(t => {
       const season = s.season === sp.current ? '' : s.season;
-      header(t, sp, s); tiles(t); postseason(t, season); stats(t); rankChart(t); schedule(t, season);
+      header(t, sp, s);
+      if (HB.param('post') === '1' && s.season === sp.current && !s.final) return postMode(t, s.season);
+      tiles(t); postseason(t, season); stats(t); rankChart(t); schedule(t, season);
       window.HB_SEASON = s;
       const k = (s.conferences || []).find(x => x.id === t.conf_id);
       const pv = preview && k && (s.preview_conferences || []).includes(k.slug);

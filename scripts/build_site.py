@@ -10,6 +10,7 @@ Nothing here is saved back to the repository: the files are rebuilt from data/ o
   site/data/<sport>/<season>/conferences.json  the Conferences page: one card per conference + team ratings for the boxplot
   site/data/<sport>/<season>/days.json        every game day with its game count
   site/data/<sport>/<season>/days/<date>.json every game that day with predictions and results
+  site/data/<sport>/<season>/stat_ranks.json  every team in national order for each team stat (team posts)
   site/data/<sport>/<season>/postseason.json  NCAA Tournament, NIT, Crown, CBI brackets and odds
   site/data/<sport>/<season>/posting.json     the Posting page: locked Top Games, upsets, Sunday Top 25s,
                                               conference tournament brackets/champions, Conferences to watch
@@ -771,7 +772,7 @@ def main():
                    "postseason": tp, "conf_label": lambda cid, s=season: conf_name(cid, s),
                    "drop_statuses": DROP_STATUSES, "season_confs": season_confs,
                    "ratings_meta": json.loads(meta_path.read_text()) if meta_path.exists() else {},
-                   "outlooks": outlooks}
+                   "outlooks": outlooks, "teams": teams}
             entry["team_pages"] = site_teams.build_teams(ctx, out_dir)
             if rk["published"]:
                 write_json(out_dir / "track.json", site_teams.track_record(preds, rk["publish_date"]))

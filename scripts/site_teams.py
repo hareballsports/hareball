@@ -3,6 +3,8 @@
 For each season shown on the site this writes:
   site/data/<sport>/<season>/teams/<team_id>.json   one file per Division I team
   site/data/<sport>/<season>/track.json             how the predictions have done
+  site/data/<sport>/<season>/stat_ranks.json        current season only: all teams in national order for each
+                                                    stat, for the team posts (team.html?id=..&post=1)
 
 Team stats count Division I games only, like the ratings. Possessions use the same formula
 as the ratings model: FGA - ORB + TO + 0.475 x FTA.
@@ -96,7 +98,7 @@ def season_stats(d1_games, box):
             for k in BOX_KEYS:
                 s["o"][k] += b[t][k]
                 s["d"][k] += b[o][k]
-    return {t: {"o": factors(s["o"], s["d"]), "d": factors(s["d"], s["o"])} for t, s in tot.items()}
+    return {t: {"o": factors(s["o"], s["d"]), "d": factors(s["d"], s["o"]), "tot": s} for t, s in tot.items()}
 
 
 def stat_ranks(stats):
@@ -110,6 +112,41 @@ def stat_ranks(stats):
             for i, (t, _) in enumerate(vals):
                 ranks[t][side][key] = i + 1
     return ranks
+
+
+# Makes and attempts behind the shooting percentages (shown on the team posts)
+SHOTS = {"p2": lambda b: (b["fgm"] - b["fg3m"], b["fga"] - b["fg3a"]), "p3": lambda b: (b["fg3m"], b["fg3a"]),
+         "ft": lambda b: (b["ftm"], b["fta"])}
+
+
+def stat_lists(stats, ranks, rk, teams, d1_games):
+    """Every team in national order for each stat, with the D-I average (all teams' totals combined).
+
+    Keys are <stat>_o / <stat>_d (the same stats and ranks as the team pages) plus tempo. Each row is
+    [team id, value], with makes and attempts added for the shooting stats.
+    """
+    total = {k: sum(s["tot"]["o"][k] for s in stats.values()) for k in BOX_KEYS}
+    avg = factors(total, total)
+    lists = {}
+    for key, *_ in STATS:
+        for side in ("o", "d"):
+            have = sorted((t for t in stats if key in ranks[t][side]), key=lambda t: ranks[t][side][key])
+            rows = []
+            for t in have:
+                row = [t, r1(stats[t][side][key])]
+                if key in SHOTS:
+                    row += [int(x) for x in SHOTS[key](stats[t]["tot"][side])]
+                rows.append(row)
+            lists[f"{key}_{side}"] = {"avg": r1(avg[key]), "rows": rows}
+    tempo = sorted((v for v in rk.values() if v.get("t") and v.get("trank")), key=lambda v: v["trank"])
+    if tempo:
+        lists["tempo"] = {"avg": r1(sum(v["t"] for v in tempo) / len(tempo)), "rows": [[v["id"], r1(v["t"])] for v in tempo]}
+    color = lambda t, k: "#" + teams[t][k] if teams.get(t, {}).get(k) else None  # noqa: E731
+    return {
+        "through": max((g.get("date_local", "") for g in d1_games), default=""),
+        "teams": {t: [v["team"], v["conf"], color(t, "color"), color(t, "alt_color")] for t, v in rk.items()},
+        "stats": lists,
+    }
 
 
 def rank_history(key, season, publish_date):
@@ -191,6 +228,11 @@ def build_teams(ctx, out_dir):
     d1_done = [g for g in live if g.get("completed") and g.get("home_d1") and g.get("away_d1")]
     stats = season_stats(d1_done, box)
     sranks = stat_ranks(stats)
+    if not ctx["rankings"]["final"]:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "stat_ranks.json").write_text(
+            json.dumps(stat_lists(stats, sranks, rk, ctx["teams"], d1_done), separators=(",", ":"), ensure_ascii=False),
+            encoding="utf-8")
     history = rank_history(ctx["key"], season, ctx["rankings"]["publish_date"]) if published else {}
 
     # Per-game adjusted efficiencies (additive model): AdjO = OE - opponent AdjD + average - home edge

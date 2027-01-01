@@ -556,6 +556,54 @@ ${footer('margin-top: 22px')}
 </div>`;
   }
 
+  // ---------------------------------------------------------------- Team stat post (team.html posting mode)
+  // o: {through: 'yyyy-mm-dd', team: id, n: teams ranked, side: 'top' | 'bottom' | null (middle of the pack), size,
+  //     label, line, head, unit, avg, rows: all teams in order, [{id, rk, name, conf, color, alt, v, made, att}]}
+  // 10 and 15 are one column, 20 and 25 two; 50 (or a team in neither end) shows the teams around it.
+  function teamStat(o) {
+    const at = o.rows.findIndex(r => r.id === o.team), t = o.rows[at], N = o.rows.length;
+    const near = !o.side || o.size > 25, AROUND = 11;
+    const lo = o.side === 'bottom' ? N - o.size : 0, hi = o.side === 'top' ? o.size : N;
+    const from = near ? Math.max(lo, Math.min(at - 5, hi - AROUND)) : lo;
+    const list = o.rows.slice(from, near ? from + AROUND : hi);
+    const two = list.length > 15, small = list.length > 11, shots = !small && t.att;
+    // White (or nearly white) team colors would vanish against the white number and row
+    const seen = [t.color, t.alt].find(c => c && lum(c) < 215) || '#5A6170';
+    const shade = [onDark(t.color, t.alt), t.color, t.alt].find(c => c && lum(c) >= 45 && lum(c) < 215) || ORANGE;
+    const val = v => v.toFixed(1) + o.unit;
+    const row = (r, last) => {
+      const me = r.id === t.id, len = r.name.length;
+      const size = two ? (len > 22 ? 15 : len > 17 ? 18 : 22) : small ? 23 : me ? 28 : 26;
+      return `<div style="display: flex; align-items: center; gap: ${two ? 10 : 16}px; flex: 1; min-height: 0; padding: 0 ${two ? 10 : 20}px; ${me ? `border-radius: 12px; background: #FFFFFF; border: 3px solid ${seen}` : `border: 3px solid transparent; border-bottom: 1px solid ${last ? 'transparent' : LINE}`}">
+<span style="width: ${r.rk > 99 || list[list.length - 1].rk > 99 ? 58 : 40}px; text-align: right; font-family: 'Archivo Black', sans-serif; font-size: ${two ? 21 : small ? 23 : 26}px">${r.rk}</span>
+<span style="width: 14px; height: 14px; border-radius: 50%; background: ${r.color}; border: 2px solid #00000026; flex-shrink: 0"></span>
+<span style="flex: 1; min-width: 0; display: flex; ${two ? 'flex-direction: column' : 'align-items: baseline; gap: 12px'}"><span style="font-size: ${size}px; line-height: 1.2; font-weight: ${me ? 800 : 600}; white-space: nowrap">${esc(r.name)}</span><span style="font-size: ${two ? 14 : 17}px; color: ${MUTED}; white-space: nowrap">${esc(r.conf)}</span></span>
+${shots ? `<span style="width: 130px; text-align: right; font-size: 21px; color: ${MUTED}">${r.made}-${r.att}</span>` : ''}
+<span style="${two ? '' : 'width: 120px; '}text-align: right; font-family: 'Archivo Black', sans-serif; font-size: ${two ? 21 : small ? 24 : 27}px; color: ${me ? '#1B1F2A' : TEAL}">${val(r.v)}</span></div>`;
+    };
+    const title = near ? `${o.side ? o.side.toUpperCase() + ' ' + o.size + ' · ' : ''}AROUND ${esc(t.name.toUpperCase())}` : `NATIONAL ${o.side.toUpperCase()} ${o.size}`;
+    const hdr = text => `<div style="display: flex; gap: 16px; padding: 0 ${two ? 13 : 23}px 8px; font-size: 15px; font-weight: 700; letter-spacing: 1.5px; color: ${MUTED}"><span style="flex: 1; white-space: nowrap">${text}</span>${shots ? '<span style="width: 130px; text-align: right">MADE-ATT</span>' : ''}<span style="${two ? '' : 'min-width: 120px; '}text-align: right; white-space: nowrap">${o.head}</span></div>`;
+    const col = (rows, text, pad) => `<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">${hdr(text)}${rows.map((r, i) => row(r, i === rows.length - 1)).join('')}${pad ? '<div style="flex: 1; border: 3px solid transparent; border-bottom-width: 1px"></div>' : ''}</div>`;
+    const half = Math.ceil(list.length / 2);
+    const cols = two ? col(list.slice(0, half), title) + col(list.slice(half), '&nbsp;', list.length % 2) : col(list, title);
+    const n = t.name.length;
+    return `<div style="width: ${W}px; height: ${H}px; box-sizing: border-box; padding: 56px 64px 44px; background: ${BG}; font-family: Inter, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 20px; font-weight: 800; letter-spacing: 3px; color: ${ORANGE}">THROUGH ${shortEyebrow(o.through)}</div>
+<h1 style="margin: 0; height: 78px; display: flex; align-items: center; font-family: 'Archivo Black', sans-serif; font-size: ${n <= 18 ? 76 : n <= 23 ? 60 : 48}px; line-height: 1.02; font-weight: 400; white-space: nowrap">${esc(t.name)}</h1>
+<div style="display: flex; align-items: center; gap: 32px; margin-top: 8px; height: 180px">
+<span style="font-family: 'Archivo Black', sans-serif; font-size: ${t.rk > 99 ? 150 : 180}px; line-height: 1; letter-spacing: -5px; text-shadow: 7px 7px 0 ${shade}">#${t.rk}</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 36px; font-weight: 800; line-height: 1.15">${o.side === 'top' ? 'in the nation in' : `of ${N} teams in`}<br>${esc(o.label)}</span>
+<span style="font-size: 23px; line-height: 1.4; color: ${HMUTED}">${o.line ? esc(o.line) + '<br>' : ''}${val(t.v)} · D-I average ${val(o.avg)}</span></div></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0; background: ${CARD}; color: #1B1F2A; border-radius: 20px; padding: 18px 20px 14px">
+<div style="flex: 1; min-height: 0; display: flex; gap: 20px">${cols}</div>
+<div style="padding: 10px 23px 0; font-size: 16px; color: ${MUTED}">Games between Division I teams only</div>
+</div>
+${footer('padding-top: 2px')}
+</div>`;
+  }
+
   // ---------------------------------------------------------------- HTML -> PNG
   let fontCSS = null;
   function toDataURL(blob) {
@@ -589,5 +637,5 @@ ${footer('margin-top: 22px')}
     return new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png'));
   }
 
-  window.HBPosts = {topGames, top25, titleRace, finalScenarios, finish, nets, upset, bracket, ticket, titleClinch, onDark, png, confShape, W, H, FOOTER};
+  window.HBPosts = {topGames, top25, titleRace, finalScenarios, finish, nets, upset, bracket, ticket, titleClinch, teamStat, ordinal, onDark, png, confShape, W, H, FOOTER};
 })();
