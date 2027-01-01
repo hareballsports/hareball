@@ -540,7 +540,7 @@ def conference_json(key, sport, season, games, teams, conf, as_of=None):
     if outlook_path.exists():
         ol = json.loads(outlook_path.read_text(encoding="utf-8"))
         if "exact" in ol and (not as_of or ol.get("as_of") == as_of):
-            out["outlook"] = {k: ol.get(k) for k in ("exact", "outcomes", "sims", "games_left", "teams",
+            out["outlook"] = {k: ol.get(k) for k in ("exact", "outcomes", "sims", "games_left", "teams", "milestones",
                                                      "paths", "scenarios", "remaining")}
 
     # Scenario sandbox: played-game counts for the standings engine, plus every conference game

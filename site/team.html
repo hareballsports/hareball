@@ -141,6 +141,8 @@
     $('stats').innerHTML = `<thead><tr><th scope="col">Category</th><th scope="col">Offense</th><th scope="col">Defense</th></tr></thead><tbody>${rows}</tbody>`;
   }
 
+  const topN = (seed, n) => seed.slice(0, n).reduce((a, b) => a + b, 0);   // chance of finishing in the top n
+
   function outlook(t) {
     const o = t.outlook;
     if (!o) return;
@@ -150,30 +152,34 @@
     const k = (window.HB_SEASON && window.HB_SEASON.conferences || []).find(x => x.id === t.conf_id);
     if (k) $('ol-link').href = HB.confUrl(k.slug) + (o.preview ? '&preview=1' : '');
     $('ol-sub').innerHTML = (o.exact ? `From all ${o.outcomes.toLocaleString()} possible outcomes` : `From ${o.sims.toLocaleString()} simulated seasons`) +
-      (o.marks ? ' ' + marksHtml(o) : '');
+      (o.marks ? ' ' + marksHtml(o, o.milestones) : '');
     let best = 0;
     o.seed.forEach((v, i) => { if (v > o.seed[best]) best = i; });
-    const top4 = o.seed.slice(0, 4).reduce((a, b) => a + b, 0);
+    // #1 seed, the conference's best bye, and making the tournament where not everyone does
+    const goals = o.milestones || [], bye = goals.find(x => x.key.startsWith('bye'));
+    const tiles = goals.filter(x => x.key === 'seed1' || x === bye || x.key === 'tourney')
+      .map(x => [x.label, fmtP(topN(o.seed, x.n))]);
     const small = v => (v < 10 && v ? (v < 0.05 ? '<0.1%' : v.toFixed(1) + '%') : fmtP(v));
     // Tournament title once the conference's bracket is added; until then the regular-season title (or a share)
     const last = o.rounds_names && o.rounds_names.length ? ['Wins ' + o.conf_name + ' Tournament', small(o.rounds[o.rounds.length - 1])]
       : ['Regular-season title (or share)', small(o.title ? o.title[0] : 0)];
     $('ol-tiles').innerHTML = [['Most likely seed', `${best + 1} <small class="small muted" style="font-family: Inter">(${fmtP(o.seed[best])})</small>`],
-      ['#1 seed', fmtP(o.seed[0])], ['Top 4', fmtP(top4)], last]
+      ...tiles, last]
       .map(k => `<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
     const max = Math.max(...o.seed, 1);
     $('bars').setAttribute('aria-label', o.seed.map((v, i) => `${ord(i + 1)} seed ${fmtP(v)}`).join(', '));
     $('bars').innerHTML = o.seed.map((v, i) => `<div class="bar" title="${ord(i + 1)} seed: ${fmtP(v)}"><i style="height: ${(v / max * 100).toFixed(1)}%"></i><span>${i + 1}</span></div>`).join('');
   }
 
-  function marksHtml(tm) {
+  // Tags for what's clinched; goals = the conference's own milestones (formats.milestones)
+  function marksHtml(tm, goals) {
     const m = tm.marks || {}, out = [];
     if (m.title === 'outright') out.push('Clinched the title');
     else if (m.title === 'share') out.push('Clinched a share of the title');
-    if (m.seed1 === 'clinched') out.push('Clinched the #1 seed');
-    else if (m.top4 === 'clinched') out.push('Clinched a top-4 seed');
-    else if (m.top8 === 'clinched') out.push('Clinched a top-8 seed');
-    return out.map(x => `<span class="clinch" style="margin-left: 0">✓ ${x}</span>`).join('');
+    const best = (goals || []).find(x => m[x.key] === 'clinched');
+    if (best) out.push('Clinched ' + best.tag);
+    return out.map(x => `<span class="clinch" style="margin-left: 0">✓ ${x}</span>`).join('') +
+      (m.tourney === 'eliminated' ? '<span class="clinch gone" style="margin-left: 0">✗ Eliminated from conference tournament</span>' : '');
   }
 
   // Late-season paths: what each remaining game does to this team's average seed and key odds
@@ -187,15 +193,14 @@
     ol.remaining.forEach(g => { games[g.id] = g; });
     const lo = tm.possible[0] + 1, hi = tm.possible[1] + 1;
     $('pa-sub').textContent = `${mine.length} conference game${mine.length === 1 ? '' : 's'} left · can finish ${lo === hi ? lo : lo + '–' + hi}`;
-    $('pa-marks').innerHTML = marksHtml(tm);
+    $('pa-marks').innerHTML = marksHtml(tm, ol.milestones);
     // The milestone most in doubt for this team (closest to a coin flip)
-    const now = {seed1: tm.seed[0], top4: tm.seed.slice(0, 4).reduce((a, b) => a + b, 0), top8: tm.seed.slice(0, 8).reduce((a, b) => a + b, 0)};
-    const MIL = [['seed1', '#1 seed', 1], ['top4', 'Top 4', 2], ['top8', 'Top 8', 3]];
-    const open = MIL.filter(x => now[x[0]] > 0.05 && now[x[0]] < 99.95).sort((a, b) => Math.abs(now[a[0]] - 50) - Math.abs(now[b[0]] - 50));
+    const open = (ol.milestones || []).map((x, i) => Object.assign({col: i + 1, now: topN(tm.seed, x.n)}, x))
+      .filter(x => x.now > 0.05 && x.now < 99.95).sort((a, b) => Math.abs(a.now - 50) - Math.abs(b.now - 50));
     const mil = open[0] || null;
     const f2 = v => v.toFixed(1), fp = v => (v < 0.5 && v > 0 ? '<1%' : v > 99.5 && v < 100 ? '>99%' : Math.round(v) + '%');
-    const milHead = mil ? `<th scope="col">${mil[1]}</th>` : '';
-    const milCell = arr => (mil ? `<td>${fp(arr[mil[2]])}</td>` : '');
+    const milHead = mil ? `<th scope="col">${mil.short}</th>` : '';
+    const milCell = arr => (mil ? `<td>${fp(arr[mil.col])}</td>` : '');
     const vs = g => `${HB.esc(names[g.a])} @ ${HB.esc(names[g.h])}`;
     $('pa-mine').innerHTML = `<thead><tr><th scope="col" class="l">Game</th><th scope="col">Win chance</th><th scope="col" class="bl">If win: avg. seed</th>${milHead}<th scope="col" class="bl">If loss: avg. seed</th>${milHead}</tr></thead><tbody>` +
       mine.map(e => {
@@ -213,7 +218,7 @@
           <td class="bl strong">${f2(good[0])}</td>${milCell(good)}<td class="bl">${f2(bad[0])}</td>${milCell(bad)}</tr>`;
       }).join('') + '</tbody>' : '<tbody><tr><td class="muted">No other game changes this team\'s finish.</td></tr></tbody>';
     $('pa-legend').textContent = `Avg. seed = the team's expected finishing spot (lower is better) if that result happens, averaged over every way the other games can go (weighted by the model's odds).` +
-      (mil ? ` ${mil[1]} = chance of finishing ${mil[0] === 'seed1' ? 'first' : 'in the ' + mil[1].toLowerCase()} (now ${fp(now[mil[0]])}).` : '') +
+      (mil ? ` ${mil.short} = chance of getting ${mil.words} (now ${fp(mil.now)}).` : '') +
       ` Root for lists the other games that move this team the most.`;
   }
 
@@ -307,13 +312,13 @@
       window.HB_SEASON = s;
       const k = (s.conferences || []).find(x => x.id === t.conf_id);
       const pv = preview && k && (s.preview_conferences || []).includes(k.slug);
-      if (!k || s.final) { outlook(t); return; }
+      if (!k || (s.final && !pv)) { outlook(t); return; }
       const file = `${s.season}/conf${k.id}${pv ? '_preview' : ''}.json`;
       return HB.load(file).then(c => {
         const tm = c.outlook && c.outlook.teams[t.id];
         if (tm) {
           t.outlook = Object.assign({}, tm, {sims: c.outlook.exact ? null : c.outlook.sims, exact: c.outlook.exact,
-            outcomes: c.outlook.outcomes, conf_name: c.name, rounds_names: c.rounds, preview: !!pv});
+            outcomes: c.outlook.outcomes, conf_name: c.name, rounds_names: c.rounds, milestones: c.outlook.milestones, preview: !!pv});
         }
         outlook(t);
         paths(t, c);

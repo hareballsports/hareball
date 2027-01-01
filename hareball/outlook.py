@@ -15,10 +15,11 @@ from multiprocessing import Pool
 
 import numpy as np
 
+from hareball import formats
+
 DEFAULT_SIMS = 10_000
 EXACT_MAX = 20        # conference games left at which we switch to checking every outcome
 SCENARIO_MAX = 10     # games left at which the full scenario table is listed (2^10 = 1,024 rows)
-MILESTONES = [("seed1", 1), ("top4", 4), ("top8", 8)]
 
 _WORK = {}  # shared with worker processes
 
@@ -134,7 +135,8 @@ def _reseeded_odds(fmt, seeds, p, real):
 
 
 def _bounds(base, remaining):
-    """Best and worst possible finishing spot for each team, from win counts alone (always safe)."""
+    """Best and worst possible finishing spot for each team, from win counts alone (always safe).
+    Teams barred from the conference tournament are always seeded behind everyone else."""
     left = {t: 0 for t in base.members}
     for g in remaining:
         left[g["home"]] += 1
@@ -146,10 +148,13 @@ def _bounds(base, remaining):
     lo = {t: pct(base.wins[t], base.losses[t] + left[t]) for t in base.members}   # loses out
     hi = {t: pct(base.wins[t] + left[t], base.losses[t]) for t in base.members}   # wins out
     out = {}
+    barred = base.ineligible & set(base.members)
     for t in base.members:
-        surely_above = sum(1 for o in base.members if o != t and lo[o] > hi[t])
-        maybe_above = sum(1 for o in base.members if o != t and hi[o] >= lo[t])
-        out[t] = (surely_above, maybe_above)  # 0-based best and worst spot
+        group = barred if t in barred else set(base.members) - barred
+        ahead = len(base.members) - len(barred) if t in barred else 0
+        surely_above = sum(1 for o in group if o != t and lo[o] > hi[t])
+        maybe_above = sum(1 for o in group if o != t and hi[o] >= lo[t])
+        out[t] = (ahead + surely_above, ahead + maybe_above)  # 0-based best and worst spot
     title = {}
     for t in base.members:
         others = [o for o in base.members if o != t]
@@ -237,15 +242,17 @@ def analyze(inputs, n_sims=DEFAULT_SIMS, seed=2027, exact_max=EXACT_MAX, scenari
             possible[t] = (min(spots), max(spots))
         else:
             possible[t] = bounds[t]
+    barred = sorted(base.ineligible & set(teams))
+    goals = formats.milestones(fmt, nt - len(barred))
     marks = {}
     for i, t in enumerate(teams):
         lo, hi = possible[t]
         m = {}
-        for name, k_ in MILESTONES:
-            if hi < k_:
-                m[name] = "clinched"
-            elif lo >= k_:
-                m[name] = "eliminated"
+        for goal in goals if t not in barred else []:
+            if hi < goal["n"]:
+                m[goal["key"]] = "clinched"
+            elif lo >= goal["n"]:
+                m[goal["key"]] = "eliminated"
         if exact:
             if alone[:, i].all():
                 m["title"] = "outright"
@@ -267,15 +274,15 @@ def analyze(inputs, n_sims=DEFAULT_SIMS, seed=2027, exact_max=EXACT_MAX, scenari
         avg_h = (w_home.T @ seat) / np.where(p_h > 0, p_h, 1)[:, None]   # games x teams
         avg_a = (w_away.T @ seat) / np.where(p_a > 0, p_a, 1)[:, None]
         mil = {}
-        for name, k_ in MILESTONES:
-            inside = (pos < k_).astype(float)
-            mil[name] = ((w_home.T @ inside) / np.where(p_h > 0, p_h, 1)[:, None],
-                         (w_away.T @ inside) / np.where(p_a > 0, p_a, 1)[:, None])
+        for goal in goals:
+            inside = (pos < goal["n"]).astype(float)
+            mil[goal["key"]] = ((w_home.T @ inside) / np.where(p_h > 0, p_h, 1)[:, None],
+                                (w_away.T @ inside) / np.where(p_a > 0, p_a, 1)[:, None])
         for i, t in enumerate(teams):
             rowsout = []
             for j, g in enumerate(remaining):
-                entry = {"id": g["game_id"], "h": [round(avg_h[j, i], 2)] + [round(100 * mil[nm][0][j, i], 1) for nm, _ in MILESTONES],
-                         "a": [round(avg_a[j, i], 2)] + [round(100 * mil[nm][1][j, i], 1) for nm, _ in MILESTONES]}
+                entry = {"id": g["game_id"], "h": [round(avg_h[j, i], 2)] + [round(100 * mil[goal["key"]][0][j, i], 1) for goal in goals],
+                         "a": [round(avg_a[j, i], 2)] + [round(100 * mil[goal["key"]][1][j, i], 1) for goal in goals]}
                 entry["swing"] = round(abs(avg_h[j, i] - avg_a[j, i]), 3)
                 rowsout.append(entry)
             mine = [e for e, g in zip(rowsout, remaining) if t in (g["home"], g["away"])]
@@ -297,6 +304,8 @@ def analyze(inputs, n_sims=DEFAULT_SIMS, seed=2027, exact_max=EXACT_MAX, scenari
     return {
         "exact": exact, "outcomes": int(rows), "sims": None if exact else n_sims,
         "games_left": k,
+        "milestones": goals,   # this conference's own (paths list a chance for each, in this order)
+        "barred": barred,      # not eligible for the conference tournament, so no seed
         "teams": {t: {"seed": [round(x, 2) for x in seed_pct[i]],
                       "count": [int(x) for x in seed_count[i]] if exact else None,
                       "rounds": [round(x, 2) for x in round_pct[i]],

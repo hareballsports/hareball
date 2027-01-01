@@ -225,15 +225,17 @@
     return `background: rgba(var(--cell-rgb),${a.toFixed(2)}); color: ${a > 0.55 ? '#FFFFFF' : 'var(--cell-text)'}; font-weight: ${v >= 20 ? 700 : 500}`;
   }
 
-  // Clinch tags under a team's name (only certain ones)
+  // Clinch tags under a team's name (only certain ones): the title, and the best of this conference's own
+  // milestones (#1 seed, byes, a tournament spot; formats.milestones).
+  // Red tag once a team can't make the conference tournament (only where not everyone gets in)
   function tagsFor(tm) {
     const m = tm.marks || {}, out = [];
     if (m.title === 'outright') out.push('Clinched the title');
     else if (m.title === 'share') out.push('Clinched a share of the title');
-    if (m.seed1 === 'clinched') out.push('Clinched the #1 seed');
-    else if (m.top4 === 'clinched') out.push('Clinched a top-4 seed');
-    else if (m.top8 === 'clinched') out.push('Clinched a top-8 seed');
-    return out.map(t => `<span class="clinch">✓ ${t}</span>`).join('');
+    const best = (C.outlook.milestones || []).find(x => m[x.key] === 'clinched');
+    if (best) out.push('Clinched ' + best.tag);
+    return out.map(t => `<span class="clinch">✓ ${t}</span>`).join('') +
+      (m.tourney === 'eliminated' ? '<span class="clinch gone">✗ Eliminated from conference tournament</span>' : '');
   }
   function cellHtml(c, band) {
     if (c.lock) return `<td class="cell${band}" style="${cellStyle(100)}" title="Locked into this spot"><b>✓</b>${c.count ? ' ' + c.v.toLocaleString() : ''}</td>`;

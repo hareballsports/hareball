@@ -289,6 +289,7 @@ def build_teams(ctx, out_dir):
         outlook = (ctx.get("outlooks") or {}).get(cid)
         if outlook and tid in outlook["teams"]:
             out["outlook"] = dict(outlook["teams"][tid], sims=outlook["sims"], rounds_names=outlook.get("rounds", []),
+                                  milestones=outlook.get("milestones", []),
                                   conf_name=ctx["conf_label"](cid), conf_slug=conferences.slug(cid))
         (out_dir / "teams").mkdir(parents=True, exist_ok=True)
         (out_dir / "teams" / f"{tid}.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False),
