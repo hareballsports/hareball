@@ -1,9 +1,9 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-09,10:00 PM,401917645,San Francisco,Saint Mary's,False,69.4,80.4,11.0,0.831,Saint Mary's,0.831,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2539,2608
+2027-02-09,10:00 PM,401917645,San Francisco,Saint Mary's,False,69.4,80.4,11.0,0.83,Saint Mary's,0.83,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2539,2608
 2027-02-09,11:00 PM,401917672,Loyola Marymount,San Diego,False,65.5,74.7,9.2,0.788,San Diego,0.788,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2351,301
 2027-02-09,11:00 PM,401927796,Washington State,Oregon State,False,73.3,84.7,11.3,0.838,Oregon State,0.838,2027-01-01 03:20 PM,False,live,Scheduled,,,,,265,204
 2027-02-09,11:00 PM,401927797,Colorado State,Utah State,False,73.6,90.2,16.6,0.925,Utah State,0.925,2027-01-01 03:20 PM,False,live,Scheduled,,,,,36,328
-2027-02-09,5:30 PM,401921962,Nebraska,Maryland,False,80.0,71.9,-8.2,0.238,Nebraska,0.762,2027-01-01 03:20 PM,False,live,Scheduled,,,,,158,120
+2027-02-09,5:30 PM,401921962,Nebraska,Maryland,False,80.0,71.9,-8.2,0.239,Nebraska,0.761,2027-01-01 03:50 PM,False,live,Scheduled,,,,,158,120
 2027-02-09,6:00 PM,401902386,Florida,Auburn,False,75.7,75.2,-0.5,0.483,Florida,0.517,2027-01-01 03:20 PM,False,live,Scheduled,,,,,57,2
 2027-02-09,6:00 PM,401902387,Vanderbilt,Georgia,False,80.6,73.5,-7.1,0.268,Vanderbilt,0.732,2027-01-01 03:20 PM,False,live,Scheduled,,,,,238,61
 2027-02-09,6:00 PM,401902391,Alabama,Texas,False,82.4,90.2,7.8,0.752,Texas,0.752,2027-01-01 03:20 PM,False,live,Scheduled,,,,,333,251
@@ -12,11 +12,11 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-09,6:00 PM,401911131,Ball State,Toledo,False,64.2,73.1,9.0,0.782,Toledo,0.782,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2050,2649
 2027-02-09,6:00 PM,401911132,Ohio,Western Michigan,False,76.5,80.5,3.9,0.634,Western Michigan,0.634,2027-01-01 03:05 PM,False,live,Scheduled,,,,,195,2711
 2027-02-09,6:00 PM,401911133,Buffalo,Akron,False,63.6,73.7,10.0,0.808,Akron,0.808,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2084,2006
-2027-02-09,6:00 PM,401911134,Eastern Michigan,Central Michigan,False,71.2,68.0,-3.2,0.39,Eastern Michigan,0.61,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2199,2117
+2027-02-09,6:00 PM,401911134,Eastern Michigan,Central Michigan,False,71.2,68.0,-3.2,0.391,Eastern Michigan,0.609,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2199,2117
 2027-02-09,6:00 PM,401918191,Virginia,Pittsburgh,False,77.9,74.7,-3.2,0.39,Virginia,0.61,2027-01-01 03:20 PM,False,live,Scheduled,,,,,258,221
 2027-02-09,6:00 PM,401920639,Georgetown,Xavier,False,79.8,86.3,6.6,0.716,Xavier,0.716,2027-01-01 03:20 PM,False,live,Scheduled,,,,,46,2752
 2027-02-09,6:00 PM,401921963,Illinois,Michigan,False,106.2,89.8,-16.4,0.077,Illinois,0.923,2027-01-01 03:20 PM,False,live,Scheduled,,,,,356,130
-2027-02-09,6:00 PM,401927284,Fordham,Saint Joseph's,False,70.8,73.4,2.6,0.589,Saint Joseph's,0.589,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2230,2603
+2027-02-09,6:00 PM,401927284,Fordham,Saint Joseph's,False,70.8,73.5,2.6,0.591,Saint Joseph's,0.591,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2230,2603
 2027-02-09,6:30 PM,401921793,Northwestern,Indiana,False,63.9,84.8,20.9,0.966,Indiana,0.966,2027-01-01 03:20 PM,False,live,Scheduled,,,,,77,84
 2027-02-09,6:30 PM,401922586,Bradley,Belmont,False,58.2,67.6,9.4,0.793,Belmont,0.793,2027-01-01 03:20 PM,False,live,Scheduled,,,,,71,2057
 2027-02-09,7:00 PM,401922587,Murray State,Evansville,False,89.3,72.2,-17.1,0.069,Murray State,0.931,2027-01-01 03:20 PM,False,live,Scheduled,,,,,93,339
@@ -27,6 +27,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-09,8:00 PM,401918192,Georgia Tech,Boston College,False,68.2,78.4,10.2,0.813,Boston College,0.813,2027-01-01 03:20 PM,False,live,Scheduled,,,,,59,103
 2027-02-09,8:00 PM,401922714,Arizona State,Kansas,False,70.1,81.9,11.8,0.848,Kansas,0.848,2027-01-01 03:20 PM,False,live,Scheduled,,,,,9,2305
 2027-02-09,8:00 PM,401922715,Cincinnati,Baylor,False,72.9,75.5,2.6,0.59,Baylor,0.59,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2132,239
-2027-02-09,9:00 PM,401911366,Grand Canyon,UTEP,False,80.6,70.9,-9.7,0.199,Grand Canyon,0.801,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2253,2638
+2027-02-09,9:00 PM,401911366,Grand Canyon,UTEP,False,80.6,70.9,-9.7,0.2,Grand Canyon,0.8,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2253,2638
 2027-02-09,9:00 PM,401921964,Minnesota,UCLA,False,67.6,74.5,6.9,0.725,UCLA,0.725,2027-01-01 03:20 PM,False,live,Scheduled,,,,,135,26
-2027-02-09,9:30 PM,401911487,UC Davis,San José State,False,72.1,79.3,7.1,0.733,San José State,0.733,2027-01-01 03:20 PM,False,live,Scheduled,,,,,302,23
+2027-02-09,9:30 PM,401911487,UC Davis,San José State,False,72.1,79.3,7.2,0.733,San José State,0.733,2027-01-01 03:50 PM,False,live,Scheduled,,,,,302,23

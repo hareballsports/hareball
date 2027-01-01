@@ -1,6 +1,6 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-01-17,11:00 AM,401921926,Penn State,Ohio State,False,72.8,82.6,9.8,0.803,Ohio State,0.803,2027-01-01 03:20 PM,False,live,Scheduled,,,,,213,194
-2027-01-17,11:00 PM,401913288,UAlbany,UMBC,False,69.0,73.0,4.0,0.637,UMBC,0.637,2027-01-01 03:05 PM,False,live,Scheduled,,,,,399,2378
+2027-01-17,11:00 AM,401921926,Penn State,Ohio State,False,72.7,82.6,9.8,0.803,Ohio State,0.803,2027-01-01 03:50 PM,False,live,Scheduled,,,,,213,194
+2027-01-17,11:00 PM,401913288,UAlbany,UMBC,False,69.0,73.0,4.0,0.636,UMBC,0.636,2027-01-01 03:50 PM,False,live,Scheduled,,,,,399,2378
 2027-01-17,11:00 PM,401921046,Jackson State,Texas Southern,False,72.3,75.0,2.7,0.594,Texas Southern,0.594,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2296,2640
 2027-01-17,11:00 PM,401925723,Arkansas-Pine Bluff,Bethune-Cookman,False,62.4,86.8,24.4,0.983,Bethune-Cookman,0.983,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2029,2065
 2027-01-17,11:00 PM,401925743,Mississippi Valley State,Florida A&M,False,74.5,66.3,-8.3,0.236,Mississippi Valley State,0.764,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2400,50
@@ -14,8 +14,8 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-17,1:00 PM,401927769,Fresno State,Colorado State,False,73.2,83.7,10.5,0.819,Colorado State,0.819,2027-01-01 03:20 PM,False,live,Scheduled,,,,,278,36
 2027-01-17,2:00 PM,401919245,Detroit Mercy,Oakland,False,74.0,84.3,10.3,0.815,Oakland,0.815,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2174,2473
 2027-01-17,2:00 PM,401919246,Youngstown State,Milwaukee,False,76.4,76.6,0.2,0.508,Milwaukee,0.508,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2754,270
-2027-01-17,2:00 PM,401919248,Green Bay,Northern Illinois,False,67.9,76.9,9.0,0.784,Northern Illinois,0.784,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2739,2459
-2027-01-17,3:00 PM,401927661,Charlotte,North Texas,False,70.9,68.8,-2.1,0.429,Charlotte,0.571,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2429,249
+2027-01-17,2:00 PM,401919248,Green Bay,Northern Illinois,False,67.9,77.0,9.0,0.784,Northern Illinois,0.784,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2739,2459
+2027-01-17,3:00 PM,401927661,Charlotte,North Texas,False,70.9,68.9,-2.0,0.43,Charlotte,0.57,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2429,249
 2027-01-17,3:00 PM,401927770,San Diego State,Washington State,False,79.8,66.1,-13.7,0.117,San Diego State,0.883,2027-01-01 03:20 PM,False,live,Scheduled,,,,,21,265
 2027-01-17,4:00 PM,401927662,Memphis,UAB,False,89.3,75.8,-13.5,0.12,Memphis,0.88,2027-01-01 03:20 PM,False,live,Scheduled,,,,,235,5
 2027-01-17,4:00 PM,401927663,East Carolina,Wichita State,False,66.3,86.2,19.9,0.959,Wichita State,0.959,2027-01-01 03:20 PM,False,live,Scheduled,,,,,151,2724

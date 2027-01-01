@@ -1,6 +1,6 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-31,11:00 AM,401911885,East Tennessee State,Furman,False,73.1,78.6,5.6,0.686,Furman,0.686,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2193,231
-2027-01-31,11:00 AM,401921204,Iona,Sacred Heart,False,74.5,70.6,-4.0,0.365,Iona,0.635,2027-01-01 03:20 PM,False,live,Scheduled,,,,,314,2529
+2027-01-31,11:00 AM,401921204,Iona,Sacred Heart,False,74.1,70.5,-3.7,0.375,Iona,0.625,2027-01-01 03:50 PM,False,live,Scheduled,,,,,314,2529
 2027-01-31,11:00 PM,401921050,Jackson State,Southern,False,76.4,79.1,2.6,0.59,Southern,0.59,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2296,2582
 2027-01-31,11:00 PM,401925651,Alabama A&M,Bethune-Cookman,False,64.9,77.0,12.1,0.853,Bethune-Cookman,0.853,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2010,2065
 2027-01-31,11:00 PM,401925674,Alabama State,Florida A&M,False,73.2,66.9,-6.3,0.293,Alabama State,0.707,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2011,50
@@ -8,13 +8,13 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-31,1:00 PM,401905724,South Dakota State,Omaha,False,72.9,70.3,-2.6,0.411,South Dakota State,0.589,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2571,2437
 2027-01-31,1:00 PM,401919273,Wright State,Purdue Fort Wayne,False,81.5,64.3,-17.1,0.068,Wright State,0.932,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2750,2870
 2027-01-31,1:00 PM,401920393,Canisius,Manhattan,False,67.6,80.6,13.0,0.871,Manhattan,0.871,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2099,2363
-2027-01-31,1:00 PM,401920939,Mount St. Mary's,Fairfield,False,63.3,74.1,10.8,0.826,Fairfield,0.826,2027-01-01 03:20 PM,False,live,Scheduled,,,,,116,2217
-2027-01-31,1:00 PM,401924805,Siena,Marist,False,83.7,74.5,-9.2,0.211,Siena,0.789,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2561,2368
+2027-01-31,1:00 PM,401920939,Mount St. Mary's,Fairfield,False,63.3,74.2,10.8,0.827,Fairfield,0.827,2027-01-01 03:50 PM,False,live,Scheduled,,,,,116,2217
+2027-01-31,1:00 PM,401924805,Siena,Marist,False,83.6,74.1,-9.5,0.203,Siena,0.797,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2561,2368
 2027-01-31,1:00 PM,401924853,Niagara,Saint Peter's,False,63.0,66.2,3.2,0.61,Saint Peter's,0.61,2027-01-01 03:20 PM,False,live,Scheduled,,,,,315,2612
-2027-01-31,1:00 PM,401924868,Rider,Quinnipiac,False,68.7,76.1,7.5,0.742,Quinnipiac,0.742,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2520,2514
+2027-01-31,1:00 PM,401924868,Rider,Quinnipiac,False,68.7,76.2,7.5,0.742,Quinnipiac,0.742,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2520,2514
 2027-01-31,1:00 PM,401927687,South Florida,Florida Atlantic,False,88.8,84.1,-4.7,0.342,South Florida,0.658,2027-01-01 03:20 PM,False,live,Scheduled,,,,,58,2226
 2027-01-31,1:00 PM,401927689,UTSA,Wichita State,False,68.6,90.9,22.2,0.973,Wichita State,0.973,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2636,2724
 2027-01-31,2:00 PM,401927686,Temple,UAB,False,78.8,76.1,-2.7,0.408,Temple,0.592,2027-01-01 03:05 PM,False,live,Scheduled,,,,,218,5
 2027-01-31,2:30 PM,401919272,Northern Kentucky,Cleveland State,False,76.4,74.0,-2.4,0.416,Northern Kentucky,0.584,2026-12-31 10:05 PM,False,live,Scheduled,,,,,94,325
-2027-01-31,3:00 PM,401927685,Charlotte,East Carolina,False,78.9,68.5,-10.5,0.181,Charlotte,0.819,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2429,151
+2027-01-31,3:00 PM,401927685,Charlotte,East Carolina,False,78.9,68.5,-10.4,0.182,Charlotte,0.818,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2429,151
 2027-01-31,3:00 PM,401927688,Tulsa,North Texas,False,70.3,65.1,-5.2,0.326,Tulsa,0.674,2027-01-01 03:20 PM,False,live,Scheduled,,,,,202,249
