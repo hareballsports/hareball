@@ -4721,6 +4721,8 @@ season,game_id,date_local,team_id,team,opp_id,opp,site,conference_game,periods,p
 2027,401911963,2026-12-31,295,Old Dominion,2433,UL Monroe,H,True,2,68,61,22,47,8,27,16,23,13,28,41,13,9,3,17,17
 2027,401913426,2026-12-31,253,Southern Utah,331,Eastern Washington,A,True,2,84,93,25,61,8,25,26,33,13,25,38,16,11,2,15,20
 2027,401913426,2026-12-31,331,Eastern Washington,253,Southern Utah,H,True,2,93,84,34,62,6,18,19,25,5,25,30,16,10,3,14,20
+2027,401913427,2026-12-31,3101,Utah Tech,70,Idaho,A,True,2,76,94,25,63,6,23,20,25,12,22,34,7,7,1,9,11
+2027,401913427,2026-12-31,70,Idaho,3101,Utah Tech,H,True,2,94,76,37,71,13,31,7,10,13,28,41,20,7,3,9,18
 2027,401913428,2026-12-31,2458,Northern Colorado,149,Montana,A,True,2,71,80,23,62,6,24,19,22,13,26,39,12,6,1,13,16
 2027,401913428,2026-12-31,149,Montana,2458,Northern Colorado,H,True,2,80,71,31,61,9,23,9,13,7,28,35,16,7,3,9,15
 2027,401913429,2026-12-31,2502,Portland State,147,Montana State,A,True,2,74,79,23,52,6,19,22,30,6,29,35,8,4,0,15,23
@@ -4733,6 +4735,8 @@ season,game_id,date_local,team_id,team,opp_id,opp,site,conference_game,periods,p
 2027,401917387,2026-12-31,2239,Cal State Fullerton,28,UC San Diego,H,True,3,92,101,29,73,17,53,17,24,12,22,34,24,4,5,12,24
 2027,401917388,2026-12-31,300,UC Irvine,299,Long Beach State,A,True,2,59,51,24,47,4,10,7,13,10,27,37,10,9,4,22,13
 2027,401917388,2026-12-31,299,Long Beach State,300,UC Irvine,H,True,2,51,59,19,59,5,24,8,13,14,15,29,10,8,1,14,14
+2027,401917389,2026-12-31,2540,UC Santa Barbara,2856,California Baptist,A,True,2,64,57,21,58,8,28,14,20,16,28,44,14,8,4,10,12
+2027,401917389,2026-12-31,2856,California Baptist,2540,UC Santa Barbara,H,True,2,57,64,23,62,9,30,2,6,13,24,37,14,3,3,12,18
 2027,401917390,2026-12-31,2934,Cal State Bakersfield,3084,Utah Valley,A,True,2,64,77,23,58,7,22,11,17,10,21,31,11,9,1,15,15
 2027,401917390,2026-12-31,3084,Utah Valley,2934,Cal State Bakersfield,H,True,2,77,64,31,53,5,16,10,17,5,29,34,15,9,9,15,16
 2027,401917391,2026-12-31,2463,Cal State Northridge,16,Sacramento State,A,True,2,81,66,31,67,5,17,14,21,16,27,43,16,12,2,12,21
