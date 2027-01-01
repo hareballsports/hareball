@@ -70,10 +70,37 @@ def main():
     bad += check_tourney()
     bad += check_titles()
     bad += check_schedule()
+    bad += check_team_posts()
     for b in bad:
         print("FAIL:", b)
     print("OK" if not bad else f"{len(bad)} problem(s)")
     sys.exit(1 if bad else 0)
+
+
+def check_team_posts():
+    """Team posts: each stat's national list has every team once, in order, with the value the makes and attempts give,
+    and every stat has its wording in team-post.js."""
+    import site_teams
+    bad = []
+    box = lambda m, a: {**{k: 10.0 for k in site_teams.BOX_KEYS}, "fga": 60.0, "fgm": 25.0, "fg3m": m, "fg3a": a}  # noqa: E731
+    d1 = [{"game_id": str(i), "home_id": h, "away_id": a, "date_local": f"2026-11-0{i}"}
+          for i, (h, a) in enumerate([("1", "2"), ("2", "3"), ("3", "1")], 1)]
+    boxes = {"1": {"1": box(9.0, 20.0), "2": box(5.0, 20.0)}, "2": {"2": box(6.0, 20.0), "3": box(8.0, 20.0)},
+             "3": {"3": box(8.0, 20.0), "1": box(9.0, 20.0)}}
+    st = site_teams.season_stats(d1, boxes)
+    rk = {t: {"id": t, "team": "T" + t, "conf": "C", "t": 70.0 - int(t), "trank": int(t)} for t in "123"}
+    out = site_teams.stat_lists(st, site_teams.stat_ranks(st), rk, {"1": {"color": "112233"}}, d1)
+    if out["stats"]["p3_o"] != {"avg": 37.5, "rows": [["1", 45.0, 18, 40], ["3", 40.0, 16, 40], ["2", 27.5, 11, 40]]}:
+        bad.append(f"3P% list is wrong: {out['stats']['p3_o']}")
+    allowed = [r[1] for r in out["stats"]["p3_d"]["rows"]]
+    if allowed != [32.5, 37.5, 42.5]:   # defense: the lowest allowed is first
+        bad.append(f"3P% defense should run from lowest to highest: {allowed}")
+    if out["through"] != "2026-11-03" or out["teams"]["1"] != ["T1", "C", "#112233", None]:
+        bad.append("team posts: wrong date or team details")
+    js = (ROOT / "site" / "assets" / "team-post.js").read_text(encoding="utf-8")
+    bad += [f"team-post.js has no wording for {k}" for k in out["stats"] if f"    {k}: {{chip:" not in js]
+    print(f"team posts: {len(out['stats'])} national lists in order, all with wording")
+    return bad
 
 
 def check_schedule():
