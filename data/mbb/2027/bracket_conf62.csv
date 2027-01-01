@@ -1,9 +1,9 @@
 game,round,top_seed,top_team,bottom_seed,bottom_team
-G1,First round,9,UTSA,8,Florida Atlantic
-G2,First round,10,Tulsa,7,North Texas
-G3,Second round,,Winner of G1,5,Wichita State
-G4,Second round,,Winner of G2,6,Charlotte
-G5,Quarterfinals,,Winner of G3,4,Tulane
+G1,First round,9,Tulsa,8,UTSA
+G2,First round,10,Charlotte,7,North Texas
+G3,Second round,,Winner of G1,5,Tulane
+G4,Second round,,Winner of G2,6,Wichita State
+G5,Quarterfinals,,Winner of G3,4,Florida Atlantic
 G6,Quarterfinals,,Winner of G4,3,Rice
 G7,Semifinals,,Winner of G5,1,Memphis
 G8,Semifinals,,Winner of G6,2,South Florida
