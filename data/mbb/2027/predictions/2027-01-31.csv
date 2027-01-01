@@ -1,20 +1,20 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-01-31,11:00 AM,401911885,East Tennessee State,Furman,False,73.1,78.6,5.5,0.684,Furman,0.684,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2193,231
-2027-01-31,11:00 AM,401921204,Iona,Sacred Heart,False,75.1,70.2,-4.9,0.334,Iona,0.666,2026-12-31 10:05 PM,False,live,Scheduled,,,,,314,2529
+2027-01-31,11:00 AM,401921204,Iona,Sacred Heart,False,75.0,70.2,-4.9,0.336,Iona,0.664,2027-01-01 03:05 PM,False,live,Scheduled,,,,,314,2529
 2027-01-31,11:00 PM,401921050,Jackson State,Southern,False,76.4,79.1,2.7,0.592,Southern,0.592,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2296,2582
 2027-01-31,11:00 PM,401925651,Alabama A&M,Bethune-Cookman,False,65.0,77.0,12.0,0.852,Bethune-Cookman,0.852,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2010,2065
-2027-01-31,11:00 PM,401925674,Alabama State,Florida A&M,False,73.2,66.9,-6.3,0.291,Alabama State,0.709,2026-12-31 09:50 PM,False,live,Scheduled,,,,,2011,50
-2027-01-31,12:00 PM,401921864,Wisconsin,Minnesota,False,62.0,68.8,6.7,0.721,Minnesota,0.721,2026-12-31 06:36 PM,False,live,Scheduled,,,,,275,135
-2027-01-31,1:00 PM,401905724,South Dakota State,Omaha,False,72.9,70.3,-2.6,0.409,South Dakota State,0.591,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2571,2437
+2027-01-31,11:00 PM,401925674,Alabama State,Florida A&M,False,73.2,66.9,-6.3,0.292,Alabama State,0.708,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2011,50
+2027-01-31,12:00 PM,401921864,Wisconsin,Minnesota,False,62.0,68.8,6.8,0.722,Minnesota,0.722,2027-01-01 03:05 PM,False,live,Scheduled,,,,,275,135
+2027-01-31,1:00 PM,401905724,South Dakota State,Omaha,False,72.9,70.3,-2.6,0.41,South Dakota State,0.59,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2571,2437
 2027-01-31,1:00 PM,401919273,Wright State,Purdue Fort Wayne,False,81.5,64.3,-17.2,0.068,Wright State,0.932,2026-12-31 07:20 PM,False,live,Scheduled,,,,,2750,2870
-2027-01-31,1:00 PM,401920393,Canisius,Manhattan,False,67.6,79.5,11.9,0.85,Manhattan,0.85,2026-12-31 09:05 PM,False,live,Scheduled,,,,,2099,2363
-2027-01-31,1:00 PM,401920939,Mount St. Mary's,Fairfield,False,63.5,74.1,10.6,0.823,Fairfield,0.823,2026-12-31 10:05 PM,False,live,Scheduled,,,,,116,2217
-2027-01-31,1:00 PM,401924805,Siena,Marist,False,84.1,73.4,-10.7,0.177,Siena,0.823,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2561,2368
-2027-01-31,1:00 PM,401924853,Niagara,Saint Peter's,False,64.0,65.8,1.8,0.562,Saint Peter's,0.562,2026-12-31 10:05 PM,False,live,Scheduled,,,,,315,2612
-2027-01-31,1:00 PM,401924868,Rider,Quinnipiac,False,68.8,76.3,7.5,0.742,Quinnipiac,0.742,2026-12-31 08:20 PM,False,live,Scheduled,,,,,2520,2514
+2027-01-31,1:00 PM,401920393,Canisius,Manhattan,False,67.6,80.6,12.9,0.87,Manhattan,0.87,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2099,2363
+2027-01-31,1:00 PM,401920939,Mount St. Mary's,Fairfield,False,63.4,74.1,10.7,0.823,Fairfield,0.823,2027-01-01 03:05 PM,False,live,Scheduled,,,,,116,2217
+2027-01-31,1:00 PM,401924805,Siena,Marist,False,83.7,74.4,-9.3,0.209,Siena,0.791,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2561,2368
+2027-01-31,1:00 PM,401924853,Niagara,Saint Peter's,False,63.6,65.7,2.1,0.573,Saint Peter's,0.573,2027-01-01 03:05 PM,False,live,Scheduled,,,,,315,2612
+2027-01-31,1:00 PM,401924868,Rider,Quinnipiac,False,68.7,76.1,7.4,0.739,Quinnipiac,0.739,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2520,2514
 2027-01-31,1:00 PM,401927687,South Florida,Florida Atlantic,False,88.8,84.1,-4.7,0.341,South Florida,0.659,2026-12-31 10:05 PM,False,live,Scheduled,,,,,58,2226
 2027-01-31,1:00 PM,401927689,UTSA,Wichita State,False,68.7,90.9,22.2,0.973,Wichita State,0.973,2026-12-31 09:35 PM,False,live,Scheduled,,,,,2636,2724
-2027-01-31,2:00 PM,401927686,Temple,UAB,False,78.8,76.1,-2.7,0.409,Temple,0.591,2026-12-31 10:05 PM,False,live,Scheduled,,,,,218,5
+2027-01-31,2:00 PM,401927686,Temple,UAB,False,78.8,76.1,-2.7,0.408,Temple,0.592,2027-01-01 03:05 PM,False,live,Scheduled,,,,,218,5
 2027-01-31,2:30 PM,401919272,Northern Kentucky,Cleveland State,False,76.4,74.0,-2.4,0.416,Northern Kentucky,0.584,2026-12-31 10:05 PM,False,live,Scheduled,,,,,94,325
-2027-01-31,3:00 PM,401927685,Charlotte,East Carolina,False,79.0,68.4,-10.5,0.18,Charlotte,0.82,2026-12-31 10:05 PM,False,live,Scheduled,,,,,2429,151
-2027-01-31,3:00 PM,401927688,Tulsa,North Texas,False,70.4,65.1,-5.3,0.322,Tulsa,0.678,2026-12-31 10:05 PM,False,live,Scheduled,,,,,202,249
+2027-01-31,3:00 PM,401927685,Charlotte,East Carolina,False,78.9,68.5,-10.5,0.181,Charlotte,0.819,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2429,151
+2027-01-31,3:00 PM,401927688,Tulsa,North Texas,False,70.3,65.1,-5.3,0.323,Tulsa,0.677,2027-01-01 03:05 PM,False,live,Scheduled,,,,,202,249

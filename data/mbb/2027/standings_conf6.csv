@@ -1,10 +1,10 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved,ineligible,place
-1,Bye to the quarterfinals,2127,Charleston Southern,0,0,0.000,-,7-9,4-9,,False,False,1
-2,Bye to the quarterfinals,2241,Gardner-Webb,0,0,0.000,-,4-11,1-11,,False,False,2
-3,Bye to the quarterfinals,2272,High Point,0,0,0.000,-,15-1,13-1,,False,False,3
-4,Bye to the quarterfinals,2344,Longwood,0,0,0.000,-,9-7,6-7,,False,False,4
-5,Bye to the quarterfinals,2506,Presbyterian,0,0,0.000,-,7-8,4-8,,False,False,5
-6,Bye to the quarterfinals,2515,Radford,0,0,0.000,-,7-9,4-9,,False,False,6
-7,Bye to the quarterfinals,2908,South Carolina Upstate,0,0,0.000,-,5-10,3-10,,False,False,7
-8,Plays in the first round,2427,UNC Asheville,0,0,0.000,-,6-10,3-10,,False,False,8
-9,Plays in the first round,2737,Winthrop,0,0,0.000,-,5-11,1-11,,False,False,9
+1,Bye to the quarterfinals,2908,South Carolina Upstate,1,0,1.000,-,6-10,4-10,,False,False,1
+2,Bye to the quarterfinals,2272,High Point,0,0,0.000,0.5,15-1,13-1,"Tied at 0-0 with Charleston Southern, Gardner-Webb, Longwood, Presbyterian, Radford, Winthrop; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,2
+3,Bye to the quarterfinals,2506,Presbyterian,0,0,0.000,0.5,7-8,4-8,"Tied at 0-0 with Charleston Southern, Gardner-Webb, High Point, Longwood, Radford, Winthrop; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,3
+4,Bye to the quarterfinals,2515,Radford,0,0,0.000,0.5,7-9,4-9,"Tied at 0-0 with Charleston Southern, Gardner-Webb, High Point, Longwood, Presbyterian, Winthrop; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,4
+5,Bye to the quarterfinals,2344,Longwood,0,0,0.000,0.5,9-7,6-7,"Tied at 0-0 with Charleston Southern, Gardner-Webb, High Point, Presbyterian, Radford, Winthrop; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,5
+6,Bye to the quarterfinals,2127,Charleston Southern,0,0,0.000,0.5,7-9,4-9,"Tied at 0-0 with Gardner-Webb, High Point, Longwood, Presbyterian, Radford, Winthrop; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,6
+7,Bye to the quarterfinals,2737,Winthrop,0,0,0.000,0.5,5-11,1-11,"Tied at 0-0 with Charleston Southern, Gardner-Webb, High Point, Longwood, Presbyterian, Radford; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,7
+8,Plays in the first round,2241,Gardner-Webb,0,0,0.000,0.5,4-11,1-11,"Tied at 0-0 with Charleston Southern, High Point, Longwood, Presbyterian, Radford, Winthrop; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,8
+9,Plays in the first round,2427,UNC Asheville,0,1,0.000,1,6-11,3-11,,False,False,9
