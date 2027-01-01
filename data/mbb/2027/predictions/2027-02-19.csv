@@ -1,23 +1,23 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-02-19,11:00 PM,401902410,Vanderbilt,Texas A&M,False,87.8,83.3,-4.5,0.348,Vanderbilt,0.652,2026-12-31 06:36 PM,False,live,Scheduled,,,,,238,245
 2027-02-19,11:00 PM,401902412,Arkansas,Kentucky,False,73.5,75.9,2.4,0.583,Kentucky,0.583,2026-12-31 05:35 PM,False,live,Scheduled,,,,,8,96
-2027-02-19,11:00 PM,401911149,Eastern Michigan,Akron,False,60.0,68.9,8.9,0.779,Akron,0.779,2026-12-31 07:20 PM,False,live,Scheduled,,,,,2199,2006
+2027-02-19,11:00 PM,401911149,Eastern Michigan,Akron,False,60.0,68.9,8.8,0.779,Akron,0.779,2026-12-31 08:20 PM,False,live,Scheduled,,,,,2199,2006
 2027-02-19,11:00 PM,401911489,Wyoming,San José State,False,75.3,71.6,-3.7,0.374,Wyoming,0.626,2026-12-31 07:06 PM,False,live,Scheduled,,,,,2751,23
-2027-02-19,11:00 PM,401917657,San Diego,Portland,False,75.4,68.0,-7.4,0.259,San Diego,0.741,2026-12-31 07:20 PM,False,live,Scheduled,,,,,301,2501
-2027-02-19,11:00 PM,401922736,Kansas,Arizona,False,83.0,84.7,1.7,0.56,Arizona,0.56,2026-12-31 07:20 PM,False,live,Scheduled,,,,,2305,12
+2027-02-19,11:00 PM,401917657,San Diego,Portland,False,75.5,68.0,-7.5,0.259,San Diego,0.741,2026-12-31 08:20 PM,False,live,Scheduled,,,,,301,2501
+2027-02-19,11:00 PM,401922736,Kansas,Arizona,False,83.1,84.8,1.7,0.559,Arizona,0.559,2026-12-31 08:20 PM,False,live,Scheduled,,,,,2305,12
 2027-02-19,11:00 PM,401922740,West Virginia,Baylor,False,73.0,71.5,-1.5,0.448,West Virginia,0.552,2026-12-31 06:36 PM,False,live,Scheduled,,,,,277,239
 2027-02-19,11:00 PM,401925732,Bethune-Cookman,Alabama A&M,False,74.8,67.3,-7.5,0.256,Bethune-Cookman,0.744,2026-12-31 06:36 PM,False,live,Scheduled,,,,,2065,2010
-2027-02-19,11:00 PM,401925747,Mississippi Valley State,Texas Southern,False,71.9,76.5,4.6,0.655,Texas Southern,0.655,2026-12-31 06:36 PM,False,live,Scheduled,,,,,2400,2640
-2027-02-19,4:00 PM,401927303,Saint Joseph's,Dayton,False,69.2,70.0,0.8,0.528,Dayton,0.528,2026-12-31 07:20 PM,False,live,Scheduled,,,,,2603,2168
-2027-02-19,5:00 PM,401924880,Saint Peter's,Sacred Heart,False,67.0,69.7,2.7,0.593,Sacred Heart,0.593,2026-12-31 07:20 PM,False,live,Scheduled,,,,,2612,2529
+2027-02-19,11:00 PM,401925747,Mississippi Valley State,Texas Southern,False,71.9,76.5,4.5,0.654,Texas Southern,0.654,2026-12-31 08:20 PM,False,live,Scheduled,,,,,2400,2640
+2027-02-19,4:00 PM,401927303,Saint Joseph's,Dayton,False,69.2,70.0,0.8,0.527,Dayton,0.527,2026-12-31 08:20 PM,False,live,Scheduled,,,,,2603,2168
+2027-02-19,5:00 PM,401924880,Saint Peter's,Sacred Heart,False,67.0,69.7,2.7,0.592,Sacred Heart,0.592,2026-12-31 08:20 PM,False,live,Scheduled,,,,,2612,2529
 2027-02-19,5:30 PM,401924820,Merrimack,Niagara,False,71.8,65.4,-6.5,0.287,Merrimack,0.713,2026-12-31 07:06 PM,False,live,Scheduled,,,,,2771,315
 2027-02-19,6:00 PM,401905448,Jacksonville,North Florida,False,76.3,79.3,3.0,0.602,North Florida,0.602,2026-12-31 07:20 PM,False,live,Scheduled,,,,,294,2454
-2027-02-19,6:00 PM,401911329,Brown,Princeton,False,62.6,72.7,10.2,0.812,Princeton,0.812,2026-12-31 07:20 PM,False,live,Scheduled,,,,,225,163
+2027-02-19,6:00 PM,401911329,Brown,Princeton,False,62.6,72.7,10.2,0.811,Princeton,0.811,2026-12-31 08:20 PM,False,live,Scheduled,,,,,225,163
 2027-02-19,6:00 PM,401920398,Fairfield,Canisius,False,76.1,65.7,-10.4,0.182,Fairfield,0.818,2026-12-31 07:20 PM,False,live,Scheduled,,,,,2217,2099
 2027-02-19,6:00 PM,401920943,Mount St. Mary's,Marist,False,59.9,65.1,5.2,0.675,Marist,0.675,2026-12-31 06:20 PM,False,live,Scheduled,,,,,116,2368
-2027-02-19,6:00 PM,401921229,Iona,Manhattan,False,68.2,66.4,-1.8,0.439,Iona,0.561,2026-12-31 07:20 PM,False,live,Scheduled,,,,,314,2363
-2027-02-19,6:00 PM,401924874,Rider,Siena,False,77.3,98.7,21.4,0.969,Siena,0.969,2026-12-31 07:06 PM,False,live,Scheduled,,,,,2520,2561
-2027-02-19,6:00 PM,401927304,Saint Louis,VCU,False,80.5,83.5,2.9,0.601,VCU,0.601,2026-12-31 07:20 PM,False,live,Scheduled,,,,,139,2670
+2027-02-19,6:00 PM,401921229,Iona,Manhattan,False,68.2,66.4,-1.8,0.438,Iona,0.562,2026-12-31 08:20 PM,False,live,Scheduled,,,,,314,2363
+2027-02-19,6:00 PM,401924874,Rider,Siena,False,77.4,98.8,21.4,0.968,Siena,0.968,2026-12-31 08:20 PM,False,live,Scheduled,,,,,2520,2561
+2027-02-19,6:00 PM,401927304,Saint Louis,VCU,False,80.6,83.5,2.9,0.601,VCU,0.601,2026-12-31 08:20 PM,False,live,Scheduled,,,,,139,2670
 2027-02-19,6:30 PM,401919303,Cleveland State,Green Bay,False,69.3,78.4,9.2,0.787,Green Bay,0.787,2026-12-31 06:36 PM,False,live,Scheduled,,,,,325,2739
 2027-02-19,7:00 PM,401919302,IU Indianapolis,Milwaukee,False,80.1,79.6,-0.5,0.484,IU Indianapolis,0.516,2026-12-31 06:36 PM,False,live,Scheduled,,,,,85,270
 2027-02-19,7:00 PM,401921796,Indiana,Wisconsin,False,76.4,67.1,-9.3,0.21,Indiana,0.79,2026-12-31 06:36 PM,False,live,Scheduled,,,,,84,275
