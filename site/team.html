@@ -178,7 +178,8 @@
     else if (m.title === 'share') out.push('Clinched a share of the title');
     const best = (goals || []).find(x => m[x.key] === 'clinched');
     if (best) out.push('Clinched ' + best.tag);
-    return out.map(x => `<span class="clinch" style="margin-left: 0">✓ ${x}</span>`).join('');
+    return out.map(x => `<span class="clinch" style="margin-left: 0">✓ ${x}</span>`).join('') +
+      (m.tourney === 'eliminated' ? '<span class="clinch gone" style="margin-left: 0">✗ Eliminated from conference tournament</span>' : '');
   }
 
   // Late-season paths: what each remaining game does to this team's average seed and key odds

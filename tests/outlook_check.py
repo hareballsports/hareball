@@ -17,7 +17,8 @@ from hareball import conferences, config, formats, outlook, simulate, storage  #
 from build_standings import load_conference_overrides  # noqa: E402
 
 
-CONFS = {"7": "Big Ten", "16": "MEAC", "19": "NEC"}   # the MEAC and NEC each had a barred team in 2025-26
+# The MEAC and NEC each had a barred team in 2025-26; the Ivy and ACC leave teams out of their tournaments
+CONFS = {"7": "Big Ten", "16": "MEAC", "19": "NEC", "12": "Ivy", "2": "ACC"}
 
 
 def check_marks(key, sport, games, ov, conf):

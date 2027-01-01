@@ -283,6 +283,7 @@ a.tlink:hover, a.tlink:focus-visible { color: var(--teal); text-decoration: unde
 
 /* clinch marks and final scenarios */
 .clinch { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; color: var(--good); background: var(--good-soft); border-radius: 4px; padding: 1px 6px; white-space: nowrap; vertical-align: 1px; }
+.clinch.gone { color: var(--bad); background: var(--bad-soft); }
 .grid-table td.cell.out { background: var(--surface2); color: var(--bad); font-weight: 700; opacity: .7; }
 .scen-table { width: auto; font-size: 12px; border-collapse: separate; border-spacing: 0; }
 .scen-table thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; font-size: 11px; color: var(--muted); font-weight: 700; padding: 6px 4px; text-align: center; line-height: 1.25; white-space: nowrap; border-bottom: 1px solid var(--border); }
