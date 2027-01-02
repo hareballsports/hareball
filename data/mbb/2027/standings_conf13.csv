@@ -5,10 +5,10 @@ position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,
 4,Bye to the quarterfinals,2529,Sacred Heart,2,1,0.667,1.5,5-10,4-10,"Tied at 2-1 with Mount St. Mary's, Niagara, Saint Peter's; head-to-head among tied teams 1-1; head-to-head among tied teams 1-0",False,False,4
 5,Bye to the quarterfinals,315,Niagara,2,1,0.667,1.5,6-8,5-8,"Tied at 2-1 with Mount St. Mary's, Sacred Heart, Saint Peter's; head-to-head among tied teams 1-1; head-to-head among tied teams 0-1",False,False,5
 6,Bye to the quarterfinals,116,Mount St. Mary's,2,1,0.667,1.5,5-9,4-9,"Tied at 2-1 with Niagara, Sacred Heart, Saint Peter's; head-to-head among tied teams 0-1",False,False,6
-7,Plays in the first round,314,Iona,2,2,0.500,2,6-10,6-10,Tied at 2-2 with Quinnipiac; head-to-head among tied teams 1-0,False,False,7
-8,Plays in the first round,2514,Quinnipiac,2,2,0.500,2,6-9,5-9,Tied at 2-2 with Iona; head-to-head among tied teams 0-1,False,False,8
-9,Plays in the first round,2217,Fairfield,1,2,0.333,2.5,9-5,8-5,Tied at 1-2 with Rider; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,9
-10,Plays in the first round,2520,Rider,1,2,0.333,2.5,3-11,2-11,Tied at 1-2 with Fairfield; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,10
-11,Does not qualify,2368,Marist,1,3,0.250,3,5-9,4-9,,False,False,11
+7,Plays in the first round,314,Iona,2,2,0.500,2,6-10,6-10,"Tied at 2-2 with Fairfield, Quinnipiac; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,7
+8,Plays in the first round,2217,Fairfield,2,2,0.500,2,10-5,9-5,"Tied at 2-2 with Iona, Quinnipiac; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,8
+9,Plays in the first round,2514,Quinnipiac,2,2,0.500,2,6-9,5-9,"Tied at 2-2 with Fairfield, Iona; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing)",True,False,9
+10,Plays in the first round,2368,Marist,1,3,0.250,3,5-9,4-9,Tied at 1-3 with Rider; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,10
+11,Does not qualify,2520,Rider,1,3,0.250,3,3-12,2-12,Tied at 1-3 with Marist; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,11
 12,Does not qualify,2363,Manhattan,0,3,0.000,3.5,7-8,6-8,Tied at 0-3 with Canisius; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,12
 13,Does not qualify,2099,Canisius,0,3,0.000,3.5,4-11,3-11,Tied at 0-3 with Manhattan; ordered by Hareball rating (the official tiebreaker is a coin flip or drawing),True,False,13
