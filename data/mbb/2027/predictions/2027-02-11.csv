@@ -1,6 +1,4 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-02-11,11:00 PM,401922592,Bradley,Drake,False,58.9,68.6,9.7,0.802,Drake,0.802,2027-01-01 08:05 PM,False,live,Scheduled,,,,,71,2181
-2027-02-11,11:00 PM,401922593,Murray State,Illinois State,False,81.9,75.3,-6.6,0.283,Murray State,0.717,2027-01-01 06:20 PM,False,live,Scheduled,,,,,93,2287
 2027-02-11,4:00 PM,401911901,Chattanooga,Furman,False,76.5,84.2,7.8,0.751,Furman,0.751,2027-01-01 08:05 PM,False,live,Scheduled,,,,,236,231
 2027-02-11,5:00 PM,401911902,Mercer,VMI,False,78.1,76.4,-1.7,0.441,Mercer,0.559,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2382,2678
 2027-02-11,5:00 PM,401913315,UAlbany,Bryant,False,65.3,72.4,7.0,0.729,Bryant,0.729,2027-01-01 08:05 PM,False,live,Scheduled,,,,,399,2803
@@ -40,6 +38,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-11,6:00 PM,401924792,Manhattan,Quinnipiac,False,73.2,73.6,0.3,0.511,Quinnipiac,0.511,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2363,2514
 2027-02-11,6:00 PM,401924819,Siena,Merrimack,False,82.2,80.1,-2.1,0.426,Siena,0.574,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2561,2771
 2027-02-11,6:30 PM,401905657,Delaware,Middle Tennessee,False,69.6,68.8,-0.8,0.471,Delaware,0.529,2027-01-01 08:05 PM,False,live,Scheduled,,,,,48,2393
+2027-02-11,6:30 PM,401927706,North Texas,UAB,False,73.7,69.9,-3.7,0.372,North Texas,0.628,2027-01-01 08:05 PM,False,live,Scheduled,,,,,249,5
 2027-02-11,7:00 PM,401905733,North Dakota,Kansas City,False,74.8,79.9,5.1,0.672,Kansas City,0.672,2027-01-01 03:50 PM,False,live,Scheduled,,,,,155,140
 2027-02-11,7:00 PM,401905734,North Dakota State,Oral Roberts,False,76.7,84.5,7.8,0.75,Oral Roberts,0.75,2027-01-01 06:05 PM,False,live,Scheduled,,,,,2449,198
 2027-02-11,7:00 PM,401913494,Northern Colorado,Weber State,False,82.8,82.7,-0.2,0.494,Northern Colorado,0.506,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2458,2692
@@ -52,7 +51,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-11,7:30 PM,401911585,Morehead State,SIU Edwardsville,False,64.5,68.6,4.1,0.64,SIU Edwardsville,0.64,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2413,2565
 2027-02-11,7:30 PM,401911705,UT Martin,Southeast Missouri State,False,80.4,72.3,-8.2,0.238,UT Martin,0.762,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2630,2546
 2027-02-11,7:30 PM,401912035,Louisiana Tech,Southern Miss,False,73.0,65.4,-7.7,0.253,Louisiana Tech,0.747,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2348,2572
-2027-02-11,7:30 PM,401927706,North Texas,UAB,False,73.7,69.9,-3.7,0.372,North Texas,0.628,2027-01-01 08:05 PM,False,live,Scheduled,,,,,249,5
 2027-02-11,8:00 PM,401905660,Liberty,Western Kentucky,False,73.4,80.0,6.6,0.717,Western Kentucky,0.717,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2335,98
 2027-02-11,8:00 PM,401913490,Montana,Eastern Washington,False,68.3,69.3,1.0,0.534,Eastern Washington,0.534,2027-01-01 08:05 PM,False,live,Scheduled,,,,,149,331
 2027-02-11,8:00 PM,401913491,Montana State,Idaho,False,74.0,71.2,-2.8,0.404,Montana State,0.596,2027-01-01 03:20 PM,False,live,Scheduled,,,,,147,70

@@ -1,6 +1,5 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-02-03,10:00 PM,401917636,Saint Mary's,Portland,False,87.8,73.5,-14.3,0.106,Saint Mary's,0.894,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2608,2501
-2027-02-03,11:00 PM,401927787,Colorado State,Fresno State,False,81.4,75.5,-5.9,0.305,Colorado State,0.695,2027-01-01 08:05 PM,False,live,Scheduled,,,,,36,278
 2027-02-03,5:00 PM,401911892,Tennessee Tech,Western Carolina,False,90.2,80.7,-9.5,0.206,Tennessee Tech,0.794,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2635,2717
 2027-02-03,5:00 PM,401911893,VMI,Wofford,False,76.1,77.8,1.6,0.556,Wofford,0.556,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2678,2747
 2027-02-03,5:00 PM,401912024,James Madison,Coastal Carolina,False,76.9,69.9,-7.1,0.269,James Madison,0.731,2027-01-01 06:20 PM,False,live,Scheduled,,,,,256,324
@@ -39,7 +38,10 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-03,7:00 PM,401912029,Arkansas State,South Alabama,False,83.1,77.5,-5.7,0.311,Arkansas State,0.689,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2032,6
 2027-02-03,7:00 PM,401918178,California,SMU,False,72.4,77.8,5.4,0.68,SMU,0.68,2027-01-01 08:05 PM,False,live,Scheduled,,,,,25,2567
 2027-02-03,7:00 PM,401922576,Bradley,Evansville,False,63.4,71.4,8.0,0.757,Evansville,0.757,2027-01-01 08:05 PM,False,live,Scheduled,,,,,71,339
+2027-02-03,7:00 PM,401922578,Northern Iowa,Illinois State,False,68.2,79.6,11.4,0.84,Illinois State,0.84,2027-01-02 05:06 AM,False,live,Scheduled,,,,,2460,2287
+2027-02-03,7:00 PM,401922580,Drake,Valparaiso,False,72.4,74.7,2.3,0.579,Valparaiso,0.579,2027-01-02 05:06 AM,False,live,Scheduled,,,,,2181,2674
 2027-02-03,7:00 PM,401922705,West Virginia,UCF,False,78.5,72.3,-6.3,0.293,West Virginia,0.707,2027-01-01 05:05 PM,False,live,Scheduled,,,,,277,2116
+2027-02-03,7:00 PM,401927694,Temple,North Texas,False,69.0,72.4,3.4,0.616,North Texas,0.616,2027-01-02 05:06 AM,False,live,Scheduled,,,,,218,249
 2027-02-03,7:30 PM,401905844,Little Rock,Austin Peay,False,76.5,77.6,1.1,0.536,Austin Peay,0.536,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2031,2046
 2027-02-03,7:30 PM,401920633,DePaul,Georgetown,False,76.8,73.2,-3.5,0.379,DePaul,0.621,2027-01-01 08:05 PM,False,live,Scheduled,,,,,305,46
 2027-02-03,7:30 PM,401921865,Oregon,Wisconsin,False,72.3,75.3,3.0,0.603,Wisconsin,0.603,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2483,275

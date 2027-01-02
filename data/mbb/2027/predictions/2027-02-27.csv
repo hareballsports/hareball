@@ -6,7 +6,6 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-27,11:00 AM,401922751,BYU,UCF,False,84.0,79.5,-4.5,0.347,BYU,0.653,2027-01-01 06:20 PM,False,live,Scheduled,,,,,252,2116
 2027-02-27,11:00 AM,401922855,Houston,West Virginia,False,69.7,67.0,-2.7,0.407,Houston,0.593,2027-01-01 08:05 PM,False,live,Scheduled,,,,,248,277
 2027-02-27,11:00 PM,401922615,Bradley,Illinois State,False,57.1,73.4,16.3,0.921,Illinois State,0.921,2027-01-01 06:05 PM,False,live,Scheduled,,,,,71,2287
-2027-02-27,11:00 PM,401922617,Drake,UIC,False,65.5,68.3,2.8,0.597,UIC,0.597,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2181,82
 2027-02-27,11:00 PM,401922618,Belmont,Northern Iowa,False,72.1,71.7,-0.5,0.484,Belmont,0.516,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2057,2460
 2027-02-27,12:00 PM,401902429,Mississippi State,South Carolina,False,72.7,72.3,-0.3,0.488,Mississippi State,0.512,2027-01-01 06:20 PM,False,live,Scheduled,,,,,344,2579
 2027-02-27,12:00 PM,401911163,Toledo,Kent State,False,68.2,73.6,5.4,0.681,Kent State,0.681,2027-01-01 05:05 PM,False,live,Scheduled,,,,,2649,2309
@@ -56,6 +55,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-27,2:30 PM,401911161,Buffalo,Eastern Michigan,False,61.9,64.9,3.0,0.603,Eastern Michigan,0.603,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2084,2199
 2027-02-27,2:30 PM,401911164,Ohio,Miami (OH),False,81.0,88.6,7.6,0.747,Miami (OH),0.747,2027-01-01 06:20 PM,False,live,Scheduled,,,,,195,193
 2027-02-27,2:30 PM,401919320,Detroit Mercy,Cleveland State,False,75.1,79.6,4.5,0.653,Cleveland State,0.653,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2174,325
+2027-02-27,3:00 PM,401902427,Auburn,Kentucky,False,74.1,73.4,-0.8,0.474,Auburn,0.526,2027-01-02 05:06 AM,False,live,Scheduled,,,,,2,96
 2027-02-27,3:00 PM,401905321,UNC Wilmington,Charleston,False,87.9,85.2,-2.7,0.407,UNC Wilmington,0.593,2027-01-01 08:05 PM,False,live,Scheduled,,,,,350,232
 2027-02-27,3:00 PM,401905455,Jacksonville,Florida Gulf Coast,False,69.9,75.8,6.0,0.698,Florida Gulf Coast,0.698,2027-01-01 08:05 PM,False,live,Scheduled,,,,,294,526
 2027-02-27,3:00 PM,401905682,Liberty,Sam Houston,False,76.2,78.9,2.7,0.592,Sam Houston,0.592,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2335,2534
@@ -63,6 +63,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-27,3:00 PM,401911926,UNC Greensboro,Furman,False,72.7,84.5,11.7,0.846,Furman,0.846,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2430,231
 2027-02-27,3:00 PM,401913337,Bryant,NJIT,False,67.3,64.5,-2.7,0.406,Bryant,0.594,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2803,2885
 2027-02-27,3:00 PM,401921057,Texas Southern,Jackson State,False,72.5,74.8,2.3,0.579,Jackson State,0.579,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2640,2296
+2027-02-27,3:00 PM,401922752,Cincinnati,Texas Tech,False,63.3,66.7,3.4,0.617,Texas Tech,0.617,2027-01-02 05:06 AM,False,live,Scheduled,,,,,2132,2641
 2027-02-27,3:00 PM,401927318,Fordham,Loyola Chicago,False,68.1,71.8,3.7,0.625,Loyola Chicago,0.625,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2230,2350
 2027-02-27,3:00 PM,401927814,San Diego State,Gonzaga,False,76.2,80.2,3.9,0.634,Gonzaga,0.634,2027-01-01 08:05 PM,False,live,Scheduled,,,,,21,2250
 2027-02-27,3:30 PM,401911562,Morehead State,Eastern Illinois,False,72.5,69.2,-3.4,0.385,Morehead State,0.615,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2413,2197
@@ -93,12 +94,15 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-27,5:00 PM,401902426,Missouri,Georgia,False,73.6,77.0,3.4,0.615,Georgia,0.615,2027-01-01 08:05 PM,False,live,Scheduled,,,,,142,61
 2027-02-27,5:00 PM,401911162,Bowling Green,Massachusetts,False,76.4,77.5,1.1,0.539,Massachusetts,0.539,2027-01-01 06:05 PM,False,live,Scheduled,,,,,189,113
 2027-02-27,5:00 PM,401911331,Columbia,Brown,False,73.7,67.3,-6.3,0.291,Columbia,0.709,2027-01-01 08:05 PM,False,live,Scheduled,,,,,171,225
+2027-02-27,5:00 PM,401918233,Pittsburgh,Miami,False,72.6,79.3,6.7,0.72,Miami,0.72,2027-01-02 05:06 AM,False,live,Scheduled,,,,,221,2390
 2027-02-27,5:00 PM,401920368,Princeton,Harvard,False,66.6,64.8,-1.7,0.441,Princeton,0.559,2027-01-01 08:05 PM,False,live,Scheduled,,,,,163,108
 2027-02-27,5:00 PM,401921003,UT Rio Grande Valley,East Texas A&M,False,71.7,70.2,-1.5,0.447,UT Rio Grande Valley,0.553,2027-01-01 08:05 PM,False,live,Scheduled,,,,,292,2837
 2027-02-27,5:00 PM,401922001,Oregon,USC,False,74.8,86.7,11.9,0.85,USC,0.85,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2483,30
 2027-02-27,5:00 PM,401922616,Murray State,Valparaiso,False,90.2,75.1,-15.1,0.095,Murray State,0.905,2027-01-01 06:05 PM,False,live,Scheduled,,,,,93,2674
 2027-02-27,5:00 PM,401927316,Dayton,Rhode Island,False,70.2,72.2,2.0,0.569,Rhode Island,0.569,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2168,227
 2027-02-27,5:00 PM,401927731,UTSA,North Texas,False,65.6,78.8,13.1,0.873,North Texas,0.873,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2636,249
+2027-02-27,5:00 PM,401928857,Morgan State,Howard,False,63.4,81.5,18.1,0.942,Howard,0.942,2027-01-02 05:06 AM,False,live,Scheduled,,,,,2415,47
+2027-02-27,5:30 PM,401902430,Tennessee,Texas,False,67.7,75.4,7.7,0.749,Texas,0.749,2027-01-02 05:06 AM,False,live,Scheduled,,,,,2633,251
 2027-02-27,5:30 PM,401927817,Fresno State,Utah State,False,69.4,94.4,24.9,0.985,Utah State,0.985,2027-01-01 08:05 PM,False,live,Scheduled,,,,,278,328
 2027-02-27,6:00 PM,401905319,William & Mary,Elon,False,82.6,79.6,-2.9,0.399,William & Mary,0.601,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2729,2210
 2027-02-27,6:00 PM,401905871,Central Arkansas,West Georgia,False,83.5,72.7,-10.8,0.174,Central Arkansas,0.826,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2110,2698
@@ -117,6 +121,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-27,7:00 PM,401917491,Cal State Bakersfield,UC Riverside,False,74.5,70.7,-3.9,0.368,Cal State Bakersfield,0.632,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2934,27
 2027-02-27,7:00 PM,401917493,Cal State Northridge,California Baptist,False,81.1,74.6,-6.5,0.286,Cal State Northridge,0.714,2027-01-01 03:05 PM,False,live,Scheduled,,,,,2463,2856
 2027-02-27,7:00 PM,401917668,Seattle U,San Francisco,False,67.4,63.7,-3.7,0.374,Seattle U,0.626,2027-01-01 05:05 PM,False,live,Scheduled,,,,,2547,2539
+2027-02-27,7:00 PM,401918231,Boston College,Stanford,False,60.9,62.8,2.0,0.567,Stanford,0.567,2027-01-02 05:06 AM,False,live,Scheduled,,,,,103,24
 2027-02-27,7:00 PM,401918237,Syracuse,Notre Dame,False,74.0,76.0,2.0,0.571,Notre Dame,0.571,2027-01-01 06:05 PM,False,live,Scheduled,,,,,183,87
 2027-02-27,7:00 PM,401920667,Providence,UConn,False,62.6,71.3,8.7,0.777,UConn,0.777,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2507,41
 2027-02-27,7:00 PM,401927320,Saint Louis,George Washington,False,78.3,84.4,6.1,0.702,George Washington,0.702,2027-01-01 06:20 PM,False,live,Scheduled,,,,,139,45
@@ -132,7 +137,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-27,9:00 AM,401911925,Samford,East Tennessee State,False,69.2,73.9,4.7,0.658,East Tennessee State,0.658,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2535,2193
 2027-02-27,9:00 PM,401917488,Long Beach State,Sacramento State,False,73.3,73.6,0.3,0.51,Sacramento State,0.51,2027-01-01 08:05 PM,False,live,Scheduled,,,,,299,16
 2027-02-27,9:00 PM,401917489,Cal Poly,UC Irvine,False,70.9,84.7,13.8,0.885,UC Irvine,0.885,2026-12-31 10:05 PM,False,live,Scheduled,,,,,13,300
-2027-02-27,9:00 PM,401917667,Saint Mary's,Santa Clara,False,86.7,85.8,-0.9,0.469,Saint Mary's,0.531,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2608,2541
 2027-02-27,9:15 PM,401927815,Colorado State,Oregon State,False,81.0,87.3,6.3,0.707,Oregon State,0.707,2027-01-01 08:05 PM,False,live,Scheduled,,,,,36,204
 2027-02-27,9:30 PM,401911449,UNLV,Nevada,False,75.9,85.3,9.4,0.793,Nevada,0.793,2027-01-01 05:05 PM,False,live,Scheduled,,,,,2439,2440
+2027-02-27,9:30 PM,401917667,Saint Mary's,Santa Clara,False,86.7,85.8,-0.9,0.469,Saint Mary's,0.531,2027-01-01 08:05 PM,False,live,Scheduled,,,,,2608,2541
 2027-02-27,9:30 PM,401922000,Penn State,UCLA,False,66.4,82.8,16.4,0.923,UCLA,0.923,2027-01-01 03:05 PM,False,live,Scheduled,,,,,213,26
