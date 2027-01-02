@@ -1,11 +1,11 @@
 game,round,top_seed,top_team,bottom_seed,bottom_team
-G1,Opening round,8,Belmont,9,Indiana State
-G2,Opening round,7,Valparaiso,10,Bradley
-G3,Opening round,6,Southern Illinois,11,Evansville
+G1,Opening round,8,Valparaiso,9,Indiana State
+G2,Opening round,7,Belmont,10,Bradley
+G3,Opening round,6,Drake,11,Evansville
 G4,Quarterfinals,1,Murray State,,Winner of G1
-G5,Quarterfinals,4,Northern Iowa,5,Drake
+G5,Quarterfinals,4,UIC,5,Southern Illinois
 G6,Quarterfinals,2,Illinois State,,Winner of G2
-G7,Quarterfinals,3,UIC,,Winner of G3
+G7,Quarterfinals,3,Northern Iowa,,Winner of G3
 G8,Semifinals,,Winner of G4,,Winner of G5
 G9,Semifinals,,Winner of G6,,Winner of G7
 Final,Championship,,Winner of G8,,Winner of G9

@@ -1,12 +1,12 @@
 position,seed_note,team_id,team,conf_w,conf_l,conf_pct,games_back,overall,vs_d1,tiebreaker,unresolved,ineligible,place
 1,Bye to the quarterfinals,93,Murray State,4,0,1.000,-,15-1,15-1,,False,False,1
-2,Bye to the quarterfinals,2287,Illinois State,2,1,0.667,1.5,9-6,7-6,"Tied at 2-1 with Northern Iowa, UIC; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,2
-3,Bye to the quarterfinals,82,UIC,2,1,0.667,1.5,10-5,8-5,"Tied at 2-1 with Illinois State, Northern Iowa; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,3
-4,Bye to the quarterfinals,2460,Northern Iowa,2,1,0.667,1.5,7-8,5-8,"Tied at 2-1 with Illinois State, UIC; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,4
-5,Bye to the quarterfinals,2181,Drake,2,2,0.500,2,8-8,7-8,Tied at 2-2 with Southern Illinois; head-to-head among tied teams 1-0,False,False,5
-6,Plays in the first round,79,Southern Illinois,1,1,0.500,2,7-7,6-7,Tied at 2-2 with Drake; head-to-head among tied teams 0-1,False,False,6
-7,Plays in the first round,2674,Valparaiso,1,2,0.333,2.5,9-5,7-5,"Tied at 1-2 with Belmont, Bradley, Indiana State; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,7
-8,Plays in the first round,2057,Belmont,1,2,0.333,2.5,9-6,7-6,"Tied at 1-2 with Bradley, Indiana State, Valparaiso; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,8
-9,Plays in the first round,282,Indiana State,1,2,0.333,2.5,6-9,4-9,"Tied at 1-2 with Belmont, Bradley, Valparaiso; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,9
-10,Plays in the first round,71,Bradley,1,2,0.333,2.5,5-9,3-9,"Tied at 1-2 with Belmont, Indiana State, Valparaiso; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,10
+2,Bye to the quarterfinals,2287,Illinois State,2,1,0.667,1.5,9-6,7-6,Tied at 2-1 with Northern Iowa; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True,False,2
+3,Bye to the quarterfinals,2460,Northern Iowa,2,1,0.667,1.5,7-8,5-8,Tied at 2-1 with Illinois State; ordered by Hareball rating (the official tiebreaker is the NCAA NET),True,False,3
+4,Bye to the quarterfinals,82,UIC,2,2,0.500,2,10-6,8-6,"Tied at 2-2 with Belmont, Drake, Southern Illinois; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,4
+5,Bye to the quarterfinals,79,Southern Illinois,1,1,0.500,2,7-7,6-7,"Tied at 2-2 with Belmont, Drake, UIC; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,5
+6,Plays in the first round,2181,Drake,2,2,0.500,2,8-8,7-8,"Tied at 2-2 with Belmont, Southern Illinois, UIC; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,6
+7,Plays in the first round,2057,Belmont,2,2,0.500,2,10-6,8-6,"Tied at 2-2 with Drake, Southern Illinois, UIC; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,7
+8,Plays in the first round,2674,Valparaiso,1,2,0.333,2.5,9-5,7-5,"Tied at 1-2 with Bradley, Indiana State; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,8
+9,Plays in the first round,282,Indiana State,1,2,0.333,2.5,6-9,4-9,"Tied at 1-2 with Bradley, Valparaiso; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,9
+10,Plays in the first round,71,Bradley,1,2,0.333,2.5,5-9,3-9,"Tied at 1-2 with Indiana State, Valparaiso; ordered by Hareball rating (the official tiebreaker is the NCAA NET)",True,False,10
 11,Plays in the first round,339,Evansville,0,3,0.000,3.5,7-7,5-7,,False,False,11
