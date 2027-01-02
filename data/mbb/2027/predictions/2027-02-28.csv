@@ -1,7 +1,7 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
 2027-02-28,11:00 AM,401920668,Xavier,Seton Hall,False,66.2,69.9,3.7,0.626,Seton Hall,0.626,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2752,2550
-2027-02-28,11:00 AM,401927735,South Florida,Memphis,False,84.1,91.0,7.0,0.728,Memphis,0.728,2026-12-31 10:05 PM,False,live,Scheduled,,,,,58,235
-2027-02-28,11:00 PM,401925937,Delaware State,South Carolina State,False,67.0,70.9,3.9,0.634,South Carolina State,0.634,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2169,2569
+2027-02-28,11:00 AM,401927735,South Florida,Memphis,False,84.1,91.1,6.9,0.727,Memphis,0.727,2027-01-01 06:20 PM,False,live,Scheduled,,,,,58,235
+2027-02-28,11:00 PM,401925937,Delaware State,South Carolina State,False,67.1,71.1,4.0,0.637,South Carolina State,0.637,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2169,2569
 2027-02-28,12:00 PM,401921231,Saint Peter's,Iona,False,52.3,60.9,8.6,0.772,Iona,0.772,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2612,314
 2027-02-28,12:30 PM,401921870,Wisconsin,Illinois,False,72.6,95.8,23.2,0.978,Illinois,0.978,2027-01-01 03:20 PM,False,live,Scheduled,,,,,275,356
 2027-02-28,1:00 PM,401920401,Canisius,Rider,False,70.2,75.9,5.7,0.691,Rider,0.691,2027-01-01 06:05 PM,False,live,Scheduled,,,,,2099,2520
@@ -13,5 +13,5 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-02-28,1:00 PM,401927734,Florida Atlantic,Rice,False,76.9,80.1,3.2,0.61,Rice,0.61,2027-01-01 06:05 PM,False,live,Scheduled,,,,,2226,242
 2027-02-28,2:45 PM,401921798,Ohio State,Indiana,False,75.6,86.1,10.6,0.821,Indiana,0.821,2027-01-01 06:05 PM,False,live,Scheduled,,,,,194,84
 2027-02-28,3:00 PM,401922619,Southern Illinois,Evansville,False,79.8,78.3,-1.5,0.448,Southern Illinois,0.552,2027-01-01 06:05 PM,False,live,Scheduled,,,,,79,339
-2027-02-28,3:00 PM,401927733,Tulsa,UAB,False,80.0,68.9,-11.1,0.166,Tulsa,0.834,2027-01-01 06:05 PM,False,live,Scheduled,,,,,202,5
+2027-02-28,3:00 PM,401927733,Tulsa,UAB,False,80.0,68.9,-11.2,0.166,Tulsa,0.834,2027-01-01 06:20 PM,False,live,Scheduled,,,,,202,5
 2027-02-28,4:00 PM,401922003,Maryland,Rutgers,False,74.1,80.7,6.6,0.717,Rutgers,0.717,2027-01-01 05:05 PM,False,live,Scheduled,,,,,120,164

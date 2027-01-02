@@ -1,5 +1,5 @@
 date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,home_margin,home_win_prob,favorite,fav_win_prob,made_at,locked,source,status,away_score,home_score,correct,margin_error,away_id,home_id
-2027-01-29,11:00 PM,401902364,Auburn,Alabama,False,83.4,84.4,1.0,0.534,Alabama,0.534,2027-01-01 03:20 PM,False,live,Scheduled,,,,,2,333
+2027-01-29,11:00 PM,401902364,Auburn,Alabama,False,83.4,84.4,1.0,0.535,Alabama,0.535,2027-01-01 06:20 PM,False,live,Scheduled,,,,,2,333
 2027-01-29,11:00 PM,401902369,Florida,Tennessee,False,71.7,69.3,-2.4,0.417,Florida,0.583,2027-01-01 05:05 PM,False,live,Scheduled,,,,,57,2633
 2027-01-29,11:00 PM,401912715,Illinois,North Carolina,True,102.7,82.6,-20.1,0.04,Illinois,0.96,2027-01-01 05:05 PM,False,live,Scheduled,,,,,356,153
 2027-01-29,11:00 PM,401918170,Duke,Clemson,False,74.3,61.3,-13.1,0.128,Duke,0.872,2027-01-01 06:05 PM,False,live,Scheduled,,,,,150,228
@@ -20,7 +20,7 @@ date,time_local,game_id,away_team,home_team,neutral_site,away_pred,home_pred,hom
 2027-01-29,6:00 PM,401920365,Yale,Harvard,False,61.5,62.7,1.2,0.542,Harvard,0.542,2027-01-01 06:05 PM,False,live,Scheduled,,,,,43,108
 2027-01-29,6:00 PM,401920392,Canisius,Saint Peter's,False,58.3,67.3,8.9,0.781,Saint Peter's,0.781,2027-01-01 06:05 PM,False,live,Scheduled,,,,,2099,2612
 2027-01-29,6:00 PM,401920938,Merrimack,Mount St. Mary's,False,68.7,60.6,-8.1,0.242,Merrimack,0.758,2027-01-01 03:50 PM,False,live,Scheduled,,,,,2771,116
-2027-01-29,6:00 PM,401921203,Iona,Marist,False,60.0,57.6,-2.4,0.418,Iona,0.582,2027-01-01 06:05 PM,False,live,Scheduled,,,,,314,2368
+2027-01-29,6:00 PM,401921203,Iona,Marist,False,60.0,57.6,-2.4,0.417,Iona,0.583,2027-01-01 06:20 PM,False,live,Scheduled,,,,,314,2368
 2027-01-29,6:00 PM,401924713,Columbia,Princeton,False,72.6,74.3,1.6,0.557,Princeton,0.557,2027-01-01 06:05 PM,False,live,Scheduled,,,,,171,163
 2027-01-29,6:00 PM,401924790,Niagara,Manhattan,False,72.5,79.6,7.1,0.73,Manhattan,0.73,2027-01-01 06:05 PM,False,live,Scheduled,,,,,315,2363
 2027-01-29,6:00 PM,401924867,Quinnipiac,Siena,False,79.6,95.7,16.1,0.919,Siena,0.919,2027-01-01 05:05 PM,False,live,Scheduled,,,,,2514,2561
